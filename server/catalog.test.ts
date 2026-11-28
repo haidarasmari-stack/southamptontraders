@@ -23,9 +23,9 @@ describe("researched builder catalog", () => {
     expect(locations.map((location) => location.name)).toEqual(expectedAreas);
   });
 
-  it("imports all 187 unique profiles with the recorded area counts", () => {
-    expect(builders).toHaveLength(187);
-    expect(new Set(builders.map((builder) => builder.slug)).size).toBe(187);
+  it("imports all 189 unique profiles with the recorded area counts", () => {
+    expect(builders).toHaveLength(189);
+    expect(new Set(builders.map((builder) => builder.slug)).size).toBe(189);
     expect(Object.fromEntries(locations.map((location) => [
       location.name,
       builders.filter((builder) => builder.Primary_Location === location.name).length,
@@ -33,7 +33,7 @@ describe("researched builder catalog", () => {
       Southampton: 65,
       Eastleigh: 21,
       Fareham: 26,
-      "New Forest": 5,
+      "New Forest": 7,
       Winchester: 20,
       Totton: 14,
       "Hedge End": 15,

@@ -42,3 +42,18 @@ Research date: 2026-11-28. Each listing was checked against the current 182-reco
 
 - H.E Building was excluded because it is already present in the directory.
 - Ashurst Developments was excluded because its supplied domain redirected to Fareham Building Services, so its proposed New Forest identity could not be confirmed.
+
+
+## Further listings added on 2026-11-28
+
+### Brewer Design & Build
+
+The official [building and extensions page](https://brewerdesignandbuild.co.uk/building-home-renovation-extensions/) lists extensions, kitchen refurbishment, renovations, oak-frame buildings and loft conversions, with example Lymington projects. The [official company site](https://brewerdesignandbuild.co.uk/) identifies its coverage as Lymington, the New Forest and surrounding areas. No street address or telephone number was confirmed in the extracted official pages, so those directory fields were left blank.
+
+### New Forest Developments Ltd
+
+The official [New Forest house-extensions page](https://newforestdevelopments.com/house-extensions-new-forest.php) identifies the company and describes single- and double-storey extensions, and its services list includes refurbishments, kitchens, loft conversions and new builds. It publishes 02381 944 419 and 07739 689 118. A street address was not confirmed, so the address field was left blank.
+
+### Excluded candidate
+
+Fareham Builders was not added because its official domain, https://farehambuilding.co.uk/, is already listed in the directory as Fareham Building Services.
