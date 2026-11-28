@@ -219,3 +219,14 @@ describe("homeowner guidance and FAQ markup", async () => {
     expect(meta.description.length).toBeLessThanOrEqual(160);
   });
 });
+
+describe("BrickSums material calculator links", () => {
+  it("gives every service at least one https link to bricksums.co.uk", async () => {
+    const { materialCalculators } = await import("../client/src/data/serviceGuidance");
+    for (const service of services) {
+      const links = materialCalculators[service.slug];
+      expect(links?.length, service.slug).toBeGreaterThan(0);
+      for (const link of links) expect(link.href.startsWith("https://bricksums.co.uk/")).toBe(true);
+    }
+  });
+});

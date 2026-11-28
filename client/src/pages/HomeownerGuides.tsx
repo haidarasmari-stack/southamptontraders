@@ -60,6 +60,11 @@ export default function HomeownerGuides() {
         <p>A fixed price can make the agreed scope and total easier to understand, but check assumptions, exclusions and the process for changes. A day rate charges for time and should explain the rate, expected crew, how time is recorded, materials and any other costs, plus how the total will be kept under review. Neither approach removes the need for a written scope and clear change approval. Ask the builder which arrangement suits the known and unknown parts of your project and get the terms in writing.</p>
       </section>
 
+      <section aria-labelledby="materials-calculators">
+        <h2 id="materials-calculators">Work out materials and budgets before you get quotes</h2>
+        <p>Knowing roughly how much material a job needs makes it easier to check the quantities and allowances in a quote. <a href="https://bricksums.co.uk/" target="_blank" rel="noopener">BrickSums</a> has free UK calculators for <a href="https://bricksums.co.uk/brick-calculator/" target="_blank" rel="noopener">bricks and blocks</a>, <a href="https://bricksums.co.uk/concrete-calculator/" target="_blank" rel="noopener">concrete</a>, <a href="https://bricksums.co.uk/plaster-calculator/" target="_blank" rel="noopener">plaster</a>, <a href="https://bricksums.co.uk/skip-size-calculator/" target="_blank" rel="noopener">skip sizes</a> and the <a href="https://bricksums.co.uk/extension-cost-calculator/" target="_blank" rel="noopener">fees and contingency on an extension</a>, plus <a href="https://bricksums.co.uk/guides/" target="_blank" rel="noopener">step-by-step guides</a>. BrickSums is a separate site from the same owner; its results are planning estimates, not quotes or local prices.</p>
+      </section>
+
       <div className="content-page-cta">
         <Link className="button" href="/locations/southampton/">Browse Southampton builders <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/project-brief/">Prepare a project brief <ArrowRight size={16} aria-hidden="true" /></Link>

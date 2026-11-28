@@ -104,7 +104,7 @@ export default function ProjectBrief() {
           <h2 id="project-brief-tips-title">Give each builder the same starting point.</h2>
           <ol>
             <li>Describe the work and what you would like included.</li>
-            <li>Note material preferences, or say if you are undecided.</li>
+            <li>Note material preferences, or say if you are undecided. Free <a href="https://bricksums.co.uk/" target="_blank" rel="noopener">BrickSums calculators</a> (from the same owner) can give you rough quantities to start from.</li>
             <li>Ask each business for a written quote and expected dates.</li>
           </ol>
           <p>Confirm services, availability, quote details and relevant credentials directly with each business. Southampton Traders does not vet, recommend or guarantee listed companies.</p>

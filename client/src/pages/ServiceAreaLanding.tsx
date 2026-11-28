@@ -15,7 +15,7 @@ import {
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
-import { CostFactors, FaqSection, HiringChecklist } from "@/components/HomeownerGuidance";
+import { CostFactors, FaqSection, HiringChecklist, MaterialCalculators } from "@/components/HomeownerGuidance";
 import { faqsForServiceArea } from "@/data/serviceGuidance";
 
 export default function ServiceAreaLanding() {
@@ -65,6 +65,7 @@ export default function ServiceAreaLanding() {
       </section>}
 
       <CostFactors serviceSlug={service.slug} title={`What affects the price of ${service.name.toLowerCase()} in ${place.name}`} />
+      <MaterialCalculators serviceSlug={service.slug} serviceName={service.name} />
       <HiringChecklist title={`How to check ${trade.toLowerCase()} before you hire`} />
       <FaqSection faqs={faqsForServiceArea(service.slug, place.slug)} title={`${trade} in ${place.name}: common questions`} pageUrl={pageUrl} />
 
