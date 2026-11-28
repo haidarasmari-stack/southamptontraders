@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://southamptontraders.co.uk/</loc></url>
+  <url><loc>https://southamptontraders.co.uk/blog/</loc></url>
   <url><loc>https://southamptontraders.co.uk/locations/southampton/</loc></url>
   <url><loc>https://southamptontraders.co.uk/locations/eastleigh/</loc></url>
   <url><loc>https://southamptontraders.co.uk/locations/fareham/</loc></url>
@@ -205,4 +206,7 @@
   <url><loc>https://southamptontraders.co.uk/homeowner-guides/</loc></url>
   <url><loc>https://southamptontraders.co.uk/guides/home-extension-planning/</loc></url>
   <url><loc>https://southamptontraders.co.uk/guides/loft-conversion/</loc></url>
+  <url><loc>https://southamptontraders.co.uk/guides/checking-a-builder/</loc></url>
+  <url><loc>https://southamptontraders.co.uk/guides/planning-permission/</loc></url>
+  <url><loc>https://southamptontraders.co.uk/guides/party-wall-agreements/</loc></url>
 </urlset>

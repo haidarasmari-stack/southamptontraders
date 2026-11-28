@@ -45,6 +45,12 @@ export function metaForPath(pathname: string): PageMeta {
   if (path === "/") return { title: "Find local builders in Southampton | Southampton Traders", description: `Browse ${getBuildersForLocation("southampton").length} builder profiles in Southampton. Filter by service, find contact details, and explore seven nearby directory areas. Coverage is not exhaustive.`, path: "/" };
   if (informationPages[path]) return { ...informationPages[path], path: canonicalPath };
 
+  if (path === "/blog") return { title: "Blog | Southampton Traders", description: "Read practical articles about building work, choosing a builder and planning a home project in Southampton and nearby areas.", path: "/blog/" };
+  if (path === "/admin/blog") return { title: "Write a blog | Southampton Traders", description: "Owner-only blog editor for Southampton Traders.", path: "/admin/blog/", noindex: true };
+
+  const blogArticleMatch = path.match(/^\/blog\/([^/]+)$/);
+  if (blogArticleMatch) return { title: "Southampton Traders Blog | Building advice", description: "Practical building advice and articles from Southampton Traders.", path: canonicalPath, ogType: "article" };
+
   const profileMatch = path.match(/^\/builder\/([^/]+)$/);
   if (profileMatch) {
     if (profileMatch[1] === "reds-builders-limited") {

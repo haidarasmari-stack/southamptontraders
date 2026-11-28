@@ -117,11 +117,23 @@ def build_route_manifest(rows: list[dict[str, str]]) -> dict[str, list[dict[str,
         {"path": "/builder/:slug/", "title": "Local builder profile | Southampton Traders"},
         {"path": "/builder/reds-builders-limited/", "title": "REDS BUILDERS LIMITED – Builder in Southampton"},
         {"path": "/services/:slug/", "title": "Building services in Hampshire | Southampton Traders"},
+        {"path": "/services/:slug/:area/", "title": "Building services by area | Southampton Traders"},
         {"path": "/locations/:slug/", "title": "Builders by Hampshire location | Southampton Traders"},
         {"path": "/:slug/", "title": "Southampton Traders information"},
         {"path": "/request-quote/", "title": "Quote form demo | Southampton Traders"},
+        {"path": "/project-brief/", "title": "Plan a building project | Southampton Traders"},
         {"path": "/builder-area/", "title": "Builder area demo | Southampton Traders"},
         {"path": "/admin/", "title": "Admin tools demo | Southampton Traders"},
+        {"path": "/shortlist/", "title": "Your builder shortlist | Southampton Traders"},
+        {"path": "/admin/blog/", "title": "Write a blog | Southampton Traders"},
+        {"path": "/blog/", "title": "Blog | Southampton Traders"},
+        {"path": "/blog/:slug/", "title": "Southampton Traders Blog | Building advice"},
+        {"path": "/homeowner-guides/", "title": "Homeowner guides | Southampton Traders"},
+        {"path": "/guides/home-extension-planning/", "title": "Home extension planning guide | Southampton Traders"},
+        {"path": "/guides/loft-conversion/", "title": "Loft conversion guide | Southampton Traders"},
+        {"path": "/guides/checking-a-builder/", "title": "How to check a builder | Southampton Traders"},
+        {"path": "/guides/planning-permission/", "title": "Planning permission guide | Southampton Traders"},
+        {"path": "/guides/party-wall-agreements/", "title": "Party wall guide | Southampton Traders"},
         {"path": "/how-it-works/", "title": "How Southampton Traders works"},
         {"path": "/reviews/", "title": "Review rules | Southampton Traders"},
         {"path": "/privacy/", "title": "Privacy information | Southampton Traders"},
@@ -140,12 +152,19 @@ def build_route_manifest(rows: list[dict[str, str]]) -> dict[str, list[dict[str,
 
 
 def build_sitemap(rows: list[dict[str, str]]) -> str:
-    paths = ["/"]
+    paths = ["/", "/blog/"]
     paths.extend(f"/locations/{slug}/" for _, slug in AREAS)
     paths.extend(f"/services/{slugify(service)}/" for service in SERVICES)
     paths.extend(f"/builder/{row['slug']}/" for row in rows)
     paths.extend(["/builder/reds-builders-limited/", "/how-it-works/"])
-    paths.extend(["/homeowner-guides/", "/guides/home-extension-planning/", "/guides/loft-conversion/"])
+    paths.extend([
+        "/homeowner-guides/",
+        "/guides/home-extension-planning/",
+        "/guides/loft-conversion/",
+        "/guides/checking-a-builder/",
+        "/guides/planning-permission/",
+        "/guides/party-wall-agreements/",
+    ])
     locations = "\n".join(
         f"  <url><loc>{xml_utils.escape(SITE_ORIGIN + path)}</loc></url>" for path in paths
     )
