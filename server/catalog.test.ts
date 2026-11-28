@@ -23,17 +23,17 @@ describe("researched builder catalog", () => {
     expect(locations.map((location) => location.name)).toEqual(expectedAreas);
   });
 
-  it("imports all 182 unique profiles with the recorded area counts", () => {
-    expect(builders).toHaveLength(182);
-    expect(new Set(builders.map((builder) => builder.slug)).size).toBe(182);
+  it("imports all 187 unique profiles with the recorded area counts", () => {
+    expect(builders).toHaveLength(187);
+    expect(new Set(builders.map((builder) => builder.slug)).size).toBe(187);
     expect(Object.fromEntries(locations.map((location) => [
       location.name,
       builders.filter((builder) => builder.Primary_Location === location.name).length,
     ]))).toEqual({
-      Southampton: 64,
+      Southampton: 65,
       Eastleigh: 21,
-      Fareham: 25,
-      "New Forest": 2,
+      Fareham: 26,
+      "New Forest": 5,
       Winchester: 20,
       Totton: 14,
       "Hedge End": 15,
@@ -109,7 +109,7 @@ describe("researched builder catalog", () => {
     const filteredResults = metaForPath("/builders/southampton/");
 
     expect(home.title).toContain("builders in Southampton");
-    expect(home.description).toContain("64 builder profiles in Southampton");
+    expect(home.description).toContain("65 builder profiles in Southampton");
     expect(home.description.length).toBeLessThanOrEqual(160);
     expect(southampton.title).toBe("Builders in Southampton | Southampton Traders");
     expect(southampton.description).toContain("SO14–SO19");
