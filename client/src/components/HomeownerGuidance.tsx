@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { buildFaqPageJsonLd, serializeJsonLd } from "@/data/jsonld";
-import { costFactors, hiringChecks, type Faq } from "@/data/serviceGuidance";
+import { bricksumsHome, costFactors, hiringChecks, materialCalculators, type Faq } from "@/data/serviceGuidance";
 
 export function CostFactors({ serviceSlug, title }: { serviceSlug: string; title: string }) {
   const factors = costFactors[serviceSlug];
@@ -12,6 +12,18 @@ export function CostFactors({ serviceSlug, title }: { serviceSlug: string; title
     <p>Prices depend on the job, so ask each business for a written, itemised quote after a site visit. These are the things that usually change the price:</p>
     <ul className="guidance-list">{factors.map((factor) => <li key={factor}>{factor}</li>)}</ul>
     <p className="results-disclaimer">Southampton Traders does not publish price estimates. See <Link href="/homeowner-guides/">how to compare builder quotes</Link>.</p>
+  </section>;
+}
+
+export function MaterialCalculators({ serviceSlug, serviceName }: { serviceSlug: string; serviceName: string }) {
+  const links = materialCalculators[serviceSlug];
+  if (!links?.length) return null;
+  return <section className="section-block guidance-section" aria-labelledby="material-calculators-title">
+    <p className="eyebrow">Before you talk to builders</p>
+    <h2 id="material-calculators-title">Work out materials for {serviceName.toLowerCase()}</h2>
+    <p>Free calculators on BrickSums can help you size up the job, so you can check the quantities and allowances in each quote.</p>
+    <ul className="guidance-list">{links.map((link) => <li key={link.href}><a className="text-link" href={link.href} target="_blank" rel="noopener">{link.label} <ArrowUpRight size={14} aria-hidden="true" /></a></li>)}</ul>
+    <p className="results-disclaimer">BrickSums is a separate free calculator site from the same owner as Southampton Traders. Its results are estimates for planning, not quotes. <a href={bricksumsHome} target="_blank" rel="noopener">See all BrickSums calculators</a>.</p>
   </section>;
 }
 

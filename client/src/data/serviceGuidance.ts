@@ -22,6 +22,57 @@ export const localCouncils: Record<string, { council: string; note?: string }> =
   romsey: { council: "Test Valley Borough Council" },
 };
 
+/**
+ * Free material and budget calculators on BrickSums (bricksums.co.uk), a separate
+ * site run by the same owner. Shown on service pages so homeowners can size up
+ * materials before talking to builders. These are external estimating tools,
+ * not Southampton Traders price guides.
+ */
+const BS = "https://bricksums.co.uk";
+export const bricksumsHome = `${BS}/`;
+export const materialCalculators: Record<string, Array<{ label: string; href: string }>> = {
+  extensions: [
+    { label: "Extension cost calculator: fees, VAT and contingency", href: `${BS}/extension-cost-calculator/` },
+    { label: "Concrete calculator for foundations", href: `${BS}/concrete-calculator/` },
+    { label: "Brick and block calculator", href: `${BS}/brick-calculator/` },
+  ],
+  renovations: [
+    { label: "Plaster calculator", href: `${BS}/plaster-calculator/` },
+    { label: "Paint calculator", href: `${BS}/paint-calculator/` },
+    { label: "Skip size calculator", href: `${BS}/skip-size-calculator/` },
+  ],
+  "loft-conversions": [
+    { label: "Plaster calculator", href: `${BS}/plaster-calculator/` },
+    { label: "Flooring calculator", href: `${BS}/flooring-calculator/` },
+    { label: "Extension cost calculator for fees and contingency", href: `${BS}/extension-cost-calculator/` },
+  ],
+  "new-builds": [
+    { label: "Concrete calculator", href: `${BS}/concrete-calculator/` },
+    { label: "Brick and block calculator", href: `${BS}/brick-calculator/` },
+    { label: "MOT Type 1 sub-base calculator", href: `${BS}/mot-type-1-calculator/` },
+  ],
+  brickwork: [
+    { label: "Brick and block calculator", href: `${BS}/brick-calculator/` },
+    { label: "How many bricks for a garden wall?", href: `${BS}/guides/how-many-bricks-for-a-garden-wall/` },
+  ],
+  roofing: [
+    { label: "Skip size calculator", href: `${BS}/skip-size-calculator/` },
+  ],
+  plastering: [
+    { label: "Plaster calculator: bags for walls and ceilings", href: `${BS}/plaster-calculator/` },
+    { label: "Paint calculator for after plastering", href: `${BS}/paint-calculator/` },
+  ],
+  groundworks: [
+    { label: "Concrete calculator", href: `${BS}/concrete-calculator/` },
+    { label: "MOT Type 1 sub-base calculator", href: `${BS}/mot-type-1-calculator/` },
+    { label: "Skip size and soil weight calculator", href: `${BS}/skip-size-calculator/` },
+  ],
+  "kitchens-and-bathrooms": [
+    { label: "Tile, adhesive and grout calculator", href: `${BS}/tile-calculator/` },
+    { label: "Flooring calculator", href: `${BS}/flooring-calculator/` },
+  ],
+};
+
 /** Factors that change the price of each kind of work. Deliberately no price figures. */
 export const costFactors: Record<string, string[]> = {
   extensions: [
