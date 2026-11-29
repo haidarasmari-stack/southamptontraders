@@ -82,3 +82,27 @@ The [official homepage](https://www.nuforest.org/) says the contractor originate
 ### The Natural Craftsman
 
 The [official homepage](https://www.thenaturalcraftsman.com/) identifies its working area as the New Forest and surrounding Hampshire. It describes extensions, full refurbishments, bespoke garden rooms and oak-framed structures, references a loft-conversion project, and publishes 07485 665482. No address was confirmed, so that field is left blank.
+
+
+## Listings researched on 2026-11-29 — further batch
+
+### Smith's Carpentry & Building LTD
+
+The [official homepage](https://smiths-carpentry-building.co.uk/) identifies the company as Southampton-based and lists extensions and renovations. Its [Eastleigh service page](https://smiths-carpentry-building.co.uk/affordable-building-company-in-eastleigh) explicitly names Eastleigh and offers extensions, renovations and new builds. The site publishes 07811 739913. No postal address was confirmed on the official pages reviewed.
+
+### S Forrest Building Services
+
+The [official homepage](https://builderslymington.co.uk/) identifies a building company based in Lymington and lists extensions, restoration, renovations and brickwork. Its [services page](https://builderslymington.co.uk/services/) confirms general building, extension and brickwork services, while [additional services](https://builderslymington.co.uk/what-we-can-offer/) include roofing. Its [contact page](https://builderslymington.co.uk/contact-us/) publishes 4 Seaton Close, Lymington, Hampshire, SO41 9LL, and phone numbers 01590 670337 and 07712 110515.
+
+### THT Ltd
+
+The [official about page](https://thtltd.co.uk/about-us/) identifies THT Ltd as a Southampton-area home-improvement contractor and publishes 023 8001 5008. Its [Southampton renovations page](https://thtltd.co.uk/home-renovations/southampton/) describes refurbishments, structural alterations and extensions, while the [home-improvement page](https://thtltd.co.uk/home-renovations/) lists kitchens and bathrooms. The [service-area page](https://thtltd.co.uk/where-we-work/) names Southampton and its footer publishes the Winchester address, 8a St Cross Road, Winchester, SO23 9HX.
+
+### Forest Edge Home Improvements Ltd
+
+The [official about page](https://www.forestedgehomeimprovements.com/about/) identifies Forest Edge Home Improvements Ltd, company number 10450201, and its Lymington base at 62–64 South Street, SO41 8DX. Its [extensions page](https://www.forestedgehomeimprovements.com/extensions/) lists house extensions and names New Forest-area towns including Lymington and Totton; it publishes 01425 541100. The listing uses only the Extensions category because the official evidence supports that directory category directly.
+
+### Excluded candidates
+
+- **New Forest Lofts Ltd** was excluded because [NFL Construction's official contact page](https://nflconstruction.co.uk/contact/) says NFL Construction is a trading name of New Forest Lofts Ltd, with the same company number, address and phone; NFL Construction is already in the directory. The [New Forest Lofts site](https://newforestlofts.co.uk/) otherwise confirms loft conversions and local coverage.
+- **All Building Services / Builder Winchester** was excluded because its [official homepage](https://www.builderwinchester.co.uk/) uses “Divi Building Services” in the page title but “All Building Services” in its content, with no accessible contact details to resolve the operator identity. No listing was created from that uncertain attribution.

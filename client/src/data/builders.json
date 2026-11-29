@@ -2520,5 +2520,57 @@
     "SEO_Meta_Description": "The Natural Craftsman builds extensions, loft conversions, garden rooms and refurbishments across the New Forest and surrounding Hampshire area.",
     "Unique_Profile_Summary": "The Natural Craftsman states that it works across the New Forest and surrounding Hampshire. Its official site describes extensions, full refurbishments, bespoke garden rooms, oak-framed structures, handmade kitchens and bathrooms, and a loft-conversion project.",
     "slug": "the-natural-craftsman"
+  },
+  {
+    "Business_Name": "Smith's Carpentry & Building LTD",
+    "Primary_Location": "Eastleigh",
+    "Full_Address_Or_Postcode": "",
+    "Phone_Number": "07811 739913",
+    "Website_URL": "https://smiths-carpentry-building.co.uk/",
+    "Primary_Service": "Extensions",
+    "Secondary_Services": "Renovations, New builds",
+    "SEO_Meta_Title": "Smith's Carpentry & Building LTD | Southampton Traders",
+    "SEO_Meta_Description": "Smith's Carpentry & Building LTD provides extensions, renovations and new builds in Eastleigh and surrounding areas. Call 07811 739913 to enquire.",
+    "Unique_Profile_Summary": "Smith's Carpentry & Building LTD describes itself as a Southampton-based building company serving Eastleigh and surrounding areas. Its official Eastleigh page lists extensions, renovations and new builds. The site publishes phone number 07811 739913.",
+    "slug": "smith-s-carpentry-and-building-ltd"
+  },
+  {
+    "Business_Name": "S Forrest Building Services",
+    "Primary_Location": "New Forest",
+    "Full_Address_Or_Postcode": "4 Seaton Close, Lymington, Hampshire, SO41 9LL",
+    "Phone_Number": "01590 670 337; 07712 110 515",
+    "Website_URL": "https://builderslymington.co.uk/",
+    "Primary_Service": "Extensions",
+    "Secondary_Services": "Renovations, Brickwork, Roofing",
+    "SEO_Meta_Title": "S Forrest Building Services | Southampton Traders",
+    "SEO_Meta_Description": "S Forrest Building Services offers extensions, renovations, brickwork and roofing to homeowners throughout Lymington and the New Forest area.",
+    "Unique_Profile_Summary": "S Forrest Building Services identifies itself as a building company based in Lymington. Its official pages list extensions, restoration, renovations, brickwork and roofing, and publish a Lymington address and two telephone numbers.",
+    "slug": "s-forrest-building-services"
+  },
+  {
+    "Business_Name": "THT Ltd",
+    "Primary_Location": "Southampton",
+    "Full_Address_Or_Postcode": "8a St Cross Road, Winchester, SO23 9HX",
+    "Phone_Number": "023 8001 5008",
+    "Website_URL": "https://thtltd.co.uk/",
+    "Primary_Service": "Renovations",
+    "Secondary_Services": "Extensions, Kitchens & bathrooms",
+    "SEO_Meta_Title": "THT Ltd – Renovations in Southampton | Southampton Traders",
+    "SEO_Meta_Description": "THT Ltd serves Southampton with home renovations, extensions, refurbishments, and kitchen and bathroom improvements across Hampshire and nearby areas.",
+    "Unique_Profile_Summary": "THT Ltd describes itself as a home-improvement company serving Southampton and wider Hampshire. Its official pages list home renovations, refurbishments, structural alterations, extensions, and kitchen and bathroom improvements. The site publishes a Winchester address and phone number.",
+    "slug": "tht-ltd"
+  },
+  {
+    "Business_Name": "Forest Edge Home Improvements Ltd",
+    "Primary_Location": "New Forest",
+    "Full_Address_Or_Postcode": "62–64 South Street, Lymington, Hampshire, SO41 8DX",
+    "Phone_Number": "01425 541100",
+    "Website_URL": "https://www.forestedgehomeimprovements.com/",
+    "Primary_Service": "Extensions",
+    "Secondary_Services": "",
+    "SEO_Meta_Title": "Forest Edge Home Improvements Ltd | Southampton Traders",
+    "SEO_Meta_Description": "Forest Edge Home Improvements provides windows, doors, conservatories and home extensions across the New Forest and Lymington. Call 01425 541100.",
+    "Unique_Profile_Summary": "Forest Edge Home Improvements Ltd is based in Lymington and describes service across Hampshire and Dorset. Its official extensions page lists house extensions, orangeries and garden rooms, and names New Forest-area towns including Lymington and Totton.",
+    "slug": "forest-edge-home-improvements-ltd"
   }
 ]
