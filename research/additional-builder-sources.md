@@ -57,3 +57,28 @@ The official [New Forest house-extensions page](https://newforestdevelopments.co
 ### Excluded candidate
 
 Fareham Builders was not added because its official domain, https://farehambuilding.co.uk/, is already listed in the directory as Fareham Building Services.
+
+
+## Listings researched on 2026-11-29
+
+Each candidate was checked against the existing 189-record CSV and its official website. All five were distinct by business name and official domain.
+
+### Apex Lofts and Carpentry
+
+The [official home page](https://apexloftsandcarpentry.co.uk/) identifies the firm, lists loft and garage conversions and carpentry, and publishes 07969 213 400. The [services page](https://apexloftsandcarpentry.co.uk/services/) specifies loft conversion types and names Fareham and Winchester among its Hampshire service areas. Only the loft-conversion directory category is assigned; a street address was not confirmed.
+
+### South Coast Services
+
+The [official homepage](https://southcoastservices.co.uk/) lists building refurbishments, extensions, loft conversions and kitchen and bathroom fitting, and identifies Southampton as its base. Its [coverage page](https://southcoastservices.co.uk/about/) and [extensions/loft-conversions page](https://southcoastservices.co.uk/services/extensions-loft-conversions/) name Southampton, Winchester, Romsey and the New Forest. The [contact page](https://southcoastservices.co.uk/contact/) publishes Unit 1, Freemantle Business Centre, 152 Millbrook Road East, Southampton, Hampshire, and 07825 091257.
+
+### Crill Carpentry & Construction Ltd.
+
+The [official homepage](https://crillcarpentryconstruction.co.uk/) describes builders based in Lymington, serving the New Forest, and lists extensions, timber-frame homes, loft conversions, renovations, roofing and kitchen fitting. Its [contact page](https://crillcarpentryconstruction.co.uk/contact/) confirms the Lymington/New Forest coverage and publishes SO41 9HT and 07920 426376 / 07508 121462. The directory address is recorded at town/postcode level only.
+
+### Nu Forest Construction
+
+The [official homepage](https://www.nuforest.org/) says the contractor originated in the New Forest, operates across Hampshire and Dorset, and offers renovations, extensions, loft conversions, kitchens and bathrooms. The [services page](https://www.nuforest.org/what-we-do) describes these works. The [contact page](https://www.nuforest.org/blank-2) publishes 95 Heathfield Road, BH22 0DE and 07912 107477. Its current published postal address is outside the New Forest, while the company claims New Forest origin and Hampshire service; the listing is categorized under its stated service area, not the address postcode.
+
+### The Natural Craftsman
+
+The [official homepage](https://www.thenaturalcraftsman.com/) identifies its working area as the New Forest and surrounding Hampshire. It describes extensions, full refurbishments, bespoke garden rooms and oak-framed structures, references a loft-conversion project, and publishes 07485 665482. No address was confirmed, so that field is left blank.
