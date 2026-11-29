@@ -106,3 +106,17 @@ The [official about page](https://www.forestedgehomeimprovements.com/about/) ide
 
 - **New Forest Lofts Ltd** was excluded because [NFL Construction's official contact page](https://nflconstruction.co.uk/contact/) says NFL Construction is a trading name of New Forest Lofts Ltd, with the same company number, address and phone; NFL Construction is already in the directory. The [New Forest Lofts site](https://newforestlofts.co.uk/) otherwise confirms loft conversions and local coverage.
 - **All Building Services / Builder Winchester** was excluded because its [official homepage](https://www.builderwinchester.co.uk/) uses “Divi Building Services” in the page title but “All Building Services” in its content, with no accessible contact details to resolve the operator identity. No listing was created from that uncertain attribution.
+
+## Winchester and Southampton listings researched on 2026-11-29
+
+### Home Building Renovations Ltd
+
+The [official homepage](https://homebuildingrenovations.co.uk/) identifies the company, publishes 02381 980058 and lists extensions, refurbishments, loft conversions, kitchens and bathrooms, brickwork, ground works and roofing. Its [Southampton testimonials page](https://homebuildingrenovations.co.uk/testimonials/southampton/) describes a structural wall-removal project in Southampton. The [loft-conversion testimonials](https://homebuildingrenovations.co.uk/testimonials/loft-conversion/) are also linked from the official site as Southampton-tagged work; these examples are dated 2017. The linked alternate domain homebuildingandproperty.co.uk presents the same company, contact details and cross-linked content, so it is treated as one business and only the canonical homebuildingrenovations.co.uk listing is included.
+
+### Moore Crest Builders
+
+The [official homepage](https://moorecrestbuilders.com/) explicitly names Winchester and Southampton among its service areas and lists extensions, garage conversions, renovations and structural alterations. Its [extensions page](https://moorecrestbuilders.com/house-extensions) and [renovations page](https://moorecrestbuilders.com/home-renovations) both name the cities; the [services page](https://moorecrestbuilders.com/services) also lists loft conversions, plastering, bricklaying, bathroom refurbishment and roof work. The [contact page](https://moorecrestbuilders.com/contact) publishes 07827 615829. It is listed under Winchester as its primary service location, with Southampton coverage retained in the profile summary and description.
+
+### LEAP BUILD LTD
+
+The [official site](https://leapbuildltd.co.uk/) identifies LEAP BUILD LTD as a Hampshire carpentry and building specialist and explicitly lists Southampton and Winchester among its service areas. It describes extensions, full property renovations, kitchen and bathroom works, roofing and groundworks, and publishes 07342 030533. No postal address was found in the official site content reviewed.
