@@ -8,6 +8,7 @@ import {
   getService,
   hasServiceAreaPage,
   locations,
+  serviceHeading,
   serviceSearchCopy,
   services,
   serviceTrade,
@@ -28,7 +29,7 @@ export default function ServiceAreaLanding() {
   if (!service || !place || !hasServiceAreaPage(serviceSlug, locationSlug)) return <NotFound />;
 
   const trade = serviceTrade(service.slug);
-  const heading = `${trade} in ${place.name}`;
+  const heading = `${serviceHeading(service.slug)} in ${place.name}`;
   const profiles = getBuildersForServiceInLocation(service.slug, place.slug);
   const pageUrl = `${SITE_ORIGIN}${path}`;
   const checks = serviceSearchCopy[service.slug]?.checks ?? [];
