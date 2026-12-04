@@ -25,6 +25,9 @@ export default function HomeownerGuides() {
         <Link className="button button-outline" href="/guides/checking-a-builder/">How to check a builder <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/planning-permission/">Do I need planning permission? <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/party-wall-agreements/">Party wall agreements <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link className="button button-outline" href="/guides/loft-conversions-southampton/">Loft conversions in Southampton <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link className="button button-outline" href="/guides/house-extensions-winchester/">House extensions in Winchester <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link className="button button-outline" href="/guides/extensions-totton-new-forest/">Extensions in Totton and the New Forest <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
 

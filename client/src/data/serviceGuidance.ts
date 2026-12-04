@@ -22,6 +22,35 @@ export const localCouncils: Record<string, { council: string; note?: string }> =
   romsey: { council: "Test Valley Borough Council" },
 };
 
+/** Local planning guides, linked from the matching area and service-in-area pages. */
+export const localGuides: Record<string, { href: string; label: string }> = {
+  southampton: { href: "/guides/loft-conversions-southampton/", label: "Loft conversions in Southampton: planning and approvals" },
+  winchester: { href: "/guides/house-extensions-winchester/", label: "House extensions in Winchester: planning guide" },
+  totton: { href: "/guides/extensions-totton-new-forest/", label: "Extending your home in Totton and the New Forest" },
+  "new-forest": { href: "/guides/extensions-totton-new-forest/", label: "Extending your home in Totton and the New Forest" },
+};
+
+/** Area-specific planning points, each backed by the council, National Park Authority or Planning Portal guidance linked from the local guides. */
+const localPlanningNotes: Record<string, string> = {
+  southampton: "Southampton has several conservation areas, where loft conversions that enlarge the roof and side extensions need planning permission. An Article 4 direction made in 2012 also means turning a family home into a small HMO needs planning permission.",
+  winchester: "Much of historic Winchester is covered by conservation areas, and about 40% of the district lies in the South Downs National Park. In both, side extensions and loft conversions that enlarge the roof need planning permission, and listed buildings need listed building consent.",
+  totton: "Homes inside the New Forest National Park, such as in Ashurst, have fewer permitted development rights, and outside the park's four main villages the National Park generally limits extensions to 30% of the original floorspace.",
+  "new-forest": "Inside the New Forest National Park, permitted development rights are reduced, and outside the four main villages (Ashurst, Brockenhurst, Lyndhurst and Sway) the National Park generally limits extensions to 30% of the original floorspace.",
+  romsey: "Romsey town centre is a conservation area, where side extensions and loft conversions that enlarge the roof need planning permission.",
+  fareham: "Wickham and part of Whiteley are in Winchester City Council's district, so check which council covers your address.",
+};
+
+function planningFaq(locationSlug: string): Faq | undefined {
+  const place = getLocation(locationSlug);
+  const entry = localCouncils[locationSlug];
+  if (!place || !entry) return undefined;
+  const note = localPlanningNotes[locationSlug];
+  return {
+    question: `Do I need planning permission for an extension or loft conversion in ${place.name}?`,
+    answer: `Often not for a house: many single-storey rear extensions and loft conversions can be built under permitted development, within national size limits. Flats, and homes in conservation areas or National Parks, have fewer rights.${note ? ` ${note}` : ""} If you are unsure, ask ${entry.council} or apply for a Lawful Development Certificate. Building regulations approval is needed either way.`,
+  };
+}
+
 /**
  * Free material and budget calculators on BrickSums (bricksums.co.uk), a separate
  * site run by the same owner. Shown on service pages so homeowners can size up
@@ -203,6 +232,7 @@ export function faqsForServiceArea(serviceSlug: string, locationSlug: string): F
     { question: `How many ${trade} are listed in ${place.name}?`, answer: `Southampton Traders currently lists ${count} businesses in ${place.name} (${place.postcodeCoverage}) that include ${service.name.toLowerCase()} among their services. The list is not exhaustive.` },
     ...(serviceFaqs[serviceSlug] ?? []),
     ...(council ? [{ question: `Who handles planning and building control in ${place.name}?`, answer: council }] : []),
+    ...(serviceSlug === "extensions" || serviceSlug === "loft-conversions" ? [planningFaq(locationSlug)].filter((faq): faq is Faq => Boolean(faq)) : []),
     { question: "How many quotes should I get?", answer: "Getting at least three written quotes based on the same brief makes it easier to compare scope and price. Ask each business to list what is included and excluded." },
     directoryFaq,
   ];
@@ -229,6 +259,7 @@ export function faqsForLocation(locationSlug: string): Faq[] {
   return [
     { question: `How many builders are listed in ${place.name}?`, answer: `Southampton Traders currently lists ${count} business profiles in ${place.name} (${place.postcodeCoverage}). Some businesses cover more than one area. The list is not exhaustive.` },
     ...(council ? [{ question: `Who handles planning and building control in ${place.name}?`, answer: council }] : []),
+    ...[planningFaq(locationSlug)].filter((faq): faq is Faq => Boolean(faq)),
     { question: "What should I check before hiring a builder?", answer: "Check the company on Companies House if it is a limited company, ask for proof of public liability insurance, confirm any trade memberships with the scheme itself, and get a written quote with a clear scope and payment schedule." },
     directoryFaq,
   ];
