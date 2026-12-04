@@ -16,6 +16,9 @@ import HomeownerGuides from "@/pages/HomeownerGuides";
 import LoftConversionGuide from "@/pages/LoftConversionGuide";
 import CheckingABuilderGuide from "@/pages/CheckingABuilderGuide";
 import PartyWallGuide from "@/pages/PartyWallGuide";
+import LoftConversionsSouthamptonGuide from "@/pages/LoftConversionsSouthamptonGuide";
+import HouseExtensionsWinchesterGuide from "@/pages/HouseExtensionsWinchesterGuide";
+import ExtensionsTottonNewForestGuide from "@/pages/ExtensionsTottonNewForestGuide";
 import PlanningPermissionGuide from "@/pages/PlanningPermissionGuide";
 import ProjectBrief from "@/pages/ProjectBrief";
 import ServiceAreaLanding from "@/pages/ServiceAreaLanding";
@@ -51,6 +54,9 @@ function Router() {
     <Route path="/guides/checking-a-builder/" component={CheckingABuilderGuide} />
     <Route path="/guides/planning-permission/" component={PlanningPermissionGuide} />
     <Route path="/guides/party-wall-agreements/" component={PartyWallGuide} />
+    <Route path="/guides/loft-conversions-southampton/" component={LoftConversionsSouthamptonGuide} />
+    <Route path="/guides/house-extensions-winchester/" component={HouseExtensionsWinchesterGuide} />
+    <Route path="/guides/extensions-totton-new-forest/" component={ExtensionsTottonNewForestGuide} />
     <Route path="/shortlist/" component={Shortlist} />
     <Route path="/builder-area/" component={BuilderArea} />
     <Route path="/admin/" component={Admin} />

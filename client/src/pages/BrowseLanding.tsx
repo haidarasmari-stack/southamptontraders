@@ -5,12 +5,12 @@ import BuilderCard from "@/components/BuilderCard";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import OwnerProjectGallery from "@/components/OwnerProjectGallery";
 import { getBuildersForLocation, getBuildersForService, getLocation, getService, hasServiceAreaPage, locations, serviceHeading, services, serviceTrade } from "@/data/catalog";
-import { buildBreadcrumbJsonLd, buildSouthamptonLandingJsonLd, serializeJsonLd } from "@/data/jsonld";
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildSouthamptonLandingJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { ownerProjectPhotos } from "@/data/projectPhotos";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { CostFactors, FaqSection, HiringChecklist, MaterialCalculators } from "@/components/HomeownerGuidance";
-import { faqsForLocation, faqsForService } from "@/data/serviceGuidance";
+import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
 
 const INITIAL_SERVICE_PROFILES = 12;
 const SERVICE_PROFILE_BATCH = 12;
@@ -52,7 +52,10 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
   ]);
   const southamptonStructuredData = kind === "location" && slug === "southampton"
     ? buildSouthamptonLandingJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, relatedBuilders)
-    : undefined;
+    : kind === "location"
+      ? buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, relatedBuilders)
+      : undefined;
+  const localGuide = kind === "location" ? localGuides[slug] : undefined;
   const relevantPhotos = kind === "service" ? servicePhotos[slug as keyof typeof servicePhotos] ?? [] : [];
   return (
     <div className="page wrap">
@@ -63,6 +66,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       {kind === "location" && "areaGuide" in item && item.areaGuide && <section className="section-block southampton-answer-section" aria-labelledby="area-guide-title">
         <p className="eyebrow">{name} ({item.postcodeCoverage})</p><h2 id="area-guide-title">Building work in {name}</h2>
         <p>{item.areaGuide}</p>
+        {localGuide && <p>Read our local guide: <Link href={localGuide.href}>{localGuide.label}</Link>.</p>}
         <div className="inline-link-list">{services.filter((service) => hasServiceAreaPage(service.slug, slug)).map((service) => <Link key={service.slug} href={`/services/${service.slug}/${slug}/`}>{serviceHeading(service.slug)} in {name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>
       </section>}
       <div className="browse-intro-panel"><span className="browse-icon">{kind === "service" ? <Wrench size={21} aria-hidden="true" /> : <MapPin size={21} aria-hidden="true" />}</span><div><h2>Start with the project, compare with care.</h2><p>Profiles are based on public company or trade-source information. Contact details appear only where supplied and verified; no ratings, reviews or accreditations are added.</p></div></div>
