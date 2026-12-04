@@ -230,4 +230,10 @@ describe("BrickSums material calculator links", () => {
       for (const link of links) expect(link.href.startsWith("https://bricksums.co.uk/")).toBe(true);
     }
   });
+  it("gives every launch area its own local guide text", async () => {
+    const { locations } = await import("../client/src/data/catalog");
+    const guides = locations.map((location) => location.areaGuide ?? "");
+    for (const [index, guide] of guides.entries()) expect(guide.length, locations[index].slug).toBeGreaterThan(150);
+    expect(new Set(guides).size).toBe(guides.length);
+  });
 });
