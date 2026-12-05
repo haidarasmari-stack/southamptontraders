@@ -1,5 +1,5 @@
 import { ArrowRight, Clipboard, Printer, ShieldCheck } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import { locations, services } from "@/data/catalog";
@@ -14,6 +14,22 @@ export default function ProjectBrief() {
   const [timing, setTiming] = useState("Flexible / not sure");
   const [brief, setBrief] = useState("");
   const [status, setStatus] = useState("");
+  const [fromCalculator, setFromCalculator] = useState(false);
+
+  // Details carried over from the extension cost calculator arrive in the address bar. Read them after
+  // the first render so the prerendered page and the browser start out the same.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get("service");
+    const requestedArea = params.get("area");
+    const requestedScope = params.get("scope");
+    if (requestedService && services.some((item) => item.slug === requestedService)) setService(requestedService);
+    if (requestedArea && locations.some((item) => item.slug === requestedArea)) setArea(requestedArea);
+    if (requestedScope) {
+      setScope(requestedScope.slice(0, 700));
+      setFromCalculator(true);
+    }
+  }, []);
 
   usePageMeta({
     title: "Prepare a builder project brief | Southampton Traders",
@@ -61,6 +77,8 @@ export default function ProjectBrief() {
             <ShieldCheck size={20} aria-hidden="true" />
             <p><strong>Private draft, not an enquiry.</strong> Your entries stay in this open page only; they are not sent to Southampton Traders, analytics or builders, and are not saved to browser storage. Do not enter names, phone/email, exact addresses, access details or sensitive information.</p>
           </div>
+
+          {fromCalculator && <p className="project-brief-prefill" role="status">We have filled in the details from your cost estimate. Add anything else builders should know, then prepare your draft.</p>}
 
           <div className="form-row">
             <label className="form-field"><span>What service is this for? <b aria-hidden="true">*</b></span>

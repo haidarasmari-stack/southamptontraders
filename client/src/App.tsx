@@ -10,6 +10,7 @@ import BuilderProfile from "@/pages/BuilderProfile";
 import BusinessListing from "@/pages/BusinessListing";
 import ContentPages from "@/pages/ContentPages";
 import Directory from "@/pages/Directory";
+import ExtensionCostCalculator from "@/pages/ExtensionCostCalculator";
 import Home from "@/pages/Home";
 import HomeExtensionGuide from "@/pages/HomeExtensionGuide";
 import HomeownerGuides from "@/pages/HomeownerGuides";
@@ -45,6 +46,7 @@ function Router() {
     <Route path="/locations/:slug/" component={LocationLanding} />
     <Route path="/request-quote/" component={QuoteRequest} />
     <Route path="/project-brief/" component={ProjectBrief} />
+    <Route path="/extension-cost-calculator/" component={ExtensionCostCalculator} />
     <Route path="/homeowner-guides/" component={HomeownerGuides} />
     <Route path="/blog/" component={BlogIndex} />
     <Route path="/blog/:slug/" component={BlogPost} />

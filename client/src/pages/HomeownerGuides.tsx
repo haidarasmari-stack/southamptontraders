@@ -20,6 +20,7 @@ export default function HomeownerGuides() {
       <h1>Homeowner guides to building work and builders</h1>
       <p className="section-intro">Use these practical prompts to shape your project, speak with tradespeople and compare the information in their quotes. Southampton Traders is a directory, not a vetting or quote-checking service.</p>
       <div className="content-page-cta" aria-label="Detailed project guides">
+        <Link className="button button-outline" href="/extension-cost-calculator/">Extension cost calculator <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/home-extension-planning/">House extension planning guide <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/loft-conversion/">What is a loft conversion? <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/checking-a-builder/">How to check a builder <ArrowRight size={16} aria-hidden="true" /></Link>

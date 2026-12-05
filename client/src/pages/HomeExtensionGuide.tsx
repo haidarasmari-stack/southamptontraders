@@ -43,6 +43,7 @@ export default function HomeExtensionGuide() {
 
     <div className="content-page-cta">
       <Link className="button" href="/services/extensions/">Browse extension builder listings <ArrowRight size={16} aria-hidden="true" /></Link>
+      <Link className="button button-outline" href="/extension-cost-calculator/">Estimate the cost <ArrowRight size={16} aria-hidden="true" /></Link>
       <Link className="button button-outline" href="/homeowner-guides/">More homeowner guides <ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
   </GuideArticleLayout>;
