@@ -19,6 +19,7 @@ export function contentSourcesForPath(sitemapPath) {
   const path = sitemapPath.replace(/\/$/, "") || "/";
   if (path === "/") return ["client/src/pages/Home.tsx", ...CATALOG];
   if (path === "/homeowner-guides") return ["client/src/pages/HomeownerGuides.tsx"];
+  if (path === "/extension-cost-calculator") return ["client/src/pages/ExtensionCostCalculator.tsx", "client/src/lib/extensionCost.ts"];
   if (path === "/how-it-works") return ["client/src/pages/ContentPages.tsx", ...CATALOG];
   if (path === "/builder/reds-builders-limited") return ["client/src/pages/BusinessListing.tsx"];
   if (path.startsWith("/builder/")) return ["client/src/pages/BuilderProfile.tsx", ...CATALOG];

@@ -122,6 +122,7 @@ def build_route_manifest(rows: list[dict[str, str]]) -> dict[str, list[dict[str,
         {"path": "/:slug/", "title": "Southampton Traders information"},
         {"path": "/request-quote/", "title": "Quote form demo | Southampton Traders"},
         {"path": "/project-brief/", "title": "Plan a building project | Southampton Traders"},
+        {"path": "/extension-cost-calculator/", "title": "Extension cost calculator | Southampton Traders"},
         {"path": "/builder-area/", "title": "Builder area demo | Southampton Traders"},
         {"path": "/admin/", "title": "Admin tools demo | Southampton Traders"},
         {"path": "/shortlist/", "title": "Your builder shortlist | Southampton Traders"},
@@ -162,6 +163,7 @@ def build_sitemap(rows: list[dict[str, str]]) -> str:
     paths.extend(["/builder/reds-builders-limited/", "/how-it-works/"])
     paths.extend([
         "/homeowner-guides/",
+        "/extension-cost-calculator/",
         "/guides/home-extension-planning/",
         "/guides/loft-conversion/",
         "/guides/checking-a-builder/",

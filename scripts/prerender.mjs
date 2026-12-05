@@ -13,7 +13,7 @@ import { createLastModLookup } from "./sitemap-lastmod.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist", "public");
 const fixedRoutes = [
-  "/", "/builder/reds-builders-limited/", "/request-quote/", "/project-brief/", "/builder-area/", "/admin/", "/admin/blog/",
+  "/", "/builder/reds-builders-limited/", "/request-quote/", "/project-brief/", "/extension-cost-calculator/", "/builder-area/", "/admin/", "/admin/blog/",
   "/how-it-works/", "/homeowner-guides/", "/blog/", "/guides/home-extension-planning/", "/guides/loft-conversion/", "/guides/checking-a-builder/", "/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/extensions-totton-new-forest/", "/reviews/", "/privacy/", "/cookies/", "/contact/", "/shortlist/", "/404",
 ];
 
