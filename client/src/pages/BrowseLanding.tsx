@@ -10,6 +10,7 @@ import { ownerProjectPhotos } from "@/data/projectPhotos";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { CostFactors, FaqSection, HiringChecklist, MaterialCalculators } from "@/components/HomeownerGuidance";
+import { AreaDetailSection, ServiceDetailSection } from "@/components/PageDetail";
 import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
 
 const INITIAL_SERVICE_PROFILES = 12;
@@ -96,6 +97,8 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
           {kind === "service" && visibleBuilders.length < relatedBuilders.length && <div className="content-page-cta"><button className="button button-outline" type="button" onClick={() => setVisibleServiceProfiles((count) => Math.min(count + SERVICE_PROFILE_BATCH, relatedBuilders.length))}>Show next {Math.min(SERVICE_PROFILE_BATCH, relatedBuilders.length - visibleBuilders.length)} profiles</button></div>}
         </> : <div className="empty-state"><h3>No current profiles match this category</h3><p>The current directory is not exhaustive. Try a related service or launch area.</p><Link className="button" href="/builder-area/">Request to be considered for the directory</Link></div>}
       </section>
+      {kind === "location" && <AreaDetailSection locationSlug={slug} />}
+      {kind === "service" && <ServiceDetailSection serviceSlug={slug} />}
       {kind === "service" && <CostFactors serviceSlug={slug} title={`What affects the price of ${name.toLowerCase()}`} />}
       {kind === "service" && <MaterialCalculators serviceSlug={slug} serviceName={name} />}
       <HiringChecklist />

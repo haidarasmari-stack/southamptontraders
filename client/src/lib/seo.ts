@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
+import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
 export const SHARE_IMAGE = `${SITE_ORIGIN}/manus-storage/IMG_6247_597a3dba.webp`;
@@ -58,6 +58,63 @@ function topServicesIn(locationSlug: string, limit = 3) {
   return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] ?? "building work";
 }
 
+/** How a business is described in its profile title, based on its primary listed service. */
+const profileRoleByService: Record<string, string> = {
+  extensions: "Builder",
+  renovations: "Builder",
+  "new-builds": "Builder",
+  "loft-conversions": "Loft Conversion Specialist",
+  brickwork: "Bricklayer",
+  roofing: "Roofer",
+  plastering: "Plasterer",
+  groundworks: "Groundworks Contractor",
+  "kitchens-and-bathrooms": "Kitchen & Bathroom Fitter",
+};
+
+const UPPERCASE_KEEP = new Set(["UK", "PLC", "LLP", "CIC"]);
+const LOWERCASE_WORDS = new Set(["AND", "OF", "THE"]);
+
+/** Company names copied from Companies House are often all capitals; show them in normal case in search results. */
+export function readableBusinessName(raw: string) {
+  const name = raw.trim();
+  if (name !== name.toUpperCase() || !/[A-Z]{4}/.test(name)) return name;
+  return name.split(/(\s+)/).map((word, index) => {
+    if (/^\s+$/.test(word) || UPPERCASE_KEEP.has(word)) return word;
+    if (index > 0 && LOWERCASE_WORDS.has(word)) return word.toLowerCase();
+    if (word === "LTD") return "Ltd";
+    if (word.length <= 3 && !/[AEIOU]/.test(word)) return word;
+    return word.charAt(0) + word.slice(1).toLowerCase();
+  }).join("");
+}
+
+function listPhrase(items: string[]) {
+  return items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}` : items[0] ?? "";
+}
+
+/**
+ * Title and description for a builder profile. Most impressions on profiles come from people
+ * searching the business by name, so the title leads with the name, then what the business does
+ * and where, and the description gives the phone number and services so the result is worth clicking.
+ */
+export function builderProfileMeta(builder: BuilderProfile): Pick<PageMeta, "title" | "description"> {
+  const name = readableBusinessName(builder.Business_Name);
+  const town = getLocation(builder.locationSlugs[0])?.name ?? builder.Primary_Location;
+  const role = profileRoleByService[builder.primaryServiceSlug] ?? "Builder";
+  const roleLower = role.toLowerCase().replace("&", "and");
+  const article = /^[aeiou]/i.test(roleLower) ? "an" : "a";
+  const serviceList = builder.serviceSlugs.map((slug) => getService(slug)?.name.toLowerCase() ?? slug);
+  const title = [`${name} – ${role} in ${town}${TITLE_SUFFIX}`, `${name} – ${role} in ${town}`, `${name} – ${town}${TITLE_SUFFIX}`, `${name} – ${town}`]
+    .find((option) => option.length <= 60) ?? (builder.SEO_Meta_Title.length <= 60 ? builder.SEO_Meta_Title : name.slice(0, 60));
+  const contact = builder.Phone_Number ? `Call ${builder.Phone_Number}` : builder.Website_URL ? "Visit their website" : "Contact the company";
+  const description = fitDescription([
+    `${name} is ${article} ${roleLower} in ${town} listing ${listPhrase(serviceList)}. ${contact}, see services and compare other local firms.`,
+    `${name} is ${article} ${roleLower} in ${town} listing ${listPhrase(serviceList.slice(0, 3))}. ${contact} or compare local firms.`,
+    `${name}, ${roleLower} in ${town}. ${contact}, see listed services and compare other local firms.`,
+    `${name}, ${town}. ${contact} or compare local firms.`,
+  ]);
+  return { title, description };
+}
+
 export function metaForPath(pathname: string): PageMeta {
   const path = pathname.split("?")[0].replace(/\/$/, "") || "/";
   const canonicalPath = path === "/" || path === "/404" ? path : `${path}/`;
@@ -81,7 +138,7 @@ export function metaForPath(pathname: string): PageMeta {
     }
     const builder = getBuilder(profileMatch[1]);
     return builder
-      ? { title: builder.SEO_Meta_Title, description: builder.SEO_Meta_Description, path: canonicalPath }
+      ? { ...builderProfileMeta(builder), path: canonicalPath }
       : { title: "Builder profile not found | Southampton Traders", description: "This business profile could not be found in the Southampton Traders directory.", path: "/404", noindex: true };
   }
 
