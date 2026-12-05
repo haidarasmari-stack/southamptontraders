@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/SiteFrame";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import { getBuilder, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, phoneHref, serviceName, serviceTrade } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildBuilderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
-import { usePageMeta, SITE_ORIGIN } from "@/lib/seo";
+import { metaForPath, usePageMeta, SITE_ORIGIN } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 
 export default function BuilderProfile() {
@@ -16,12 +16,7 @@ export default function BuilderProfile() {
   const profilePath = builder ? `/builder/${builder.slug}/` : "/404/";
   const location = builder ? getLocation(builder.locationSlugs[0]) : undefined;
 
-  usePageMeta({
-    title: builder?.SEO_Meta_Title ?? "Builder profile not found | Southampton Traders",
-    description: builder?.SEO_Meta_Description ?? "This business profile could not be found in the Southampton Traders directory.",
-    path: profilePath,
-    noindex: !builder,
-  });
+  usePageMeta(metaForPath(profilePath));
 
   if (!builder) return <NotFound />;
 
