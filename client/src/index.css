@@ -846,3 +846,4 @@ p { margin-bottom: 1rem; }
   .service-pill-row::-webkit-scrollbar { display: none; }
   .service-pill { flex: 0 0 auto; }
 }
+.page-detail-subheading { margin: 28px 0 0; font-size: 1.2rem; }
