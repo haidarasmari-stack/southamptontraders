@@ -1,14 +1,43 @@
-import { ArrowRight, ArrowUpRight, Check, Compass, Hammer, MapPin, MessageSquareText, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bath, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, Warehouse, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import SearchPanel from "@/components/SearchPanel";
-import { builders, getBuildersForLocation, locations, services } from "@/data/catalog";
+import { builders, getBuildersForLocation, getBuildersForService, locations, services } from "@/data/catalog";
 import { buildSiteJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 
 const photo = "/manus-storage/IMG_6247_597a3dba.webp";
+const serviceIcons: Record<string, LucideIcon> = {
+  extensions: House,
+  renovations: Sofa,
+  "loft-conversions": Warehouse,
+  "new-builds": Construction,
+  brickwork: BrickWall,
+  roofing: HomeIcon,
+  plastering: PaintRoller,
+  groundworks: Shovel,
+  "kitchens-and-bathrooms": Bath,
+};
+
+const featuredGuides = [
+  { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder", summary: "Company records, insurance, written quotes and the questions worth asking first." },
+  { href: "/guides/planning-permission/", tag: "Planning", title: "Do I need planning permission?", summary: "Permitted development, local councils and when to ask before you build." },
+  { href: "/guides/home-extension-planning/", tag: "Extensions", title: "Planning a house extension", summary: "Budget, design, approvals and how to brief builders for comparable quotes." },
+  { href: "/guides/loft-conversion/", tag: "Lofts", title: "What is a loft conversion?", summary: "Dormer, hip-to-gable and rooflight conversions, headroom and building regulations." },
+  { href: "/guides/party-wall-agreements/", tag: "Neighbours", title: "Party wall agreements", summary: "When you need to serve notice and what the process looks like." },
+  { href: "/guides/loft-conversions-southampton/", tag: "Southampton", title: "Loft conversions in Southampton", summary: "Local house types, the city council and what to check for SO14 to SO19." },
+];
+
 const areaListingTotal = locations.reduce((total, location) => total + getBuildersForLocation(location.slug).length, 0);
 
 export default function Home() {
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const photoRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    // The image can fail before React hydrates, so check its state once on mount too.
+    const image = photoRef.current;
+    if (image && image.complete && image.naturalWidth === 0) setPhotoFailed(true);
+  }, []);
   usePageMeta({
     title: "Find local builders in Southampton | Southampton Traders",
     description: `Browse ${getBuildersForLocation("southampton").length} builder profiles in Southampton. Filter by service, find contact details, and explore seven nearby directory areas. Coverage is not exhaustive.`,
@@ -26,9 +55,9 @@ export default function Home() {
           <SearchPanel />
           <div className="hero-proof"><span><Check size={15} aria-hidden="true" /> {builders.length} current profiles</span><span><Check size={15} aria-hidden="true" /> {locations.length} launch areas</span><span><Check size={15} aria-hidden="true" /> No invented ratings</span></div>
         </div>
-        <div className="hero-visual">
-          <img src={photo} alt="Red roof tiles being fitted across a residential roof with scaffolding visible below" fetchPriority="high" />
-          <div className="hero-photo-caption"><span className="photo-mark" aria-hidden="true">ST</span><span><strong>Roof tiling in progress</strong><small>Owner-supplied photo · not attributed to a listed business</small></span></div>
+        <div className={photoFailed ? "hero-visual hero-visual-fallback" : "hero-visual"}>
+          {photoFailed ? <div className="hero-fallback-art" aria-hidden="true"><House size={88} strokeWidth={1.1} /></div> : <img ref={photoRef} onError={() => setPhotoFailed(true)} src={photo} alt="Red roof tiles being fitted across a residential roof with scaffolding visible below" fetchPriority="high" />}
+          {!photoFailed && <div className="hero-photo-caption"><span className="photo-mark" aria-hidden="true">ST</span><span><strong>Roof tiling in progress</strong><small>Owner-supplied photo · not attributed to a listed business</small></span></div>}
           <div className="hero-index">01 <span> / LOCAL WORK</span></div>
         </div>
       </section>
@@ -38,20 +67,34 @@ export default function Home() {
       </section>
 
       <section className="section wrap homeowner-guides-promo">
-        <div className="section-heading"><div><p className="eyebrow">Plan before you call</p><h2>Choosing a builder and planning your project</h2><p className="section-intro">Read practical guidance on comparing quotes, deciding between a renovation, extension or loft conversion, and preparing questions for builders.</p></div><Link className="text-link" href="/homeowner-guides/">Read the homeowner guides <ArrowRight size={17} aria-hidden="true" /></Link></div>
+        <div className="section-heading"><div><p className="eyebrow">Plan before you call</p><h2>Choosing a builder and planning your project</h2><p className="section-intro">Read practical guidance on comparing quotes, deciding between a renovation, extension or loft conversion, and preparing questions for builders.</p></div><Link className="text-link" href="/homeowner-guides/">All homeowner guides <ArrowRight size={17} aria-hidden="true" /></Link></div>
+        <div className="guide-card-grid">
+          {featuredGuides.map((guide) => (
+            <Link className="guide-card" href={guide.href} key={guide.href}>
+              <span className="guide-card-tag"><BookOpen size={14} aria-hidden="true" />{guide.tag}</span>
+              <strong>{guide.title}</strong>
+              <span className="guide-card-summary">{guide.summary}</span>
+              <span className="guide-card-cta">Read guide <ArrowRight size={15} aria-hidden="true" /></span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="section wrap" id="services">
         <div className="section-heading"><div><p className="eyebrow">Start with the work</p><h2>What are you building?</h2></div><Link className="text-link" href="/locations/southampton/">Browse Southampton builders <ArrowRight size={17} aria-hidden="true" /></Link></div>
         <div className="service-grid">
-          {services.map((service, index) => (
+          {services.map((service, index) => {
+            const Icon = serviceIcons[service.slug] ?? Hammer;
+            const count = getBuildersForService(service.slug).length;
+            return (
             <Link className="service-tile" href={`/services/${service.slug}/`} key={service.slug}>
               <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
-              <span className="service-tile-icon" aria-hidden="true"><Hammer size={21} strokeWidth={1.7} /></span>
-              <strong>{service.name}</strong>
+              <span className="service-tile-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
+              <span className="service-tile-text"><strong>{service.name}</strong><small>{count} {count === 1 ? "business" : "businesses"} listed</small></span>
               <span className="service-tile-arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
 
