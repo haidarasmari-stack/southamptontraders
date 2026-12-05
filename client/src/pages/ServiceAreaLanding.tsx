@@ -8,6 +8,7 @@ import {
   getService,
   hasServiceAreaPage,
   locations,
+  serviceHeading,
   serviceSearchCopy,
   services,
   serviceTrade,
@@ -16,7 +17,7 @@ import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, serializeJsonLd } fro
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { CostFactors, FaqSection, HiringChecklist, MaterialCalculators } from "@/components/HomeownerGuidance";
-import { faqsForServiceArea } from "@/data/serviceGuidance";
+import { faqsForServiceArea, localGuides } from "@/data/serviceGuidance";
 
 export default function ServiceAreaLanding() {
   const { slug: serviceSlug, area: locationSlug } = useParams<{ slug: string; area: string }>();
@@ -28,7 +29,7 @@ export default function ServiceAreaLanding() {
   if (!service || !place || !hasServiceAreaPage(serviceSlug, locationSlug)) return <NotFound />;
 
   const trade = serviceTrade(service.slug);
-  const heading = `${trade} in ${place.name}`;
+  const heading = `${serviceHeading(service.slug)} in ${place.name}`;
   const profiles = getBuildersForServiceInLocation(service.slug, place.slug);
   const pageUrl = `${SITE_ORIGIN}${path}`;
   const checks = serviceSearchCopy[service.slug]?.checks ?? [];
@@ -63,6 +64,8 @@ export default function ServiceAreaLanding() {
         <h2 id="service-area-checks">What to ask {trade.toLowerCase()} in {place.name}</h2>
         <div className="southampton-answer-grid">{checks.map((check) => <article key={check.heading}><h3>{check.heading}</h3><p>{check.body}</p></article>)}</div>
       </section>}
+
+      {(service.slug === "extensions" || service.slug === "loft-conversions") && localGuides[place.slug] && <p className="results-disclaimer">Planning in {place.name}: read our local guide, <Link href={localGuides[place.slug].href}>{localGuides[place.slug].label}</Link>.</p>}
 
       <CostFactors serviceSlug={service.slug} title={`What affects the price of ${service.name.toLowerCase()} in ${place.name}`} />
       <MaterialCalculators serviceSlug={service.slug} serviceName={service.name} />

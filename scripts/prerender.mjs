@@ -3,6 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import React from "react";
 import { renderToString } from "react-dom/server";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { httpBatchLink } from "@trpc/client";
+import superjson from "superjson";
 import { Router } from "wouter";
 import { createServer } from "vite";
 import { createLastModLookup } from "./sitemap-lastmod.mjs";
@@ -10,8 +13,8 @@ import { createLastModLookup } from "./sitemap-lastmod.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist", "public");
 const fixedRoutes = [
-  "/", "/builder/reds-builders-limited/", "/request-quote/", "/project-brief/", "/builder-area/", "/admin/",
-  "/how-it-works/", "/homeowner-guides/", "/guides/home-extension-planning/", "/guides/loft-conversion/", "/guides/checking-a-builder/", "/guides/planning-permission/", "/guides/party-wall-agreements/", "/reviews/", "/privacy/", "/cookies/", "/contact/", "/shortlist/", "/404",
+  "/", "/builder/reds-builders-limited/", "/request-quote/", "/project-brief/", "/builder-area/", "/admin/", "/admin/blog/",
+  "/how-it-works/", "/homeowner-guides/", "/blog/", "/guides/home-extension-planning/", "/guides/loft-conversion/", "/guides/checking-a-builder/", "/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/extensions-totton-new-forest/", "/reviews/", "/privacy/", "/cookies/", "/contact/", "/shortlist/", "/404",
 ];
 
 const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
@@ -30,11 +33,16 @@ const vite = await createServer({
 });
 
 try {
-  const [{ default: App }, { metaForPath, SITE_ORIGIN, SHARE_IMAGE }, { builders, locations, services, getServiceAreaPages }] = await Promise.all([
+  const [{ default: App }, { metaForPath, SITE_ORIGIN, SHARE_IMAGE }, { builders, locations, services, getServiceAreaPages }, { trpc }] = await Promise.all([
     vite.ssrLoadModule("/src/App.tsx"),
     vite.ssrLoadModule("/src/lib/seo.ts"),
     vite.ssrLoadModule("/src/data/catalog.ts"),
+    vite.ssrLoadModule("/src/lib/trpc.ts"),
   ]);
+  const queryClient = new QueryClient();
+  const trpcClient = trpc.createClient({
+    links: [httpBatchLink({ url: "http://localhost/api/trpc", transformer: superjson })],
+  });
   const routes = [
     ...fixedRoutes,
     ...locations.flatMap((location) => [`/builders/${location.slug}/`, `/locations/${location.slug}/`]),
@@ -50,7 +58,10 @@ try {
     const title = escapeHtml(meta.title);
     const description = escapeHtml(meta.description);
     const robots = meta.noindex ? "noindex,follow" : "index,follow";
-    const markup = renderToString(React.createElement(Router, { ssrPath: rawRoute }, React.createElement(App)));
+    const app = React.createElement(Router, { ssrPath: rawRoute }, React.createElement(App));
+    const withProviders = React.createElement(trpc.Provider, { client: trpcClient, queryClient },
+      React.createElement(QueryClientProvider, { client: queryClient }, app));
+    const markup = renderToString(withProviders);
     let html = template.replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
     html = html.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${description}" />`);

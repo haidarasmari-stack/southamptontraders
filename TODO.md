@@ -173,3 +173,10 @@
 
 ## Local builder directory expansion — 25 November 2026
 - [x] Add non-duplicate builder and roofing company profiles with sourced business details for Southampton, Eastleigh, Fareham, Winchester, Hedge End and Romsey; keep the existing seven-area directory structure and accurately distinguish a company's base from the towns it serves.
+
+## Owner-authored blog — 25 November 2026
+- [ ] Provide a public `/blog/` page listing published articles and public `/blog/:slug/` pages; do not expose drafts.
+- [ ] Provide an `/admin/blog/` editor using the existing Manus OAuth identity and enforce administrator authorization on the server for every editorial operation; the existing public admin demo is not a security boundary.
+- [ ] Allow an authorized administrator to create and save drafts, edit posts, publish, and unpublish. Persist title, generated slug, excerpt, plain-text body, status and timestamps in an additive database table; do not add deletion, public submissions, comments, image uploads or paid AI services in this pass.
+- [ ] Validate inputs, safely render text without raw HTML, provide loading/empty/error states, and add public navigation/metadata and a crawler route entry without placing draft content in public output.
+- [ ] Run type checks, tests and a production build; apply and verify the additive migration, and save the completed update to canonical `main` through the site's configured publication flow.

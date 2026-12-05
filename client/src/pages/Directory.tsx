@@ -8,6 +8,8 @@ import { builders, getBuildersForLocation, getLocation, getSponsoredServiceForSe
 import { usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 
+const PAGE_SIZE = 15;
+
 export default function Directory() {
   const params = useParams<{ location?: string }>();
   const locationSlug = params.location || "southampton";
@@ -17,6 +19,9 @@ export default function Directory() {
   const [service, setService] = useState("");
   const [sortBy, setSortBy] = useState("relevance");
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [requirePhone, setRequirePhone] = useState(false);
+  const [requireWebsite, setRequireWebsite] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sponsoredService = service || getSponsoredServiceForSearch(query);
   const locationBuilders = useMemo(() => getBuildersForLocation(locationSlug), [locationSlug]);
 
@@ -38,6 +43,8 @@ export default function Directory() {
     const text = query.trim().toLocaleLowerCase("en-GB");
     const results = locationBuilders.filter((builder) => {
       if (service && !builder.serviceSlugs.includes(service)) return false;
+      if (requirePhone && !builder.Phone_Number) return false;
+      if (requireWebsite && !builder.Website_URL) return false;
       if (text) {
         const searchable = [
           builder.Business_Name,
@@ -58,13 +65,28 @@ export default function Directory() {
         ? left.Business_Name.localeCompare(right.Business_Name, "en-GB", { sensitivity: "base" })
         : 0;
     });
-  }, [locationBuilders, query, service, sortBy, sponsoredService]);
+  }, [locationBuilders, query, service, sortBy, sponsoredService, requirePhone, requireWebsite]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [locationSlug, query, service, sortBy, requirePhone, requireWebsite]);
+
+  const serviceCounts = useMemo(
+    () => services
+      .map((item) => ({ ...item, count: locationBuilders.filter((builder) => builder.serviceSlugs.includes(item.slug)).length }))
+      .filter((item) => item.count > 0),
+    [locationBuilders],
+  );
+  const visible = filtered.slice(0, visibleCount);
+  const remaining = filtered.length - visible.length;
 
   if (!place) return <NotFound />;
 
   const clearFilters = () => {
     setQuery("");
     setService("");
+    setRequirePhone(false);
+    setRequireWebsite(false);
     setPath(`/builders/${locationSlug}/`);
   };
 
@@ -91,13 +113,23 @@ export default function Directory() {
         <select id="filter-service" value={service} onChange={(event) => setService(event.target.value)}><option value="">All services</option>{services.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select>
         <label className="field-label" htmlFor="filter-place">Location</label>
         <select id="filter-place" value={locationSlug} onChange={(event) => changeLocation(event.target.value)}>{locations.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select>
+        <fieldset className="filter-checks">
+          <legend className="field-label">Contact details</legend>
+          <label className="check-row"><input type="checkbox" checked={requirePhone} onChange={(event) => setRequirePhone(event.target.checked)} /> Has a phone number</label>
+          <label className="check-row"><input type="checkbox" checked={requireWebsite} onChange={(event) => setRequireWebsite(event.target.checked)} /> Has a website</label>
+        </fieldset>
         <button className="button button-outline filter-clear" type="button" onClick={clearFilters}>Clear filters</button>
       </aside>
       {filtersOpen && <button className="filter-backdrop" type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filter panel" />}
       <section className="results-column" aria-labelledby="results-heading" aria-live="polite">
         <h2 id="results-heading" className="sr-only">Results</h2>
         <div className="results-toolbar"><p><strong>{filtered.length}</strong> {filtered.length === 1 ? "business" : "businesses"} listed in {place.name}</p><button className="filter-toggle" type="button" onClick={() => setFiltersOpen(true)} aria-expanded={filtersOpen}><Filter size={17} aria-hidden="true" /> Filters</button><label className="sort-label" htmlFor="sort-results">Sort by</label><select id="sort-results" value={sortBy} onChange={(event) => setSortBy(event.target.value)}><option value="relevance">Default</option><option value="name">Business name</option></select></div>
-        {filtered.length > 0 ? <div className="builder-card-list">{filtered.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={Boolean(sponsoredService && builder.sponsoredServiceSlugs.includes(sponsoredService))} />)}</div> : <div className="empty-state"><span className="empty-icon"><Filter size={21} aria-hidden="true" /></span><h2>No businesses match those filters</h2><p>Try a different service, search term or launch area.</p><button type="button" className="button" onClick={clearFilters}>Show all businesses <ArrowLeft size={16} aria-hidden="true" /></button></div>}
+        <div className="service-pill-row" role="group" aria-label="Quick service filter">
+          <button type="button" className={service ? "service-pill" : "service-pill is-active"} aria-pressed={!service} onClick={() => setService("")}>All <span>{locationBuilders.length}</span></button>
+          {serviceCounts.map((item) => <button type="button" key={item.slug} className={service === item.slug ? "service-pill is-active" : "service-pill"} aria-pressed={service === item.slug} onClick={() => setService(service === item.slug ? "" : item.slug)}>{item.name} <span>{item.count}</span></button>)}
+        </div>
+        {filtered.length > 0 ? <><div className="builder-card-list">{visible.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={Boolean(sponsoredService && builder.sponsoredServiceSlugs.includes(sponsoredService))} />)}</div>
+          {remaining > 0 && <div className="results-more"><p>Showing {visible.length} of {filtered.length}</p><button type="button" className="button button-outline" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>Show {Math.min(PAGE_SIZE, remaining)} more</button></div>}</> : <div className="empty-state"><span className="empty-icon"><Filter size={21} aria-hidden="true" /></span><h2>No businesses match those filters</h2><p>Try a different service, search term or launch area.</p><button type="button" className="button" onClick={clearFilters}>Show all businesses <ArrowLeft size={16} aria-hidden="true" /></button></div>}
         <p className="results-disclaimer">Business details are compiled from public company or trade sources. Southampton Traders does not endorse listed firms or publish ratings/reviews. Details and availability can change; confirm them directly.</p>
       </section>
     </div>

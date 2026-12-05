@@ -70,5 +70,9 @@ export default function BuilderProfile() {
         {reportOpen && <form className="report-box" onSubmit={(event) => { event.preventDefault(); setReportDone(true); }}><label htmlFor="profile-report">Reason for report</label><select id="profile-report" required defaultValue=""><option value="" disabled>Choose a reason</option><option>Incorrect business information</option><option>Incorrect contact link</option><option>Other directory feedback</option></select><p>Demonstration only. Reports are not sent or saved.</p><button className="button button-small" type="submit">Preview report</button>{reportDone && <p className="inline-success" role="status">Preview complete—nothing was sent or stored.</p>}</form>}
       </aside>
     </div>
+    {(builder.Phone_Number || builder.Website_URL) && <div className={builder.Phone_Number && builder.Website_URL ? "mobile-contact-bar has-two" : "mobile-contact-bar"} role="region" aria-label={`Contact ${builder.Business_Name}`}>
+      {builder.Phone_Number && <a className="button" href={telLink}><Phone size={17} aria-hidden="true" />Call</a>}
+      {builder.Website_URL && <a className="button button-outline" href={builder.Website_URL} target="_blank" rel="noreferrer"><Globe2 size={17} aria-hidden="true" />Website</a>}
+    </div>}
   </div>;
 }

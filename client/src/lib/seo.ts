@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceTrade } from "@/data/catalog";
+import { builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
 export const SHARE_IMAGE = `${SITE_ORIGIN}/manus-storage/IMG_6247_597a3dba.webp`;
@@ -13,6 +13,9 @@ const informationPages: Record<string, PageMeta> = {
   "/guides/checking-a-builder": { title: "How to Check a Builder Before You Hire | Southampton Traders", description: "Seven checks to make before hiring a builder or tradesperson in Southampton: Companies House, insurance, TrustMark, Gas Safe, sign-off and written quotes.", path: "/guides/checking-a-builder/", ogType: "article" },
   "/guides/planning-permission": { title: "Do I Need Planning Permission? | Southampton Traders", description: "When extensions, lofts and porches need planning permission in Hampshire, how permitted development works, and which council to ask.", path: "/guides/planning-permission/", ogType: "article" },
   "/guides/party-wall-agreements": { title: "Party Wall Agreements Explained | Southampton Traders", description: "When you need to serve a party wall notice, the notice periods, what happens if a neighbour disagrees, and questions to ask your builder.", path: "/guides/party-wall-agreements/", ogType: "article" },
+  "/guides/loft-conversions-southampton": { title: "Loft Conversions in Southampton: Planning & Approvals", description: "Loft conversions in Southampton: permitted development limits, conservation areas, the HMO Article 4 rule, building regulations and how to compare builders.", path: "/guides/loft-conversions-southampton/", ogType: "article" },
+  "/guides/house-extensions-winchester": { title: "House Extensions in Winchester: Planning Guide", description: "Planning a house extension in Winchester: conservation areas, the South Downs National Park, permitted development limits and building regulations.", path: "/guides/house-extensions-winchester/", ogType: "article" },
+  "/guides/extensions-totton-new-forest": { title: "Extensions in Totton & the New Forest: Planning Rules", description: "Extending a home in Totton or the New Forest: which planning authority applies, the National Park's 30% extension limit and permitted development rules.", path: "/guides/extensions-totton-new-forest/", ogType: "article" },
   "/how-it-works": { title: "How Southampton Traders works | Southampton Traders", description: "A guide to browsing Hampshire builder profiles, saving a browser-local shortlist, preparing a project brief, and understanding demo enquiries.", path: "/how-it-works/" },
   "/reviews": { title: "Review rules | Southampton Traders", description: "Learn how a future Southampton Traders service would handle genuine project reviews, business replies, reports and moderation. No reviews appear in the directory.", path: "/reviews/", noindex: true },
   "/privacy": { title: "Privacy information | Southampton Traders", description: "Learn how business listing requests are delivered to the site owner for review and how the site's non-submitting demo forms work.", path: "/privacy/", noindex: true },
@@ -39,11 +42,33 @@ function fitDescription(options: string[]) {
   return options.find((option) => option.length <= 160) ?? options[options.length - 1];
 }
 
+/** First option that fits in 60 characters, without the brand suffix (Google usually shows the site name separately). */
+function firstFitting(...options: string[]) {
+  return options.find((option) => option.length <= 60);
+}
+
+/** The services with the most listings in an area, e.g. "extensions, renovations and loft conversions". */
+function topServicesIn(locationSlug: string, limit = 3) {
+  const names = services
+    .map((service) => ({ name: service.name.toLowerCase(), count: getBuildersForServiceInLocation(service.slug, locationSlug).length }))
+    .filter((entry) => entry.count > 0)
+    .sort((left, right) => right.count - left.count)
+    .slice(0, limit)
+    .map((entry) => entry.name);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] ?? "building work";
+}
+
 export function metaForPath(pathname: string): PageMeta {
   const path = pathname.split("?")[0].replace(/\/$/, "") || "/";
   const canonicalPath = path === "/" || path === "/404" ? path : `${path}/`;
   if (path === "/") return { title: "Find local builders in Southampton | Southampton Traders", description: `Browse ${getBuildersForLocation("southampton").length} builder profiles in Southampton. Filter by service, find contact details, and explore seven nearby directory areas. Coverage is not exhaustive.`, path: "/" };
   if (informationPages[path]) return { ...informationPages[path], path: canonicalPath };
+
+  if (path === "/blog") return { title: "Blog | Southampton Traders", description: "Read practical articles about building work, choosing a builder and planning a home project in Southampton and nearby areas.", path: "/blog/" };
+  if (path === "/admin/blog") return { title: "Write a blog | Southampton Traders", description: "Owner-only blog editor for Southampton Traders.", path: "/admin/blog/", noindex: true };
+
+  const blogArticleMatch = path.match(/^\/blog\/([^/]+)$/);
+  if (blogArticleMatch) return { title: "Southampton Traders Blog | Building advice", description: "Practical building advice and articles from Southampton Traders.", path: canonicalPath, ogType: "article" };
 
   const profileMatch = path.match(/^\/builder\/([^/]+)$/);
   if (profileMatch) {
@@ -67,8 +92,10 @@ export function metaForPath(pathname: string): PageMeta {
     if (!place || !hasServiceAreaPage(serviceSlug, locationSlug)) return { title: "Page not found | Southampton Traders", description: informationPages["/404"].description, path: "/404", noindex: true };
     const trade = serviceTrade(serviceSlug);
     const count = getBuildersForServiceInLocation(serviceSlug, locationSlug).length;
+    const heading = serviceHeading(serviceSlug);
+    const noun = heading === trade ? "firms" : trade.toLowerCase().replace(/^loft conversion /, "");
     return {
-      title: fitTitle(`${trade} in ${place.name}`, `${trade} ${place.name}`),
+      title: firstFitting(`${heading} in ${place.name} – compare ${count} ${noun}`, `${heading} in ${place.name} – ${count} listed`) ?? fitTitle(`${heading} in ${place.name}`, `${heading} ${place.name}`),
       description: fitDescription([
         `Compare ${count} ${trade.toLowerCase()} listed in ${place.name} (${place.postcodeCoverage}). See services, phone numbers and websites, then contact firms directly.`,
         `Compare ${count} ${trade.toLowerCase()} listed in ${place.name}. See services, phone numbers and websites, then contact firms directly.`,
@@ -83,9 +110,13 @@ export function metaForPath(pathname: string): PageMeta {
     const service = getService(serviceMatch[1]);
     const count = getBuildersForService(serviceMatch[1]).length;
     return {
-      title: service ? fitTitle(`${serviceTrade(service.slug)} in Southampton & Hampshire`, `${serviceTrade(service.slug)} in Southampton`) : "Building services | Southampton Traders",
+      title: service ? firstFitting(`${serviceHeading(service.slug)} in Southampton & Hampshire`, `${serviceHeading(service.slug)} in Southampton – ${count} firms`) ?? fitTitle(`${serviceTrade(service.slug)} in Southampton & Hampshire`, `${serviceTrade(service.slug)} in Southampton`) : "Building services | Southampton Traders",
       description: service
-        ? `Browse ${count} builder profiles for ${service.name.toLowerCase()} across Southampton and Hampshire. Public-source information; coverage is not exhaustive.`
+        ? fitDescription([
+          `Compare ${count} firms listing ${service.name.toLowerCase()} in Southampton, Winchester, Eastleigh, Totton and nearby Hampshire. See phone numbers and websites, then contact them directly.`,
+          `Compare ${count} firms listing ${service.name.toLowerCase()} across Southampton and Hampshire. See phone numbers and websites, then contact them directly.`,
+          `Browse ${count} builder profiles for ${service.name.toLowerCase()} across Southampton and Hampshire. Public-source information; coverage is not exhaustive.`,
+        ])
         : "Browse building services in the Southampton Traders directory.",
       path: canonicalPath,
       noindex: !service,
@@ -97,10 +128,17 @@ export function metaForPath(pathname: string): PageMeta {
     const place = getLocation(locationMatch[1]);
     const isResults = path.startsWith("/builders/");
     const count = getBuildersForLocation(locationMatch[1]).length;
-    const description = place?.slug === "southampton"
-      ? `Browse ${count} builder profiles in Southampton (SO14–SO19). Filter by service and contact companies directly. Coverage is not exhaustive.`
-      : place ? `Browse ${count} business profiles listed in ${place.name} (${place.postcodeCoverage}). Filter by service and contact firms directly; coverage is not exhaustive.` : "Browse the Southampton Traders directory across Hampshire launch areas.";
-    return { title: `Builders in ${place?.name ?? "Hampshire"} | Southampton Traders`, description, path: canonicalPath, noindex: isResults || !place };
+    const description = place
+      ? fitDescription([
+        `Compare ${count} builders in ${place.name} (${place.postcodeCoverage}) for ${topServicesIn(place.slug)}. See phone numbers and websites, then contact firms directly.`,
+        `Compare ${count} builders in ${place.name} for ${topServicesIn(place.slug)}. See phone numbers and websites, then contact local firms directly.`,
+        `Browse ${count} business profiles listed in ${place.name}. Filter by service and contact firms directly; coverage is not exhaustive.`,
+      ])
+      : "Browse the Southampton Traders directory across Hampshire launch areas.";
+    const title = place && !isResults
+      ? firstFitting(`Builders in ${place.name} (${place.postcodeCoverage}) – compare ${count} local firms`, `Builders in ${place.name} – compare ${count} local firms`) ?? `Builders in ${place.name} | Southampton Traders`
+      : `Builders in ${place?.name ?? "Hampshire"} | Southampton Traders`;
+    return { title, description, path: canonicalPath, noindex: isResults || !place };
   }
   return { title: "Page not found | Southampton Traders", description: informationPages["/404"].description, path: "/404", noindex: true };
 }

@@ -9,6 +9,9 @@ export const GUIDE_PAGES = {
   "/guides/checking-a-builder": "client/src/pages/CheckingABuilderGuide.tsx",
   "/guides/planning-permission": "client/src/pages/PlanningPermissionGuide.tsx",
   "/guides/party-wall-agreements": "client/src/pages/PartyWallGuide.tsx",
+  "/guides/loft-conversions-southampton": "client/src/pages/LoftConversionsSouthamptonGuide.tsx",
+  "/guides/house-extensions-winchester": "client/src/pages/HouseExtensionsWinchesterGuide.tsx",
+  "/guides/extensions-totton-new-forest": "client/src/pages/ExtensionsTottonNewForestGuide.tsx",
 };
 
 /** Source files whose changes alter the main content of a sitemap path. Shared header/footer files are left out on purpose. */

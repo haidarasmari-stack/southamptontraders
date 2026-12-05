@@ -13,6 +13,8 @@ export type Location = {
   name: string;
   description: string;
   postcodeCoverage: string;
+  /** Local, factual context shown near the top of the location page. */
+  areaGuide?: string;
 };
 
 export type BuilderCsvRow = {
@@ -51,14 +53,14 @@ export const services: Service[] = [
 ];
 
 export const locations: Location[] = [
-  { slug: "southampton", name: "Southampton", description: "Builder profiles assigned to the Southampton launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO14–SO19" },
-  { slug: "eastleigh", name: "Eastleigh", description: "Builder profiles assigned to the Eastleigh launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO50, SO53" },
-  { slug: "fareham", name: "Fareham", description: "Builder profiles assigned to the Fareham launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "PO14–PO17" },
-  { slug: "new-forest", name: "New Forest", description: "Builder profiles based in or serving the New Forest and nearby Fordingbridge area. Current directory coverage is not exhaustive.", postcodeCoverage: "New Forest District & nearby SP6" },
-  { slug: "winchester", name: "Winchester", description: "Builder profiles assigned to the Winchester launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO21–SO23" },
-  { slug: "totton", name: "Totton", description: "Builder profiles assigned to the Totton launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO40" },
-  { slug: "hedge-end", name: "Hedge End", description: "Builder profiles assigned to the Hedge End launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO30" },
-  { slug: "romsey", name: "Romsey", description: "Builder profiles assigned to the Romsey launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO51" },
+  { slug: "southampton", name: "Southampton", description: "Builder profiles assigned to the Southampton launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO14–SO19", areaGuide: "Southampton's SO14 to SO19 postcodes cover the city centre and Ocean Village (SO14), Shirley and Freemantle (SO15), Bassett and Lordshill (SO16), Portswood and Highfield (SO17), Bitterne (SO18) and Woolston and Sholing (SO19). Many streets in Shirley, Freemantle and Portswood are lined with Victorian and Edwardian terraces, where rear extensions and loft conversions are common ways to add space. Southampton City Council handles planning and building control for the city." },
+  { slug: "eastleigh", name: "Eastleigh", description: "Builder profiles assigned to the Eastleigh launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO50, SO53", areaGuide: "The Eastleigh area covers SO50 (Eastleigh town, Bishopstoke, Fair Oak and Boyatt Wood) and SO53 (Chandler's Ford and Valley Park). Eastleigh Borough Council handles planning applications and building control. Check permitted development limits with the council before you design a rear extension or loft conversion." },
+  { slug: "fareham", name: "Fareham", description: "Builder profiles assigned to the Fareham launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "PO14–PO17", areaGuide: "The Fareham area covers PO14 to PO17, including Stubbington, Titchfield and Hill Head (PO14), Segensworth and Whiteley (PO15), Fareham town centre and Portchester (PO16), and Wickham and Knowle (PO17). Most of the area is handled by Fareham Borough Council, but Wickham and part of Whiteley fall within Winchester City Council's district, so check which council covers your address before applying for planning permission." },
+  { slug: "new-forest", name: "New Forest", description: "Builder profiles based in or serving the New Forest and nearby Fordingbridge area. Current directory coverage is not exhaustive.", postcodeCoverage: "New Forest District & nearby SP6", areaGuide: "This area covers builders based in or serving the New Forest District, including towns such as Lymington, New Milton, Ringwood, Hythe and Fordingbridge. New Forest District Council handles planning for most of the district, but villages inside the New Forest National Park, such as Lyndhurst and Brockenhurst, have planning applications decided by the New Forest National Park Authority. Outside its four main villages (Ashurst, Brockenhurst, Lyndhurst and Sway), the National Park generally limits house extensions to 30% of the original floorspace." },
+  { slug: "winchester", name: "Winchester", description: "Builder profiles assigned to the Winchester launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO21–SO23", areaGuide: "The Winchester area covers SO22 and SO23 in and around the city, including Fulflood, Weeke, Harestock, Stanmore, Badger Farm, Winnall and Kings Worthy, plus SO21 villages such as Twyford, Colden Common, Otterbourne, Sutton Scotney and Micheldever. Winchester City Council handles most planning applications, but parts of the district fall within the South Downs National Park. Much of the city centre is a conservation area with many listed buildings, where permitted development rules are tighter (for example for side extensions and dormer loft conversions), so check early whether your project needs planning permission or listed building consent." },
+  { slug: "totton", name: "Totton", description: "Builder profiles assigned to the Totton launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO40", areaGuide: "Totton (SO40) sits on the western edge of Southampton, across the River Test. The SO40 postcode also covers Eling, Calmore, Testwood, Hounsdown, Netley Marsh, Marchwood and Ashurst. Most of the area is in New Forest District Council's planning area, but villages inside the New Forest National Park, such as Ashurst, have planning applications decided by the New Forest National Park Authority. Check which authority covers your address before you plan an extension or loft conversion." },
+  { slug: "hedge-end", name: "Hedge End", description: "Builder profiles assigned to the Hedge End launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO30", areaGuide: "Hedge End (SO30) sits east of Southampton near junction 7 of the M27, and the postcode also covers West End and Botley. Eastleigh Borough Council handles planning and building control here. Check permitted development limits with the council before you design an extension or loft conversion." },
+  { slug: "romsey", name: "Romsey", description: "Builder profiles assigned to the Romsey launch area. Current directory coverage is not exhaustive.", postcodeCoverage: "SO51", areaGuide: "Romsey (SO51) covers the market town and nearby villages such as Ampfield, Braishfield, Timsbury, Awbridge, Lockerley and Wellow. Test Valley Borough Council handles planning and building control. Romsey town centre is a conservation area with many listed buildings, where permitted development rules are tighter, so check early whether your project needs planning permission or listed building consent." },
 ];
 
 const serviceSlugByName: Record<string, string> = {
@@ -148,13 +150,15 @@ export function phoneHref(phone: string) {
 export type ServiceSearchCopy = {
   /** The trade name people type into search, e.g. "Roofers". */
   trade: string;
+  /** Optional page-heading phrase matching how people search, e.g. "Loft conversions". Defaults to the trade. */
+  heading?: string;
   /** Short advice specific to this kind of work, shown on service-in-area pages. */
   checks: Array<{ heading: string; body: string }>;
 };
 
 export const serviceSearchCopy: Record<string, ServiceSearchCopy> = {
   extensions: {
-    trade: "Extension builders",
+    trade: "House extension builders",
     checks: [
       { heading: "Planning or permitted development", body: "Many single-storey rear extensions fall under permitted development, but limits apply to size, height and conservation areas. Check with the council's planning service before you commit to a design." },
       { heading: "Building Regulations sign-off", body: "Extensions need Building Regulations approval for structure, insulation, drainage and fire safety. Ask the builder who will submit to building control and who arranges inspections." },
@@ -171,6 +175,7 @@ export const serviceSearchCopy: Record<string, ServiceSearchCopy> = {
   },
   "loft-conversions": {
     trade: "Loft conversion specialists",
+    heading: "Loft conversions",
     checks: [
       { heading: "Head height and roof type", body: "Measure the tallest point of the loft. Roof shape, trusses and head height decide whether a rooflight, dormer, hip-to-gable or mansard conversion is realistic." },
       { heading: "Approvals and neighbours", body: "Most loft conversions need Building Regulations approval, including fire-safe escape routes. Work on a shared wall may need a Party Wall Act notice to neighbours." },
@@ -232,6 +237,11 @@ export const MIN_SERVICE_AREA_PROFILES = 3;
 
 export function serviceTrade(slug: string) {
   return serviceSearchCopy[slug]?.trade ?? `${serviceName(slug)} builders`;
+}
+
+/** Heading phrase for service pages: the way people search for the work, e.g. "Loft conversions in Totton". */
+export function serviceHeading(slug: string) {
+  return serviceSearchCopy[slug]?.heading ?? serviceTrade(slug);
 }
 
 export function getBuildersForServiceInLocation(serviceSlug: string, locationSlug: string) {

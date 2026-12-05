@@ -23,21 +23,21 @@ describe("researched builder catalog", () => {
     expect(locations.map((location) => location.name)).toEqual(expectedAreas);
   });
 
-  it("imports all 182 unique profiles with the recorded area counts", () => {
-    expect(builders).toHaveLength(182);
-    expect(new Set(builders.map((builder) => builder.slug)).size).toBe(182);
+  it("imports all 227 unique profiles with the recorded area counts", () => {
+    expect(builders).toHaveLength(227);
+    expect(new Set(builders.map((builder) => builder.slug)).size).toBe(227);
     expect(Object.fromEntries(locations.map((location) => [
       location.name,
       builders.filter((builder) => builder.Primary_Location === location.name).length,
     ]))).toEqual({
-      Southampton: 64,
-      Eastleigh: 21,
-      Fareham: 25,
-      "New Forest": 2,
-      Winchester: 20,
-      Totton: 14,
+      Southampton: 75,
+      Eastleigh: 27,
+      Fareham: 32,
+      "New Forest": 16,
+      Winchester: 24,
+      Totton: 15,
       "Hedge End": 15,
-      Romsey: 21,
+      Romsey: 23,
     });
   });
 
@@ -109,16 +109,17 @@ describe("researched builder catalog", () => {
     const filteredResults = metaForPath("/builders/southampton/");
 
     expect(home.title).toContain("builders in Southampton");
-    expect(home.description).toContain("64 builder profiles in Southampton");
+    expect(home.description).toContain("75 builder profiles in Southampton");
     expect(home.description.length).toBeLessThanOrEqual(160);
-    expect(southampton.title).toBe("Builders in Southampton | Southampton Traders");
+    expect(southampton.title).toMatch(/^Builders in Southampton \(SO14–SO19\) – compare \d+ local firms$/);
+    expect(southampton.title.length).toBeLessThanOrEqual(60);
     expect(southampton.description).toContain("SO14–SO19");
     expect(southampton.description.length).toBeLessThanOrEqual(160);
     expect(southampton.noindex).toBe(false);
     expect(filteredResults.noindex).toBe(true);
     const newForest = metaForPath("/locations/new-forest/");
-    expect(newForest.title).toBe("Builders in New Forest | Southampton Traders");
-    expect(newForest.description).toContain("New Forest District");
+    expect(newForest.title).toMatch(/^Builders in New Forest – compare \d+ local firms$/);
+    expect(newForest.description).toContain("New Forest");
     expect(newForest.noindex).toBe(false);
   });
 
@@ -165,7 +166,7 @@ describe("researched builder catalog", () => {
     for (const service of services) {
       const meta = metaForPath(`/services/${service.slug}/`);
       expect(meta.title).toContain("Southampton");
-      expect(meta.description).toContain("builder profiles");
+      expect(meta.description).toMatch(/firms listing|builder profiles/);
     }
   });
 
@@ -177,7 +178,7 @@ describe("researched builder catalog", () => {
       expect(metaForPath(page.path).path).toBe(page.path);
     }
     expect(hasServiceAreaPage("roofing", "southampton")).toBe(true);
-    expect(metaForPath("/services/roofing/southampton/").title).toBe("Roofers in Southampton | Southampton Traders");
+    expect(metaForPath("/services/roofing/southampton/").title).toMatch(/^Roofers in Southampton – compare \d+ firms$/);
     expect(hasServiceAreaPage("plastering", "new-forest")).toBe(false);
     expect(metaForPath("/services/plastering/new-forest/").noindex).toBe(true);
     expect(metaForPath("/services/roofing/nowhere/").noindex).toBe(true);
@@ -228,5 +229,11 @@ describe("BrickSums material calculator links", () => {
       expect(links?.length, service.slug).toBeGreaterThan(0);
       for (const link of links) expect(link.href.startsWith("https://bricksums.co.uk/")).toBe(true);
     }
+  });
+  it("gives every launch area its own local guide text", async () => {
+    const { locations } = await import("../client/src/data/catalog");
+    const guides = locations.map((location) => location.areaGuide ?? "");
+    for (const [index, guide] of guides.entries()) expect(guide.length, locations[index].slug).toBeGreaterThan(150);
+    expect(new Set(guides).size).toBe(guides.length);
   });
 });
