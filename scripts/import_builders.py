@@ -40,6 +40,9 @@ SERVICES = [
     "Plastering",
     "Groundworks",
     "Kitchens & bathrooms",
+    "Electrical services",
+    "Carpentry & joinery",
+    "Plumbing",
 ]
 AREAS = [
     ("Southampton", "southampton"),

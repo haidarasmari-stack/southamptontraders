@@ -2,6 +2,7 @@ import { ArrowUpRight, Globe2, MapPin, Phone } from "lucide-react";
 import { Link } from "wouter";
 import { locationName, phoneHref, serviceName, type BuilderProfile } from "@/data/catalog";
 import ShortlistToggle from "@/components/ShortlistToggle";
+import { trackContactClick } from "@/lib/analytics";
 
 export default function BuilderCard({ builder, sponsored = false }: { builder: BuilderProfile; sponsored?: boolean }) {
   const profilePath = `/builder/${builder.slug}/`;
@@ -22,8 +23,8 @@ export default function BuilderCard({ builder, sponsored = false }: { builder: B
       <div className="builder-card-actions">
         <ShortlistToggle builderSlug={builder.slug} builderName={builder.Business_Name} />
         <Link className="builder-card-action" href={profilePath}>View profile <ArrowUpRight size={15} aria-hidden="true" /></Link>
-        {builder.Phone_Number && <a className="builder-card-action" href={telLink}><Phone size={15} aria-hidden="true" />Call {builder.Phone_Number}</a>}
-        {builder.Website_URL && <a className="builder-card-action" href={builder.Website_URL} target="_blank" rel="noreferrer"><Globe2 size={15} aria-hidden="true" />Company website <ArrowUpRight size={14} aria-hidden="true" /></a>}
+        {builder.Phone_Number && <a className="builder-card-action" href={telLink} onClick={() => trackContactClick("phone")}><Phone size={15} aria-hidden="true" />Call {builder.Phone_Number}</a>}
+        {builder.Website_URL && <a className="builder-card-action" href={builder.Website_URL} target="_blank" rel="noreferrer" onClick={() => trackContactClick("company_website")}><Globe2 size={15} aria-hidden="true" />Company website <ArrowUpRight size={14} aria-hidden="true" /></a>}
       </div>
     </div>
   </article>;

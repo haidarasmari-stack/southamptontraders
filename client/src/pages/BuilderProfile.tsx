@@ -4,7 +4,8 @@ import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import { getBuilder, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, phoneHref, serviceName, serviceTrade } from "@/data/catalog";
-import { buildBreadcrumbJsonLd, buildBuilderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
+import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
+import { trackContactClick } from "@/lib/analytics";
 import { usePageMeta, SITE_ORIGIN } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 
@@ -33,16 +34,13 @@ export default function BuilderProfile() {
     ? getBuildersForServiceInLocation(relatedService, areaSlug).filter((item) => item.slug !== builder.slug).slice(0, 6)
     : [];
   const structuredData = buildBuilderProfileJsonLd(builder, `${SITE_ORIGIN}${profilePath}`);
-  const breadcrumbData = buildBreadcrumbJsonLd([
-    { name: "Home", url: `${SITE_ORIGIN}/` },
-    { name: `Builders in ${builder.Primary_Location}`, url: `${SITE_ORIGIN}/locations/${builder.locationSlugs[0]}/` },
-    { name: builder.Business_Name, url: `${SITE_ORIGIN}${profilePath}` },
-  ]);
+  const breadcrumbItems = builderProfileBreadcrumbItems(builder, `${SITE_ORIGIN}${profilePath}`, SITE_ORIGIN);
+  const breadcrumbData = buildBreadcrumbJsonLd(breadcrumbItems.map(({ name, url }) => ({ name, url })));
 
   return <div className="page wrap">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />
-    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: `Builders in ${builder.Primary_Location}`, href: `/locations/${builder.locationSlugs[0]}/` }, { label: builder.Business_Name }]} />
+    <Breadcrumbs items={breadcrumbItems.map(({ name, href }) => ({ label: name, ...(href ? { href } : {}) }))} />
     <Link className="back-link" href={`/locations/${builder.locationSlugs[0]}/`}><ArrowLeft size={15} aria-hidden="true" /> Back to {builder.Primary_Location} builders</Link>
     <div className="profile-heading"><div>
       <p className="eyebrow">Builder profile · {builder.Primary_Location}</p>
@@ -59,8 +57,8 @@ export default function BuilderProfile() {
       </section>
       <aside className="profile-sidebar">
         <div className="sidebar-card"><p className="eyebrow">Save for comparison</p><ShortlistToggle builderSlug={builder.slug} builderName={builder.Business_Name} /><p className="eyebrow contact-card-heading">Contact the business</p>
-          {builder.Phone_Number && <a className="button button-full" href={telLink}><Phone size={17} aria-hidden="true" />Call {builder.Phone_Number}</a>}
-          {builder.Website_URL && <a className="button button-outline button-full contact-secondary" href={builder.Website_URL} target="_blank" rel="noreferrer"><Globe2 size={17} aria-hidden="true" />Visit company website <ArrowUpRight size={15} aria-hidden="true" /></a>}
+          {builder.Phone_Number && <a className="button button-full" href={telLink} onClick={() => trackContactClick("phone")}><Phone size={17} aria-hidden="true" />Call {builder.Phone_Number}</a>}
+          {builder.Website_URL && <a className="button button-outline button-full contact-secondary" href={builder.Website_URL} target="_blank" rel="noreferrer" onClick={() => trackContactClick("company_website")}><Globe2 size={17} aria-hidden="true" />Visit company website <ArrowUpRight size={15} aria-hidden="true" /></a>}
           {!builder.Phone_Number && !builder.Website_URL && <p>No verified phone number or direct company website is available in this directory entry.</p>}
           <p className="contact-confirm-note">Confirm service scope, location and availability directly with the company.</p>
         </div>
@@ -70,9 +68,5 @@ export default function BuilderProfile() {
         {reportOpen && <form className="report-box" onSubmit={(event) => { event.preventDefault(); setReportDone(true); }}><label htmlFor="profile-report">Reason for report</label><select id="profile-report" required defaultValue=""><option value="" disabled>Choose a reason</option><option>Incorrect business information</option><option>Incorrect contact link</option><option>Other directory feedback</option></select><p>Demonstration only. Reports are not sent or saved.</p><button className="button button-small" type="submit">Preview report</button>{reportDone && <p className="inline-success" role="status">Preview complete—nothing was sent or stored.</p>}</form>}
       </aside>
     </div>
-    {(builder.Phone_Number || builder.Website_URL) && <div className={builder.Phone_Number && builder.Website_URL ? "mobile-contact-bar has-two" : "mobile-contact-bar"} role="region" aria-label={`Contact ${builder.Business_Name}`}>
-      {builder.Phone_Number && <a className="button" href={telLink}><Phone size={17} aria-hidden="true" />Call</a>}
-      {builder.Website_URL && <a className="button button-outline" href={builder.Website_URL} target="_blank" rel="noreferrer"><Globe2 size={17} aria-hidden="true" />Website</a>}
-    </div>}
   </div>;
 }

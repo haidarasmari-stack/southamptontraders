@@ -1,5 +1,6 @@
 {
   "solent-pro-builders": {
+    "sponsoredInGeneralSearch": true,
     "additionalLocationSlugs": [
       "eastleigh",
       "fareham",
@@ -10,13 +11,72 @@
       "romsey"
     ],
     "sponsoredServiceSlugs": [
+      "renovations",
       "kitchens-and-bathrooms",
-      "loft-conversions"
+      "loft-conversions",
+      "plastering"
     ]
   },
   "bigwood-roofing": {
     "additionalLocationSlugs": [
       "eastleigh"
+    ]
+  },
+  "bear-electrical": {
+    "additionalLocationSlugs": [
+      "eastleigh",
+      "new-forest",
+      "winchester"
+    ]
+  },
+  "cec-electrical-services": {
+    "additionalLocationSlugs": [
+      "southampton",
+      "winchester",
+      "romsey"
+    ]
+  },
+  "am-young-electrical": {
+    "additionalLocationSlugs": [
+      "southampton",
+      "eastleigh",
+      "romsey",
+      "totton",
+      "winchester",
+      "fareham"
+    ]
+  },
+  "sc4-carpenters": {
+    "additionalLocationSlugs": [
+      "southampton",
+      "fareham",
+      "eastleigh"
+    ]
+  },
+  "south-plumbing-services": {
+    "additionalLocationSlugs": [
+      "totton",
+      "winchester",
+      "romsey",
+      "eastleigh"
+    ]
+  },
+  "ukb-plumbing": {
+    "additionalLocationSlugs": [
+      "eastleigh",
+      "winchester",
+      "new-forest",
+      "totton",
+      "hedge-end",
+      "romsey"
+    ]
+  },
+  "prime-plumbing-and-heating": {
+    "additionalLocationSlugs": [
+      "totton",
+      "romsey",
+      "eastleigh",
+      "hedge-end"
     ]
   }
 }

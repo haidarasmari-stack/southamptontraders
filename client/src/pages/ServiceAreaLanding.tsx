@@ -13,11 +13,11 @@ import {
   services,
   serviceTrade,
 } from "@/data/catalog";
-import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, serializeJsonLd } from "@/data/jsonld";
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, serializeJsonLd, serviceAreaBreadcrumbItems } from "@/data/jsonld";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { CostFactors, FaqSection, HiringChecklist, MaterialCalculators } from "@/components/HomeownerGuidance";
-import { faqsForServiceArea, localGuides } from "@/data/serviceGuidance";
+import { faqsForServiceArea, localGuides, localPlanningContext } from "@/data/serviceGuidance";
 
 export default function ServiceAreaLanding() {
   const { slug: serviceSlug, area: locationSlug } = useParams<{ slug: string; area: string }>();
@@ -30,24 +30,22 @@ export default function ServiceAreaLanding() {
 
   const trade = serviceTrade(service.slug);
   const heading = `${serviceHeading(service.slug)} in ${place.name}`;
+  const planningContext = localPlanningContext(place.slug);
   const profiles = getBuildersForServiceInLocation(service.slug, place.slug);
   const pageUrl = `${SITE_ORIGIN}${path}`;
   const checks = serviceSearchCopy[service.slug]?.checks ?? [];
   const otherAreas = locations.filter((location) => location.slug !== place.slug && hasServiceAreaPage(service.slug, location.slug));
   const otherServices = services.filter((item) => item.slug !== service.slug && hasServiceAreaPage(item.slug, place.slug));
 
-  const breadcrumbData = buildBreadcrumbJsonLd([
-    { name: "Home", url: `${SITE_ORIGIN}/` },
-    { name: `${trade} in Southampton & Hampshire`, url: `${SITE_ORIGIN}/services/${service.slug}/` },
-    { name: heading, url: pageUrl },
-  ]);
+  const breadcrumbItems = serviceAreaBreadcrumbItems(service, place, pageUrl, SITE_ORIGIN);
+  const breadcrumbData = buildBreadcrumbJsonLd(breadcrumbItems.map(({ name, url }) => ({ name, url })));
   const collectionData = buildCollectionPageJsonLd(SITE_ORIGIN, pageUrl, { name: meta.title, description: meta.description }, profiles);
 
   return (
     <div className="page wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionData) }} />
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: trade, href: `/services/${service.slug}/` }, { label: place.name }]} />
+      <Breadcrumbs items={breadcrumbItems.map(({ name, href }) => ({ label: name, ...(href ? { href } : {}) }))} />
       <div className="page-heading">
         <p className="eyebrow">{service.name} · {place.name} ({place.postcodeCoverage})</p>
         <h1>{heading}</h1>
@@ -58,6 +56,13 @@ export default function ServiceAreaLanding() {
         <div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{profiles.length} {trade.toLowerCase()} listed in {place.name}</h2></div><Link className="text-link" href={`/builders/${place.slug}/?service=${service.slug}`}>Filter and sort these results <ArrowRight size={16} aria-hidden="true" /></Link></div>
         <div className="builder-card-list">{profiles.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={builder.sponsoredServiceSlugs.includes(service.slug)} />)}</div>
       </section>
+
+      {planningContext && <section className="section-block local-planning-context" aria-labelledby="local-planning-context-title">
+        <p className="eyebrow">Local project context</p>
+        <h2 id="local-planning-context-title">Planning checks for {place.name}</h2>
+        <p>{planningContext.council} is the planning authority listed for this launch area. {planningContext.note}</p>
+        <p>Coverage areas and council boundaries are not always identical. Confirm requirements for the exact property with the relevant authority before agreeing project plans. <Link className="text-link" href="/guides/planning-permission/">Read our planning-permission guide</Link>.</p>
+      </section>}
 
       {checks.length > 0 && <section className="section-block southampton-answer-section" aria-labelledby="service-area-checks">
         <p className="eyebrow">Before you call</p>
