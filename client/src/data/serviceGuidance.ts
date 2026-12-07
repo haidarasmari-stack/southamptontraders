@@ -13,8 +13,8 @@ export type Faq = { question: string; answer: string };
 /** Which council handles planning and building control for each launch area. */
 export const localCouncils: Record<string, { council: string; note?: string }> = {
   southampton: { council: "Southampton City Council" },
-  eastleigh: { council: "Eastleigh Borough Council" },
-  "hedge-end": { council: "Eastleigh Borough Council" },
+  eastleigh: { council: "Eastleigh Borough Council", note: "Planning and building control requirements depend on the exact site address and work proposed. Check the council's address-specific guidance before finalising a design." },
+  "hedge-end": { council: "Eastleigh Borough Council", note: "For a project in Hedge End, check the exact property address and any site-specific restrictions with the council before finalising a design." },
   fareham: { council: "Fareham Borough Council" },
   winchester: { council: "Winchester City Council", note: "Parts of the district fall within the South Downs National Park, where the National Park Authority decides planning applications." },
   totton: { council: "New Forest District Council" },
@@ -39,6 +39,18 @@ const localPlanningNotes: Record<string, string> = {
   romsey: "Romsey town centre is a conservation area, where side extensions and loft conversions that enlarge the roof need planning permission.",
   fareham: "Wickham and part of Whiteley are in Winchester City Council's district, so check which council covers your address.",
 };
+
+/** Distinct local planning context for service-area pages; additional facts are limited to sourced area-specific notes. */
+export function localPlanningContext(locationSlug: string) {
+  const place = getLocation(locationSlug);
+  const authority = localCouncils[locationSlug];
+  if (!place || !authority) return undefined;
+  return {
+    areaName: place.name,
+    council: authority.council,
+    note: localPlanningNotes[locationSlug] ?? authority.note ?? "Planning and building control requirements depend on the exact property and proposed work. Check the address with the council before committing to a design.",
+  };
+}
 
 function planningFaq(locationSlug: string): Faq | undefined {
   const place = getLocation(locationSlug);
@@ -98,6 +110,9 @@ export const materialCalculators: Record<string, Array<{ label: string; href: st
   ],
   "kitchens-and-bathrooms": [
     { label: "Tile, adhesive and grout calculator", href: `${BS}/tile-calculator/` },
+    { label: "Flooring calculator", href: `${BS}/flooring-calculator/` },
+  ],
+  "carpentry-and-joinery": [
     { label: "Flooring calculator", href: `${BS}/flooring-calculator/` },
   ],
 };
@@ -167,6 +182,27 @@ export const costFactors: Record<string, string[]> = {
     "Units, worktops and sanitaryware chosen",
     "Removal of the old room and making good walls",
   ],
+  "electrical-services": [
+    "Number and type of fittings, circuits or repairs",
+    "Condition of existing wiring and consumer unit",
+    "Access, lifting floorboards or chasing walls",
+    "Testing, certification and any required notification",
+    "Making good and replacing finishes after the work",
+  ],
+  "carpentry-and-joinery": [
+    "Whether items are made to measure or ready-made",
+    "Timber or board material, hardware and finish",
+    "Dimensions, design complexity and fitting time",
+    "Site access and removal of existing items",
+    "Painting, staining or other finishing work",
+  ],
+  plumbing: [
+    "Repair, replacement or new pipework and fixtures",
+    "Access to pipes behind walls or beneath floors",
+    "Choice of taps, sanitaryware and other fittings",
+    "Drainage connections and disposal of old items",
+    "Making good after access and installation work",
+  ],
 };
 
 /** Two general questions for each kind of work. */
@@ -206,6 +242,18 @@ const serviceFaqs: Record<string, Faq[]> = {
   "kitchens-and-bathrooms": [
     { question: "Who can do the gas and electrical work in a new kitchen?", answer: "Gas work must be done by a Gas Safe registered engineer. New electrical circuits, and most electrical work in bathrooms, must be certified under Building Regulations, usually by an electrician registered with a competent person scheme." },
     { question: "Should I buy my own kitchen or bathroom suite?", answer: "Some fitters supply everything, others fit only. Buying your own can give you more choice, but check who is responsible if a part is damaged, missing or faulty." },
+  ],
+  "electrical-services": [
+    { question: "What should I include when asking for an electrical quote?", answer: "Describe the circuits, fittings or repairs involved, share photographs if useful, and ask the electrician to set out the work, access and making-good included in the price." },
+    { question: "What paperwork should I ask for after electrical work?", answer: "Ask the electrician in advance what inspection, test results or certificate applies to the particular work, and request the relevant paperwork when it is finished." },
+  ],
+  "carpentry-and-joinery": [
+    { question: "What is the difference between carpentry and joinery?", answer: "The terms overlap in everyday use. Ask each business which parts of your project it undertakes, such as fitting doors and floors or making and installing bespoke items." },
+    { question: "How should I prepare for a fitted joinery quote?", answer: "Share approximate dimensions, photographs or drawings and explain the materials and finish you want. Confirm whether measuring, supply, fitting and finishing are included." },
+  ],
+  plumbing: [
+    { question: "What details help a plumber quote for a repair?", answer: "Describe the fixture or pipe affected, when the issue occurs and any visible water damage. Ask whether investigation, replacement parts and repairs to finishes are included." },
+    { question: "Can every plumber carry out gas work?", answer: "Gas work has separate legal registration requirements. Ask who will carry it out and check the engineer's current status on the official Gas Safe Register before work starts." },
   ],
 };
 

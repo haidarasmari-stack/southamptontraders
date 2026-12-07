@@ -1,4 +1,4 @@
-import type { BuilderProfile } from "@/data/catalog";
+import { serviceName, type BuilderProfile } from "@/data/catalog";
 
 const text = (value: string | undefined) => (typeof value === "string" ? value.trim() : "");
 
@@ -38,6 +38,32 @@ export function buildBreadcrumbJsonLd(items: Array<{ name: string; url: string }
       item: item.url,
     })),
   };
+}
+
+export function builderProfileBreadcrumbItems(row: BuilderProfile, profileUrl: string, siteOrigin: string) {
+  const origin = siteOrigin.replace(/\/$/, "");
+  const serviceSlug = row.primaryServiceSlug || row.serviceSlugs[0] || "";
+  const areaSlug = row.locationSlugs[0] || "";
+  return [
+    { name: "Home", url: `${origin}/`, href: "/" },
+    ...(serviceSlug ? [{ name: serviceName(serviceSlug), url: `${origin}/services/${serviceSlug}/`, href: `/services/${serviceSlug}/` }] : []),
+    { name: row.Primary_Location, url: `${origin}/locations/${areaSlug}/`, href: `/locations/${areaSlug}/` },
+    { name: row.Business_Name, url: profileUrl },
+  ];
+}
+
+export function serviceAreaBreadcrumbItems(
+  service: { slug: string; name: string },
+  area: { slug: string; name: string },
+  pageUrl: string,
+  siteOrigin: string,
+) {
+  const origin = siteOrigin.replace(/\/$/, "");
+  return [
+    { name: "Home", url: `${origin}/`, href: "/" },
+    { name: service.name, url: `${origin}/services/${service.slug}/`, href: `/services/${service.slug}/` },
+    { name: area.name, url: pageUrl },
+  ];
 }
 
 export function buildSouthamptonLandingJsonLd(
