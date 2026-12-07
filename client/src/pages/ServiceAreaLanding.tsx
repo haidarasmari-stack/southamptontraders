@@ -47,7 +47,7 @@ export default function ServiceAreaLanding() {
     <div className="page wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionData) }} />
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: trade, href: `/services/${service.slug}/` }, { label: place.name }]} />
+      <Breadcrumbs schema={false} items={[{ label: "Home", href: "/" }, { label: trade, href: `/services/${service.slug}/` }, { label: place.name }]} />
       <div className="page-heading">
         <p className="eyebrow">{service.name} · {place.name} ({place.postcodeCoverage})</p>
         <h1>{heading}</h1>

@@ -10,6 +10,9 @@ import { Router } from "wouter";
 import { createServer } from "vite";
 import { createLastModLookup } from "./sitemap-lastmod.mjs";
 
+// Tells vite.config.ts to leave out editor-only plugins (jsx-loc) for the prerender.
+process.env.PRERENDER = "1";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist", "public");
 const fixedRoutes = [

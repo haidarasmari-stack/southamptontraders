@@ -37,7 +37,7 @@ export default function BuilderProfile() {
   return <div className="page wrap">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />
-    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: `Builders in ${builder.Primary_Location}`, href: `/locations/${builder.locationSlugs[0]}/` }, { label: builder.Business_Name }]} />
+    <Breadcrumbs schema={false} items={[{ label: "Home", href: "/" }, { label: `Builders in ${builder.Primary_Location}`, href: `/locations/${builder.locationSlugs[0]}/` }, { label: builder.Business_Name }]} />
     <Link className="back-link" href={`/locations/${builder.locationSlugs[0]}/`}><ArrowLeft size={15} aria-hidden="true" /> Back to {builder.Primary_Location} builders</Link>
     <div className="profile-heading"><div>
       <p className="eyebrow">Builder profile · {builder.Primary_Location}</p>

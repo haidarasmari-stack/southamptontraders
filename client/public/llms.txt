@@ -8,10 +8,22 @@ Southampton Traders is a public directory of builder profiles covering Southampt
 - [Browse launch areas](https://southamptontraders.co.uk/): The home page links to the site's eight launch areas: Southampton, Eastleigh, Fareham, New Forest, Winchester, Totton, Hedge End and Romsey.
 - [Building services](https://southamptontraders.co.uk/services/extensions/): Browse profiles by the site's exact service categories.
 - [How the directory works](https://southamptontraders.co.uk/how-it-works/): Scope and limitations of the listings.
+- [Extension cost calculator](https://southamptontraders.co.uk/extension-cost-calculator/): Rough cost ranges for extensions in Southampton and Hampshire.
+- [Homeowner guides](https://southamptontraders.co.uk/homeowner-guides/): Practical guides to planning building work and choosing a builder.
 - [Sitemap](https://southamptontraders.co.uk/sitemap.xml): Public page URLs.
+
+## Guides
+- [Home extension planning](https://southamptontraders.co.uk/guides/home-extension-planning/)
+- [Do I need planning permission?](https://southamptontraders.co.uk/guides/planning-permission/)
+- [Party wall agreements](https://southamptontraders.co.uk/guides/party-wall-agreements/)
+- [How to check a builder](https://southamptontraders.co.uk/guides/checking-a-builder/)
+- [Loft conversions](https://southamptontraders.co.uk/guides/loft-conversion/)
+- [Loft conversions in Southampton](https://southamptontraders.co.uk/guides/loft-conversions-southampton/)
+- [House extensions in Winchester](https://southamptontraders.co.uk/guides/house-extensions-winchester/)
+- [Extensions in Totton and the New Forest](https://southamptontraders.co.uk/guides/extensions-totton-new-forest/)
 
 ## Services
 Extensions, Renovations, Loft conversions, New builds, Brickwork, Roofing, Plastering, Groundworks, Kitchens & bathrooms.
 
 ## Site policies
-Listings are not endorsements or recommendations. Contact the relevant company to confirm current details. Quote-request, builder-area, report and admin interfaces are demonstrations; they do not persist submissions or create accounts.
+Listings are not endorsements or recommendations. Contact the relevant company to confirm current details. Quote-request, report and admin interfaces are demonstrations; they do not persist submissions or create accounts. Businesses can ask to be listed through the builder area.

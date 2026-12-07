@@ -55,14 +55,14 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
     ? buildSouthamptonLandingJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, relatedBuilders)
     : kind === "location"
       ? buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, relatedBuilders)
-      : undefined;
+      : buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, visibleBuilders);
   const localGuide = kind === "location" ? localGuides[slug] : undefined;
   const relevantPhotos = kind === "service" ? servicePhotos[slug as keyof typeof servicePhotos] ?? [] : [];
   return (
     <div className="page wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />
       {southamptonStructuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(southamptonStructuredData) }} />}
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: pageLabel }]} />
+      <Breadcrumbs schema={false} items={[{ label: "Home", href: "/" }, { label: pageLabel }]} />
       <div className="page-heading"><p className="eyebrow">{kind === "service" ? "Building service" : "Hampshire launch area"} · Southampton Traders</p><h1>{kind === "service" ? `${serviceHeading(slug)} in Southampton and Hampshire` : `Builders in ${name}`}</h1><p className="section-intro">{item.description} There are {relatedBuilders.length} matching business profiles currently listed. Coverage is not exhaustive; confirm current details directly with each company.</p></div>
       {kind === "location" && "areaGuide" in item && item.areaGuide && <section className="section-block southampton-answer-section" aria-labelledby="area-guide-title">
         <p className="eyebrow">{name} ({item.postcodeCoverage})</p><h2 id="area-guide-title">Building work in {name}</h2>

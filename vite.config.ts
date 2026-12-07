@@ -168,7 +168,10 @@ function vitePluginPublicPlatformConfig(): Plugin {
   };
 }
 
-const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
+// jsx-loc adds data-loc="file:line" to every element for the Manus editor. Keep it
+// out of builds and prerendered pages: it bloats the HTML and exposes source paths.
+const useJsxLoc = process.env.NODE_ENV === "development" && !process.env.PRERENDER;
+const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), ...(useJsxLoc ? [jsxLocPlugin()] : []), vitePluginManusDebugCollector()];
 
 export default defineConfig({
   plugins,

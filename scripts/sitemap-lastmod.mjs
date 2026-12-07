@@ -18,6 +18,7 @@ export const GUIDE_PAGES = {
 export function contentSourcesForPath(sitemapPath) {
   const path = sitemapPath.replace(/\/$/, "") || "/";
   if (path === "/") return ["client/src/pages/Home.tsx", ...CATALOG];
+  if (path === "/blog") return ["client/src/pages/BlogIndex.tsx", ...Object.values(GUIDE_PAGES)];
   if (path === "/homeowner-guides") return ["client/src/pages/HomeownerGuides.tsx"];
   if (path === "/extension-cost-calculator") return ["client/src/pages/ExtensionCostCalculator.tsx", "client/src/lib/extensionCost.ts"];
   if (path === "/how-it-works") return ["client/src/pages/ContentPages.tsx", ...CATALOG];
