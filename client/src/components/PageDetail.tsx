@@ -1,6 +1,8 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { areaDetails, serviceDetails, type ContentLink, type ContentStep } from "@/data/pageContent";
+import { getBuildersForLocation, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, serviceHeading, services } from "@/data/catalog";
+import { estimateCost, formatRange, getProjectType } from "@/lib/extensionCost";
 
 function StepGrid({ items }: { items: ContentStep[] }) {
   return <div className="southampton-answer-grid">{items.map((item) => <article key={item.heading}><h3>{item.heading}</h3><p>{item.body}</p></article>)}</div>;
@@ -22,6 +24,60 @@ export function AreaDetailSection({ locationSlug }: { locationSlug: string }) {
     <StepGrid items={detail.points} />
     <h3 className="page-detail-subheading">Further reading</h3>
     <LinkList links={detail.links} />
+  </section>;
+}
+
+/** Rough budget ranges for an area's typical projects, worked out with the cost calculator's own rates. */
+export function areaCostRows(locationSlug: string) {
+  const detail = areaDetails[locationSlug];
+  return (detail?.costExamples ?? []).map((example) => ({
+    ...example,
+    serviceSlug: getProjectType(example.projectType)?.serviceSlug ?? "extensions",
+    range: formatRange(estimateCost({ projectType: example.projectType, finish: "standard", area: example.area, locationSlug, kitchen: false, bathroom: false, fees: true, includeVat: false }).total),
+  }));
+}
+
+export function AreaCostSection({ locationSlug }: { locationSlug: string }) {
+  const detail = areaDetails[locationSlug];
+  const place = getLocation(locationSlug);
+  const rows = areaCostRows(locationSlug);
+  if (!detail || !place || !rows.length) return null;
+  return <section className="section-block southampton-answer-section" aria-labelledby="area-cost-title">
+    <p className="eyebrow">Budget guide</p>
+    <h2 id="area-cost-title">Typical building costs in {place.name}</h2>
+    {detail.costIntro && <p>{detail.costIntro}</p>}
+    <div className="southampton-answer-grid">{rows.map((row) => <article key={row.label}>
+      <h3>{row.label}</h3>
+      <p><strong>{row.range}</strong> plus VAT</p>
+      <p>{row.note}</p>
+    </article>)}</div>
+    <p className="results-disclaimer">Estimates only, not quotes from listed businesses. Prices depend on the house, ground conditions, design and specification. Add about 10% contingency.</p>
+    <div className="inline-link-list"><Link href="/extension-cost-calculator/">Work out your own project in the cost calculator<ArrowRight size={14} aria-hidden="true" /></Link></div>
+  </section>;
+}
+
+/** What the listed businesses in an area say they do, and which neighbourhoods the page covers. */
+export function AreaCoverageSection({ locationSlug }: { locationSlug: string }) {
+  const detail = areaDetails[locationSlug];
+  const place = getLocation(locationSlug);
+  if (!detail?.places || !place) return null;
+  const listed = getBuildersForLocation(locationSlug);
+  const basedHere = listed.filter((builder) => builder.Primary_Location === place.name).length;
+  const serviceCounts = services
+    .map((service) => ({ service, count: getBuildersForServiceInLocation(service.slug, locationSlug).length }))
+    .filter((entry) => entry.count > 0)
+    .sort((left, right) => right.count - left.count);
+  return <section className="section-block southampton-answer-section" aria-labelledby="area-coverage-title">
+    <p className="eyebrow">{place.name} ({place.postcodeCoverage})</p>
+    <h2 id="area-coverage-title">Local builders in {place.name} at a glance</h2>
+    <p>{listed.length} business profiles are listed for {place.name}. {basedHere} of them give an address in {place.name} itself; the others are based nearby and list it as part of their area. This page covers {detail.places.slice(0, -1).join(", ")} and {detail.places[detail.places.length - 1]}.</p>
+    <h3 className="page-detail-subheading">What {place.name} builders list</h3>
+    <ul className="area-service-counts">{serviceCounts.map(({ service, count }) => <li key={service.slug}>
+      {hasServiceAreaPage(service.slug, locationSlug)
+        ? <Link href={`/services/${service.slug}/${locationSlug}/`}>{serviceHeading(service.slug)} in {place.name}</Link>
+        : <Link href={`/builders/${locationSlug}/?service=${service.slug}`}>{service.name}</Link>}
+      {": "}{count} {count === 1 ? "profile" : "profiles"}
+    </li>)}</ul>
   </section>;
 }
 

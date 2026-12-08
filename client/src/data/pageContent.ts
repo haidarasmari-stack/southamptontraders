@@ -4,17 +4,30 @@
  * and new build service pages.
  *
  * Everything here is general guidance about how this kind of work is approved and built
- * in South Hampshire. No prices, ratings or claims about listed businesses are made.
+ * in South Hampshire. No ratings or claims about listed businesses are made. Area cost
+ * examples are worked out from the cost calculator's own rates (see lib/extensionCost.ts),
+ * never quoted as a listed builder's price.
  */
+import type { ProjectTypeId } from "@/lib/extensionCost";
 
 export type ContentStep = { heading: string; body: string };
 export type ContentLink = { label: string; href: string };
+
+/** A worked example priced with the cost calculator: standard finish, design and approval fees included, VAT excluded. */
+export type AreaCostExample = { projectType: ProjectTypeId; area: number; label: string; note: string };
+export type AreaFaq = { question: string; answer: string };
 
 export type AreaDetail = {
   heading: string;
   intro: string[];
   points: ContentStep[];
   links: ContentLink[];
+  /** Neighbourhoods and villages the area page covers, in the words people search with. */
+  places?: string[];
+  costIntro?: string;
+  costExamples?: AreaCostExample[];
+  /** Extra questions answered on the area page, added to the shared location FAQs. */
+  faqs?: AreaFaq[];
 };
 
 export type ServiceDetail = {
@@ -32,6 +45,7 @@ export type ServiceDetail = {
 const floodRiskLink: ContentLink = { label: "Check flood risk for an address (GOV.UK)", href: "https://check-long-term-flood-risk.service.gov.uk/" };
 const partyWallGuide: ContentLink = { label: "Party wall agreements explained", href: "/guides/party-wall-agreements/" };
 const planningGuide: ContentLink = { label: "Do I need planning permission?", href: "/guides/planning-permission/" };
+const calculatorLink: ContentLink = { label: "Extension and loft cost calculator", href: "/extension-cost-calculator/" };
 const checkingGuide: ContentLink = { label: "How to check a builder before you hire", href: "/guides/checking-a-builder/" };
 
 export const areaDetails: Record<string, AreaDetail> = {
@@ -52,6 +66,19 @@ export const areaDetails: Record<string, AreaDetail> = {
       partyWallGuide,
       checkingGuide,
       floodRiskLink,
+      calculatorLink,
+    ],
+    places: ["Totton town centre", "Eling", "Calmore", "Testwood", "Hounsdown", "Rushington", "Netley Marsh", "Marchwood", "Ashurst", "Cadnam"],
+    costIntro: "Typical Totton projects, priced with our cost calculator's South Hampshire rates. Figures are for a standard finish, include design and approval fees, and exclude VAT. Use them to set a budget, then compare written quotes.",
+    costExamples: [
+      { projectType: "single-storey", area: 15, label: "Single-storey rear extension, about 15 m²", note: "A typical kitchen-diner extension on a 1960s to 1990s semi." },
+      { projectType: "garage", area: 15, label: "Garage conversion, about 15 m²", note: "Common on Calmore and Hounsdown estates with an integral or attached garage." },
+      { projectType: "loft-dormer", area: 25, label: "Dormer loft conversion, about 25 m²", note: "A rear dormer with a bedroom and shower room on a semi or detached house." },
+    ],
+    faqs: [
+      { question: "Is my Totton home in the New Forest National Park?", answer: "Most of Totton, Eling, Calmore and Marchwood is outside the National Park and planning is decided by New Forest District Council. Ashurst and parts of Netley Marsh are inside it, where the New Forest National Park Authority decides applications and extensions are usually limited to 30% of the original floorspace. Check your address on the National Park Authority's online map before you design anything." },
+      { question: "How much does a house extension cost in Totton?", answer: "Using our cost calculator's rates, a 15 m² single-storey rear extension with a standard finish works out at roughly £36,500 to £48,500 before VAT, including design and approval fees. Steel beams, bi-fold doors, drainage changes and a new kitchen add to that. Treat this as a budget guide and get at least three written quotes from the same brief." },
+      { question: "How long does planning permission take in Totton?", answer: "New Forest District Council, like other councils, aims to decide most householder applications within 8 weeks of a valid application. Allow extra time for drawings beforehand and for any conditions afterwards. If your project fits permitted development, a Lawful Development Certificate gives written confirmation, usually in a similar timescale." },
     ],
   },
   romsey: {
@@ -71,6 +98,51 @@ export const areaDetails: Record<string, AreaDetail> = {
       partyWallGuide,
       checkingGuide,
       floodRiskLink,
+      calculatorLink,
+    ],
+    places: ["Romsey town centre", "Abbotswood", "Cupernham", "Tadburn", "Ampfield", "Braishfield", "Timsbury", "Michelmersh", "Awbridge", "Lockerley", "Sherfield English", "Wellow"],
+    costIntro: "Typical Romsey projects, priced with our cost calculator's South Hampshire rates. Figures are for a standard finish, include design and approval fees, and exclude VAT. Period homes in the conservation area often need extra design work and traditional materials, so expect quotes towards or above the top of these ranges.",
+    costExamples: [
+      { projectType: "single-storey", area: 20, label: "Single-storey rear extension, about 20 m²", note: "A kitchen or family room extension on a post-war or newer house." },
+      { projectType: "loft-rooflight", area: 20, label: "Loft conversion with roof windows, about 20 m²", note: "Keeps the roof shape, which matters in the conservation area." },
+      { projectType: "double-storey", area: 30, label: "Double-storey extension, about 30 m² over two floors", note: "Common on larger detached houses in the villages and newer estates." },
+    ],
+    faqs: [
+      { question: "Is my Romsey home in a conservation area?", answer: "Romsey town centre, around the Abbey, the Market Place and the older streets leading off it, is a conservation area, and Test Valley Borough Council publishes maps of its conservation area boundaries. Inside one, side extensions, roof enlargements such as dormers, and some cladding or window changes need planning permission even where they would be permitted elsewhere." },
+      { question: "Do I need listed building consent for work in Romsey?", answer: "If your building is listed, yes for any work that affects its character, inside or out, including replacing windows, removing walls or changing the roof. Doing listed building work without consent is a criminal offence. Check the National Heritage List for England for your address, and talk to Test Valley Borough Council's conservation team early." },
+      { question: "How much does a house extension cost in Romsey?", answer: "Using our cost calculator's rates, a 20 m² single-storey rear extension with a standard finish works out at roughly £48,500 to £64,500 before VAT, including design and approval fees. Work on listed or conservation-area homes usually costs more because of extra drawings, consents and traditional materials. Get at least three written quotes from the same brief." },
+    ],
+  },
+  "hedge-end": {
+    heading: "Building work in Hedge End, West End and Botley",
+    intro: [
+      "Hedge End grew from a village of about 1,000 people in the 1950s to a town of more than 20,000, most of it after the M27 opened nearby. As a result most homes here are detached and semi-detached houses on estates built from the 1970s onwards, including Grange Park, Kings Copse and Cranbourne Park, with older Victorian and Edwardian houses along St John's Road and around the old village centre. Typical projects are kitchen refits and knock-throughs, single-storey rear extensions, garage conversions and loft conversions.",
+      "The SO30 postcode also covers West End and Botley. All three are in Eastleigh Borough, so one council deals with planning and building control, but rules still vary from street to street: newer estates often have planning conditions, and Botley's historic centre is a conservation area.",
+    ],
+    points: [
+      { heading: "One council for planning", body: "Eastleigh Borough Council decides planning applications and offers building control for Hedge End, West End and Botley. You can use a registered building control approver instead for building regulations." },
+      { heading: "Check your estate's planning conditions", body: "Many houses on Hedge End's 1980s to 2000s estates were approved with conditions that remove permitted development rights, or have covenants in the deeds about extensions and garages. Search your address on Eastleigh's planning register and read your title deeds before relying on permitted development." },
+      { heading: "Botley conservation area", body: "Botley's historic village centre is a conservation area; Eastleigh Borough Council adopted an updated appraisal for it in December 2025. Extensions, roof changes and new windows there are judged more strictly, and listed buildings need listed building consent." },
+      { heading: "Kitchen refits and knock-throughs", body: "A like-for-like kitchen refit rarely needs planning permission, but removing a load-bearing wall needs structural calculations and building regulations approval, and new circuits or a moved boiler need certificates from registered electricians and Gas Safe engineers. Ask each builder who will sign off each part." },
+    ],
+    links: [
+      planningGuide,
+      { label: "Botley conservation area (Eastleigh Borough Council)", href: "https://www.eastleigh.gov.uk/planning-and-building/planning-policy-and-implementation/built-heritage/conservation-areas/botley" },
+      partyWallGuide,
+      checkingGuide,
+      calculatorLink,
+    ],
+    places: ["Hedge End town centre", "Grange Park", "Kings Copse", "Cranbourne Park", "St John's", "Freegrounds", "West End", "Botley"],
+    costIntro: "Typical Hedge End projects, priced with our cost calculator's South Hampshire rates. Figures are for a standard finish, include design and approval fees, and exclude VAT. Use them to set a budget, then compare written quotes.",
+    costExamples: [
+      { projectType: "single-storey", area: 15, label: "Single-storey rear extension, about 15 m²", note: "A typical kitchen-diner or family room extension on an estate house." },
+      { projectType: "loft-dormer", area: 25, label: "Dormer loft conversion, about 25 m²", note: "A rear dormer adding a bedroom and shower room." },
+      { projectType: "garage", area: 15, label: "Garage conversion, about 15 m²", note: "Check your deeds and planning conditions first on newer estates." },
+    ],
+    faqs: [
+      { question: "Do I need planning permission for a kitchen refit in Hedge End?", answer: "Usually not for a like-for-like kitchen refit inside the house. You may need building regulations approval if you remove a load-bearing wall, add a new window or door opening, or change drainage, and electrical and gas work must be done and certified by registered trades. Extensions to make room for a bigger kitchen follow the normal permitted development or planning rules." },
+      { question: "How much does a kitchen extension cost in Hedge End?", answer: "Using our cost calculator's rates, a 15 m² single-storey rear extension with a standard finish works out at roughly £36,500 to £48,500 before VAT, including design and approval fees. The calculator allows a further £12,000 to £20,000 for a new fitted kitchen. Treat these as budget guides and get at least three written quotes from the same brief." },
+      { question: "Do builders listed in Hedge End also cover West End and Botley?", answer: "Many do, because the three places share the SO30 postcode and sit close together, but each business sets its own service area. Check the profile and ask the company directly whether it covers your street before arranging a visit." },
     ],
   },
 };
