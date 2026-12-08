@@ -4,7 +4,7 @@ import { Link, useParams } from "wouter";
 import BuilderCard from "@/components/BuilderCard";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import OwnerProjectGallery from "@/components/OwnerProjectGallery";
-import { getBuildersForLocation, getBuildersForService, getLocation, getService, hasServiceAreaPage, locations, serviceHeading, services, serviceTrade } from "@/data/catalog";
+import { getBuildersForLocation, getBuildersForService, getLocation, getService, hasServiceAreaPage, locations, serviceHeading, services, serviceTrade, sortSponsoredBuilders } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildSouthamptonLandingJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { ownerProjectPhotos } from "@/data/projectPhotos";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
@@ -28,7 +28,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
   const item = kind === "service" ? getService(slug) : getLocation(slug);
   const name = item?.name ?? "Local building work";
   const path = kind === "service" ? `/services/${slug}/` : `/locations/${slug}/`;
-  const relatedBuilders = kind === "service" ? getBuildersForService(slug) : getBuildersForLocation(slug);
+  const relatedBuilders = kind === "service" ? getBuildersForService(slug) : sortSponsoredBuilders(getBuildersForLocation(slug));
   const pageLabel = kind === "service" ? `${serviceTrade(slug)} in Southampton & Hampshire` : `Builders in ${name}`;
   const crossLinkHref = (relatedSlug: string) => {
     const [serviceSlug, locationSlug] = kind === "service" ? [slug, relatedSlug] : [relatedSlug, slug];
@@ -51,18 +51,18 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
     { name: "Home", url: `${SITE_ORIGIN}/` },
     { name: pageLabel, url: `${SITE_ORIGIN}${path}` },
   ]);
-  const southamptonStructuredData = kind === "location" && slug === "southampton"
+  const collectionStructuredData = kind === "location" && slug === "southampton"
     ? buildSouthamptonLandingJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, relatedBuilders)
     : kind === "location"
       ? buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, relatedBuilders)
-      : undefined;
+      : buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, visibleBuilders);
   const localGuide = kind === "location" ? localGuides[slug] : undefined;
   const relevantPhotos = kind === "service" ? servicePhotos[slug as keyof typeof servicePhotos] ?? [] : [];
   return (
     <div className="page wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />
-      {southamptonStructuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(southamptonStructuredData) }} />}
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: pageLabel }]} />
+      {collectionStructuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionStructuredData) }} />}
+      <Breadcrumbs schema={false} items={[{ label: "Home", href: "/" }, { label: pageLabel }]} />
       <div className="page-heading"><p className="eyebrow">{kind === "service" ? "Building service" : "Hampshire launch area"} · Southampton Traders</p><h1>{kind === "service" ? `${serviceHeading(slug)} in Southampton and Hampshire` : `Builders in ${name}`}</h1><p className="section-intro">{item.description} There are {relatedBuilders.length} matching business profiles currently listed. Coverage is not exhaustive; confirm current details directly with each company.</p></div>
       {kind === "location" && "areaGuide" in item && item.areaGuide && <section className="section-block southampton-answer-section" aria-labelledby="area-guide-title">
         <p className="eyebrow">{name} ({item.postcodeCoverage})</p><h2 id="area-guide-title">Building work in {name}</h2>
@@ -93,7 +93,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       <section className="section-block"><div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{relatedBuilders.length} {relatedBuilders.length === 1 ? "business profile" : "business profiles"}</h2></div><Link className="text-link" href={kind === "service" ? `/builders/${relatedBuilders[0]?.locationSlugs[0] ?? "southampton"}/?service=${slug}` : `/builders/${slug}/`}>Open filtered results <ArrowRight size={16} aria-hidden="true" /></Link></div>
         {relatedBuilders.length ? <>
           {kind === "service" && <p className="results-disclaimer">Showing {visibleBuilders.length} of {relatedBuilders.length} profiles in this service listing. Reveal more to browse the full set.</p>}
-          <div className="builder-card-list">{visibleBuilders.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={kind === "service" && builder.sponsoredServiceSlugs.includes(slug ?? "")} />)}</div>
+          <div className="builder-card-list">{visibleBuilders.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={kind === "service" ? builder.sponsoredServiceSlugs.includes(slug ?? "") : builder.sponsoredInGeneralSearch} />)}</div>
           {kind === "service" && visibleBuilders.length < relatedBuilders.length && <div className="content-page-cta"><button className="button button-outline" type="button" onClick={() => setVisibleServiceProfiles((count) => Math.min(count + SERVICE_PROFILE_BATCH, relatedBuilders.length))}>Show next {Math.min(SERVICE_PROFILE_BATCH, relatedBuilders.length - visibleBuilders.length)} profiles</button></div>}
         </> : <div className="empty-state"><h3>No current profiles match this category</h3><p>The current directory is not exhaustive. Try a related service or launch area.</p><Link className="button" href="/builder-area/">Request to be considered for the directory</Link></div>}
       </section>

@@ -37,6 +37,7 @@ export type BuilderProfile = BuilderCsvRow & {
   serviceSlugs: string[];
   locationSlugs: string[];
   sponsoredServiceSlugs: string[];
+  sponsoredInGeneralSearch: boolean;
   primaryServiceSlug: string;
 };
 
@@ -50,6 +51,9 @@ export const services: Service[] = [
   { slug: "plastering", name: "Plastering", description: "Browse directory profiles that list plastering among their services.", icon: "wall" },
   { slug: "groundworks", name: "Groundworks", description: "Explore businesses listing groundworks services in Hampshire.", icon: "ground" },
   { slug: "kitchens-and-bathrooms", name: "Kitchens & bathrooms", description: "Browse profiles listing kitchen and bathroom services.", icon: "kitchen" },
+  { slug: "electrical-services", name: "Electrical services", description: "Browse local businesses that list electrical services.", icon: "bolt" },
+  { slug: "carpentry-and-joinery", name: "Carpentry & joinery", description: "Browse businesses that list carpentry and joinery services.", icon: "hammer" },
+  { slug: "plumbing", name: "Plumbing", description: "Browse local business profiles that list plumbing services.", icon: "pipe" },
 ];
 
 export const locations: Location[] = [
@@ -73,13 +77,16 @@ const serviceSlugByName: Record<string, string> = {
   Plastering: "plastering",
   Groundworks: "groundworks",
   "Kitchens & bathrooms": "kitchens-and-bathrooms",
+  "Electrical services": "electrical-services",
+  "Carpentry & joinery": "carpentry-and-joinery",
+  Plumbing: "plumbing",
 };
 
 const locationSlugByName: Record<string, string> = Object.fromEntries(
   locations.map((location) => [location.name, location.slug]),
 );
 
-type PlacementOverride = { additionalLocationSlugs?: string[]; sponsoredServiceSlugs?: string[] };
+type PlacementOverride = { additionalLocationSlugs?: string[]; sponsoredServiceSlugs?: string[]; sponsoredInGeneralSearch?: boolean };
 const placementByBuilder = placementOverrides as Record<string, PlacementOverride>;
 
 export const builders: BuilderProfile[] = (importedBuilders as BuilderCsvRow[]).map((row) => {
@@ -96,6 +103,7 @@ export const builders: BuilderProfile[] = (importedBuilders as BuilderCsvRow[]).
     serviceSlugs: serviceNames.map((service) => serviceSlugByName[service]).filter(Boolean),
     locationSlugs: [...new Set([locationSlug, ...(placement?.additionalLocationSlugs ?? [])].filter((slug): slug is string => Boolean(slug)))],
     sponsoredServiceSlugs: placement?.sponsoredServiceSlugs ?? [],
+    sponsoredInGeneralSearch: placement?.sponsoredInGeneralSearch ?? false,
   };
 });
 
@@ -115,16 +123,34 @@ export function getBuildersForLocation(slug: string) {
   return builders.filter((builder) => builder.locationSlugs.includes(slug));
 }
 
+export function isBuilderSponsoredForSearch(builder: BuilderProfile, serviceSlug?: string) {
+  return serviceSlug
+    ? builder.sponsoredServiceSlugs.includes(serviceSlug)
+    : builder.sponsoredInGeneralSearch;
+}
+
+export function sortSponsoredBuilders(candidates: BuilderProfile[], serviceSlug?: string) {
+  return [...candidates].sort((left, right) => Number(isBuilderSponsoredForSearch(right, serviceSlug)) - Number(isBuilderSponsoredForSearch(left, serviceSlug)));
+}
+
 export function getBuildersForService(slug: string) {
-  return builders
-    .filter((builder) => builder.serviceSlugs.includes(slug))
-    .sort((left, right) => Number(right.sponsoredServiceSlugs.includes(slug)) - Number(left.sponsoredServiceSlugs.includes(slug)));
+  return sortSponsoredBuilders(builders.filter((builder) => builder.serviceSlugs.includes(slug)), slug);
 }
 
 export function getSponsoredServiceForSearch(query: string) {
   const text = query.toLocaleLowerCase("en-GB");
+  if (/\b(roof|roofing|roofer|roofers)\b/.test(text)) return "roofing";
+  if (/\b(brick|brickwork|bricklayer|bricklayers)\b/.test(text)) return "brickwork";
   if (/\b(loft|lofts|attic|attics)\b/.test(text)) return "loft-conversions";
   if (/\b(kitchen|kitchens|bath|baths|bathroom|bathrooms)\b/.test(text)) return "kitchens-and-bathrooms";
+  if (/\b(extension|extensions)\b/.test(text)) return "extensions";
+  if (/\b(renovation|renovations|refurbishment|refurbishments)\b/.test(text)) return "renovations";
+  if (/\b(plaster|plastering|plasterer|plasterers)\b/.test(text)) return "plastering";
+  if (/\b(groundwork|groundworks)\b/.test(text)) return "groundworks";
+  if (/\b(electrician|electricians|electrical|electrician services)\b/.test(text)) return "electrical-services";
+  if (/\b(carpenter|carpenters|carpentry|joiner|joiners|joinery)\b/.test(text)) return "carpentry-and-joinery";
+  if (/\b(plumber|plumbers|plumbing)\b/.test(text)) return "plumbing";
+  if (/\b(new[ -]?build|new[ -]?builds|new[ -]?builder|new[ -]?builders)\b/.test(text)) return "new-builds";
   return "";
 }
 
@@ -228,6 +254,30 @@ export const serviceSearchCopy: Record<string, ServiceSearchCopy> = {
       { heading: "Supply or fit only", body: "Ask whether the quote covers supplying units, worktops and sanitaryware, or fitting only items you buy yourself." },
       { heading: "Gas and electrics", body: "Gas work must be done by a Gas Safe registered engineer, and new electrical circuits in kitchens and bathrooms usually need certification. Ask who carries this out." },
       { heading: "Waterproofing and tiling", body: "For showers and wet rooms, ask how walls and floors will be tanked or waterproofed before tiling." },
+    ],
+  },
+  "electrical-services": {
+    trade: "Electricians",
+    checks: [
+      { heading: "Define the electrical work", body: "List each fitting, circuit, repair or upgrade you need and ask the electrician to confirm what is included in the quote." },
+      { heading: "Testing and certification", body: "Before work starts, ask what testing or certification applies to the work and who will provide the paperwork when it is complete." },
+      { heading: "Access and making good", body: "Check whether the price includes access equipment, lifting floorboards, chasing walls and making good after the electrical work." },
+    ],
+  },
+  "carpentry-and-joinery": {
+    trade: "Carpenters and joiners",
+    checks: [
+      { heading: "Fitted or made to measure", body: "Share dimensions, drawings or photographs and ask whether the work is made to measure, supplied ready-made or adapted on site." },
+      { heading: "Materials and finish", body: "Confirm the timber or board material, finish, hardware and whether painting or staining is included." },
+      { heading: "Structural changes", body: "If the work affects a load-bearing structure, ask who is responsible for confirming the design and any required approvals." },
+    ],
+  },
+  plumbing: {
+    trade: "Plumbers",
+    checks: [
+      { heading: "Describe the problem or installation", body: "Tell the plumber which fixtures, pipes or drainage points are involved and whether the work is a repair, replacement or new installation." },
+      { heading: "Parts and making good", body: "Check whether parts, disposal of old fittings, access through walls or floors and repairs to finishes are included in the quote." },
+      { heading: "Gas work is a separate check", body: "If a job includes gas work, ask who will do it and verify any required registration directly with the relevant scheme before work begins." },
     ],
   },
 };

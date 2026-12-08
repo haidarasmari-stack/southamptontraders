@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getServiceAreaPages, getSponsoredServiceForSearch, hasServiceAreaPage, locations, MIN_SERVICE_AREA_PROFILES, phoneHref, services } from "../client/src/data/catalog";
-import { buildBreadcrumbJsonLd, buildBuilderProfileJsonLd, buildSiteJsonLd, buildSouthamptonLandingJsonLd } from "../client/src/data/jsonld";
+import { describe, expect, it, vi } from "vitest";
+import { builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getServiceAreaPages, getSponsoredServiceForSearch, hasServiceAreaPage, isBuilderSponsoredForSearch, locations, MIN_SERVICE_AREA_PROFILES, phoneHref, services, sortSponsoredBuilders } from "../client/src/data/catalog";
+import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, buildCollectionPageJsonLd, buildSiteJsonLd, buildSouthamptonLandingJsonLd, serviceAreaBreadcrumbItems } from "../client/src/data/jsonld";
 import { metaForPath } from "../client/src/lib/seo";
+import { trackContactClick } from "../client/src/lib/analytics";
 
 const expectedServices = [
   "Extensions",
@@ -13,31 +14,34 @@ const expectedServices = [
   "Plastering",
   "Groundworks",
   "Kitchens & bathrooms",
+  "Electrical services",
+  "Carpentry & joinery",
+  "Plumbing",
 ];
 
 const expectedAreas = ["Southampton", "Eastleigh", "Fareham", "New Forest", "Winchester", "Totton", "Hedge End", "Romsey"];
 
 describe("researched builder catalog", () => {
-  it("contains the exact nine service categories and eight launch areas", () => {
+  it("contains the exact twelve service categories and eight launch areas", () => {
     expect(services.map((service) => service.name)).toEqual(expectedServices);
     expect(locations.map((location) => location.name)).toEqual(expectedAreas);
   });
 
-  it("imports all 227 unique profiles with the recorded area counts", () => {
-    expect(builders).toHaveLength(227);
-    expect(new Set(builders.map((builder) => builder.slug)).size).toBe(227);
+  it("imports all 241 unique profiles with the recorded area counts", () => {
+    expect(builders).toHaveLength(241);
+    expect(new Set(builders.map((builder) => builder.slug)).size).toBe(241);
     expect(Object.fromEntries(locations.map((location) => [
       location.name,
       builders.filter((builder) => builder.Primary_Location === location.name).length,
     ]))).toEqual({
-      Southampton: 75,
-      Eastleigh: 27,
-      Fareham: 32,
+      Southampton: 83,
+      Eastleigh: 28,
+      Fareham: 33,
       "New Forest": 16,
-      Winchester: 24,
+      Winchester: 25,
       Totton: 15,
-      "Hedge End": 15,
-      Romsey: 23,
+      "Hedge End": 17,
+      Romsey: 24,
     });
   });
 
@@ -59,6 +63,42 @@ describe("researched builder catalog", () => {
     const websiteSchema = buildBuilderProfileJsonLd(withoutWebsite!, `https://southamptontraders.co.uk/builder/${withoutWebsite!.slug}/`);
     const websiteBusiness = websiteSchema["@graph"].find((node) => node["@type"] === "HomeAndConstructionBusiness");
     expect(websiteBusiness).not.toHaveProperty("url");
+  });
+
+  it("includes only available builder business facts in HomeAndConstructionBusiness schema", () => {
+    const builder = builders.find((item) => item.Phone_Number.trim() && item.Website_URL.trim());
+    expect(builder).toBeDefined();
+    const schema = buildBuilderProfileJsonLd(builder!, `https://southamptontraders.co.uk/builder/${builder!.slug}/`);
+    const business = schema["@graph"].find((node) => node["@type"] === "HomeAndConstructionBusiness");
+    expect(business).toMatchObject({
+      name: builder!.Business_Name,
+      telephone: builder!.Phone_Number,
+      url: builder!.Website_URL,
+      areaServed: { "@type": "Place", name: builder!.Primary_Location },
+    });
+    expect(business).not.toHaveProperty("aggregateRating");
+    expect(business).not.toHaveProperty("review");
+  });
+
+  it("uses one service → area → profile breadcrumb source for visible links and schema", () => {
+    const builder = builders[0];
+    const profileUrl = `https://southamptontraders.co.uk/builder/${builder.slug}/`;
+    const items = builderProfileBreadcrumbItems(builder, profileUrl, "https://southamptontraders.co.uk");
+    expect(items.map((item) => item.name)).toEqual([
+      "Home",
+      services.find((service) => service.slug === builder.primaryServiceSlug)?.name,
+      builder.Primary_Location,
+      builder.Business_Name,
+    ]);
+    expect(items.map((item) => item.url)).toEqual([
+      "https://southamptontraders.co.uk/",
+      `https://southamptontraders.co.uk/services/${builder.primaryServiceSlug}/`,
+      `https://southamptontraders.co.uk/locations/${builder.locationSlugs[0]}/`,
+      profileUrl,
+    ]);
+    expect(items[3]).not.toHaveProperty("href");
+    const breadcrumb = buildBreadcrumbJsonLd(items.map(({ name, url }) => ({ name, url })));
+    expect(breadcrumb.itemListElement.map((item) => item.name)).toEqual(items.map((item) => item.name));
   });
 
   it("describes the directory organization and its crawlable breadcrumbs without inventing contact details", () => {
@@ -109,11 +149,11 @@ describe("researched builder catalog", () => {
     const filteredResults = metaForPath("/builders/southampton/");
 
     expect(home.title).toContain("builders in Southampton");
-    expect(home.description).toContain("75 builder profiles in Southampton");
+    expect(home.description).toContain("86 builder profiles in Southampton");
     expect(home.description.length).toBeLessThanOrEqual(160);
     expect(southampton.title).toMatch(/^Builders in Southampton \(SO14–SO19\) – compare \d+ local firms$/);
     expect(southampton.title.length).toBeLessThanOrEqual(60);
-    expect(southampton.description).toContain("SO14–SO19");
+    expect(southampton.description).toContain("Compare 86 builders in Southampton");
     expect(southampton.description.length).toBeLessThanOrEqual(160);
     expect(southampton.noindex).toBe(false);
     expect(filteredResults.noindex).toBe(true);
@@ -123,19 +163,36 @@ describe("researched builder catalog", () => {
     expect(newForest.noindex).toBe(false);
   });
 
-  it("puts Solent Pro Builders first as a sponsored listing on the kitchen/bathroom and loft service pages", () => {
-    expect(getBuildersForService("kitchens-and-bathrooms")[0]?.slug).toBe("solent-pro-builders");
-    expect(getBuildersForService("loft-conversions")[0]?.slug).toBe("solent-pro-builders");
+  it("puts Solent Pro Builders first for its sponsored services and broad town results", () => {
+    for (const service of ["renovations", "kitchens-and-bathrooms", "loft-conversions", "plastering"]) {
+      expect(getBuildersForService(service)[0]?.slug).toBe("solent-pro-builders");
+    }
+    for (const location of locations) {
+      expect(sortSponsoredBuilders(getBuildersForLocation(location.slug))[0]?.slug).toBe("solent-pro-builders");
+    }
   });
 
-  it("marks Solent as sponsored for both target services", () => {
+  it("marks Solent as sponsored only for relevant services, not Brickwork or Roofing", () => {
     const solent = getBuilder("solent-pro-builders");
-    expect(solent?.sponsoredServiceSlugs).toEqual(["kitchens-and-bathrooms", "loft-conversions"]);
+    expect(solent?.sponsoredServiceSlugs).toEqual(["renovations", "kitchens-and-bathrooms", "loft-conversions", "plastering"]);
+    expect(isBuilderSponsoredForSearch(solent!, "brickwork")).toBe(false);
+    expect(isBuilderSponsoredForSearch(solent!, "roofing")).toBe(false);
+    expect(isBuilderSponsoredForSearch(solent!)).toBe(true);
+    expect(getBuildersForService("brickwork")[0]?.slug).not.toBe("solent-pro-builders");
+    expect(getBuildersForService("roofing")[0]?.slug).not.toBe("solent-pro-builders");
+    expect(isBuilderSponsoredForSearch(getBuilder("bigwood-roofing")!)).toBe(false);
   });
-  it("detects kitchen, bathroom, and loft terms in free-text searches", () => {
+  it("detects service terms, including the categories excluded from promotion, in free-text searches", () => {
     expect(getSponsoredServiceForSearch("kitchen fitter")).toBe("kitchens-and-bathrooms");
     expect(getSponsoredServiceForSearch("bathroom renovation")).toBe("kitchens-and-bathrooms");
     expect(getSponsoredServiceForSearch("loft conversion")).toBe("loft-conversions");
+    expect(getSponsoredServiceForSearch("bricklayers")).toBe("brickwork");
+    expect(getSponsoredServiceForSearch("roof repair")).toBe("roofing");
+    expect(getSponsoredServiceForSearch("plasterer")).toBe("plastering");
+    expect(getSponsoredServiceForSearch("electrician Southampton")).toBe("electrical-services");
+    expect(getSponsoredServiceForSearch("carpenter and joiner")).toBe("carpentry-and-joinery");
+    expect(getSponsoredServiceForSearch("plumber")).toBe("plumbing");
+    expect(getSponsoredServiceForSearch("home renovation")).toBe("renovations");
     expect(getSponsoredServiceForSearch("builders near me")).toBe("");
   });
 
@@ -183,15 +240,49 @@ describe("researched builder catalog", () => {
     expect(metaForPath("/services/plastering/new-forest/").noindex).toBe(true);
     expect(metaForPath("/services/roofing/nowhere/").noindex).toBe(true);
   });
+
+  it("exposes matching service-area breadcrumbs and an ItemList for the listed profiles", () => {
+    const page = getServiceAreaPages()[0];
+    const profiles = getBuildersForServiceInLocation(page.service.slug, page.location.slug);
+    const pageUrl = `https://southamptontraders.co.uk${page.path}`;
+    const crumbs = serviceAreaBreadcrumbItems(page.service, page.location, pageUrl, "https://southamptontraders.co.uk");
+    const breadcrumb = buildBreadcrumbJsonLd(crumbs.map(({ name, url }) => ({ name, url })));
+    expect(crumbs.map(({ name }) => name)).toEqual(["Home", page.service.name, page.location.name]);
+    expect(breadcrumb.itemListElement.map((item) => item.name)).toEqual(crumbs.map((item) => item.name));
+
+    const collection = buildCollectionPageJsonLd("https://southamptontraders.co.uk", pageUrl, { name: "Test service area", description: "Test" }, profiles);
+    expect(collection.mainEntity.numberOfItems).toBe(profiles.length);
+    expect(collection.mainEntity.itemListElement.map((item) => item.item.url)).toEqual(profiles.map((builder) => `https://southamptontraders.co.uk/builder/${builder.slug}/`));
+  });
+
+  it("builds a crawlable ItemList for the profiles initially shown on service-category pages", () => {
+    const service = services.find((item) => item.slug === "extensions")!;
+    const visibleProfiles = getBuildersForService(service.slug).slice(0, 12);
+    const pageUrl = `https://southamptontraders.co.uk/services/${service.slug}/`;
+    const collection = buildCollectionPageJsonLd("https://southamptontraders.co.uk", pageUrl, { name: "Extensions", description: "Directory list" }, visibleProfiles);
+    expect(collection.url).toBe(pageUrl);
+    expect(collection.mainEntity.numberOfItems).toBe(visibleProfiles.length);
+    expect(collection.mainEntity.itemListElement.map((item) => item.item.url)).toEqual(visibleProfiles.map((builder) => `https://southamptontraders.co.uk/builder/${builder.slug}/`));
+  });
 });
 
 describe("homeowner guidance and FAQ markup", async () => {
-  const { costFactors, faqsForLocation, faqsForService, faqsForServiceArea, localCouncils } = await import("../client/src/data/serviceGuidance");
+  const { costFactors, faqsForLocation, faqsForService, faqsForServiceArea, localCouncils, localPlanningContext } = await import("../client/src/data/serviceGuidance");
   const { buildFaqPageJsonLd } = await import("../client/src/data/jsonld");
 
   it("has cost factors for every service and a council for every area", () => {
     for (const service of services) expect(costFactors[service.slug]?.length).toBeGreaterThan(0);
     for (const location of locations) expect(localCouncils[location.slug]).toBeDefined();
+  });
+
+  it("exposes distinct, area-specific planning context for every service-area page", () => {
+    const contexts = locations.map((location) => localPlanningContext(location.slug));
+    expect(contexts.every(Boolean)).toBe(true);
+    expect(new Set(contexts.map((context) => context?.note)).size).toBe(locations.length);
+    for (const context of contexts) {
+      expect(context?.council.length).toBeGreaterThan(0);
+      expect(context?.note.length).toBeGreaterThan(40);
+    }
   });
 
   it("builds FAQs for every service-in-area page from the listed counts", () => {
@@ -222,12 +313,13 @@ describe("homeowner guidance and FAQ markup", async () => {
 });
 
 describe("BrickSums material calculator links", () => {
-  it("gives every service at least one https link to bricksums.co.uk", async () => {
+  it("keeps existing tools linked and validates any service-specific material tools", async () => {
     const { materialCalculators } = await import("../client/src/data/serviceGuidance");
+    for (const slug of ["extensions", "renovations", "loft-conversions", "new-builds", "brickwork", "roofing", "plastering", "groundworks", "kitchens-and-bathrooms", "carpentry-and-joinery"]) {
+      expect(materialCalculators[slug]?.length, slug).toBeGreaterThan(0);
+    }
     for (const service of services) {
-      const links = materialCalculators[service.slug];
-      expect(links?.length, service.slug).toBeGreaterThan(0);
-      for (const link of links) expect(link.href.startsWith("https://bricksums.co.uk/")).toBe(true);
+      for (const link of materialCalculators[service.slug] ?? []) expect(link.href.startsWith("https://bricksums.co.uk/")).toBe(true);
     }
   });
   it("gives every launch area its own local guide text", async () => {
@@ -235,5 +327,21 @@ describe("BrickSums material calculator links", () => {
     const guides = locations.map((location) => location.areaGuide ?? "");
     for (const [index, guide] of guides.entries()) expect(guide.length, locations[index].slug).toBeGreaterThan(150);
     expect(new Set(guides).size).toBe(guides.length);
+  });
+});
+
+describe("contact click analytics", () => {
+  it("sends only the phone or company-website click type to Plausible", () => {
+    const plausible = vi.fn();
+    vi.stubGlobal("window", { plausible });
+    try {
+      trackContactClick("phone");
+      trackContactClick("company_website");
+      expect(plausible).toHaveBeenCalledTimes(2);
+      expect(plausible).toHaveBeenCalledWith("Contact Click", { props: { contact_type: "phone" } });
+      expect(plausible).toHaveBeenCalledWith("Contact Click", { props: { contact_type: "company_website" } });
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
-export const SHARE_IMAGE = `${SITE_ORIGIN}/manus-storage/IMG_6247_597a3dba.webp`;
+export const SHARE_IMAGE = `${SITE_ORIGIN}/images/projects/roof-tiling-in-progress.webp`;
 
 export type PageMeta = { title: string; description: string; path: string; noindex?: boolean; ogType?: "website" | "article" };
 

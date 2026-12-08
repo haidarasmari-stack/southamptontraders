@@ -436,3 +436,12 @@ Verification basis: FMB profile establishes Romsey operation and trade categorie
 ## Coverage notes
 
 The two research passes identified 76 area-specific rows before cross-area consolidation. Several firms publish local landing pages for multiple towns; those were consolidated by official website domain or business name, and primary location was assigned from a published base postcode/address when available. The verified total is below the 20-per-area target in each launch area. This is a verified seed dataset, not a census of every active trade business.
+
+
+### General Building Services (Southampton) Ltd
+Verification basis: company identity, service/area coverage and direct phone checked against the official company website; limited-company legal identity and active status cross-checked with Companies House. Verified 2026-12-07.
+
+- [https://www.gbssouthampton.co.uk/](https://www.gbssouthampton.co.uk/) — Official company website identifies General Building Services (Southampton) Ltd, states it serves Southampton and Winchester, lists new construction, extensions, building services and property maintenance, and publishes 023 8091 9298.
+- [https://find-and-update.company-information.service.gov.uk/company/06253986](https://find-and-update.company-information.service.gov.uk/company/06253986) — Companies House lists GENERAL BUILDING SERVICES (SOUTHAMPTON) LIMITED, company number 06253986, as an active private limited company.
+
+Deduplication: compared with the canonical 240-row CSV by business name, domain, telephone and company number; no match found.

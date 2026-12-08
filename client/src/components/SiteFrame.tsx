@@ -1,7 +1,9 @@
 import { ArrowRight, ArrowUpRight, BookmarkCheck, Menu } from "lucide-react";
 import { useShortlist } from "@/contexts/ShortlistContext";
 import type { ReactNode } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/data/jsonld";
+import { SITE_ORIGIN } from "@/lib/seo";
 
 export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
@@ -16,15 +18,26 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function Breadcrumbs({ items }: { items: Array<{ label: string; href?: string }> }) {
-  return (
+/**
+ * Visible breadcrumb trail plus matching BreadcrumbList JSON-LD (server-rendered).
+ * Pages that already output their own BreadcrumbList pass schema={false}.
+ */
+export function Breadcrumbs({ items, schema = true }: { items: Array<{ label: string; href?: string }>; schema?: boolean }) {
+  const [location] = useLocation();
+  const currentPath = location.endsWith("/") ? location : `${location}/`;
+  const breadcrumbData = schema ? buildBreadcrumbJsonLd(items.map((item, index) => ({
+    name: item.label,
+    url: new URL(item.href && index !== items.length - 1 ? item.href : currentPath, SITE_ORIGIN).toString(),
+  }))) : null;
+  return (<>
+    {breadcrumbData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />}
     <nav className="breadcrumbs" aria-label="Breadcrumb">
       <ol>{items.map((item, index) => <li key={`${item.label}-${index}`}>
         {index > 0 && <ArrowRight size={13} aria-hidden="true" />}
         {item.href && index !== items.length - 1 ? <Link href={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}
       </li>)}</ol>
     </nav>
-  );
+  </>);
 }
 
 function SiteHeader() {

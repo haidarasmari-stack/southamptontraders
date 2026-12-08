@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Bath, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, Warehouse, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bath, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import SearchPanel from "@/components/SearchPanel";
@@ -6,7 +6,7 @@ import { builders, getBuildersForLocation, getBuildersForService, locations, ser
 import { buildSiteJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 
-const photo = "/manus-storage/IMG_6247_597a3dba.webp";
+const photo = "/images/projects/roof-tiling-in-progress.webp";
 const serviceIcons: Record<string, LucideIcon> = {
   extensions: House,
   renovations: Sofa,
@@ -17,6 +17,9 @@ const serviceIcons: Record<string, LucideIcon> = {
   plastering: PaintRoller,
   groundworks: Shovel,
   "kitchens-and-bathrooms": Bath,
+  "electrical-services": Zap,
+  "carpentry-and-joinery": Hammer,
+  plumbing: Wrench,
 };
 
 const featuredGuides = [

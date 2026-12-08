@@ -4,7 +4,7 @@ import { Link, useLocation as useRouterLocation, useParams } from "wouter";
 import BuilderCard from "@/components/BuilderCard";
 import SearchPanel from "@/components/SearchPanel";
 import { Breadcrumbs } from "@/components/SiteFrame";
-import { builders, getBuildersForLocation, getLocation, getSponsoredServiceForSearch, getService, locationName, locations, services } from "@/data/catalog";
+import { builders, getBuildersForLocation, getLocation, getSponsoredServiceForSearch, getService, isBuilderSponsoredForSearch, locationName, locations, services } from "@/data/catalog";
 import { usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 
@@ -58,8 +58,8 @@ export default function Directory() {
       return true;
     });
     return [...results].sort((left, right) => {
-      const leftSponsored = sponsoredService && left.sponsoredServiceSlugs.includes(sponsoredService) ? 0 : 1;
-      const rightSponsored = sponsoredService && right.sponsoredServiceSlugs.includes(sponsoredService) ? 0 : 1;
+      const leftSponsored = isBuilderSponsoredForSearch(left, sponsoredService || undefined) ? 0 : 1;
+      const rightSponsored = isBuilderSponsoredForSearch(right, sponsoredService || undefined) ? 0 : 1;
       if (leftSponsored !== rightSponsored) return leftSponsored - rightSponsored;
       return sortBy === "name"
         ? left.Business_Name.localeCompare(right.Business_Name, "en-GB", { sensitivity: "base" })
@@ -128,7 +128,7 @@ export default function Directory() {
           <button type="button" className={service ? "service-pill" : "service-pill is-active"} aria-pressed={!service} onClick={() => setService("")}>All <span>{locationBuilders.length}</span></button>
           {serviceCounts.map((item) => <button type="button" key={item.slug} className={service === item.slug ? "service-pill is-active" : "service-pill"} aria-pressed={service === item.slug} onClick={() => setService(service === item.slug ? "" : item.slug)}>{item.name} <span>{item.count}</span></button>)}
         </div>
-        {filtered.length > 0 ? <><div className="builder-card-list">{visible.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={Boolean(sponsoredService && builder.sponsoredServiceSlugs.includes(sponsoredService))} />)}</div>
+        {filtered.length > 0 ? <><div className="builder-card-list">{visible.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={isBuilderSponsoredForSearch(builder, sponsoredService || undefined)} />)}</div>
           {remaining > 0 && <div className="results-more"><p>Showing {visible.length} of {filtered.length}</p><button type="button" className="button button-outline" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>Show {Math.min(PAGE_SIZE, remaining)} more</button></div>}</> : <div className="empty-state"><span className="empty-icon"><Filter size={21} aria-hidden="true" /></span><h2>No businesses match those filters</h2><p>Try a different service, search term or launch area.</p><button type="button" className="button" onClick={clearFilters}>Show all businesses <ArrowLeft size={16} aria-hidden="true" /></button></div>}
         <p className="results-disclaimer">Business details are compiled from public company or trade sources. Southampton Traders does not endorse listed firms or publish ratings/reviews. Details and availability can change; confirm them directly.</p>
       </section>
