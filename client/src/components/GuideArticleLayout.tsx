@@ -14,10 +14,16 @@ type GuideArticleLayoutProps = {
   children: ReactNode;
   /** ISO date the guide was published, when it differs from the original guides. */
   publishedDate?: string;
+  /** ISO date of the last substantial update, when the guide has been revised since publication. */
+  updatedDate?: string;
+  /** Extra content after the article, such as a FAQ section. */
+  after?: ReactNode;
 };
 
-export default function GuideArticleLayout({ path, headline, section, children, publishedDate = PUBLISHED_DATE }: GuideArticleLayoutProps) {
-  const displayDate = publishedDate === PUBLISHED_DATE ? DISPLAY_DATE : new Date(`${publishedDate}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const formatDate = (iso: string) => iso === PUBLISHED_DATE ? DISPLAY_DATE : new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export default function GuideArticleLayout({ path, headline, section, children, publishedDate = PUBLISHED_DATE, updatedDate, after }: GuideArticleLayoutProps) {
+  const displayDate = formatDate(publishedDate);
   const meta = metaForPath(path);
   const canonicalUrl = new URL(meta.path, SITE_ORIGIN).toString();
   const jsonLd = buildArticleJsonLd(SITE_ORIGIN, canonicalUrl, {
@@ -25,7 +31,7 @@ export default function GuideArticleLayout({ path, headline, section, children, 
     description: meta.description,
     section,
     datePublished: publishedDate,
-    dateModified: publishedDate,
+    dateModified: updatedDate ?? publishedDate,
   });
 
   usePageMeta(meta);
@@ -42,10 +48,13 @@ export default function GuideArticleLayout({ path, headline, section, children, 
         <p className="eyebrow">{section}</p>
         <h1>{headline}</h1>
         <p className="section-intro">{meta.description}</p>
-        <p className="guide-byline">By Southampton Traders · First published and last updated <time dateTime={publishedDate}>{displayDate}</time></p>
+        {updatedDate && updatedDate !== publishedDate
+          ? <p className="guide-byline">By Southampton Traders · First published <time dateTime={publishedDate}>{displayDate}</time> · Last updated <time dateTime={updatedDate}>{formatDate(updatedDate)}</time></p>
+          : <p className="guide-byline">By Southampton Traders · First published and last updated <time dateTime={publishedDate}>{displayDate}</time></p>}
       </div>
       {children}
     </article>
+    {after}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
   </div>;
 }
