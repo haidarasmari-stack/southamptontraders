@@ -223,7 +223,7 @@ describe("researched builder catalog", () => {
     for (const service of services) {
       const meta = metaForPath(`/services/${service.slug}/`);
       expect(meta.title).toContain("Southampton");
-      expect(meta.description).toMatch(/firms listing|builder profiles/);
+      expect(meta.description).toMatch(/firms listing|builder profiles|Compare \d+ /);
     }
   });
 

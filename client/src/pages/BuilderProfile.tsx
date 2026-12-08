@@ -6,8 +6,23 @@ import ShortlistToggle from "@/components/ShortlistToggle";
 import { getBuilder, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, phoneHref, serviceName, serviceTrade } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { trackContactClick } from "@/lib/analytics";
-import { metaForPath, usePageMeta, SITE_ORIGIN } from "@/lib/seo";
+import { metaForPath, profileLocality, usePageMeta, SITE_ORIGIN } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
+
+/** Homeowner guides that match the services a business lists, most relevant first. */
+function profileGuideLinks(serviceSlugs: string[]) {
+  const links: Array<{ label: string; href: string }> = [];
+  const has = (slug: string) => serviceSlugs.includes(slug);
+  if (has("extensions")) links.push({ label: "Home extension planning guide", href: "/guides/home-extension-planning/" });
+  if (has("loft-conversions")) links.push({ label: "Loft conversion guide", href: "/guides/loft-conversion/" });
+  if (has("extensions") || has("loft-conversions")) {
+    links.push({ label: "Extension and loft cost calculator", href: "/extension-cost-calculator/" });
+    links.push({ label: "Party wall agreements explained", href: "/guides/party-wall-agreements/" });
+  }
+  links.push({ label: "Do I need planning permission?", href: "/guides/planning-permission/" });
+  links.push({ label: "How to check a builder before you hire", href: "/guides/checking-a-builder/" });
+  return links.slice(0, 5);
+}
 
 export default function BuilderProfile() {
   const { slug } = useParams<{ slug: string }>();
@@ -22,6 +37,9 @@ export default function BuilderProfile() {
   if (!builder) return <NotFound />;
 
   const telLink = phoneHref(builder.Phone_Number);
+  const locality = profileLocality(builder);
+  const placeLabel = locality !== builder.Primary_Location ? `${locality}, ${builder.Primary_Location}` : builder.Primary_Location;
+  const guideLinks = profileGuideLinks(builder.serviceSlugs);
   const areaSlug = builder.locationSlugs[0] ?? "";
   const serviceHref = (item: string) => hasServiceAreaPage(item, areaSlug) ? `/services/${item}/${areaSlug}/` : `/services/${item}/`;
   const relatedService = builder.primaryServiceSlug || builder.serviceSlugs[0] || "";
@@ -38,7 +56,7 @@ export default function BuilderProfile() {
     <Breadcrumbs schema={false} items={breadcrumbItems.map(({ name, href }) => ({ label: name, ...(href ? { href } : {}) }))} />
     <Link className="back-link" href={`/locations/${builder.locationSlugs[0]}/`}><ArrowLeft size={15} aria-hidden="true" /> Back to {builder.Primary_Location} builders</Link>
     <div className="profile-heading"><div>
-      <p className="eyebrow">Builder profile · {builder.Primary_Location}</p>
+      <p className="eyebrow">Builder profile · {placeLabel}</p>
       <h1>{builder.Business_Name}</h1>
       <p className="profile-summary">{builder.Unique_Profile_Summary}</p>
       <div className="profile-location"><MapPin size={17} aria-hidden="true" /> Listed under {builder.Primary_Location}{location ? ` · ${location.postcodeCoverage} launch area` : ""}</div>
@@ -48,6 +66,7 @@ export default function BuilderProfile() {
         <section className="content-panel"><p className="eyebrow">Service categories</p><h2>Services listed</h2><ul className="service-chip-list profile-service-list">{builder.serviceSlugs.map((item) => <li className="service-chip" key={item}><Link href={serviceHref(item)}>{serviceName(item)}</Link></li>)}</ul><p className="profile-primary-service"><strong>Primary service:</strong> {builder.Primary_Service}</p></section>
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Primary location</dt><dd>{location ? <Link href={`/locations/${location.slug}/`}>{builder.Primary_Location}</Link> : builder.Primary_Location}</dd></div><div><dt>Address or postcode in source</dt><dd>{builder.Full_Address_Or_Postcode || "Not listed"}</dd></div></dl></section>
         <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>Profile details are compiled from public company or trade-source information. Southampton Traders does not endorse the business or display ratings, reviews, accreditations or availability claims. Contact the company to confirm current details, and use our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> before you hire.</p></div></section>
+        {guideLinks.length > 0 && <section className="content-panel"><p className="eyebrow">Planning a project?</p><h2>Before you call</h2><p>Free guides for homeowners in {location?.name ?? builder.Primary_Location} and across South Hampshire:</p><ul className="related-profile-list">{guideLinks.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></section>}
         {relatedProfiles.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</h2><ul className="related-profile-list">{relatedProfiles.map((item) => <li key={item.slug}><Link href={`/builder/${item.slug}/`}>{item.Business_Name}</Link></li>)}</ul>{hasServiceAreaPage(relatedService, areaSlug) && <p><Link className="text-link" href={`/services/${relatedService}/${areaSlug}/`}>See all {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</Link></p>}</section>}
       </section>
       <aside className="profile-sidebar">
