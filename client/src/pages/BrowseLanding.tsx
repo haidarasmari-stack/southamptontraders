@@ -10,7 +10,7 @@ import { ownerProjectPhotos } from "@/data/projectPhotos";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { CostFactors, FaqSection, HiringChecklist, MaterialCalculators } from "@/components/HomeownerGuidance";
-import { AreaCostSection, AreaCoverageSection, AreaDetailSection, ServiceDetailSection } from "@/components/PageDetail";
+import { AreaCostSection, AreaCoverageSection, AreaDetailSection, ServiceCostSection, ServiceDetailSection } from "@/components/PageDetail";
 import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
 
 const INITIAL_SERVICE_PROFILES = 12;
@@ -100,6 +100,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       </section>
       {kind === "location" && <AreaDetailSection locationSlug={slug} />}
       {kind === "location" && <AreaCostSection locationSlug={slug} />}
+      {kind === "service" && <ServiceCostSection serviceSlug={slug} title={`How much do ${name.toLowerCase()} cost in Southampton?`} />}
       {kind === "service" && <ServiceDetailSection serviceSlug={slug} />}
       {kind === "service" && <CostFactors serviceSlug={slug} title={`What affects the price of ${name.toLowerCase()}`} />}
       {kind === "service" && <MaterialCalculators serviceSlug={slug} serviceName={name} />}

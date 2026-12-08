@@ -1,7 +1,7 @@
 /**
  * Longer, original guidance shown on the pages that get the most search impressions
- * but rank lowest: the Totton and Romsey area pages, and the extensions, loft conversion
- * and new build service pages.
+ * but rank lowest: the Totton, Romsey, Hedge End, Southampton and Winchester area pages,
+ * and the extensions, loft conversion and new build service pages.
  *
  * Everything here is general guidance about how this kind of work is approved and built
  * in South Hampshire. No ratings or claims about listed businesses are made. Area cost
@@ -40,6 +40,9 @@ export type ServiceDetail = {
   localHeading: string;
   local: ContentStep[];
   links: ContentLink[];
+  /** Worked budget examples priced at Southampton rates with the cost calculator. */
+  costIntro?: string;
+  costExamples?: AreaCostExample[];
 };
 
 const floodRiskLink: ContentLink = { label: "Check flood risk for an address (GOV.UK)", href: "https://check-long-term-flood-risk.service.gov.uk/" };
@@ -145,6 +148,74 @@ export const areaDetails: Record<string, AreaDetail> = {
       { question: "Do builders listed in Hedge End also cover West End and Botley?", answer: "Many do, because the three places share the SO30 postcode and sit close together, but each business sets its own service area. Check the profile and ask the company directly whether it covers your street before arranging a visit." },
     ],
   },
+  southampton: {
+    heading: "Extending or improving a home in Southampton",
+    intro: [
+      "Southampton's housing changes a lot from one neighbourhood to the next. Shirley, Freemantle, Polygon, Portswood and Bevois Valley are full of Victorian and Edwardian terraces, where side-return and rear extensions, loft conversions and knock-throughs are the usual ways to add space. Bitterne, Sholing, Bassett and Upper Shirley have more 1930s and post-war semis, which suit hip-to-gable loft conversions and two-storey side extensions, while estates such as Lordshill, Millbrook, Thornhill and Harefield have newer houses with garage conversions and single-storey rear extensions.",
+      "Southampton City Council decides planning applications for the whole city. Most of the rules that trip people up here are about terraces: shared walls, shared drains and the city's rules on houses in multiple occupation.",
+    ],
+    points: [
+      { heading: "20 conservation areas", body: "The city has 20 conservation areas, including the Old Town, Carlton Crescent, Cranbury Place, The Avenue, St James Road and Old Woolston. In them, side extensions, dormers, cladding and some window or door changes need planning permission. Check the council's conservation area map before you design anything." },
+      { heading: "Houses in multiple occupation", body: "Since March 2012 an Article 4 direction has removed the right to turn a family home into a small house in multiple occupation without planning permission. If a loft or extension is meant to add lettable rooms, check the council's HMO policy first: new HMOs are usually refused where more than 10% of homes within 40 metres already are." },
+      { heading: "Terraces, party walls and drains", body: "Most terraced and semi-detached homes share a wall, so steel beams in a loft or foundations near the boundary usually need Party Wall Act notices. Shared drains behind terraces are often public sewers, and building over or within 3 metres of one needs Southern Water's agreement." },
+      { heading: "Waterside and low-lying streets", body: "Parts of Northam, Ocean Village, Woolston and the land along the Itchen and Test are low-lying and tidal. Check the long-term flood risk for your address; building control may ask for raised floor levels or flood-resilient materials." },
+    ],
+    links: [
+      { label: "Loft conversions in Southampton: planning and approvals", href: "/guides/loft-conversions-southampton/" },
+      { label: "House extension builders in Southampton", href: "/services/extensions/southampton/" },
+      partyWallGuide,
+      planningGuide,
+      checkingGuide,
+      floodRiskLink,
+      calculatorLink,
+    ],
+    places: ["City centre", "Ocean Village", "Shirley", "Freemantle", "Polygon", "Bassett", "Lordshill", "Millbrook", "Portswood", "Highfield", "Bitterne", "Bitterne Park", "Thornhill", "Woolston", "Sholing", "Northam"],
+    costIntro: "Typical Southampton projects, priced with our cost calculator's South Hampshire rates. Figures are for a standard finish, include design and approval fees, and exclude VAT. Use them to set a budget, then compare written quotes from the same brief.",
+    costExamples: [
+      { projectType: "side-return", area: 12, label: "Side-return extension, about 12 m²", note: "Fills the side alley of a Victorian terrace in Shirley, Portswood or Freemantle." },
+      { projectType: "single-storey", area: 15, label: "Single-storey rear extension, about 15 m²", note: "A kitchen-diner extension on a 1930s or post-war semi." },
+      { projectType: "loft-dormer", area: 25, label: "Rear dormer loft conversion, about 25 m²", note: "A bedroom and shower room in the roof of a terrace or semi." },
+    ],
+    faqs: [
+      { question: "How much does an extension cost in Southampton?", answer: "Using our cost calculator's rates, a 15 m² single-storey rear extension with a standard finish works out at roughly £36,500 to £48,500 before VAT, including design and approval fees, and a 12 m² side-return extension at roughly £33,000 to £43,000. A new kitchen, bi-fold doors, steel beams and drainage changes add to that. Get at least three written quotes from the same drawings." },
+      { question: "Is my Southampton home in a conservation area?", answer: "Southampton has 20 conservation areas, from the Old Town and Carlton Crescent to The Avenue and Old Woolston. Southampton City Council publishes an interactive map of their boundaries. Inside one, side extensions, dormer loft conversions and some changes to windows, doors and cladding need planning permission." },
+      { question: "Can I convert my loft to add rooms to rent in Southampton?", answer: "Adding a bedroom for your own household follows the normal loft conversion rules. Turning a family home into a small house in multiple occupation (3 to 6 unrelated people) needs planning permission anywhere in the city because of an Article 4 direction made in 2012, and the council usually refuses new HMOs where more than 10% of homes within 40 metres are already HMOs." },
+    ],
+  },
+  winchester: {
+    heading: "Building work in Winchester and nearby villages",
+    intro: [
+      "Winchester's historic centre, Hyde, St Cross and Fulflood are mostly Georgian, Victorian and Edwardian houses and terraces, many of them listed or in a conservation area. Stanmore was built as a garden suburb in the 1920s and 1930s, and Weeke, Harestock, Badger Farm and Oliver's Battery are mostly post-war and 1970s to 1990s houses. Villages such as Kings Worthy, Twyford, Colden Common and Otterbourne mix older cottages with modern estates.",
+      "That mix means the same project can be simple in one street and need careful consents in the next. Rear extensions and loft conversions on the post-war estates often fall under permitted development, while work on period homes in the centre usually needs planning permission, sometimes listed building consent, and builders used to traditional materials.",
+    ],
+    points: [
+      { heading: "Conservation areas and listed buildings", body: "The Winchester district has 37 conservation areas, and much of the city centre is one, with hundreds of listed buildings. Side extensions, dormers and some window and door changes there need planning permission, and any change to a listed building, inside or out, needs listed building consent." },
+      { heading: "South Downs National Park", body: "The National Park reaches close to the city's eastern and southern edges and covers many of the district's downland villages. Inside it, the South Downs National Park Authority decides planning applications and permitted development rights are reduced. Check which authority covers your address before you design." },
+      { heading: "Chalk, flint and the Itchen valley", body: "Winchester sits on chalk, with flint walls on many older buildings, and the River Itchen runs through the city. Homes in the Itchen valley can be at risk of river or groundwater flooding; check your address and ask builders how they would handle floor levels, drainage and matching flint or brick." },
+      { heading: "Choosing a builder for an older home", body: "For period properties, ask to see similar work, and whether the builder uses lime mortar and breathable finishes where the original walls need them. Budget more time for the design and consent stages: conservation officers often ask for detailed drawings and material samples." },
+    ],
+    links: [
+      { label: "House extensions in Winchester: planning guide", href: "/guides/house-extensions-winchester/" },
+      { label: "House extension builders in Winchester", href: "/services/extensions/winchester/" },
+      planningGuide,
+      partyWallGuide,
+      checkingGuide,
+      floodRiskLink,
+      calculatorLink,
+    ],
+    places: ["City centre", "Hyde", "Fulflood", "St Cross", "Stanmore", "Weeke", "Harestock", "Badger Farm", "Oliver's Battery", "Winnall", "Kings Worthy", "Littleton", "Twyford", "Colden Common", "Otterbourne", "Sutton Scotney"],
+    costIntro: "Typical Winchester projects, priced with our cost calculator's South Hampshire rates plus 5% for the extra design work and traditional materials that conservation areas and the National Park often need. Figures are for a standard finish, include design and approval fees, and exclude VAT.",
+    costExamples: [
+      { projectType: "single-storey", area: 20, label: "Single-storey rear extension, about 20 m²", note: "A kitchen or garden room extension on a post-war or newer house." },
+      { projectType: "loft-rooflight", area: 20, label: "Loft conversion with roof windows, about 20 m²", note: "Keeps the roof shape, which matters in conservation areas and the National Park." },
+      { projectType: "double-storey", area: 30, label: "Two-storey extension, about 30 m² over two floors", note: "Common on detached houses in Weeke, Harestock and the villages." },
+    ],
+    faqs: [
+      { question: "How much does a house extension cost in Winchester?", answer: "Using our cost calculator's rates, which add 5% in Winchester for conservation and National Park requirements, a 20 m² single-storey rear extension with a standard finish works out at roughly £51,000 to £67,500 before VAT, including design and approval fees. Listed buildings and conservation-area homes often cost more. Get at least three written quotes from the same drawings." },
+      { question: "Is my Winchester home in the South Downs National Park?", answer: "Most of the city is outside the National Park, but it reaches close to the eastern and southern edges and covers many of the district's downland villages. Check your address on the South Downs National Park Authority's map. Inside the Park, the Park Authority decides planning applications and roof extensions usually need planning permission." },
+      { question: "Do I need listed building consent for work in Winchester?", answer: "If your home is listed, yes for any work that affects its character, inside or out, including new windows, removing walls and roof changes. Doing listed building work without consent is a criminal offence. Check the National Heritage List for England, and talk to Winchester City Council's conservation team early." },
+    ],
+  },
 };
 
 export const serviceDetails: Record<string, ServiceDetail> = {
@@ -182,6 +253,14 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { label: "House extensions in Winchester", href: "/guides/house-extensions-winchester/" },
       { label: "Extensions in Totton and the New Forest", href: "/guides/extensions-totton-new-forest/" },
       partyWallGuide,
+      calculatorLink,
+    ],
+    costIntro: "What a typical extension costs in Southampton in 2026, worked out with our cost calculator's South Hampshire rates. Figures are for a standard finish (plastered, wired, heated and ready to decorate), include design, engineering and approval fees, and exclude VAT. Winchester and the New Forest run about 5% higher.",
+    costExamples: [
+      { projectType: "single-storey", area: 15, label: "Single-storey rear extension, 15 m²", note: "A typical kitchen-diner extension on a semi-detached house. Add £12,000 to £20,000 if a new kitchen goes in it." },
+      { projectType: "side-return", area: 12, label: "Side-return extension, 12 m²", note: "Fills the side alley of a Victorian or Edwardian terrace, with more steel and roof glazing." },
+      { projectType: "double-storey", area: 40, label: "Two-storey extension, 40 m² over two floors", note: "A ground-floor room with a bedroom above. Cheaper per m² because foundations and roof are shared." },
+      { projectType: "garage", area: 15, label: "Garage conversion, 15 m²", note: "Turning an integral or attached garage into a living room, study or bedroom." },
     ],
   },
   "loft-conversions": {
@@ -215,6 +294,13 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { label: "Loft conversions in Southampton: planning and approvals", href: "/guides/loft-conversions-southampton/" },
       partyWallGuide,
       checkingGuide,
+      calculatorLink,
+    ],
+    costIntro: "What a typical loft conversion costs in Southampton in 2026, worked out with our cost calculator's South Hampshire rates. Figures are for a standard finish, include design, engineering and approval fees, and exclude VAT. A new shower room adds roughly £5,000 to £10,000.",
+    costExamples: [
+      { projectType: "loft-rooflight", area: 20, label: "Roof-window (Velux) loft conversion, 20 m²", note: "No change to the roof shape. Needs enough head height already, usually 2.2 m or more under the ridge." },
+      { projectType: "loft-dormer", area: 25, label: "Rear dormer loft conversion, 25 m²", note: "The most common type on terraces and semis: a bedroom with full head height." },
+      { projectType: "loft-dormer", area: 32, label: "Hip-to-gable and dormer, about 32 m²", note: "Typical on 1930s and post-war semis with a hipped roof; the side roof is built up into a gable." },
     ],
   },
   "new-builds": {

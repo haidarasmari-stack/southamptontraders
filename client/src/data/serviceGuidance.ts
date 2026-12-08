@@ -4,9 +4,11 @@
  * and how to check a business before hiring it.
  *
  * Everything here is general guidance or comes from the directory data.
- * No prices, ratings, reviews or vetting claims are made.
+ * No ratings, reviews or vetting claims are made. The only prices are budget guides worked out
+ * with the cost calculator's own rates, never a listed business's price.
  */
 import { areaDetails } from "@/data/pageContent";
+import { estimateCost, formatPounds, type ProjectTypeId } from "@/lib/extensionCost";
 import { getBuildersForLocation, getBuildersForServiceInLocation, getLocation, getService, locations, serviceTrade } from "@/data/catalog";
 
 export type Faq = { question: string; answer: string };
@@ -288,12 +290,31 @@ export function faqsForServiceArea(serviceSlug: string, locationSlug: string): F
   ];
 }
 
+/** "About £36,500 to £48,500" for a standard-finish project at Southampton rates, fees in, VAT out. */
+export function southamptonBudget(projectType: ProjectTypeId, area: number) {
+  const total = estimateCost({ projectType, finish: "standard", area, locationSlug: "southampton", kitchen: false, bathroom: false, fees: true, includeVat: false }).total;
+  return `${formatPounds(total.low)} to ${formatPounds(total.high)}`;
+}
+
+/** Price questions for the service pages people search with "cost" in mind. */
+const serviceCostFaqs: Record<string, () => Faq[]> = {
+  extensions: () => [
+    { question: "How much does a house extension cost in Southampton?", answer: `Using our cost calculator's 2026 rates, a 15 m² single-storey rear extension with a standard finish works out at roughly ${southamptonBudget("single-storey", 15)} before VAT, including design, engineering and approval fees. A 40 m² two-storey extension is roughly ${southamptonBudget("double-storey", 40)}. A new kitchen, bi-fold doors, extra steel or drainage changes add to that. Treat these as budget guides and compare at least three written quotes from the same drawings.` },
+    { question: "How long does an extension take to build?", answer: "A single-storey rear extension usually takes 10 to 16 weeks on site once work starts, and a two-storey extension 4 to 6 months. Allow 2 to 4 months before that for drawings, planning or a Lawful Development Certificate, building regulations and party wall notices." },
+  ],
+  "loft-conversions": () => [
+    { question: "How much does a loft conversion cost in Southampton?", answer: `Using our cost calculator's 2026 rates, a 20 m² roof-window loft conversion with a standard finish works out at roughly ${southamptonBudget("loft-rooflight", 20)} before VAT, and a 25 m² rear dormer at roughly ${southamptonBudget("loft-dormer", 25)}, including design, engineering and approval fees. A shower room adds about £5,000 to £10,000. Compare at least three written quotes from the same brief.` },
+    { question: "How long does a loft conversion take?", answer: "Most dormer loft conversions take 6 to 10 weeks on site, and roof-window conversions a little less. Much of the early work happens from scaffolding, so you can usually stay in the house until the new staircase goes in." },
+  ],
+};
+
 export function faqsForService(serviceSlug: string): Faq[] {
   const service = getService(serviceSlug);
   if (!service) return [];
   const trade = serviceTrade(serviceSlug).toLowerCase();
   const areas = locations.filter((location) => getBuildersForServiceInLocation(serviceSlug, location.slug).length > 0).map((location) => location.name);
   return [
+    ...(serviceCostFaqs[serviceSlug]?.() ?? []),
     ...(serviceFaqs[serviceSlug] ?? []),
     ...(areas.length ? [{ question: `Which areas do the listed ${trade} cover?`, answer: `Listings for ${service.name.toLowerCase()} currently cover ${areas.join(", ")}. Each business sets its own working area, so confirm that it covers your postcode.` }] : []),
     { question: "How many quotes should I get?", answer: "Getting at least three written quotes based on the same brief makes it easier to compare scope and price. Ask each business to list what is included and excluded." },

@@ -5,9 +5,9 @@ import { estimateCost, formatPounds } from "../client/src/lib/extensionCost";
 import { metaForPath } from "../client/src/lib/seo";
 import { getLocation } from "../client/src/data/catalog";
 
-const priorityAreas = ["totton", "romsey", "hedge-end"];
+const priorityAreas = ["totton", "romsey", "hedge-end", "southampton", "winchester"];
 
-describe("priority area pages (Totton, Romsey, Hedge End)", () => {
+describe("priority area pages (Totton, Romsey, Hedge End, Southampton, Winchester)", () => {
   it.each(priorityAreas)("%s has a local guide, places, cost examples and extra FAQs", (slug) => {
     const detail = areaDetails[slug];
     expect(getLocation(slug)).toBeDefined();
@@ -32,7 +32,7 @@ describe("priority area pages (Totton, Romsey, Hedge End)", () => {
   });
 
   it("cost figures quoted in FAQ answers match the cost calculator", () => {
-    const quoted: Array<[string, "single-storey", number]> = [["totton", "single-storey", 15], ["romsey", "single-storey", 20], ["hedge-end", "single-storey", 15]];
+    const quoted: Array<[string, "single-storey", number]> = [["totton", "single-storey", 15], ["romsey", "single-storey", 20], ["hedge-end", "single-storey", 15], ["southampton", "single-storey", 15], ["winchester", "single-storey", 20]];
     for (const [slug, projectType, area] of quoted) {
       const total = estimateCost({ projectType, finish: "standard", area, locationSlug: slug, kitchen: false, bathroom: false, fees: true, includeVat: false }).total;
       const costFaq = areaDetails[slug].faqs?.find((faq) => faq.question.includes("cost"));

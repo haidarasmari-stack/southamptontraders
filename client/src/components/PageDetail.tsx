@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
-import { areaDetails, serviceDetails, type ContentLink, type ContentStep } from "@/data/pageContent";
+import { areaDetails, serviceDetails, type AreaCostExample, type ContentLink, type ContentStep } from "@/data/pageContent";
 import { getBuildersForLocation, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, serviceHeading, services } from "@/data/catalog";
 import { estimateCost, formatRange, getProjectType } from "@/lib/extensionCost";
 
@@ -29,8 +29,16 @@ export function AreaDetailSection({ locationSlug }: { locationSlug: string }) {
 
 /** Rough budget ranges for an area's typical projects, worked out with the cost calculator's own rates. */
 export function areaCostRows(locationSlug: string) {
-  const detail = areaDetails[locationSlug];
-  return (detail?.costExamples ?? []).map((example) => ({
+  return costRows(areaDetails[locationSlug]?.costExamples ?? [], locationSlug);
+}
+
+/** Budget ranges for a service page's examples, priced at Southampton rates. */
+export function serviceCostRows(serviceSlug: string) {
+  return costRows(serviceDetails[serviceSlug]?.costExamples ?? [], "southampton");
+}
+
+function costRows(examples: AreaCostExample[], locationSlug: string) {
+  return examples.map((example) => ({
     ...example,
     serviceSlug: getProjectType(example.projectType)?.serviceSlug ?? "extensions",
     range: formatRange(estimateCost({ projectType: example.projectType, finish: "standard", area: example.area, locationSlug, kitchen: false, bathroom: false, fees: true, includeVat: false }).total),
@@ -78,6 +86,24 @@ export function AreaCoverageSection({ locationSlug }: { locationSlug: string }) 
         : <Link href={`/builders/${locationSlug}/?service=${service.slug}`}>{service.name}</Link>}
       {": "}{count} {count === 1 ? "profile" : "profiles"}
     </li>)}</ul>
+  </section>;
+}
+
+export function ServiceCostSection({ serviceSlug, title }: { serviceSlug: string; title: string }) {
+  const detail = serviceDetails[serviceSlug];
+  const rows = serviceCostRows(serviceSlug);
+  if (!detail || !rows.length) return null;
+  return <section className="section-block southampton-answer-section" aria-labelledby="service-cost-title">
+    <p className="eyebrow">Budget guide · 2026 prices</p>
+    <h2 id="service-cost-title">{title}</h2>
+    {detail.costIntro && <p>{detail.costIntro}</p>}
+    <div className="southampton-answer-grid">{rows.map((row) => <article key={row.label}>
+      <h3>{row.label}</h3>
+      <p><strong>{row.range}</strong> plus VAT</p>
+      <p>{row.note}</p>
+    </article>)}</div>
+    <p className="results-disclaimer">Estimates only, not quotes from listed businesses. Prices depend on the house, ground conditions, design and specification. Add about 10% contingency.</p>
+    <div className="inline-link-list"><Link href="/extension-cost-calculator/">Work out your own project in the cost calculator<ArrowRight size={14} aria-hidden="true" /></Link></div>
   </section>;
 }
 

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { areaDetails } from "@/data/pageContent";
+import { southamptonBudget } from "@/data/serviceGuidance";
 import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
@@ -168,6 +169,33 @@ export function builderProfileMeta(builder: BuilderProfile): Pick<PageMeta, "tit
   return { title, description };
 }
 
+/**
+ * The three head service pages rank deep (positions 70 to 85) for searches like "extension builders"
+ * and "loft conversions southampton". Their titles name the search, the number of firms and the
+ * budget guide on the page, and the descriptions give a real price range from the cost calculator.
+ */
+function headServiceMeta(serviceSlug: string, count: number): Pick<PageMeta, "title" | "description"> | undefined {
+  if (serviceSlug === "extensions") return {
+    title: `House Extension Builders in Southampton | Costs & ${count} Firms`,
+    description: fitDescription([
+      `Compare ${count} extension builders in Southampton and Hampshire. A 15 m² single-storey extension costs about ${southamptonBudget("single-storey", 15)} + VAT, fees included.`,
+      `Compare ${count} extension builders in Southampton and Hampshire. A 15 m² rear extension costs about ${southamptonBudget("single-storey", 15)} + VAT.`,
+    ]),
+  };
+  if (serviceSlug === "loft-conversions") return {
+    title: `Loft Conversions in Southampton | 2026 Costs & ${count} Firms`,
+    description: fitDescription([
+      `Compare ${count} loft conversion firms in Southampton and Hampshire. A rear dormer costs about ${southamptonBudget("loft-dormer", 25)} + VAT. Phone numbers and planning rules.`,
+      `Compare ${count} loft conversion firms in Southampton. A rear dormer costs about ${southamptonBudget("loft-dormer", 25)} + VAT.`,
+    ]),
+  };
+  if (serviceSlug === "new-builds") return {
+    title: `New Build Builders in Southampton & Hampshire | ${count} Firms`,
+    description: `Compare ${count} builders for new homes, self-builds and replacement dwellings in Southampton and Hampshire. Planning, CIL, nutrient rules and phone numbers.`,
+  };
+  return undefined;
+}
+
 export function metaForPath(pathname: string): PageMeta {
   const path = pathname.split("?")[0].replace(/\/$/, "") || "/";
   const canonicalPath = path === "/" || path === "/404" ? path : `${path}/`;
@@ -219,6 +247,8 @@ export function metaForPath(pathname: string): PageMeta {
   if (serviceMatch) {
     const service = getService(serviceMatch[1]);
     const count = getBuildersForService(serviceMatch[1]).length;
+    const headMeta = service ? headServiceMeta(service.slug, count) : undefined;
+    if (headMeta) return { ...headMeta, path: canonicalPath };
     return {
       title: service ? firstFitting(`${serviceHeading(service.slug)} in Southampton & Hampshire`, `${serviceHeading(service.slug)} in Southampton – ${count} firms`) ?? fitTitle(`${serviceTrade(service.slug)} in Southampton & Hampshire`, `${serviceTrade(service.slug)} in Southampton`) : "Building services | Southampton Traders",
       description: service
