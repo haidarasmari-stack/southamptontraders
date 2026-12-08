@@ -1,25 +1,27 @@
-import { ArrowUpRight, Globe2, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Globe2, MapPin, Phone, Wrench } from "lucide-react";
 import { Link } from "wouter";
-import { locationName, phoneHref, serviceName, type BuilderProfile } from "@/data/catalog";
+import { locationName, phoneHref, type BuilderProfile } from "@/data/catalog";
+import { cardBase, cardSpeciality, glanceFacts } from "@/data/listingFacts";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import { trackContactClick } from "@/lib/analytics";
 
+/** Short listing card. The full write-up lives on the profile page. */
 export default function BuilderCard({ builder, sponsored = false }: { builder: BuilderProfile; sponsored?: boolean }) {
   const profilePath = `/builder/${builder.slug}/`;
   const telLink = phoneHref(builder.Phone_Number);
+  const facts = glanceFacts(builder);
 
   return <article className="builder-card">
     <div className="builder-card-content">
       <div className="card-topline"><span className="eyebrow-small">{locationName(builder.locationSlugs[0] ?? "")}</span><span className="status-unverified">Directory listing</span>{sponsored && <span className="sponsored-placement">Sponsored</span>}</div>
       <h3><Link href={profilePath}>{builder.Business_Name}</Link></h3>
-      <p>{builder.Unique_Profile_Summary}</p>
-      <div className="service-chip-list" aria-label={`Services listed for ${builder.Business_Name}`}>
-        {builder.serviceSlugs.map((slug) => <span className="service-chip" key={slug}>{serviceName(slug)}</span>)}
-      </div>
-      <div className="builder-card-meta">
-        <span><MapPin size={14} aria-hidden="true" />{builder.Full_Address_Or_Postcode || locationName(builder.locationSlugs[0] ?? "")}</span>
-        <span>Primary service: {serviceName(builder.primaryServiceSlug)}</span>
-      </div>
+      <ul className="builder-card-lines">
+        <li><Wrench size={14} aria-hidden="true" /><span>{cardSpeciality(builder)}</span></li>
+        <li><MapPin size={14} aria-hidden="true" /><span>{cardBase(builder)}</span></li>
+      </ul>
+      {facts.length > 0 && <ul className="glance-chip-list" aria-label={`At a glance: ${builder.Business_Name}`}>
+        {facts.map((fact) => <li className="glance-chip" key={fact.label} title={fact.detail}><Check size={13} aria-hidden="true" />{fact.label}</li>)}
+      </ul>}
       <div className="builder-card-actions">
         <ShortlistToggle builderSlug={builder.slug} builderName={builder.Business_Name} />
         <Link className="builder-card-action" href={profilePath}>View profile <ArrowUpRight size={15} aria-hidden="true" /></Link>

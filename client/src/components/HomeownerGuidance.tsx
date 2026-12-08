@@ -27,6 +27,23 @@ export function MaterialCalculators({ serviceSlug, serviceName }: { serviceSlug:
   </section>;
 }
 
+/**
+ * Compact version of the hiring checks for directory pages. The full checklist lives on
+ * /guides/checking-a-builder/, so listing pages link there instead of repeating it.
+ */
+export function HiringSummary({ title = "Check a business before you hire" }: { title?: string }) {
+  return <aside className="section-block check-summary-box" aria-labelledby="hiring-summary-title">
+    <h2 id="hiring-summary-title">{title}</h2>
+    <p>Southampton Traders lists businesses but does not vet them. Three quick checks:</p>
+    <ul>
+      <li>Look the company up on <a className="text-link" href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noopener noreferrer">Companies House</a> and confirm it is active.</li>
+      <li>Ask for current public liability insurance, and check any trade scheme (TrustMark, Gas Safe) on the scheme's own register.</li>
+      <li>Get a written, itemised quote and pay in stages, not large sums up front.</li>
+    </ul>
+    <p><Link className="text-link" href="/guides/checking-a-builder/">Read the full guide to checking a builder <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
+  </aside>;
+}
+
 export function HiringChecklist({ title = "How to check a business before you hire" }: { title?: string }) {
   return <section className="section-block guidance-section" aria-labelledby="hiring-checklist-title">
     <p className="eyebrow">Check before you hire</p>

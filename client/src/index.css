@@ -211,6 +211,19 @@ p { margin-bottom: 1rem; }
 .builder-card-content p { display: -webkit-box; overflow: hidden; margin-bottom: 11px; color: var(--muted); font-size: .86rem; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 .service-chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 9px; }
 .service-chip { padding: 3px 7px; border: 1px solid #dbe2da; background: #f3f5f0; color: #536258; font-size: .68rem; }
+.hero-focus { margin: 0 0 10px; color: var(--ink); font-size: 1.08rem; font-weight: 700; line-height: 1.45; }
+.builder-card-lines { display: grid; gap: 4px; margin: 0 0 9px; padding: 0; list-style: none; color: #3f4f47; font-size: .86rem; }
+.builder-card-lines li { display: flex; align-items: flex-start; gap: 6px; }
+.builder-card-lines svg { flex: none; margin-top: 3px; color: var(--green); }
+.glance-chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 4px; padding: 0; list-style: none; }
+.glance-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid #cfdcd3; border-radius: 999px; background: #eef5f0; color: #2f5a4b; font-size: .7rem; font-weight: 700; }
+.glance-chip svg { flex: none; }
+.profile-glance { margin: 12px 0 4px; }
+.check-summary-box { display: grid; gap: 8px; padding: 18px 20px; border: 1px solid #d9dfd8; border-left: 4px solid var(--green); background: #f7f9f5; }
+.check-summary-box h2 { margin: 0; font-size: 1.2rem; }
+.check-summary-box ul { margin: 0; padding-left: 1.2rem; list-style: disc; }
+.check-summary-box li { margin: 3px 0; }
+.check-summary-box p { margin: 0; }
 .builder-card-meta { display: flex; flex-wrap: wrap; gap: 7px 12px; color: #4f6158; font-size: .77rem; }
 .builder-card-meta span { display: inline-flex; align-items: center; gap: 4px; }
 .builder-card-actions { display: flex; flex-wrap: wrap; gap: 8px 17px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #edf0eb; }
@@ -594,6 +607,8 @@ p { margin-bottom: 1rem; }
   .builder-card-content h3 { margin: 6px 0; font-size: 1.17rem; }
   .builder-card-content p { margin-bottom: 8px; font-size: .82rem; line-height: 1.5; }
   .builder-card-meta { gap: 5px 8px; font-size: .67rem; }
+  .builder-card-lines { font-size: .8rem; margin-bottom: 7px; }
+  .glance-chip { font-size: .64rem; padding: 2px 7px; }
   .builder-card-action { font-size: .73rem; }
   .demo-pill { min-height: 22px; padding: 3px 6px; font-size: .59rem; }
   .results-disclaimer { font-size: .7rem; }

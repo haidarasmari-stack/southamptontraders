@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, Wrench } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
 import BuilderCard from "@/components/BuilderCard";
@@ -9,7 +9,7 @@ import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildSouthamptonLandi
 import { ownerProjectPhotos } from "@/data/projectPhotos";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
-import { CostFactors, FaqSection, HiringChecklist, MaterialCalculators } from "@/components/HomeownerGuidance";
+import { CostFactors, FaqSection, HiringSummary, MaterialCalculators } from "@/components/HomeownerGuidance";
 import { AreaCostSection, AreaCoverageSection, AreaDetailSection, ServiceCostSection, ServiceDetailSection } from "@/components/PageDetail";
 import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
 
@@ -71,7 +71,6 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
         <div className="inline-link-list">{services.filter((service) => hasServiceAreaPage(service.slug, slug)).map((service) => <Link key={service.slug} href={`/services/${service.slug}/${slug}/`}>{serviceHeading(service.slug)} in {name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>
       </section>}
       {kind === "location" && <AreaCoverageSection locationSlug={slug} />}
-      <div className="browse-intro-panel"><span className="browse-icon">{kind === "service" ? <Wrench size={21} aria-hidden="true" /> : <MapPin size={21} aria-hidden="true" />}</span><div><h2>Start with the project, compare with care.</h2><p>Profiles are based on public company or trade-source information. Contact details appear only where supplied and verified; no ratings, reviews or accreditations are added.</p></div></div>
       {relevantPhotos.length > 0 && <OwnerProjectGallery title={`${name} work in progress`} photos={relevantPhotos} />}
       {kind === "location" && slug === "southampton" && <section className="section-block southampton-answer-section" aria-labelledby="southampton-answers-title">
         <p className="eyebrow">Southampton directory guide</p><h2 id="southampton-answers-title">Find builders in Southampton</h2>
@@ -80,15 +79,6 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
           <article><h3>What building services can I browse?</h3><p>The current Southampton profiles list these categories:</p><ul>{southamptonServices.map((service) => <li key={service.slug}><Link href={crossLinkHref(service.slug)}>{serviceTrade(service.slug)} in Southampton</Link></li>)}</ul><p>Check each profile to confirm that its listed services suit your project.</p></article>
           <article><h3>Does the directory list every Southampton builder?</h3><p>No. These are the current profiles assigned to this launch area, not a complete register of all Southampton builders or trades. Details and business availability can change.</p></article>
           <article><h3>Does Southampton Traders recommend or vet builders?</h3><p>No. Profiles are informational and are based on public company or trade-source information. Confirm a company’s services, credentials, availability and project suitability directly before proceeding.</p></article>
-        </div>
-      </section>}
-      {kind === "service" && <section className="section-block southampton-answer-section" aria-labelledby="service-guide-title">
-        <p className="eyebrow">A practical shortlist</p><h2 id="service-guide-title">Comparing builders for {name.toLowerCase()}</h2>
-        <p>Use these profiles to find builders listing {name.toLowerCase()} in Southampton and nearby Hampshire launch areas. Listings are based on public-source information. A category is a starting point, not a guarantee that a company takes on every project of this type or currently works in your postcode.</p>
-        <div className="southampton-answer-grid">
-          <article><h3>Check the project fit</h3><p>Open each profile and confirm the listed service matches the work you need. Ask about similar project scope, who will carry out the work, and current availability.</p></article>
-          <article><h3>Compare the written scope</h3><p>When requesting estimates, share the same brief and ask each company to set out what is included, excluded, and dependent on a site visit or further information.</p></article>
-          <article><h3>Confirm details directly</h3><p>Discuss references, insurance, relevant approvals and payment terms with the company. Southampton Traders does not independently endorse or recommend listed businesses.</p></article>
         </div>
       </section>}
       <section className="section-block"><div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{relatedBuilders.length} {relatedBuilders.length === 1 ? "business profile" : "business profiles"}</h2></div><Link className="text-link" href={kind === "service" ? `/builders/${relatedBuilders[0]?.locationSlugs[0] ?? "southampton"}/?service=${slug}` : `/builders/${slug}/`}>Open filtered results <ArrowRight size={16} aria-hidden="true" /></Link></div>
@@ -104,7 +94,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       {kind === "service" && <ServiceDetailSection serviceSlug={slug} />}
       {kind === "service" && <CostFactors serviceSlug={slug} title={`What affects the price of ${name.toLowerCase()}`} />}
       {kind === "service" && <MaterialCalculators serviceSlug={slug} serviceName={name} />}
-      <HiringChecklist />
+      <HiringSummary />
       <FaqSection faqs={kind === "service" ? faqsForService(slug) : faqsForLocation(slug)} title={kind === "service" ? `${serviceTrade(slug)}: common questions` : `Builders in ${name}: common questions`} pageUrl={`${SITE_ORIGIN}${path}`} />
       <section className="browse-more"><h2>{kind === "service" ? `Find ${serviceTrade(slug).toLowerCase()} by area` : `Building services in ${name}`}</h2><div className="inline-link-list">{crossLinks.map((related) => <Link key={related.slug} href={crossLinkHref(related.slug)}>{crossLinkLabel(related.slug)}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>
       {kind === "location" && <section className="browse-more"><h2>Builders in nearby areas</h2><div className="inline-link-list">{locations.filter((location) => location.slug !== slug).map((location) => <Link key={location.slug} href={`/locations/${location.slug}/`}><MapPin size={14} aria-hidden="true" />{location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
