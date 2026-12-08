@@ -1,12 +1,8 @@
 import { ArrowUpRight, BadgeInfo, MapPin, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/SiteFrame";
-import { usePageMeta } from "@/lib/seo";
+import { metaForPath, usePageMeta } from "@/lib/seo";
 
-const listingMeta = {
-  title: "REDS BUILDERS LIMITED – Builder in Southampton",
-  description: "REDS BUILDERS LIMITED is listed as a builder in Southampton (SO32 3QX). Service area and specific trades are not stated. Call 023 9269 3337 to ask.",
-  path: "/builder/reds-builders-limited/",
-};
+const listingMeta = metaForPath("/builder/reds-builders-limited/");
 
 const businessSchema = {
   "@context": "https://schema.org",

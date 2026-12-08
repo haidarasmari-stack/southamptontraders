@@ -93,26 +93,77 @@ function listPhrase(items: string[]) {
   return items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}` : items[0] ?? "";
 }
 
+const STREET_WORDS = /\b(road|rd|street|st|lane|close|way|avenue|drive|court|crescent|grove|place|gardens|terrace|hill|chambers|house|centre|estate|unit|farm|nurseries|cottage|lodge|business|industrial|office|parade|square|walk|mews|row|path)\b/i;
+
+/**
+ * The village or suburb a business gives in its address, when it is more specific than its directory
+ * area: "12a School Road, Wickham, Fareham" gives Wickham for a Fareham listing. People searching a
+ * business by name often know it by that place, so it reads better in the search result.
+ */
+export function profileLocality(builder: Pick<BuilderProfile, "Full_Address_Or_Postcode" | "Primary_Location">) {
+  const area = builder.Primary_Location.trim();
+  const parts = builder.Full_Address_Or_Postcode.split(",").map((part) => part.replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/g, "").trim());
+  const index = parts.findIndex((part) => part.toLowerCase() === area.toLowerCase());
+  const candidate = index > 0 ? parts[index - 1] : "";
+  if (!candidate || /\d/.test(candidate) || STREET_WORDS.test(candidate) || candidate.split(/\s+/).length > 3) return area;
+  return candidate;
+}
+
+/** The postcode district (e.g. "PO17") from a business address, if one is given. */
+export function profilePostcodeDistrict(address: string) {
+  return address.match(/\b([A-Z]{1,2}\d[A-Z\d]?)\s*\d[A-Z]{2}\b/)?.[1];
+}
+
+/** Whether a postcode district such as "SO16" falls in an area's coverage text, e.g. "SO14–SO19" or "SO50, SO53". */
+export function districtInCoverage(district: string, coverage: string) {
+  const match = district.match(/^([A-Z]+)(\d+)$/);
+  if (!match) return false;
+  const [, letters, digits] = match;
+  const number = Number(digits);
+  for (const range of coverage.matchAll(/([A-Z]+)(\d+)(?:\s*[–-]\s*([A-Z]+)(\d+))?/g)) {
+    const [, from, low, , high] = range;
+    if (from !== letters) continue;
+    if (number >= Number(low) && number <= Number(high ?? low)) return true;
+  }
+  return false;
+}
+
 /**
  * Title and description for a builder profile. Most impressions on profiles come from people
- * searching the business by name, so the title leads with the name, then what the business does
- * and where, and the description gives the phone number and services so the result is worth clicking.
+ * searching the business by name (C J Hoare: 101 impressions at position 3.7, no clicks), so the
+ * title leads with the name, then what the business does and exactly where, and promises the
+ * details the searcher wants: phone and services. The description gives the phone number early,
+ * the services and the address area. No reviews are claimed, because the directory shows none.
  */
 export function builderProfileMeta(builder: BuilderProfile): Pick<PageMeta, "title" | "description"> {
   const name = readableBusinessName(builder.Business_Name);
-  const town = getLocation(builder.locationSlugs[0])?.name ?? builder.Primary_Location;
+  const area = getLocation(builder.locationSlugs[0])?.name ?? builder.Primary_Location;
+  const locality = profileLocality(builder);
+  const location = getLocation(builder.locationSlugs[0]);
+  const rawDistrict = profilePostcodeDistrict(builder.Full_Address_Or_Postcode);
+  const district = rawDistrict && location && districtInCoverage(rawDistrict, location.postcodeCoverage) ? rawDistrict : undefined;
   const role = profileRoleByService[builder.primaryServiceSlug] ?? "Builder";
   const roleLower = role.toLowerCase().replace("&", "and");
   const article = /^[aeiou]/i.test(roleLower) ? "an" : "a";
   const serviceList = builder.serviceSlugs.map((slug) => getService(slug)?.name.toLowerCase() ?? slug);
-  const title = [`${name} – ${role} in ${town}${TITLE_SUFFIX}`, `${name} – ${role} in ${town}`, `${name} – ${town}${TITLE_SUFFIX}`, `${name} – ${town}`]
-    .find((option) => option.length <= 60) ?? (builder.SEO_Meta_Title.length <= 60 ? builder.SEO_Meta_Title : name.slice(0, 60));
+  const place = locality !== area ? `${locality}, ${area}` : area;
+  const placeWithDistrict = district ? `${place} (${district})` : place;
+  const hook = builder.Phone_Number ? "Phone & Services" : "Contact & Services";
+  const title = [
+    `${name}, ${role} in ${locality} | ${hook}`,
+    `${name}, ${role} in ${locality} | Contact`,
+    `${name}, ${role} in ${locality}`,
+    `${name}, ${locality} | ${hook}`,
+    `${name}, ${locality} | ${builder.Phone_Number ? "Phone" : "Contact"}`,
+    `${name} – ${locality}`,
+  ].find((option) => option.length <= 60) ?? name.slice(0, 60).replace(/\s+\S*$/, "");
   const contact = builder.Phone_Number ? `Call ${builder.Phone_Number}` : builder.Website_URL ? "Visit their website" : "Contact the company";
   const description = fitDescription([
-    `${name} is ${article} ${roleLower} in ${town} listing ${listPhrase(serviceList)}. ${contact}, see services and compare other local firms.`,
-    `${name} is ${article} ${roleLower} in ${town} listing ${listPhrase(serviceList.slice(0, 3))}. ${contact} or compare local firms.`,
-    `${name}, ${roleLower} in ${town}. ${contact}, see listed services and compare other local firms.`,
-    `${name}, ${town}. ${contact} or compare local firms.`,
+    `${name}, ${article} ${roleLower} in ${placeWithDistrict}. ${contact}. Listed for ${listPhrase(serviceList)}. See address, services and similar local firms.`,
+    `${name}, ${article} ${roleLower} in ${placeWithDistrict}. ${contact}. Listed for ${listPhrase(serviceList.slice(0, 3))}. See address and similar firms.`,
+    `${name}, ${article} ${roleLower} in ${place}. ${contact}. Listed for ${listPhrase(serviceList.slice(0, 2))}. See address and similar firms.`,
+    `${name}, ${article} ${roleLower} in ${place}. ${contact}. See address, services and similar local firms.`,
+    `${name}, ${place}. ${contact} or compare local firms.`,
   ]);
   return { title, description };
 }
@@ -133,8 +184,8 @@ export function metaForPath(pathname: string): PageMeta {
   if (profileMatch) {
     if (profileMatch[1] === "reds-builders-limited") {
       return {
-        title: "REDS BUILDERS LIMITED – Builder in Southampton",
-        description: "REDS BUILDERS LIMITED is listed as a builder in Southampton (SO32 3QX). Service area and specific trades are not stated. Call 023 9269 3337 to ask.",
+        title: "Reds Builders Limited, Builder in Southampton | Phone",
+        description: "Reds Builders Limited, a builder listed in Southampton (SO32). Call 023 9269 3337. Service area and specific trades are not stated, so ask when you call.",
         path: "/builder/reds-builders-limited/",
       };
     }
