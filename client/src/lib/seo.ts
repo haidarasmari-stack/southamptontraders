@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { areaDetails } from "@/data/pageContent";
 import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
@@ -186,8 +187,13 @@ export function metaForPath(pathname: string): PageMeta {
     const place = getLocation(locationMatch[1]);
     const isResults = path.startsWith("/builders/");
     const count = getBuildersForLocation(locationMatch[1]).length;
+    const hasAreaGuide = Boolean(place && areaDetails[place.slug]?.costExamples?.length);
     const description = place
       ? fitDescription([
+        ...(hasAreaGuide && !isResults ? [
+          `Compare ${count} builders in ${place.name} (${place.postcodeCoverage}) for ${topServicesIn(place.slug)}. Typical local costs, planning rules and contact details.`,
+          `Compare ${count} builders in ${place.name} for ${topServicesIn(place.slug, 2)}. Typical local costs, planning rules and contact details.`,
+        ] : []),
         `Compare ${count} builders in ${place.name} (${place.postcodeCoverage}) for ${topServicesIn(place.slug)}. See phone numbers and websites, then contact firms directly.`,
         `Compare ${count} builders in ${place.name} for ${topServicesIn(place.slug)}. See phone numbers and websites, then contact local firms directly.`,
         `Browse ${count} business profiles listed in ${place.name}. Filter by service and contact firms directly; coverage is not exhaustive.`,

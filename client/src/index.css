@@ -847,3 +847,5 @@ p { margin-bottom: 1rem; }
   .service-pill { flex: 0 0 auto; }
 }
 .page-detail-subheading { margin: 28px 0 0; font-size: 1.2rem; }
+
+.area-service-counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 20px; margin: 0; padding-left: 18px; }

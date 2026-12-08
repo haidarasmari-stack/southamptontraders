@@ -6,6 +6,7 @@
  * Everything here is general guidance or comes from the directory data.
  * No prices, ratings, reviews or vetting claims are made.
  */
+import { areaDetails } from "@/data/pageContent";
 import { getBuildersForLocation, getBuildersForServiceInLocation, getLocation, getService, locations, serviceTrade } from "@/data/catalog";
 
 export type Faq = { question: string; answer: string };
@@ -37,6 +38,7 @@ const localPlanningNotes: Record<string, string> = {
   totton: "Homes inside the New Forest National Park, such as in Ashurst, have fewer permitted development rights, and outside the park's four main villages the National Park generally limits extensions to 30% of the original floorspace.",
   "new-forest": "Inside the New Forest National Park, permitted development rights are reduced, and outside the four main villages (Ashurst, Brockenhurst, Lyndhurst and Sway) the National Park generally limits extensions to 30% of the original floorspace.",
   romsey: "Romsey town centre is a conservation area, where side extensions and loft conversions that enlarge the roof need planning permission.",
+  "hedge-end": "Botley's historic centre is a conservation area with tighter rules, and many houses on Hedge End's newer estates had permitted development rights removed by a planning condition, so check your address's planning history first.",
   fareham: "Wickham and part of Whiteley are in Winchester City Council's district, so check which council covers your address.",
 };
 
@@ -308,6 +310,7 @@ export function faqsForLocation(locationSlug: string): Faq[] {
     { question: `How many builders are listed in ${place.name}?`, answer: `Southampton Traders currently lists ${count} business profiles in ${place.name} (${place.postcodeCoverage}). Some businesses cover more than one area. The list is not exhaustive.` },
     ...(council ? [{ question: `Who handles planning and building control in ${place.name}?`, answer: council }] : []),
     ...[planningFaq(locationSlug)].filter((faq): faq is Faq => Boolean(faq)),
+    ...(areaDetails[locationSlug]?.faqs ?? []),
     { question: "What should I check before hiring a builder?", answer: "Check the company on Companies House if it is a limited company, ask for proof of public liability insurance, confirm any trade memberships with the scheme itself, and get a written quote with a clear scope and payment schedule." },
     directoryFaq,
   ];

@@ -212,6 +212,7 @@ export function buildCollectionPageJsonLd(
   pageUrl: string,
   page: { name: string; description: string },
   profiles: Array<Pick<BuilderProfile, "Business_Name" | "slug">>,
+  place?: { name: string; postalCode: string },
 ) {
   const origin = siteOrigin.replace(/\/$/, "");
   return {
@@ -221,6 +222,14 @@ export function buildCollectionPageJsonLd(
     url: pageUrl,
     name: page.name,
     description: page.description,
+    ...(place ? {
+      about: {
+        "@type": "Place",
+        name: `${place.name}, Hampshire`,
+        address: { "@type": "PostalAddress", addressLocality: place.name, addressRegion: "Hampshire", postalCode: place.postalCode, addressCountry: "GB" },
+        containedInPlace: { "@type": "AdministrativeArea", name: "Hampshire" },
+      },
+    } : {}),
     isPartOf: { "@id": `${origin}/#website` },
     publisher: { "@id": `${origin}/#organization` },
     mainEntity: {

@@ -10,7 +10,7 @@ import { ownerProjectPhotos } from "@/data/projectPhotos";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { CostFactors, FaqSection, HiringChecklist, MaterialCalculators } from "@/components/HomeownerGuidance";
-import { AreaDetailSection, ServiceDetailSection } from "@/components/PageDetail";
+import { AreaCostSection, AreaCoverageSection, AreaDetailSection, ServiceDetailSection } from "@/components/PageDetail";
 import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
 
 const INITIAL_SERVICE_PROFILES = 12;
@@ -54,7 +54,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
   const collectionStructuredData = kind === "location" && slug === "southampton"
     ? buildSouthamptonLandingJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, relatedBuilders)
     : kind === "location"
-      ? buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, relatedBuilders)
+      ? buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, relatedBuilders, "postcodeCoverage" in item ? { name: item.name, postalCode: item.postcodeCoverage } : undefined)
       : buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, visibleBuilders);
   const localGuide = kind === "location" ? localGuides[slug] : undefined;
   const relevantPhotos = kind === "service" ? servicePhotos[slug as keyof typeof servicePhotos] ?? [] : [];
@@ -70,6 +70,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
         {localGuide && <p>Read our local guide: <Link href={localGuide.href}>{localGuide.label}</Link>.</p>}
         <div className="inline-link-list">{services.filter((service) => hasServiceAreaPage(service.slug, slug)).map((service) => <Link key={service.slug} href={`/services/${service.slug}/${slug}/`}>{serviceHeading(service.slug)} in {name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>
       </section>}
+      {kind === "location" && <AreaCoverageSection locationSlug={slug} />}
       <div className="browse-intro-panel"><span className="browse-icon">{kind === "service" ? <Wrench size={21} aria-hidden="true" /> : <MapPin size={21} aria-hidden="true" />}</span><div><h2>Start with the project, compare with care.</h2><p>Profiles are based on public company or trade-source information. Contact details appear only where supplied and verified; no ratings, reviews or accreditations are added.</p></div></div>
       {relevantPhotos.length > 0 && <OwnerProjectGallery title={`${name} work in progress`} photos={relevantPhotos} />}
       {kind === "location" && slug === "southampton" && <section className="section-block southampton-answer-section" aria-labelledby="southampton-answers-title">
@@ -98,6 +99,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
         </> : <div className="empty-state"><h3>No current profiles match this category</h3><p>The current directory is not exhaustive. Try a related service or launch area.</p><Link className="button" href="/builder-area/">Request to be considered for the directory</Link></div>}
       </section>
       {kind === "location" && <AreaDetailSection locationSlug={slug} />}
+      {kind === "location" && <AreaCostSection locationSlug={slug} />}
       {kind === "service" && <ServiceDetailSection serviceSlug={slug} />}
       {kind === "service" && <CostFactors serviceSlug={slug} title={`What affects the price of ${name.toLowerCase()}`} />}
       {kind === "service" && <MaterialCalculators serviceSlug={slug} serviceName={name} />}
