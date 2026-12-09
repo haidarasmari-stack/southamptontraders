@@ -54,7 +54,8 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-rule" />Southampton & nearby Hampshire</p>
           <h1>Find builders in Southampton and nearby Hampshire.</h1>
-          <p className="hero-lede">Search {builders.length} researched business profiles in Southampton and nearby Hampshire launch areas. Filter by service and location, then call or visit a company when a verified direct contact detail is listed.</p>
+          <p className="hero-focus">For home extensions, loft conversions, renovations and structural building work across Southampton and Hampshire.</p>
+          <p className="hero-lede">Search {builders.length} researched builder profiles by service and area, then call or visit a company when a verified direct contact detail is listed.</p>
           <SearchPanel />
           <div className="hero-proof"><span><Check size={15} aria-hidden="true" /> {builders.length} current profiles</span><span><Check size={15} aria-hidden="true" /> {locations.length} launch areas</span><span><Check size={15} aria-hidden="true" /> No invented ratings</span></div>
         </div>
