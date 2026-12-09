@@ -13,6 +13,8 @@ export const GUIDE_PAGES = {
   "/guides/party-wall-agreements": "client/src/pages/PartyWallGuide.tsx",
   "/guides/loft-conversions-southampton": "client/src/pages/LoftConversionsSouthamptonGuide.tsx",
   "/guides/house-extensions-winchester": "client/src/pages/HouseExtensionsWinchesterGuide.tsx",
+  "/guides/planning-permission-southampton": "client/src/pages/PlanningPermissionSouthamptonGuide.tsx",
+  "/guides/extension-costs-hampshire": "client/src/pages/ExtensionCostsHampshireGuide.tsx",
   "/guides/extensions-totton-new-forest": "client/src/pages/ExtensionsTottonNewForestGuide.tsx",
 };
 

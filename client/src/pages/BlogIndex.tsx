@@ -18,6 +18,8 @@ const articleGuides = [
   "/guides/loft-conversion/",
   "/guides/loft-conversions-southampton/",
   "/guides/house-extensions-winchester/",
+  "/guides/planning-permission-southampton/",
+  "/guides/extension-costs-hampshire/",
   "/guides/extensions-totton-new-forest/",
 ];
 

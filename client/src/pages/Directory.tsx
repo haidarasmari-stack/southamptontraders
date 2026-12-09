@@ -4,7 +4,7 @@ import { Link, useLocation as useRouterLocation, useParams } from "wouter";
 import BuilderCard from "@/components/BuilderCard";
 import SearchPanel from "@/components/SearchPanel";
 import { Breadcrumbs } from "@/components/SiteFrame";
-import { builders, getBuildersForLocation, getLocation, getSponsoredServiceForSearch, getService, isBuilderSponsoredForSearch, locationName, locations, services } from "@/data/catalog";
+import { builders, contactScore, getBuildersForLocation, getLocation, getSponsoredServiceForSearch, getService, isBuilderSponsoredForSearch, locationName, locations, services } from "@/data/catalog";
 import { usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 
@@ -63,7 +63,7 @@ export default function Directory() {
       if (leftSponsored !== rightSponsored) return leftSponsored - rightSponsored;
       return sortBy === "name"
         ? left.Business_Name.localeCompare(right.Business_Name, "en-GB", { sensitivity: "base" })
-        : 0;
+        : contactScore(right) - contactScore(left);
     });
   }, [locationBuilders, query, service, sortBy, sponsoredService, requirePhone, requireWebsite]);
 

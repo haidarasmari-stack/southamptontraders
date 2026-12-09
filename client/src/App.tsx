@@ -8,6 +8,8 @@ import BrowseLanding from "@/pages/BrowseLanding";
 import BuilderArea from "@/pages/BuilderArea";
 import BuilderProfile from "@/pages/BuilderProfile";
 import BusinessListing from "@/pages/BusinessListing";
+import PlanningPermissionSouthamptonGuide from "@/pages/PlanningPermissionSouthamptonGuide";
+import ExtensionCostsHampshireGuide from "@/pages/ExtensionCostsHampshireGuide";
 import ContentPages from "@/pages/ContentPages";
 import Directory from "@/pages/Directory";
 import ExtensionCostCalculator from "@/pages/ExtensionCostCalculator";
@@ -84,6 +86,8 @@ function Router() {
     <Route path="/guides/party-wall-agreements/" component={PartyWallGuide} />
     <Route path="/guides/loft-conversions-southampton/" component={LoftConversionsSouthamptonGuide} />
     <Route path="/guides/house-extensions-winchester/" component={HouseExtensionsWinchesterGuide} />
+    <Route path="/guides/planning-permission-southampton/" component={PlanningPermissionSouthamptonGuide} />
+    <Route path="/guides/extension-costs-hampshire/" component={ExtensionCostsHampshireGuide} />
     <Route path="/guides/extensions-totton-new-forest/" component={ExtensionsTottonNewForestGuide} />
     <Route path="/shortlist/" component={Shortlist} />
     <Route path="/builder-area/" component={BuilderArea} />

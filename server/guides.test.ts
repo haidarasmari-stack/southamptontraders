@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { metaForPath } from "../client/src/lib/seo";
 
-const guides = ["/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/extensions-totton-new-forest/"];
+const guides = ["/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/extensions-totton-new-forest/", "/guides/planning-permission-southampton/", "/guides/extension-costs-hampshire/"];
 
 describe("planning and party wall guides", () => {
   it.each(guides)("%s is an indexable article with sized metadata", (route) => {

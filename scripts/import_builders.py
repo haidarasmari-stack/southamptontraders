@@ -140,6 +140,8 @@ def build_route_manifest(rows: list[dict[str, str]]) -> dict[str, list[dict[str,
         {"path": "/guides/party-wall-agreements/", "title": "Party wall guide | Southampton Traders"},
         {"path": "/guides/loft-conversions-southampton/", "title": "Loft conversions in Southampton guide | Southampton Traders"},
         {"path": "/guides/house-extensions-winchester/", "title": "House extensions in Winchester guide | Southampton Traders"},
+        {"path": "/guides/planning-permission-southampton/", "title": "Planning permission in Southampton guide | Southampton Traders"},
+        {"path": "/guides/extension-costs-hampshire/", "title": "Extension costs in Hampshire guide | Southampton Traders"},
         {"path": "/guides/extensions-totton-new-forest/", "title": "Extensions in Totton and the New Forest guide | Southampton Traders"},
         {"path": "/how-it-works/", "title": "How Southampton Traders works"},
         {"path": "/reviews/", "title": "Review rules | Southampton Traders"},
@@ -174,6 +176,8 @@ def build_sitemap(rows: list[dict[str, str]]) -> str:
         "/guides/party-wall-agreements/",
         "/guides/loft-conversions-southampton/",
         "/guides/house-extensions-winchester/",
+        "/guides/planning-permission-southampton/",
+        "/guides/extension-costs-hampshire/",
         "/guides/extensions-totton-new-forest/",
     ])
     locations = "\n".join(

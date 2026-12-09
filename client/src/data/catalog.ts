@@ -129,8 +129,21 @@ export function isBuilderSponsoredForSearch(builder: BuilderProfile, serviceSlug
     : builder.sponsoredInGeneralSearch;
 }
 
+/** 2 when a profile lists both a phone number and a website, 1 for one of them, 0 for neither. */
+export function contactScore(builder: Pick<BuilderProfile, "Phone_Number" | "Website_URL">) {
+  return Number(Boolean(builder.Phone_Number.trim())) + Number(Boolean(builder.Website_URL.trim()));
+}
+
+/** Sponsored placements first, then profiles with the most complete contact details. The sort is stable, so ties keep catalogue order. */
 export function sortSponsoredBuilders(candidates: BuilderProfile[], serviceSlug?: string) {
-  return [...candidates].sort((left, right) => Number(isBuilderSponsoredForSearch(right, serviceSlug)) - Number(isBuilderSponsoredForSearch(left, serviceSlug)));
+  return [...candidates].sort((left, right) =>
+    Number(isBuilderSponsoredForSearch(right, serviceSlug)) - Number(isBuilderSponsoredForSearch(left, serviceSlug))
+    || contactScore(right) - contactScore(left));
+}
+
+/** Companies House search for a business name: a next step when a profile has no phone number or website. */
+export function companiesHouseSearchUrl(name: string) {
+  return `https://find-and-update.company-information.service.gov.uk/search?q=${encodeURIComponent(name)}`;
 }
 
 export function getBuildersForService(slug: string) {
