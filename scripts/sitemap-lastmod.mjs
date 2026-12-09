@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process";
 
 const CATALOG = ["client/src/data/builders.json", "client/src/data/listing-placement-overrides.json", "client/src/data/catalog.ts"];
 const GUIDE_LAYOUT = "client/src/components/GuideArticleLayout.tsx";
+/** Plumber, electrician and locksmith pages: data, page components and card. */
+const TRADE_SOURCES = ["client/src/data/trades.ts", "client/src/pages/TradePages.tsx", "client/src/components/TraderCard.tsx"];
 /** Add new guides here; a test fails if an indexable guide has no entry. */
 export const GUIDE_PAGES = {
   "/guides/home-extension-planning": "client/src/pages/HomeExtensionGuide.tsx",
@@ -41,6 +43,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (/^\/services\/[^/]+\/[^/]+$/.test(path)) return ["client/src/pages/ServiceAreaLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (path.startsWith("/services/") || path.startsWith("/locations/")) return ["client/src/pages/BrowseLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (GUIDE_PAGES[path]) return [GUIDE_PAGES[path], GUIDE_LAYOUT];
+  if (/^\/(plumbers|electricians|locksmiths|plumber|electrician|locksmith)(\/|$)/.test(path)) return TRADE_SOURCES;
   return [];
 }
 

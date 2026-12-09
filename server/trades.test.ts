@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { builders, getLocation } from "../client/src/data/catalog";
+import { getTradeAreaPages, getTradersForTrade, traderPath, traders, trades } from "../client/src/data/trades";
+import { metaForPath } from "../client/src/lib/seo";
+import { contentSourcesForPath } from "../scripts/sitemap-lastmod.mjs";
+
+describe("plumbers, electricians and locksmiths", () => {
+  it("has unique profile slugs and link any matching builder profile", () => {
+    const slugs = traders.map((trader) => trader.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    const builderSlugs = new Set(builders.map((builder) => builder.slug));
+    for (const trader of traders) if (builderSlugs.has(trader.slug)) expect(trader.builderSlug, trader.slug).toBe(trader.slug);
+    for (const trader of traders) if (trader.builderSlug) expect(builderSlugs.has(trader.builderSlug), trader.slug).toBe(true);
+  });
+
+  it("lists every business under a real directory area with a phone and a source", () => {
+    for (const trader of traders) {
+      expect(getLocation(trader.area), trader.slug).toBeDefined();
+      expect(trader.phone, trader.slug).toMatch(/^0\d[\d ]+$/);
+      expect(trader.sources.length, trader.slug).toBeGreaterThan(0);
+      if (trader.website) expect(trader.website, trader.slug).toMatch(/^https:\/\//);
+      expect(trader.services.length, trader.slug).toBeGreaterThan(2);
+    }
+  });
+
+  it("claims no ratings or reviews", () => {
+    for (const trader of traders) {
+      const text = [trader.summary, ...trader.credentials.map((item) => `${item.label} ${item.detail}`)].join(" ");
+      expect(text, trader.slug).not.toMatch(/\b(rated|rating|stars?|\d(\.\d)? out of 5|reviews?)\b/i);
+    }
+  });
+
+  it("only lists locksmiths that carry an MLA licence number", () => {
+    for (const trader of getTradersForTrade("locksmiths")) expect(trader.credentials.some((item) => /^MLA approved \(licence \d{6}\)$/.test(item.label)), trader.slug).toBe(true);
+  });
+
+  it("publishes trade-in-town pages only with at least three listings", () => {
+    const pages = getTradeAreaPages().map((page) => page.path);
+    expect(pages).toEqual(expect.arrayContaining(["/plumbers/southampton/", "/electricians/southampton/", "/electricians/hedge-end/", "/locksmiths/southampton/"]));
+    expect(metaForPath("/locksmiths/totton/").noindex).toBe(true);
+  });
+
+  it("gives every hub, town page and profile an indexable title within 60 characters and a description within 160", () => {
+    const paths = [...trades.map((trade) => `/${trade.slug}/`), ...getTradeAreaPages().map((page) => page.path), ...traders.map(traderPath)];
+    for (const path of paths) {
+      const meta = metaForPath(path);
+      expect(meta.noindex ?? false, path).toBe(false);
+      expect(meta.path, path).toBe(path);
+      expect(meta.title.length, `${path}: ${meta.title}`).toBeLessThanOrEqual(60);
+      expect(meta.description.length, `${path}: ${meta.description}`).toBeLessThanOrEqual(160);
+      expect(contentSourcesForPath(path).length, path).toBeGreaterThan(0);
+    }
+  });
+
+  it("returns a noindexed 404 for an unknown profile", () => {
+    expect(metaForPath("/plumber/not-a-business/").noindex).toBe(true);
+  });
+});
+
+describe("trade town pages", () => {
+  it("are not built from firms based elsewhere", () => {
+    expect(getTradeAreaPages().map((page) => page.path).sort()).toEqual(["/electricians/hedge-end/", "/electricians/southampton/", "/locksmiths/southampton/", "/plumbers/southampton/"]);
+  });
+});

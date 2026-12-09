@@ -270,7 +270,8 @@ export const serviceSearchCopy: Record<string, ServiceSearchCopy> = {
     ],
   },
   "electrical-services": {
-    trade: "Electricians",
+    // Dedicated electricians have their own pages at /electricians/; this page lists building firms.
+    trade: "Builders offering electrical work",
     checks: [
       { heading: "Define the electrical work", body: "List each fitting, circuit, repair or upgrade you need and ask the electrician to confirm what is included in the quote." },
       { heading: "Testing and certification", body: "Before work starts, ask what testing or certification applies to the work and who will provide the paperwork when it is complete." },
@@ -286,7 +287,8 @@ export const serviceSearchCopy: Record<string, ServiceSearchCopy> = {
     ],
   },
   plumbing: {
-    trade: "Plumbers",
+    // Dedicated plumbers have their own pages at /plumbers/; this page lists building firms.
+    trade: "Builders offering plumbing",
     checks: [
       { heading: "Describe the problem or installation", body: "Tell the plumber which fixtures, pipes or drainage points are involved and whether the work is a repair, replacement or new installation." },
       { heading: "Parts and making good", body: "Check whether parts, disposal of old fittings, access through walls or floors and repairs to finishes are included in the quote." },

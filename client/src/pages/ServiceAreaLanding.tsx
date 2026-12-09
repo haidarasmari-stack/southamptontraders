@@ -16,6 +16,7 @@ import {
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, serializeJsonLd, serviceAreaBreadcrumbItems } from "@/data/jsonld";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
+import { hasTradeAreaPage } from "@/data/trades";
 import { CostFactors, FaqSection, HiringSummary, MaterialCalculators } from "@/components/HomeownerGuidance";
 import { faqsForServiceArea, localGuides, localPlanningContext } from "@/data/serviceGuidance";
 
@@ -52,6 +53,7 @@ export default function ServiceAreaLanding() {
         <p className="section-intro">Southampton Traders currently lists {profiles.length} businesses in {place.name} that include {service.name.toLowerCase()} among their services. Compare their profiles, then call or visit each company's website to discuss your project. Coverage is not exhaustive, and listing is not an endorsement.</p>
       </div>
 
+      {(service.slug === "plumbing" || service.slug === "electrical-services") && <p className="results-disclaimer">Looking for a dedicated {service.slug === "plumbing" ? "plumber or heating engineer" : "electrician"}? See our researched <Link href={`/${service.slug === "plumbing" ? "plumbers" : "electricians"}/${hasTradeAreaPage(service.slug === "plumbing" ? "plumbers" : "electricians", place.slug) ? `${place.slug}/` : ""}`}>{service.slug === "plumbing" ? "plumbers" : "electricians"} in Southampton and Hampshire</Link>, with {service.slug === "plumbing" ? "Gas Safe" : "NICEIC and NAPIT"} checks.</p>}
       <section className="section-block">
         <div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{profiles.length} {trade.toLowerCase()} listed in {place.name}</h2></div><Link className="text-link" href={`/builders/${place.slug}/?service=${service.slug}`}>Filter and sort these results <ArrowRight size={16} aria-hidden="true" /></Link></div>
         <div className="builder-card-list">{profiles.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={builder.sponsoredServiceSlugs.includes(service.slug)} />)}</div>

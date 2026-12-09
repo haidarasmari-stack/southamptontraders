@@ -9,6 +9,7 @@ import { glanceFacts } from "@/data/listingFacts";
 import { trackContactClick } from "@/lib/analytics";
 import { metaForPath, profileLocality, usePageMeta, SITE_ORIGIN } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
+import { getTrade, traderPath, traders } from "@/data/trades";
 
 /** Homeowner guides that match the services a business lists, most relevant first. */
 function profileGuideLinks(serviceSlugs: string[]) {
@@ -38,6 +39,7 @@ export default function BuilderProfile() {
   if (!builder) return <NotFound />;
 
   const telLink = phoneHref(builder.Phone_Number);
+  const tradeProfile = traders.find((item) => item.builderSlug === builder.slug);
   const locality = profileLocality(builder);
   const placeLabel = locality !== builder.Primary_Location ? `${locality}, ${builder.Primary_Location}` : builder.Primary_Location;
   const guideLinks = profileGuideLinks(builder.serviceSlugs);
@@ -70,6 +72,7 @@ export default function BuilderProfile() {
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Primary location</dt><dd>{location ? <Link href={`/locations/${location.slug}/`}>{builder.Primary_Location}</Link> : builder.Primary_Location}</dd></div><div><dt>Address or postcode in source</dt><dd>{builder.Full_Address_Or_Postcode || "Not listed"}</dd></div></dl></section>
         <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>Profile details are compiled from public company or trade-source information. Southampton Traders does not endorse the business or display ratings, reviews or availability claims. Any "at a glance" facts above, such as Companies House status, come from the public records described in this profile. Contact the company to confirm current details, and use our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> before you hire.</p></div></section>
         {guideLinks.length > 0 && <section className="content-panel"><p className="eyebrow">Planning a project?</p><h2>Before you call</h2><p>Free guides for homeowners in {location?.name ?? builder.Primary_Location} and across South Hampshire:</p><ul className="related-profile-list">{guideLinks.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></section>}
+        {tradeProfile && <section className="content-panel"><p className="eyebrow">Also in the directory</p><h2>{getTrade(tradeProfile.trade)?.singular} profile</h2><p>{builder.Business_Name} is also listed with our {getTrade(tradeProfile.trade)?.plural.toLowerCase()}: <Link href={traderPath(tradeProfile)}>see its {getTrade(tradeProfile.trade)?.singular.toLowerCase()} profile</Link>.</p></section>}
         {relatedProfiles.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</h2><ul className="related-profile-list">{relatedProfiles.map((item) => <li key={item.slug}><Link href={`/builder/${item.slug}/`}>{item.Business_Name}</Link></li>)}</ul>{hasServiceAreaPage(relatedService, areaSlug) && <p><Link className="text-link" href={`/services/${relatedService}/${areaSlug}/`}>See all {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</Link></p>}</section>}
       </section>
       <aside className="profile-sidebar">

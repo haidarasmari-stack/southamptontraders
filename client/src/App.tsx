@@ -33,6 +33,7 @@ import PlanningPermissionGuide from "@/pages/PlanningPermissionGuide";
 import ProjectBrief from "@/pages/ProjectBrief";
 import ServiceAreaLanding from "@/pages/ServiceAreaLanding";
 import Shortlist from "@/pages/Shortlist";
+import { TradeArea, TradeHub, TraderProfile } from "@/pages/TradePages";
 import { ShortlistProvider } from "@/contexts/ShortlistContext";
 import NotFound from "@/pages/NotFound";
 import QuoteRequest from "@/pages/QuoteRequest";
@@ -44,6 +45,12 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 function ServiceLanding() { return <BrowseLanding kind="service" />; }
 function LocationLanding() { return <BrowseLanding kind="location" />; }
 
+const tradeRoutes = [
+  { slug: "plumbers", profile: "plumber" },
+  { slug: "electricians", profile: "electrician" },
+  { slug: "locksmiths", profile: "locksmith" },
+] as const;
+
 function Router() {
   return <Switch>
     <Route path="/" component={Home} />
@@ -53,6 +60,11 @@ function Router() {
     <Route path="/services/:slug/:area/" component={ServiceAreaLanding} />
     <Route path="/services/:slug/" component={ServiceLanding} />
     <Route path="/locations/:slug/" component={LocationLanding} />
+    {tradeRoutes.flatMap(({ slug, profile }) => [
+      <Route key={`${slug}-hub`} path={`/${slug}/`}><TradeHub tradeSlug={slug} /></Route>,
+      <Route key={`${slug}-area`} path={`/${slug}/:area/`}><TradeArea tradeSlug={slug} /></Route>,
+      <Route key={`${profile}-profile`} path={`/${profile}/:slug/`}><TraderProfile tradeSlug={slug} /></Route>,
+    ])}
     <Route path="/request-quote/" component={QuoteRequest} />
     <Route path="/project-brief/" component={ProjectBrief} />
     <Route path="/extension-cost-calculator/" component={ExtensionCostCalculator} />

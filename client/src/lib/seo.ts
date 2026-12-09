@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { areaDetails } from "@/data/pageContent";
 import { southamptonBudget } from "@/data/serviceGuidance";
+import { getTrade, getTradeByProfileBase, getTrader, hasTradeAreaPage, tradeAreaCount, tradeAreaGroups, tradeTotal, type Trade, type Trader } from "@/data/trades";
 import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
@@ -205,6 +206,79 @@ function headServiceMeta(serviceSlug: string, count: number): Pick<PageMeta, "ti
   return undefined;
 }
 
+const tradeNoun: Record<string, string> = { plumbers: "plumbing and heating firms", electricians: "electricians", locksmiths: "MLA approved locksmiths" };
+const tradeCheck: Record<string, string> = { plumbers: "Gas Safe checks", electricians: "NICEIC and NAPIT checks", locksmiths: "price checks" };
+
+/** Title and description for a plumber, electrician or locksmith profile, led by the business name like builder profiles. */
+export function traderProfileMeta(trader: Trader, trade: Trade): Pick<PageMeta, "title" | "description"> {
+  const name = readableBusinessName(trader.name);
+  const area = getLocation(trader.area)?.name ?? trader.area;
+  const role = trade.singular;
+  const hook = trader.phone ? "Phone & Services" : "Contact & Services";
+  const title = [
+    `${name}, ${role} in ${area} | ${hook}`,
+    `${name}, ${role} in ${area}`,
+    `${name}, ${area} | ${trader.phone ? "Phone" : "Contact"}`,
+    `${name} – ${area}`,
+  ].find((option) => option.length <= 60) ?? name.slice(0, 60);
+  const district = profilePostcodeDistrict(trader.address);
+  const place = district ? `${area} (${district})` : area;
+  const contact = trader.phone ? `Call ${trader.phone}` : trader.website ? "Visit their website" : "Contact the business";
+  const credential = trader.credentials.find((item) => /MLA|NICEIC|NAPIT|Gas Safe/.test(item.label))?.label;
+  const article = /^[aeiou]/i.test(role) ? "an" : "a";
+  // Prefer service names without "and" so the joined list reads clearly ("rewires, lighting and EV chargers").
+  const simple = trader.services.filter((item) => !/\band\b|,/.test(item));
+  const services = (simple.length >= 2 ? simple : trader.services).map((item) => (/^[A-Z][a-z]/.test(item) ? item.charAt(0).toLowerCase() + item.slice(1) : item));
+  const description = fitDescription([
+    `${name}, ${article} ${role.toLowerCase()} in ${place}. ${contact}.${credential ? ` ${credential}.` : ""} Listed for ${listPhrase(services.slice(0, 3))}.`,
+    `${name}, ${article} ${role.toLowerCase()} in ${place}. ${contact}.${credential ? ` ${credential}.` : ""} Listed for ${listPhrase(services.slice(0, 2))}.`,
+    `${name}, ${article} ${role.toLowerCase()} in ${place}. ${contact}. See services and similar local firms.`,
+    `${name}, ${area}. ${contact}.`,
+  ]);
+  return { title, description };
+}
+
+function tradeMetaForPath(path: string, canonicalPath: string): PageMeta | undefined {
+  const hubMatch = path.match(/^\/(plumbers|electricians|locksmiths)$/);
+  if (hubMatch) {
+    const trade = getTrade(hubMatch[1])!;
+    const count = tradeTotal(trade.slug);
+    const areas = listPhrase(tradeAreaGroups(trade.slug).map((group) => group.location.name));
+    return {
+      title: firstFitting(`${trade.plural} in Southampton & Hampshire – ${count} ${trade.slug === "locksmiths" ? "MLA approved" : "local firms"}`, `${trade.plural} in Southampton & Hampshire`) ?? `${trade.plural} in Southampton`,
+      description: fitDescription([
+        `Compare ${count} ${tradeNoun[trade.slug]} in ${areas}. Phone numbers, ${tradeCheck[trade.slug]} and what to ask before you call.`,
+        `Compare ${count} ${tradeNoun[trade.slug]} across Southampton and Hampshire. Phone numbers, ${tradeCheck[trade.slug]} and what to ask before you call.`,
+      ]),
+      path: canonicalPath,
+    };
+  }
+  const areaMatch = path.match(/^\/(plumbers|electricians|locksmiths)\/([^/]+)$/);
+  if (areaMatch) {
+    const [, tradeSlug, areaSlug] = areaMatch;
+    const trade = getTrade(tradeSlug)!;
+    const place = getLocation(areaSlug);
+    if (!place || !hasTradeAreaPage(tradeSlug, areaSlug)) return { title: "Page not found | Southampton Traders", description: informationPages["/404"].description, path: "/404", noindex: true };
+    const count = tradeAreaCount(trade.slug, areaSlug);
+    return {
+      title: firstFitting(`${trade.plural} in ${place.name} – compare ${count} ${trade.slug === "locksmiths" ? "MLA approved firms" : "local firms"}`, `${trade.plural} in ${place.name} – compare ${count} local firms`, `${trade.plural} in ${place.name}`) ?? `${trade.plural} in ${place.name}`,
+      description: fitDescription([
+        `Compare ${count} ${tradeNoun[trade.slug]} in ${place.name} (${place.postcodeCoverage}). Phone numbers, addresses, ${tradeCheck[trade.slug]} and what to ask before you call.`,
+        `Compare ${count} ${tradeNoun[trade.slug]} in ${place.name}. Phone numbers, ${tradeCheck[trade.slug]} and what to ask before you call.`,
+      ]),
+      path: canonicalPath,
+    };
+  }
+  const profileMatch = path.match(/^\/(plumber|electrician|locksmith)\/([^/]+)$/);
+  if (profileMatch) {
+    const trade = getTradeByProfileBase(profileMatch[1])!;
+    const trader = getTrader(trade.slug, profileMatch[2]);
+    if (!trader) return { title: "Profile not found | Southampton Traders", description: "This business profile could not be found in the Southampton Traders directory.", path: "/404", noindex: true };
+    return { ...traderProfileMeta(trader, trade), path: canonicalPath };
+  }
+  return undefined;
+}
+
 export function metaForPath(pathname: string): PageMeta {
   const path = pathname.split("?")[0].replace(/\/$/, "") || "/";
   const canonicalPath = path === "/" || path === "/404" ? path : `${path}/`;
@@ -271,6 +345,9 @@ export function metaForPath(pathname: string): PageMeta {
       noindex: !service,
     };
   }
+
+  const tradeMeta = tradeMetaForPath(path, canonicalPath);
+  if (tradeMeta) return tradeMeta;
 
   const locationMatch = path.match(/^\/(?:locations|builders)\/([^/]+)$/);
   if (locationMatch) {
