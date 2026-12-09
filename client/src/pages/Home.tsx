@@ -26,8 +26,8 @@ const featuredGuides = [
   { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder", summary: "Company records, insurance, written quotes and the questions worth asking first." },
   { href: "/guides/planning-permission/", tag: "Planning", title: "Do I need planning permission?", summary: "Permitted development, local councils and when to ask before you build." },
   { href: "/guides/home-extension-planning/", tag: "Extensions", title: "Planning a house extension", summary: "Budget, design, approvals and how to brief builders for comparable quotes." },
-  { href: "/guides/loft-conversion/", tag: "Lofts", title: "What is a loft conversion?", summary: "Dormer, hip-to-gable and rooflight conversions, headroom and building regulations." },
-  { href: "/guides/party-wall-agreements/", tag: "Neighbours", title: "Party wall agreements", summary: "When you need to serve notice and what the process looks like." },
+  { href: "/guides/extension-costs-hampshire/", tag: "Costs", title: "Extension costs in Hampshire", summary: "2026 price ranges for extensions, lofts and garage conversions, plus the costs people forget." },
+  { href: "/guides/planning-permission-southampton/", tag: "Southampton", title: "Planning permission in Southampton", summary: "How long the city council takes, the fees from December 2026 and the local rules to check." },
   { href: "/guides/loft-conversions-southampton/", tag: "Southampton", title: "Loft conversions in Southampton", summary: "Local house types, the city council and what to check for SO14 to SO19." },
 ];
 
@@ -43,7 +43,7 @@ export default function Home() {
   }, []);
   usePageMeta({
     title: "Find local builders in Southampton | Southampton Traders",
-    description: `Browse ${getBuildersForLocation("southampton").length} builder profiles in Southampton. Filter by service, find contact details, and explore seven nearby directory areas. Coverage is not exhaustive.`,
+    description: `Browse ${getBuildersForLocation("southampton").length} builder profiles in Southampton. Building and renovation trades first: filter by service, find contact details, and explore seven nearby areas.`,
     path: "/",
   });
 
@@ -52,10 +52,10 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSiteJsonLd(SITE_ORIGIN)) }} />
       <section className="hero wrap">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-rule" />Southampton & nearby Hampshire</p>
+          <p className="eyebrow"><span className="eyebrow-rule" />Southampton & nearby Hampshire · Building trades first</p>
           <h1>Find builders in Southampton and nearby Hampshire.</h1>
-          <p className="hero-focus">For home extensions, loft conversions, renovations and structural building work across Southampton and Hampshire.</p>
-          <p className="hero-lede">Search {builders.length} researched builder profiles by service and area, then call or visit a company when a verified direct contact detail is listed.</p>
+          <p className="hero-focus">We are starting with building and renovation trades: extensions, loft conversions, renovations, roofing, brickwork and the finishing trades. More trades will follow.</p>
+          <p className="hero-lede">Search {builders.length} researched profiles by service and area. Profiles with a phone number and website are shown first, so you can get in touch straight away.</p>
           <SearchPanel />
           <div className="hero-proof"><span><Check size={15} aria-hidden="true" /> {builders.length} current profiles</span><span><Check size={15} aria-hidden="true" /> {locations.length} launch areas</span><span><Check size={15} aria-hidden="true" /> No invented ratings</span></div>
         </div>
@@ -67,7 +67,7 @@ export default function Home() {
       </section>
 
       <section className="intro-band">
-        <div className="wrap intro-band-inner"><p><span className="intro-mark">ST</span> Profiles are based on public company or trade-source information. This current set is not exhaustive; contact each company to confirm details.</p><Link className="text-link" href="/how-it-works/">How the directory works <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <div className="wrap intro-band-inner"><p><span className="intro-mark">ST</span> Every profile is researched from public company and trade sources, such as Companies House and each business's own website. No paid-for reviews, no invented ratings.</p><Link className="text-link" href="/how-it-works/">How the directory works <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
       </section>
 
       <section className="section wrap homeowner-guides-promo">
@@ -104,7 +104,7 @@ export default function Home() {
 
       <section className="feature-strip">
         <div className="wrap feature-strip-inner">
-          <div className="feature-strip-title"><p className="eyebrow eyebrow-light">A better starting point</p><h2>Clarity comes before the first call.</h2><p>Filter by exact service category and location. Phone and company website links appear only when those details are listed.</p><Link className="button button-light" href="/locations/southampton/">Browse current profiles <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button button-light project-brief-home-link" href="/project-brief/">Prepare a project brief <ArrowRight size={17} aria-hidden="true" /></Link></div>
+          <div className="feature-strip-title"><p className="eyebrow eyebrow-light">A better starting point</p><h2>Clarity comes before the first call.</h2><p>Filter by exact service category and location. Profiles with a phone number and website come first, and every profile without them points to other ways to check the business.</p><Link className="button button-light" href="/locations/southampton/">Browse current profiles <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button button-light project-brief-home-link" href="/project-brief/">Prepare a project brief <ArrowRight size={17} aria-hidden="true" /></Link></div>
           <div className="feature-list">
             <div><span className="feature-icon"><Compass size={20} aria-hidden="true" /></span><p><strong>Search by project</strong><small>Choose a trade and a place before you compare.</small></p></div>
             <div><span className="feature-icon"><ShieldCheck size={20} aria-hidden="true" /></span><p><strong>Trust, clearly labelled</strong><small>No invented ratings, badges or credentials.</small></p></div>
@@ -114,7 +114,7 @@ export default function Home() {
       </section>
 
       <section className="section wrap nearby-section">
-        <div className="section-heading"><div><p className="eyebrow">{locations.length} launch areas</p><h2>Southampton, then outwards.</h2><p className="section-intro">The current list is not exhaustive. Each area shows the number of businesses presently included.{areaListingTotal > builders.length ? ` Some businesses cover more than one area, so the area counts add up to ${areaListingTotal} listings for ${builders.length} businesses.` : ""}</p></div><span className="location-count">{locations.length} places</span></div>
+        <div className="section-heading"><div><p className="eyebrow">{locations.length} launch areas</p><h2>Southampton, then outwards.</h2><p className="section-intro">Each area shows the number of businesses listed there today.{areaListingTotal > builders.length ? ` Some businesses cover more than one area, so the area counts add up to ${areaListingTotal} listings for ${builders.length} businesses.` : ""}</p></div><span className="location-count">{locations.length} places</span></div>
         <div className="location-list">
           {locations.map((location) => <Link href={`/locations/${location.slug}/`} key={location.slug}><MapPin size={16} aria-hidden="true" />{location.name}<span className="area-link-count">{getBuildersForLocation(location.slug).length} listed</span><ArrowUpRight size={15} aria-hidden="true" /></Link>)}
         </div>
@@ -122,7 +122,7 @@ export default function Home() {
 
       <section className="closing-cta wrap"><div><p className="eyebrow">For local builders</p><h2>Make your business easier to find.</h2><p>Send your business details to Southampton Traders for consideration in the directory. Each request is reviewed before any listing is added.</p></div><Link className="button" href="/builder-area/">Request a business listing <ArrowRight size={17} aria-hidden="true" /></Link></section>
 
-      <section className="sr-only" aria-label="Directory coverage"><h2>Current directory coverage</h2><p>{builders.length} business profiles are listed across {locations.length} launch areas; coverage is not exhaustive.</p></section>
+      <section className="sr-only" aria-label="Directory coverage"><h2>Current directory coverage</h2><p>{builders.length} building and renovation business profiles are listed across {locations.length} launch areas.</p></section>
     </>
   );
 }

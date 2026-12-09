@@ -32,7 +32,7 @@ export default function ExtensionsTottonNewForestGuide() {
 
     <section aria-labelledby="regs">
       <h2 id="regs">Building regulations and applications</h2>
-      <p>Whichever authority covers your home, extensions and loft conversions need building regulations approval, from the council's building control team or a registered building control approver. If you need planning permission, a typical householder application costs £548 at the time of writing; check the current fee before applying. Our <Link href="/guides/home-extension-planning/">extension planning guide</Link> covers briefs, drawings and comparing quotes.</p>
+      <p>Whichever authority covers your home, extensions and loft conversions need building regulations approval, from the council's building control team or a registered building control approver. If you need planning permission, a typical householder application costs £575 from 8 December 2026; check the current fee before applying. Our <Link href="/guides/home-extension-planning/">extension planning guide</Link> covers briefs, drawings and comparing quotes.</p>
     </section>
 
     <section aria-labelledby="find">

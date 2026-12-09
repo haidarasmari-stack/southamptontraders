@@ -31,7 +31,7 @@ export default function HouseExtensionsWinchesterGuide() {
 
     <section aria-labelledby="application">
       <h2 id="application">If you need a planning application</h2>
-      <p>Most extensions to a single house go in as a householder application. A typical householder application costs £548 at the time of writing; check the current fee before applying. In a conservation area or near a listed building, expect the design, materials and the effect on the street to be looked at closely. Many homeowners use an architect or planning consultant to prepare drawings, and some councils offer pre-application advice for a fee.</p>
+      <p>Most extensions to a single house go in as a householder application. A typical householder application costs £575 from 8 December 2026; check the current fee before applying. In a conservation area or near a listed building, expect the design, materials and the effect on the street to be looked at closely. Many homeowners use an architect or planning consultant to prepare drawings, and some councils offer pre-application advice for a fee.</p>
     </section>
 
     <section aria-labelledby="regs">

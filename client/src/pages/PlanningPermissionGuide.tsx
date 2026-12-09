@@ -56,7 +56,7 @@ export default function PlanningPermissionGuide() {
       <h2 id="which-council">Which council to contact</h2>
       <p>Planning and building control are run by the local district or city council, not Hampshire County Council. For the areas in this directory:</p>
       <ul>
-        <li><strong>Southampton:</strong> Southampton City Council</li>
+        <li><strong>Southampton:</strong> Southampton City Council (see our <Link href="/guides/planning-permission-southampton/">Southampton planning timelines and fees guide</Link>)</li>
         <li><strong>Eastleigh and Hedge End:</strong> Eastleigh Borough Council</li>
         <li><strong>Fareham:</strong> Fareham Borough Council</li>
         <li><strong>Winchester:</strong> Winchester City Council, or the South Downs National Park Authority inside the park</li>

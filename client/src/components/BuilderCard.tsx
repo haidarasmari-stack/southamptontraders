@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, Globe2, MapPin, Phone, Wrench } from "lucide-react";
 import { Link } from "wouter";
-import { locationName, phoneHref, type BuilderProfile } from "@/data/catalog";
+import { companiesHouseSearchUrl, locationName, phoneHref, type BuilderProfile } from "@/data/catalog";
 import { cardBase, cardSpeciality, glanceFacts } from "@/data/listingFacts";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import { trackContactClick } from "@/lib/analytics";
@@ -10,6 +10,11 @@ export default function BuilderCard({ builder, sponsored = false }: { builder: B
   const profilePath = `/builder/${builder.slug}/`;
   const telLink = phoneHref(builder.Phone_Number);
   const facts = glanceFacts(builder);
+  const hasPhone = Boolean(builder.Phone_Number.trim());
+  const hasWebsite = Boolean(builder.Website_URL.trim());
+  const missing = hasPhone && hasWebsite ? "" : !hasPhone && !hasWebsite
+    ? "No phone number or website listed yet."
+    : !hasPhone ? "No phone number listed yet." : "No website listed yet.";
 
   return <article className="builder-card">
     <div className="builder-card-content">
@@ -28,6 +33,7 @@ export default function BuilderCard({ builder, sponsored = false }: { builder: B
         {builder.Phone_Number && <a className="builder-card-action" href={telLink} onClick={() => trackContactClick("phone")}><Phone size={15} aria-hidden="true" />Call {builder.Phone_Number}</a>}
         {builder.Website_URL && <a className="builder-card-action" href={builder.Website_URL} target="_blank" rel="noreferrer" onClick={() => trackContactClick("company_website")}><Globe2 size={15} aria-hidden="true" />Company website <ArrowUpRight size={14} aria-hidden="true" /></a>}
       </div>
+      {missing && <p className="builder-card-gap">{missing} <a href={companiesHouseSearchUrl(builder.Business_Name)} target="_blank" rel="noreferrer">Look it up on Companies House <ArrowUpRight size={12} aria-hidden="true" /></a></p>}
     </div>
   </article>;
 }

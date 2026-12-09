@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import ShortlistToggle from "@/components/ShortlistToggle";
-import { getBuilder, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, phoneHref, serviceName, serviceTrade } from "@/data/catalog";
+import { companiesHouseSearchUrl, getBuilder, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, phoneHref, serviceName, serviceTrade } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { glanceFacts } from "@/data/listingFacts";
 import { trackContactClick } from "@/lib/analytics";
@@ -77,6 +77,15 @@ export default function BuilderProfile() {
           {builder.Phone_Number && <a className="button button-full" href={telLink} onClick={() => trackContactClick("phone")}><Phone size={17} aria-hidden="true" />Call {builder.Phone_Number}</a>}
           {builder.Website_URL && <a className="button button-outline button-full contact-secondary" href={builder.Website_URL} target="_blank" rel="noreferrer" onClick={() => trackContactClick("company_website")}><Globe2 size={17} aria-hidden="true" />Visit company website <ArrowUpRight size={15} aria-hidden="true" /></a>}
           {!builder.Phone_Number && !builder.Website_URL && <p>No verified phone number or direct company website is available in this directory entry.</p>}
+          {(!builder.Phone_Number || !builder.Website_URL) && <div className="contact-next-steps">
+            <p><strong>{!builder.Phone_Number && !builder.Website_URL ? "No phone number or website listed yet." : !builder.Phone_Number ? "No phone number listed yet." : "No website listed yet."}</strong> Other ways to reach or check this business:</p>
+            <ul>
+              <li><a href={companiesHouseSearchUrl(builder.Business_Name)} target="_blank" rel="noreferrer">Look it up on Companies House <ArrowUpRight size={13} aria-hidden="true" /></a> for its registered office and status.</li>
+              <li><Link href="/project-brief/">Prepare a project brief</Link> so you can send the same details to every builder you contact.</li>
+              <li><Link href={`/locations/${areaSlug || "southampton"}/`}>Compare other builders in {location?.name ?? builder.Primary_Location}</Link> who list a phone and website.</li>
+            </ul>
+            <p className="contact-claim-note">Is this your business? <Link href="/builder-area/">Send your contact details</Link> to update this profile.</p>
+          </div>}
           <p className="contact-confirm-note">Confirm service scope, location and availability directly with the company.</p>
         </div>
         <div className="sidebar-card"><p className="eyebrow">Services</p><ul className="check-list">{builder.serviceSlugs.map((item) => <li key={item}><span className="check-dot" aria-hidden="true" />{serviceName(item)}</li>)}</ul></div>
