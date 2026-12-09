@@ -273,3 +273,54 @@ export function buildFaqPageJsonLd(pageUrl: string, faqs: Array<{ question: stri
     })),
   };
 }
+
+/** A CollectionPage listing trade profiles (plumbers, electricians, locksmiths) by their own URLs. */
+export function buildTradeCollectionJsonLd(
+  siteOrigin: string,
+  pageUrl: string,
+  page: { name: string; description: string },
+  profiles: Array<{ name: string; url: string }>,
+) {
+  const origin = siteOrigin.replace(/\/$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: page.name,
+    description: page.description,
+    isPartOf: { "@id": `${origin}/#website` },
+    publisher: { "@id": `${origin}/#organization` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: profiles.length,
+      itemListElement: profiles.map((profile, index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "WebPage", "@id": profile.url, url: profile.url, name: profile.name } })),
+    },
+  };
+}
+
+/** WebPage plus a Plumber, Electrician or Locksmith entity built only from the researched record. */
+export function buildTraderProfileJsonLd(
+  trader: { name: string; phone: string; website: string; address: string; summary: string; services: string[] },
+  schemaType: string,
+  areaName: string,
+  profileUrl: string,
+  page: { title: string; description: string },
+) {
+  const businessId = `${profileUrl}#business`;
+  const postcode = trader.address.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0];
+  const business = {
+    "@type": schemaType,
+    "@id": businessId,
+    name: text(trader.name),
+    ...(text(trader.website) ? { url: text(trader.website) } : {}),
+    ...(text(trader.phone) ? { telephone: text(trader.phone) } : {}),
+    address: { "@type": "PostalAddress", streetAddress: text(trader.address), addressLocality: areaName, ...(postcode ? { postalCode: postcode } : {}), addressCountry: "GB" },
+    areaServed: { "@type": "Place", name: areaName },
+    ...(trader.services.length ? { knowsAbout: trader.services } : {}),
+    description: text(trader.summary),
+    mainEntityOfPage: { "@id": `${profileUrl}#webpage` },
+  };
+  const webPage = { "@type": "WebPage", "@id": `${profileUrl}#webpage`, url: profileUrl, name: page.title, description: page.description, mainEntity: { "@id": businessId } };
+  return { "@context": "https://schema.org", "@graph": [webPage, business] };
+}

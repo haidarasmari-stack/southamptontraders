@@ -1,9 +1,10 @@
-import { ArrowRight, ArrowUpRight, Bath, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bath, KeyRound, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import SearchPanel from "@/components/SearchPanel";
 import { builders, getBuildersForLocation, getBuildersForService, locations, services } from "@/data/catalog";
 import { buildSiteJsonLd, serializeJsonLd } from "@/data/jsonld";
+import { tradeTotal, trades } from "@/data/trades";
 import { SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 
 const photo = "/images/projects/roof-tiling-in-progress.webp";
@@ -21,6 +22,8 @@ const serviceIcons: Record<string, LucideIcon> = {
   "carpentry-and-joinery": Hammer,
   plumbing: Wrench,
 };
+
+const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound };
 
 const featuredGuides = [
   { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder", summary: "Company records, insurance, written quotes and the questions worth asking first." },
@@ -95,6 +98,24 @@ export default function Home() {
               <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
               <span className="service-tile-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
               <span className="service-tile-text"><strong>{service.name}</strong><small>{count} {count === 1 ? "business" : "businesses"} listed</small></span>
+              <span className="service-tile-arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
+            </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section wrap" id="other-trades" aria-labelledby="other-trades-title">
+        <div className="section-heading"><div><p className="eyebrow">Beyond building work</p><h2 id="other-trades-title">Plumbers, electricians and locksmiths</h2><p className="section-intro">Researched local profiles with the registration that matters for each trade: Gas Safe for gas work, NICEIC or NAPIT for electricians, and the Master Locksmiths Association for locksmiths.</p></div></div>
+        <div className="service-grid">
+          {trades.map((trade, index) => {
+            const Icon = tradeIcons[trade.slug] ?? Wrench;
+            const count = tradeTotal(trade.slug);
+            return (
+            <Link className="service-tile" href={`/${trade.slug}/`} key={trade.slug}>
+              <span className="service-number">{String(services.length + index + 1).padStart(2, "0")}</span>
+              <span className="service-tile-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
+              <span className="service-tile-text"><strong>{trade.plural}</strong><small>{count} {count === 1 ? "business" : "businesses"} listed</small></span>
               <span className="service-tile-arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
             </Link>
             );
