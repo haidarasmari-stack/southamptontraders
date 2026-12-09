@@ -11,6 +11,7 @@ export default function PlanningPermissionGuide() {
     <section aria-labelledby="short-answer">
       <h2 id="short-answer">The short answer</h2>
       <p>Some extensions, loft conversions and porches can be built without a planning application, under rules called <strong>permitted development</strong>. Many others need planning permission. Whether your project qualifies depends on the type of property, what has already been built, where the home is, and the exact size and design of the work. This guide covers England. It explains the main questions to ask, but it is not legal or planning advice, and the council's answer is the one that counts.</p>
+      <p>For a quick first answer on your own project, try the free <Link href="/planning-permission-checker/">planning permission checker</Link>.</p>
     </section>
 
     <section aria-labelledby="permitted-development">

@@ -14,6 +14,17 @@ export const GUIDE_PAGES = {
   "/guides/extensions-totton-new-forest": "client/src/pages/ExtensionsTottonNewForestGuide.tsx",
 };
 
+/** Free tool pages and the files that make up their main content. */
+export const TOOL_PAGES = {
+  "/free-tools": ["client/src/pages/FreeTools.tsx", "client/src/data/freeTools.ts"],
+  "/loft-conversion-cost-calculator": ["client/src/pages/ExtensionCostCalculator.tsx", "client/src/lib/extensionCost.ts"],
+  "/planning-permission-checker": ["client/src/pages/PlanningPermissionChecker.tsx", "client/src/lib/planningCheck.ts"],
+  "/party-wall-notice-generator": ["client/src/pages/PartyWallNoticeGenerator.tsx", "client/src/lib/partyWall.ts"],
+  "/quote-and-invoice-maker": ["client/src/pages/QuoteInvoiceMaker.tsx", "client/src/lib/quoteMaker.ts"],
+  "/google-search-preview-tool": ["client/src/pages/GoogleSearchPreviewTool.tsx", "client/src/lib/snippetCheck.ts"],
+  "/review-request-message-maker": ["client/src/pages/ReviewRequestMaker.tsx", "client/src/lib/reviewRequest.ts"],
+};
+
 /** Source files whose changes alter the main content of a sitemap path. Shared header/footer files are left out on purpose. */
 export function contentSourcesForPath(sitemapPath) {
   const path = sitemapPath.replace(/\/$/, "") || "/";
@@ -21,6 +32,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (path === "/blog") return ["client/src/pages/BlogIndex.tsx", ...Object.values(GUIDE_PAGES)];
   if (path === "/homeowner-guides") return ["client/src/pages/HomeownerGuides.tsx"];
   if (path === "/extension-cost-calculator") return ["client/src/pages/ExtensionCostCalculator.tsx", "client/src/lib/extensionCost.ts"];
+  if (TOOL_PAGES[path]) return TOOL_PAGES[path];
   if (path === "/how-it-works") return ["client/src/pages/ContentPages.tsx", ...CATALOG];
   if (path === "/builder/reds-builders-limited") return ["client/src/pages/BusinessListing.tsx"];
   if (path.startsWith("/builder/")) return ["client/src/pages/BuilderProfile.tsx", ...CATALOG];

@@ -58,7 +58,7 @@ export default function PartyWallGuide() {
     <section aria-labelledby="notice">
       <h2 id="notice">How to serve notice</h2>
       <p>The person doing the work, called the building owner, must serve written notice on each affected neighbour. That includes leaseholders with more than a year left on their lease, as well as freeholders, so a house next to flats can mean several notices. The notice should give your name and address, describe the work (drawings help), and say when it will start.</p>
-      <p>A neighbour can agree to a shorter notice period in writing. A notice lapses if the work does not start within a year. Templates for the notices are in the government's guidance.</p>
+      <p>A neighbour can agree to a shorter notice period in writing. A notice lapses if the work does not start within a year. Templates for the notices are in the government's guidance, or you can fill in our free <Link href="/party-wall-notice-generator/">party wall notice generator</Link>, which works out the dates and adds a reply slip.</p>
       <p><a href="https://www.gov.uk/party-walls-building-works" target="_blank" rel="noopener noreferrer">Read the GOV.UK guide to party walls <ArrowUpRight size={13} aria-hidden="true" /></a></p>
     </section>
 

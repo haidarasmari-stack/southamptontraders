@@ -49,7 +49,7 @@ function SiteHeader() {
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/locations/southampton/">Find a builder</Link>
           <Link href="/extension-cost-calculator/">Cost calculator</Link>
-          <Link href="/project-brief/">Plan a project</Link>
+          <Link href="/free-tools/">Free tools</Link>
           <Link href="/how-it-works/">How it works</Link>
           <Link href="/blog/">Blog</Link>
           <Link href="/builder-area/">For builders</Link>
@@ -60,6 +60,7 @@ function SiteHeader() {
           <nav aria-label="Mobile navigation">
             <Link href="/locations/southampton/">Find a builder</Link>
             <Link href="/extension-cost-calculator/">Extension cost calculator</Link>
+            <Link href="/free-tools/">Free tools</Link>
             <Link href="/project-brief/">Prepare a project brief</Link>
             <Link href="/shortlist/">Shortlist ({savedBuilderSlugs.length})</Link>
             <Link href="/how-it-works/">How it works</Link>
@@ -81,10 +82,10 @@ function SiteFooter() {
       <div className="wrap footer-main">
         <div className="footer-brand-block"><BrandMark /><p>Builder profiles across eight nearby regional areas. Current coverage is not exhaustive.</p></div>
         <div className="footer-links">
-          <div><strong>Explore</strong><Link href="/locations/southampton/">Find a builder</Link><Link href="/extension-cost-calculator/">Extension cost calculator</Link><Link href="/project-brief/">Prepare a project brief</Link><Link href="/shortlist/">Your shortlist</Link><Link href="/how-it-works/">How it works</Link><Link href="/homeowner-guides/">Homeowner guides</Link><Link href="/guides/checking-a-builder/">How to check a builder</Link><Link href="/blog/">Blog</Link><Link href="/reviews/">Review rules</Link></div>
+          <div><strong>Explore</strong><Link href="/locations/southampton/">Find a builder</Link><Link href="/extension-cost-calculator/">Extension cost calculator</Link><Link href="/free-tools/">Free tools</Link><Link href="/planning-permission-checker/">Planning permission checker</Link><Link href="/party-wall-notice-generator/">Party wall notice generator</Link><Link href="/project-brief/">Prepare a project brief</Link><Link href="/shortlist/">Your shortlist</Link><Link href="/how-it-works/">How it works</Link><Link href="/homeowner-guides/">Homeowner guides</Link><Link href="/guides/checking-a-builder/">How to check a builder</Link><Link href="/blog/">Blog</Link><Link href="/reviews/">Review rules</Link></div>
           <div><strong>Popular</strong><Link href="/locations/southampton/">Builders in Southampton</Link><Link href="/locations/winchester/">Builders in Winchester</Link><Link href="/services/extensions/">House extension builders</Link><Link href="/services/loft-conversions/southampton/">Loft conversions in Southampton</Link><Link href="/services/new-builds/">New build builders</Link><Link href="/guides/party-wall-agreements/">Party wall agreements</Link></div>
           <div><strong>Information</strong><Link href="/privacy/">Privacy</Link><Link href="/cookies/">Cookies</Link><Link href="/contact/">Contact</Link></div>
-          <div><strong>For builders</strong><Link href="/builder-area/">Request a listing</Link></div>
+          <div><strong>For builders</strong><Link href="/builder-area/">Request a listing</Link><Link href="/quote-and-invoice-maker/">Quote and invoice maker</Link><Link href="/google-search-preview-tool/">Google search preview tool</Link><Link href="/review-request-message-maker/">Review request messages</Link></div>
         </div>
       </div>
       <div className="wrap footer-bottom"><span>Southampton Traders · Current directory coverage is not exhaustive.</span><span>Illustrative images are not evidence of work by a listed business.</span></div>

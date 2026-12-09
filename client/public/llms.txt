@@ -9,6 +9,7 @@ Southampton Traders is a public directory of builder profiles covering Southampt
 - [Building services](https://southamptontraders.co.uk/services/extensions/): Browse profiles by the site's exact service categories.
 - [How the directory works](https://southamptontraders.co.uk/how-it-works/): Scope and limitations of the listings.
 - [Extension cost calculator](https://southamptontraders.co.uk/extension-cost-calculator/): Rough cost ranges for extensions in Southampton and Hampshire.
+- [Free tools](https://southamptontraders.co.uk/free-tools/): All free calculators, checkers and templates for homeowners and trades.
 - [Homeowner guides](https://southamptontraders.co.uk/homeowner-guides/): Practical guides to planning building work and choosing a builder.
 - [Sitemap](https://southamptontraders.co.uk/sitemap.xml): Public page URLs.
 
@@ -21,6 +22,14 @@ Southampton Traders is a public directory of builder profiles covering Southampt
 - [Loft conversions in Southampton](https://southamptontraders.co.uk/guides/loft-conversions-southampton/)
 - [House extensions in Winchester](https://southamptontraders.co.uk/guides/house-extensions-winchester/)
 - [Extensions in Totton and the New Forest](https://southamptontraders.co.uk/guides/extensions-totton-new-forest/)
+
+## Free tools
+- [Loft conversion cost calculator](https://southamptontraders.co.uk/loft-conversion-cost-calculator/)
+- [Planning permission checker](https://southamptontraders.co.uk/planning-permission-checker/)
+- [Party wall notice generator](https://southamptontraders.co.uk/party-wall-notice-generator/)
+- [Quote and invoice maker for builders](https://southamptontraders.co.uk/quote-and-invoice-maker/)
+- [Google search preview tool for tradespeople](https://southamptontraders.co.uk/google-search-preview-tool/)
+- [Review request message maker](https://southamptontraders.co.uk/review-request-message-maker/)
 
 ## Services
 Extensions, Renovations, Loft conversions, New builds, Brickwork, Roofing, Plastering, Groundworks, Kitchens & bathrooms.

@@ -11,6 +11,13 @@ import BusinessListing from "@/pages/BusinessListing";
 import ContentPages from "@/pages/ContentPages";
 import Directory from "@/pages/Directory";
 import ExtensionCostCalculator from "@/pages/ExtensionCostCalculator";
+import FreeTools from "@/pages/FreeTools";
+import GoogleSearchPreviewTool from "@/pages/GoogleSearchPreviewTool";
+import LoftConversionCostCalculator from "@/pages/LoftConversionCostCalculator";
+import PartyWallNoticeGenerator from "@/pages/PartyWallNoticeGenerator";
+import PlanningPermissionChecker from "@/pages/PlanningPermissionChecker";
+import QuoteInvoiceMaker from "@/pages/QuoteInvoiceMaker";
+import ReviewRequestMaker from "@/pages/ReviewRequestMaker";
 import Home from "@/pages/Home";
 import HomeExtensionGuide from "@/pages/HomeExtensionGuide";
 import HomeownerGuides from "@/pages/HomeownerGuides";
@@ -47,6 +54,13 @@ function Router() {
     <Route path="/request-quote/" component={QuoteRequest} />
     <Route path="/project-brief/" component={ProjectBrief} />
     <Route path="/extension-cost-calculator/" component={ExtensionCostCalculator} />
+    <Route path="/free-tools/" component={FreeTools} />
+    <Route path="/loft-conversion-cost-calculator/" component={LoftConversionCostCalculator} />
+    <Route path="/planning-permission-checker/" component={PlanningPermissionChecker} />
+    <Route path="/party-wall-notice-generator/" component={PartyWallNoticeGenerator} />
+    <Route path="/quote-and-invoice-maker/" component={QuoteInvoiceMaker} />
+    <Route path="/google-search-preview-tool/" component={GoogleSearchPreviewTool} />
+    <Route path="/review-request-message-maker/" component={ReviewRequestMaker} />
     <Route path="/homeowner-guides/" component={HomeownerGuides} />
     <Route path="/blog/" component={BlogIndex} />
     <Route path="/blog/:slug/" component={BlogPost} />

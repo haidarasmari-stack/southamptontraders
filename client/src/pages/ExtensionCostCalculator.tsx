@@ -24,6 +24,7 @@ import { metaForPath, usePageMeta } from "@/lib/seo";
 import "./ExtensionCostCalculator.css";
 
 const PATH = "/extension-cost-calculator/";
+const LOFT_PATH = "/loft-conversion-cost-calculator/";
 const sizePresets = [
   { label: "Small", area: 15 },
   { label: "Medium", area: 25 },
@@ -32,9 +33,13 @@ const sizePresets = [
 
 const mid = (range: Range) => (range.low + range.high) / 2;
 
-export default function ExtensionCostCalculator() {
+/** The loft variant is the same calculator limited to loft conversions, on its own page for loft cost searches. */
+export default function ExtensionCostCalculator({ variant = "extension" }: { variant?: "extension" | "loft" }) {
+  const isLoft = variant === "loft";
+  const pagePath = isLoft ? LOFT_PATH : PATH;
+  const shownTypes = isLoft ? projectTypes.filter((item) => item.serviceSlug === "loft-conversions") : projectTypes;
   const [locationSlug, setLocationSlug] = useState("southampton");
-  const [projectType, setProjectType] = useState<ProjectTypeId>("single-storey");
+  const [projectType, setProjectType] = useState<ProjectTypeId>(isLoft ? "loft-dormer" : "single-storey");
   const [finish, setFinish] = useState<FinishId>("standard");
   const [area, setArea] = useState(25);
   const [kitchen, setKitchen] = useState(false);
@@ -42,7 +47,7 @@ export default function ExtensionCostCalculator() {
   const [fees, setFees] = useState(true);
   const [includeVat, setIncludeVat] = useState(false);
 
-  usePageMeta(metaForPath(PATH));
+  usePageMeta(metaForPath(pagePath));
 
   const input = { projectType, finish, area, locationSlug, kitchen, bathroom, fees, includeVat };
   const estimate = useMemo(() => estimateCost(input), [projectType, finish, area, locationSlug, kitchen, bathroom, fees, includeVat]);
@@ -63,11 +68,13 @@ export default function ExtensionCostCalculator() {
 
   return (
     <div className="page wrap cost-calc-page">
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Extension cost calculator" }]} />
+      <Breadcrumbs items={isLoft ? [{ label: "Home", href: "/" }, { label: "Free tools", href: "/free-tools/" }, { label: "Loft conversion cost calculator" }] : [{ label: "Home", href: "/" }, { label: "Extension cost calculator" }]} />
       <div className="page-heading">
         <p className="eyebrow">Southampton & Hampshire · 2026 prices</p>
-        <h1>House extension cost calculator.</h1>
-        <p className="section-intro">Get a rough price range for an extension, loft or garage conversion in Southampton and nearby areas in under a minute. Nothing you enter is sent or saved.</p>
+        <h1>{isLoft ? "Loft conversion cost calculator." : "House extension cost calculator."}</h1>
+        <p className="section-intro">{isLoft
+          ? "Get a rough price range for a loft conversion with roof windows or a dormer in Southampton and nearby areas in under a minute. Nothing you enter is sent or saved."
+          : "Get a rough price range for an extension, loft or garage conversion in Southampton and nearby areas in under a minute. Nothing you enter is sent or saved."}</p>
       </div>
 
       <div className="cost-calc-layout">
@@ -81,7 +88,7 @@ export default function ExtensionCostCalculator() {
           <fieldset className="cost-calc-fieldset">
             <legend>2. What are you building?</legend>
             <div className="cost-calc-options cost-calc-options-types">
-              {projectTypes.map((item) => <label key={item.id} className={`cost-calc-option${projectType === item.id ? " is-selected" : ""}`}>
+              {shownTypes.map((item) => <label key={item.id} className={`cost-calc-option${projectType === item.id ? " is-selected" : ""}`}>
                 <input type="radio" name="projectType" value={item.id} checked={projectType === item.id} onChange={() => setProjectType(item.id)} />
                 <strong>{item.label}</strong>
                 <small>{item.hint}</small>
@@ -154,15 +161,15 @@ export default function ExtensionCostCalculator() {
           <table className="cost-calc-table">
             <caption>Typical price per m² of new floor area, excluding VAT</caption>
             <thead><tr><th scope="col">Project</th>{finishes.map((item) => <th key={item.id} scope="col">{item.label}</th>)}</tr></thead>
-            <tbody>{projectTypes.map((item) => <tr key={item.id}><th scope="row">{item.label}</th>{finishes.map((f) => <td key={f.id}>{formatPounds(item.rates[f.id].low)}–{formatPounds(item.rates[f.id].high)}</td>)}</tr>)}</tbody>
+            <tbody>{shownTypes.map((item) => <tr key={item.id}><th scope="row">{item.label}</th>{finishes.map((f) => <td key={f.id}>{formatPounds(item.rates[f.id].low)}–{formatPounds(item.rates[f.id].high)}</td>)}</tr>)}</tbody>
           </table>
         </div>
         <p className="cost-calc-muted">Winchester and New Forest estimates include a {Math.round((AREA_UPLIFT.winchester ?? 0) * 100)}% allowance. Not included: demolition, party wall surveyor fees, unusual foundations, moving drains, furniture, landscaping and decorating.</p>
 
         <h2>Before you get quotes</h2>
         <ul className="cost-calc-checklist">
-          <li>Check whether you need <Link href="/guides/planning-permission/">planning permission</Link> or can use permitted development.</li>
-          <li>If you are building on or near a shared wall, read about <Link href="/guides/party-wall-agreements/">party wall notices</Link>.</li>
+          <li>Check whether you need <Link href="/guides/planning-permission/">planning permission</Link> or can use permitted development, using the free <Link href="/planning-permission-checker/">planning permission checker</Link>.</li>
+          <li>If you are building on or near a shared wall, read about <Link href="/guides/party-wall-agreements/">party wall notices</Link> and write yours with the <Link href="/party-wall-notice-generator/">party wall notice generator</Link>.</li>
           <li>Plan the work with the <Link href="/guides/home-extension-planning/">home extension planning guide</Link> or the <Link href="/guides/loft-conversion/">loft conversion guide</Link>.</li>
           <li>Give every builder the same <Link href="/project-brief/">project brief</Link>, so quotes are easy to compare.</li>
           <li>Run the <Link href="/guides/checking-a-builder/">checks on a builder</Link> before you sign anything.</li>
