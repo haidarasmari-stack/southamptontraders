@@ -67,7 +67,7 @@ function Router() {
     ])}
     <Route path="/request-quote/" component={QuoteRequest} />
     <Route path="/project-brief/" component={ProjectBrief} />
-    <Route path="/extension-cost-calculator/" component={ExtensionCostCalculator} />
+    <Route path="/extension-cost-calculator/"><ExtensionCostCalculator /></Route>
     <Route path="/free-tools/" component={FreeTools} />
     <Route path="/loft-conversion-cost-calculator/" component={LoftConversionCostCalculator} />
     <Route path="/planning-permission-checker/" component={PlanningPermissionChecker} />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { builders, getLocation } from "../client/src/data/catalog";
-import { getTradeAreaPages, getTradersForTrade, traderPath, traders, trades } from "../client/src/data/trades";
+import { getTradeAreaPages, getTradersForTrade, tradeAreaNotes, traderPath, traders, trades } from "../client/src/data/trades";
 import { metaForPath } from "../client/src/lib/seo";
 import { contentSourcesForPath } from "../scripts/sitemap-lastmod.mjs";
 
@@ -59,6 +59,18 @@ describe("plumbers, electricians and locksmiths", () => {
 
 describe("trade town pages", () => {
   it("are not built from firms based elsewhere", () => {
-    expect(getTradeAreaPages().map((page) => page.path).sort()).toEqual(["/electricians/hedge-end/", "/electricians/southampton/", "/locksmiths/southampton/", "/plumbers/southampton/"]);
+    expect(getTradeAreaPages().map((page) => page.path).sort()).toEqual([
+      "/electricians/eastleigh/", "/electricians/hedge-end/", "/electricians/southampton/", "/electricians/winchester/",
+      "/locksmiths/southampton/", "/plumbers/eastleigh/", "/plumbers/southampton/", "/plumbers/winchester/",
+    ]);
+  });
+
+  it("give the new town pages a local note of their own", () => {
+    const notes = getTradeAreaPages().map((page) => tradeAreaNotes[page.trade.slug]?.[page.location.slug]?.body).filter(Boolean);
+    expect(new Set(notes).size).toBe(notes.length);
+    for (const path of ["/plumbers/eastleigh/", "/plumbers/winchester/", "/electricians/eastleigh/", "/electricians/winchester/"]) {
+      const [, trade, area] = path.split("/");
+      expect(tradeAreaNotes[trade as "plumbers"]?.[area], path).toBeDefined();
+    }
   });
 });
