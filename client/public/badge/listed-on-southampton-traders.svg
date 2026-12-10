@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="64" viewBox="0 0 224 64" role="img" aria-label="Listed on Southampton Traders">
+  <rect x="1" y="1" width="222" height="62" rx="10" fill="#fffefa" stroke="#1f554b" stroke-width="2"/>
+  <g transform="translate(10 8) scale(0.5)">
+    <path d="M14 46 48 17l34 29" fill="none" stroke="#1f554b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M25 44v34h46V44M42 78V55h13v23" fill="none" stroke="#1f554b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 36h24" fill="none" stroke="#b66b4a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="64" y="28" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5c6863">Listed on</text>
+  <text x="64" y="46" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#163d36">Southampton Traders</text>
+</svg>

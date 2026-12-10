@@ -37,6 +37,7 @@ const informationPages: Record<string, PageMeta> = {
   "/google-search-preview-tool": { title: "Google Search Preview Tool for Tradespeople (Free)", description: "See how your trades business looks in Google. Preview and score your page title and description, with suggested wording to win more clicks. Free.", path: "/google-search-preview-tool/" },
   "/review-request-message-maker": { title: "How to Ask Customers for Google Reviews: Free Messages", description: "Free review request messages for builders and trades. Write a text, WhatsApp or email with your Google review link and send it from your phone in one tap.", path: "/review-request-message-maker/" },
   "/project-brief": { title: "Prepare a builder project brief | Southampton Traders", description: "Create a copy-ready project outline to discuss with builders. It stays in page memory and is not sent or saved by Southampton Traders.", path: "/project-brief/", noindex: true },
+  "/claim-your-listing": { title: "Claim Your Listing & Get a Free Website Badge", description: "Listed on Southampton Traders? Correct your details for free and add a 'Listed on Southampton Traders' badge to your website that links to your profile.", path: "/claim-your-listing/" },
   "/builder-area": { title: "Get your building business listed | Southampton Traders", description: "Builders and companies can send Southampton Traders a request to be considered for the local directory. Requests are reviewed and are not published automatically.", path: "/builder-area/", noindex: true },
   "/admin": { title: "Admin tools · demo | Southampton Traders", description: "A public demonstration of directory administration and moderation concepts. It is not a secure admin system and saves no actions.", path: "/admin/", noindex: true },
   "/404": { title: "Page not found | Southampton Traders", description: "That Southampton Traders page could not be found. Browse the local builder directory instead.", path: "/404", noindex: true },
@@ -289,7 +290,10 @@ export function metaForPath(pathname: string): PageMeta {
   if (path === "/admin/blog") return { title: "Write a blog | Southampton Traders", description: "Owner-only blog editor for Southampton Traders.", path: "/admin/blog/", noindex: true };
 
   const blogArticleMatch = path.match(/^\/blog\/([^/]+)$/);
-  if (blogArticleMatch) return { title: "Southampton Traders Blog | Building advice", description: "Practical building advice and articles from Southampton Traders.", path: canonicalPath, ogType: "article" };
+  // Posts come from the blog database and set their own title when they load. This fallback is
+  // what a crawler sees before that (and on the static host, which has no blog database), so it
+  // must not be indexed: otherwise every post URL shares one generic title.
+  if (blogArticleMatch) return { title: "Southampton Traders Blog | Building advice", description: "Practical building advice and articles from Southampton Traders.", path: canonicalPath, ogType: "article", noindex: true };
 
   const profileMatch = path.match(/^\/builder\/([^/]+)$/);
   if (profileMatch) {
