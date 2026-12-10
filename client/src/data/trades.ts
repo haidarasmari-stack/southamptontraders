@@ -63,6 +63,8 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   plumbers: {
     southampton: { heading: "Hard water in Southampton", body: "Southampton's mains water is hard, so limescale builds up in combi boilers, immersion heaters, showers and taps. When you get a boiler or cylinder quote, ask whether it includes a scale reducer or filter, and whether a water softener is worth fitting. A softener needs a separate unsoftened drinking water tap." },
     eastleigh: { heading: "Hard water and older heating in Eastleigh", body: "Eastleigh's mains water is hard, so ask whether a new boiler or cylinder quote includes scale protection, and whether a softener makes sense for your home. Older homes often still have an open-vented system with a tank in the loft: ask whether a combi or system boiler suits your hot water use before you replace it like for like." },
+    fareham: { heading: "Hard water in Fareham", body: "Most of Fareham and Gosport is supplied by Portsmouth Water, and the water is hard, so limescale builds up in boilers, cylinders, showers and taps. When you compare boiler or cylinder quotes, ask whether a scale reducer or magnetic filter is included, and whether an unvented cylinder needs a G3 qualified installer and registration with building control." },
+    "new-forest": { heading: "Off-grid heating and the National Park", body: "Many New Forest villages have no mains gas and use oil, LPG or electric heating, so ask whether the engineer is OFTEC registered for oil or Gas Safe registered for LPG. Inside the New Forest National Park, the National Park Authority is the planning authority: check with it before fitting a new flue or a heat pump on a listed building or in a conservation area." },
     winchester: { heading: "Oil, LPG and older homes around Winchester", body: "Many villages around Winchester are off the mains gas grid and use oil or LPG. Oil boilers and tanks should be fitted and serviced by an OFTEC registered technician, while LPG appliances need a Gas Safe engineer qualified for LPG, so ask which you need. In the city's conservation areas and listed buildings, check with Winchester City Council before adding new flues or external pipework." },
   },
   electricians: {
@@ -445,6 +447,47 @@ export const traders: Trader[] = [
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/will-stone-gas-plumbing-heating/" },
       { label: "Company website", href: "https://willstoneplumbing.co.uk/" },
+    ],
+  },
+
+  {
+    slug: "fareham-domestic-heating-ltd",
+    trade: "plumbers",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Fareham Domestic Heating Ltd",
+    area: "fareham",
+    address: "Miller Drive, Fareham, PO16",
+    phone: "01329 231339",
+    website: "https://www.fdh-ltd.co.uk/",
+    services: ["Boiler installation and replacement", "Boiler servicing", "Boiler repairs", "Gas cooker installation", "Power flushing", "Unvented cylinders (G3)"],
+    credentials: [
+      { label: "Gas Safe registered (214502)", detail: "Gas Safe number given on the company's website. Check it on the Gas Safe Register before gas work starts." },
+      { label: "Established 2006", detail: "Year stated on the company's website, which gives company number 5877273." },
+      { label: "Which? Trusted Trader", detail: "Named as a Which? Trusted Trader on the company's website when this profile was researched." },
+    ],
+    summary: "Fareham Domestic Heating Ltd is a Fareham gas and heating business established in 2006, according to its website, which gives its company number as 5877273 and its address as Miller Drive, Fareham (PO16). The website lists boiler installation, replacement, servicing and repair, gas cooker installation and power flushing, and says it is Vaillant Advance approved and qualified under Building Regulations G3 for unvented cylinders. It gives its Gas Safe number as 214502 and covers Fareham, Gosport, Portsmouth and the surrounding area. It also publishes a mobile number, 07908 227708.",
+    sources: [
+      { label: "Company website", href: "https://fdh-ltd.co.uk/about/" },
+      { label: "Company website: business information", href: "https://www.fdh-ltd.co.uk/which_trusted_trader.html" },
+    ],
+  },
+  {
+    slug: "town-gas-services-ltd",
+    trade: "plumbers",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Town Gas Services Ltd",
+    area: "new-forest",
+    address: "13E Queensway Industrial Estate, New Milton, BH25 5NN",
+    phone: "01425 614607",
+    website: "https://www.town-gas.co.uk/",
+    services: ["Boiler installation, repair and servicing", "Central heating", "Gas safety testing", "Gas emergencies", "Unvented cylinders", "Water softeners", "Air source and ground source heat pumps", "Solar water heating"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "Town Gas Services Ltd works from Queensway Industrial Estate in New Milton. Its Which? Trusted Traders listing covers boiler installation, repair and servicing, central heating, gas cookers, gas emergencies, gas safety testing, power flushing, underfloor heating, emergency plumbing, unvented cylinders and water softeners, plus air source and ground source heat pumps, solar panels and solar water heating. It names the New Forest, Southampton, Bournemouth and the BH25, BH23 and SO41 postcode areas among those it covers. Ask for the engineer's Gas Safe number before any gas work.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/town-gas-services-ltd/" },
+      { label: "Company website", href: "https://www.town-gas.co.uk/" },
     ],
   },
 

@@ -61,14 +61,14 @@ describe("trade town pages", () => {
   it("are not built from firms based elsewhere", () => {
     expect(getTradeAreaPages().map((page) => page.path).sort()).toEqual([
       "/electricians/eastleigh/", "/electricians/hedge-end/", "/electricians/southampton/", "/electricians/winchester/",
-      "/locksmiths/southampton/", "/plumbers/eastleigh/", "/plumbers/southampton/", "/plumbers/winchester/",
+      "/locksmiths/southampton/", "/plumbers/eastleigh/", "/plumbers/fareham/", "/plumbers/new-forest/", "/plumbers/southampton/", "/plumbers/winchester/",
     ]);
   });
 
   it("give the new town pages a local note of their own", () => {
     const notes = getTradeAreaPages().map((page) => tradeAreaNotes[page.trade.slug]?.[page.location.slug]?.body).filter(Boolean);
     expect(new Set(notes).size).toBe(notes.length);
-    for (const path of ["/plumbers/eastleigh/", "/plumbers/winchester/", "/electricians/eastleigh/", "/electricians/winchester/"]) {
+    for (const path of ["/plumbers/eastleigh/", "/plumbers/fareham/", "/plumbers/new-forest/", "/plumbers/winchester/", "/electricians/eastleigh/", "/electricians/winchester/"]) {
       const [, trade, area] = path.split("/");
       expect(tradeAreaNotes[trade as "plumbers"]?.[area], path).toBeDefined();
     }
