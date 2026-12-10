@@ -37,6 +37,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (path === "/homeowner-guides") return ["client/src/pages/HomeownerGuides.tsx"];
   if (path === "/extension-cost-calculator") return ["client/src/pages/ExtensionCostCalculator.tsx", "client/src/lib/extensionCost.ts"];
   if (TOOL_PAGES[path]) return TOOL_PAGES[path];
+  if (path === "/claim-your-listing") return ["client/src/pages/ClaimListing.tsx", "client/public/badge/listed-on-southampton-traders.svg"];
   if (path === "/how-it-works") return ["client/src/pages/ContentPages.tsx", ...CATALOG];
   if (path === "/builder/reds-builders-limited") return ["client/src/pages/BusinessListing.tsx"];
   if (path.startsWith("/builder/")) return ["client/src/pages/BuilderProfile.tsx", ...CATALOG];

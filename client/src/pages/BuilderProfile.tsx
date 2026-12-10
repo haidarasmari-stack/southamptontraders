@@ -87,12 +87,13 @@ export default function BuilderProfile() {
               <li><Link href="/project-brief/">Prepare a project brief</Link> so you can send the same details to every builder you contact.</li>
               <li><Link href={`/locations/${areaSlug || "southampton"}/`}>Compare other builders in {location?.name ?? builder.Primary_Location}</Link> who list a phone and website.</li>
             </ul>
-            <p className="contact-claim-note">Is this your business? <Link href="/builder-area/">Send your contact details</Link> to update this profile.</p>
+            <p className="contact-claim-note">Is this your business? <Link href={`/claim-your-listing/?profile=${encodeURIComponent(`/builder/${builder.slug}/`)}`}>Send your contact details</Link> to update this profile.</p>
           </div>}
           <p className="contact-confirm-note">Confirm service scope, location and availability directly with the company.</p>
         </div>
         <div className="sidebar-card"><p className="eyebrow">Services</p><ul className="check-list">{builder.serviceSlugs.map((item) => <li key={item}><span className="check-dot" aria-hidden="true" />{serviceName(item)}</li>)}</ul></div>
         <div className="sidebar-card trust-card"><BadgeInfo size={19} aria-hidden="true" /><p><strong>Directory information, not endorsement</strong><span>Public details can change. Confirm them with the business before making a decision.</span></p></div>
+        <p className="contact-claim-note">Is this your business? <Link href={`/claim-your-listing/?profile=${encodeURIComponent(`/builder/${builder.slug}/`)}`}>Claim this listing</Link> to update it and get a free badge for your website.</p>
         <button className="report-link" type="button" onClick={() => { setReportOpen((open) => !open); setReportDone(false); }}><Flag size={15} aria-hidden="true" /> Report a profile detail</button>
         {reportOpen && <form className="report-box" onSubmit={(event) => { event.preventDefault(); setReportDone(true); }}><label htmlFor="profile-report">Reason for report</label><select id="profile-report" required defaultValue=""><option value="" disabled>Choose a reason</option><option>Incorrect business information</option><option>Incorrect contact link</option><option>Other directory feedback</option></select><p>Demonstration only. Reports are not sent or saved.</p><button className="button button-small" type="submit">Preview report</button>{reportDone && <p className="inline-success" role="status">Preview complete—nothing was sent or stored.</p>}</form>}
       </aside>

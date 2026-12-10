@@ -6,6 +6,7 @@ import BlogIndex from "@/pages/BlogIndex";
 import BlogPost from "@/pages/BlogPost";
 import BrowseLanding from "@/pages/BrowseLanding";
 import BuilderArea from "@/pages/BuilderArea";
+import ClaimListing from "./pages/ClaimListing";
 import BuilderProfile from "@/pages/BuilderProfile";
 import BusinessListing from "@/pages/BusinessListing";
 import PlanningPermissionSouthamptonGuide from "@/pages/PlanningPermissionSouthamptonGuide";
@@ -91,6 +92,7 @@ function Router() {
     <Route path="/guides/extensions-totton-new-forest/" component={ExtensionsTottonNewForestGuide} />
     <Route path="/shortlist/" component={Shortlist} />
     <Route path="/builder-area/" component={BuilderArea} />
+    <Route path="/claim-your-listing/" component={ClaimListing} />
     <Route path="/admin/" component={Admin} />
     <Route path="/404" component={NotFound} />
     <Route path="/:slug/" component={ContentPages} />
