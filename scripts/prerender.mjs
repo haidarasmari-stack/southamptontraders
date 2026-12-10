@@ -36,12 +36,13 @@ const vite = await createServer({
 });
 
 try {
-  const [{ default: App }, { metaForPath, SITE_ORIGIN, SHARE_IMAGE }, { builders, locations, services, getServiceAreaPages }, { trades, traders, traderPath, getTradeAreaPages }, { trpc }] = await Promise.all([
+  const [{ default: App }, { metaForPath, SITE_ORIGIN, SHARE_IMAGE }, { builders, locations, services, getServiceAreaPages }, { trades, traders, traderPath, getTradeAreaPages }, { trpc }, { costGuides }] = await Promise.all([
     vite.ssrLoadModule("/src/App.tsx"),
     vite.ssrLoadModule("/src/lib/seo.ts"),
     vite.ssrLoadModule("/src/data/catalog.ts"),
     vite.ssrLoadModule("/src/data/trades.ts"),
     vite.ssrLoadModule("/src/lib/trpc.ts"),
+    vite.ssrLoadModule("/src/data/costGuides.ts"),
   ]);
   const queryClient = new QueryClient();
   const trpcClient = trpc.createClient({
@@ -56,6 +57,7 @@ try {
     ...trades.map((trade) => `/${trade.slug}/`),
     ...getTradeAreaPages().map((page) => page.path),
     ...traders.map((trader) => traderPath(trader)),
+    ...costGuides.map((guide) => guide.path),
   ];
   const template = await fs.readFile(path.join(output, "index.html"), "utf8");
   for (const rawRoute of routes) {
