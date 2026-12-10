@@ -7,6 +7,8 @@ import BlogPost from "@/pages/BlogPost";
 import BrowseLanding from "@/pages/BrowseLanding";
 import BuilderArea from "@/pages/BuilderArea";
 import ClaimListing from "./pages/ClaimListing";
+import CostGuidePage from "./pages/CostGuidePage";
+import { costGuides } from "./data/costGuides";
 import BuilderProfile from "@/pages/BuilderProfile";
 import BusinessListing from "@/pages/BusinessListing";
 import PlanningPermissionSouthamptonGuide from "@/pages/PlanningPermissionSouthamptonGuide";
@@ -90,6 +92,7 @@ function Router() {
     <Route path="/guides/planning-permission-southampton/" component={PlanningPermissionSouthamptonGuide} />
     <Route path="/guides/extension-costs-hampshire/" component={ExtensionCostsHampshireGuide} />
     <Route path="/guides/extensions-totton-new-forest/" component={ExtensionsTottonNewForestGuide} />
+    {costGuides.map((guide) => <Route key={guide.slug} path={guide.path}><CostGuidePage slug={guide.slug} /></Route>)}
     <Route path="/shortlist/" component={Shortlist} />
     <Route path="/builder-area/" component={BuilderArea} />
     <Route path="/claim-your-listing/" component={ClaimListing} />

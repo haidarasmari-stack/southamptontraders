@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { areaDetails } from "@/data/pageContent";
 import { southamptonBudget } from "@/data/serviceGuidance";
+import { costGuides } from "@/data/costGuides";
 import { getTrade, getTradeByProfileBase, getTrader, hasTradeAreaPage, tradeAreaCount, tradeAreaGroups, tradeTotal, type Trade, type Trader } from "@/data/trades";
 import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
@@ -42,6 +43,10 @@ const informationPages: Record<string, PageMeta> = {
   "/admin": { title: "Admin tools · demo | Southampton Traders", description: "A public demonstration of directory administration and moderation concepts. It is not a secure admin system and saves no actions.", path: "/admin/", noindex: true },
   "/404": { title: "Page not found | Southampton Traders", description: "That Southampton Traders page could not be found. Browse the local builder directory instead.", path: "/404", noindex: true },
 };
+
+for (const guide of costGuides) {
+  informationPages[guide.path.replace(/\/$/, "")] = { title: guide.title, description: guide.description, path: guide.path, ogType: "article" };
+}
 
 const TITLE_SUFFIX = " | Southampton Traders";
 

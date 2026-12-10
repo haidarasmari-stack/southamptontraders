@@ -18,6 +18,14 @@ export const GUIDE_PAGES = {
   "/guides/extensions-totton-new-forest": "client/src/pages/ExtensionsTottonNewForestGuide.tsx",
 };
 
+/** Data-driven cost guides (client/src/data/costGuides.ts). Keep in step with that file; a test checks it. */
+export const COST_GUIDE_PATHS = [
+  "/guides/boiler-replacement-cost-southampton",
+  "/guides/rewiring-cost-southampton",
+  "/guides/new-roof-cost-southampton",
+  "/guides/bathroom-cost-southampton",
+];
+
 /** Free tool pages and the files that make up their main content. */
 export const TOOL_PAGES = {
   "/free-tools": ["client/src/pages/FreeTools.tsx", "client/src/data/freeTools.ts"],
@@ -44,6 +52,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (/^\/services\/[^/]+\/[^/]+$/.test(path)) return ["client/src/pages/ServiceAreaLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (path.startsWith("/services/") || path.startsWith("/locations/")) return ["client/src/pages/BrowseLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (GUIDE_PAGES[path]) return [GUIDE_PAGES[path], GUIDE_LAYOUT];
+  if (COST_GUIDE_PATHS.includes(path)) return ["client/src/data/costGuides.ts", "client/src/pages/CostGuidePage.tsx", GUIDE_LAYOUT];
   if (/^\/(plumbers|electricians|locksmiths|plumber|electrician|locksmith)(\/|$)/.test(path)) return TRADE_SOURCES;
   return [];
 }

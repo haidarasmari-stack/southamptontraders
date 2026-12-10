@@ -91,10 +91,18 @@ function OtherTrades({ current, placeSlug }: { current: TradeSlug; placeSlug?: s
   </div></section>;
 }
 
+const tradeCostGuide: Partial<Record<TradeSlug, { href: string; label: string }>> = {
+  plumbers: { href: "/guides/boiler-replacement-cost-southampton/", label: "How much does a new boiler cost in Southampton?" },
+  electricians: { href: "/guides/rewiring-cost-southampton/", label: "How much does it cost to rewire a house in Southampton?" },
+};
+
 function RelatedBuilderService({ trade }: { trade: Trade }) {
   const service = trade.relatedServiceSlug ? getService(trade.relatedServiceSlug) : undefined;
-  if (!service) return null;
-  return <p className="results-disclaimer">Doing building work as well? Some building firms also list {service.name.toLowerCase()}: <Link href={`/services/${service.slug}/`}>see builders offering {service.name.toLowerCase()}</Link>.</p>;
+  const costGuide = tradeCostGuide[trade.slug];
+  return <>
+    {costGuide && <p className="results-disclaimer">Budgeting first? Read our 2026 price guide: <Link href={costGuide.href}>{costGuide.label}</Link></p>}
+    {service && <p className="results-disclaimer">Doing building work as well? Some building firms also list {service.name.toLowerCase()}: <Link href={`/services/${service.slug}/`}>see builders offering {service.name.toLowerCase()}</Link>.</p>}
+  </>;
 }
 
 export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {

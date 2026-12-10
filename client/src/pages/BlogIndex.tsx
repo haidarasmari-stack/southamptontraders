@@ -21,6 +21,10 @@ const articleGuides = [
   "/guides/planning-permission-southampton/",
   "/guides/extension-costs-hampshire/",
   "/guides/extensions-totton-new-forest/",
+  "/guides/boiler-replacement-cost-southampton/",
+  "/guides/rewiring-cost-southampton/",
+  "/guides/new-roof-cost-southampton/",
+  "/guides/bathroom-cost-southampton/",
 ];
 
 export default function BlogIndex() {

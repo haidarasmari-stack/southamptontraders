@@ -164,6 +164,8 @@ export const areaDetails: Record<string, AreaDetail> = {
       { label: "Loft conversions in Southampton: planning and approvals", href: "/guides/loft-conversions-southampton/" },
       { label: "Planning permission in Southampton: timelines and fees", href: "/guides/planning-permission-southampton/" },
       { label: "Extension costs in Hampshire", href: "/guides/extension-costs-hampshire/" },
+      { label: "New boiler costs in Southampton", href: "/guides/boiler-replacement-cost-southampton/" },
+      { label: "New roof costs in Southampton", href: "/guides/new-roof-cost-southampton/" },
       { label: "House extension builders in Southampton", href: "/services/extensions/southampton/" },
       partyWallGuide,
       planningGuide,
