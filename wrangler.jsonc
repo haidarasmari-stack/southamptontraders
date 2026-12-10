@@ -16,7 +16,10 @@
     // Only API calls run the Worker; pages and images are served directly.
     "run_worker_first": ["/api/builder-application", "/api/health"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
   // Builder listing requests are emailed via Resend. In the Cloudflare dashboard
   // add a secret RESEND_API_KEY and a variable OWNER_EMAIL (Settings > Variables).
+  // keep_vars stops each deploy from deleting dashboard variables such as
+  // OWNER_EMAIL, so the owner's address never has to live in the repo.
+  "keep_vars": true
 }
