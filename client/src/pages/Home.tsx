@@ -23,7 +23,7 @@ const serviceIcons: Record<string, LucideIcon> = {
   plumbing: Wrench,
 };
 
-const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound };
+const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel };
 
 const featuredGuides = [
   { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder", summary: "Company records, insurance, written quotes and the questions worth asking first." },

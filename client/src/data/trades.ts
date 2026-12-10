@@ -7,7 +7,7 @@ import { builders, getLocation, locations, phoneHref, type BuilderProfile } from
  * Only facts found in those sources are used: no ratings, reviews or availability claims.
  */
 
-export type TradeSlug = "plumbers" | "electricians" | "locksmiths";
+export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers";
 
 export type TradeRegister = { label: string; href: string };
 
@@ -18,7 +18,7 @@ export type Trade = {
   singular: string;
   plural: string;
   /** schema.org LocalBusiness subtype. */
-  schemaType: "Plumber" | "Electrician" | "Locksmith";
+  schemaType: "Plumber" | "Electrician" | "Locksmith" | "HousePainter" | "HomeAndConstructionBusiness";
   /** Builder service whose page lists building firms that also offer this work. */
   relatedServiceSlug?: string;
   intro: string;
@@ -84,6 +84,9 @@ const ELECTRICAL_CP: TradeRegister = { label: "Electrical Competent Person regis
 const NICEIC: TradeRegister = { label: "NICEIC contractor search", href: "https://www.niceic.com/find-contractor" };
 const NAPIT: TradeRegister = { label: "NAPIT member search", href: "https://www.napit.org.uk/" };
 const MLA: TradeRegister = { label: "Master Locksmiths Association", href: "https://www.locksmiths.co.uk/" };
+const PDA: TradeRegister = { label: "Painting and Decorating Association", href: "https://www.paintingdecoratingassociation.co.uk/" };
+const APL: TradeRegister = { label: "Association of Professional Landscapers", href: "https://www.landscaper.org.uk/" };
+const TRUSTMARK: TradeRegister = { label: "TrustMark", href: "https://www.trustmark.org.uk/" };
 const COMPANIES_HOUSE: TradeRegister = { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/" };
 
 export const trades: Trade[] = [
@@ -165,6 +168,58 @@ export const trades: Trade[] = [
       { question: "How do I know a locksmith is genuine?", answer: "Check the business in the Master Locksmiths Association directory, ask where it is based and get the total price before work starts. A genuine locksmith will also ask you to prove you live at the property before opening a door." },
       { question: "Will a locksmith have to break my lock?", answer: "Most lockouts can be opened without damaging the lock. Ask whether the locksmith will try non-destructive entry first, and what it will cost if the lock has to be drilled and replaced." },
       { question: "Can I just change the lock barrel myself?", answer: "On many uPVC and composite doors the cylinder (barrel) can be swapped with a screwdriver if you know the size. A locksmith can match the size, fit an anti-snap cylinder and check the rest of the door mechanism, which often wears out on uPVC doors." },
+    ],
+  },
+  {
+    slug: "painters-and-decorators",
+    profileBase: "decorator",
+    singular: "Painter and decorator",
+    plural: "Painters and decorators",
+    schemaType: "HousePainter",
+    intro: "Painters and decorators working in Southampton and nearby Hampshire, researched from their own websites and public listings. Decorating is not a regulated trade, so the checks below matter more than any badge.",
+    registers: [PDA, TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "What the quote covers", body: "Ask for a written quote per room or per elevation that lists the preparation (filling, sanding, priming), the number of coats, the paint brand and finish, and whether ceilings, woodwork and radiators are included. Two quotes that look far apart often differ only in preparation." },
+      { heading: "Lead paint in older homes", body: "Homes built before the 1960s, including many Victorian and Edwardian terraces in Southampton, can have lead paint under newer layers. Ask how the decorator will deal with it: dry sanding and burning off old lead paint create harmful dust and fumes, so wet sanding or chemical strippers and dust extraction are safer." },
+      { heading: "Exterior work and weather", body: "Masonry and timber need dry weather and temperatures above about 5 to 10 °C, depending on the paint. Ask how the decorator handles delays, whether scaffolding or towers are included, and how long they guarantee exterior work against flaking." },
+      { heading: "Insurance and who does the work", body: "Ask for proof of public liability insurance and whether the person quoting will do the work or pass it to someone else. Membership of the Painting and Decorating Association or a TrustMark scheme means the business has signed up to a code of practice and complaints process." },
+    ],
+    callTips: [
+      "Say which rooms or outside areas, and roughly how big they are.",
+      "Mention any damp, cracks, wallpaper to strip or old paint that is peeling.",
+      "Say whether you will supply the paint or want the decorator to.",
+      "Ask when they could start and how many days the job will take.",
+    ],
+    faqs: [
+      { question: "How long does it take to decorate a room?", answer: "A typical bedroom or living room takes one to three days for walls, ceiling and woodwork, depending on the preparation needed and drying times between coats. Stripping wallpaper or repairing plaster adds time." },
+      { question: "Should I buy the paint myself?", answer: "You can, but many decorators prefer to supply trade paint, which often covers better than retail paint and comes with trade discounts. If you supply it, agree the exact product and quantity first so the job is not delayed." },
+      { question: "Do I need to empty the room first?", answer: "Ask the decorator. Most will move and cover furniture, but it is quicker and cheaper if you remove small items, pictures and anything fragile, and clear space around the walls." },
+    ],
+  },
+  {
+    slug: "landscapers",
+    profileBase: "landscaper",
+    singular: "Landscaper",
+    plural: "Landscapers",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Landscapers, garden designers and patio and driveway installers in Southampton and nearby Hampshire, researched from Which? Trusted Traders and company websites.",
+    registers: [APL, TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Front gardens and driveways", body: "In England, paving more than 5 m² of a front garden needs planning permission unless the surface is permeable (such as porous block paving or resin bound stone) or the rainwater drains onto a lawn or border. Ask the installer which you are getting." },
+      { heading: "Dropped kerbs", body: "A new driveway that crosses the pavement needs a dropped kerb approved by the highway authority, such as Southampton City Council or Hampshire County Council, and fitted by an approved contractor. Get approval before the driveway is built." },
+      { heading: "Fences, walls and trees", body: "Fences and walls over 2 metres high, or over 1 metre next to a road, usually need planning permission. Trees covered by a tree preservation order, or in a conservation area, need council consent before they are cut or removed." },
+      { heading: "Groundwork and drainage", body: "Most of the cost of a patio or driveway is in the groundwork: digging out, a compacted sub-base and falls that carry water away from the house. Ask for the depth of sub-base, how surface water will drain and how long the work is guaranteed." },
+    ],
+    callTips: [
+      "Say what you want: a patio, driveway, lawn, fencing, planting or a full redesign.",
+      "Give rough measurements and send photos of the garden, including access for machinery.",
+      "Mention slopes, drainage problems, trees and any manholes in the area.",
+      "Ask whether design, waste removal and skips are included in the price.",
+    ],
+    faqs: [
+      { question: "Do I need planning permission for a new driveway?", answer: "Not if it is permeable or drains onto your own garden. Paving more than 5 m² of a front garden with an impermeable surface that drains to the road needs planning permission. A dropped kerb always needs approval from the highway authority." },
+      { question: "When is the best time to landscape a garden?", answer: "Hard landscaping such as patios and driveways can be built most of the year, but frost and heavy rain cause delays. Turf and planting do best in autumn or spring. Good landscapers are often booked months ahead for spring, so ask early." },
+      { question: "What is the difference between resin bound and resin bonded?", answer: "Resin bound mixes stone and resin into a smooth, porous surface, which usually meets the permeable-surface rule. Resin bonded scatters stone onto a resin layer, which gives a gravel-like finish but is not porous." },
     ],
   },
 ];
@@ -834,6 +889,145 @@ export const traders: Trader[] = [
     sources: [
       { label: "MLA directory listing", href: "https://www.locksmiths.co.uk/find-a-locksmith/the-new-forest-locksmith/" },
       { label: "Company website", href: "https://www.newforestlocksmith.com/" },
+    ],
+  },
+
+  // Painters and decorators
+  {
+    slug: "rds-painting-and-decorating-specialists",
+    trade: "painters-and-decorators",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "RDS Painting & Decorating Specialists",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07812 075482",
+    website: "https://www.paintinghampshire.co.uk/",
+    services: ["Interior and exterior painting", "Wallpapering", "Hand-painted kitchens and furniture", "Woodwork restoration", "Timber window restoration", "Dust-free sanding"],
+    credentials: [
+      { label: "Trading since 2003", detail: "Year stated by the business on its own website." },
+      { label: "Trading Standards approved", detail: "The company's website describes it as a Trading Standards approved business and a Checkatrade member." },
+    ],
+    summary: "RDS Painting & Decorating Specialists is a Southampton decorating business that says on its website it has traded since 2003. It lists interior and exterior painting, wallpapering, hand-painted kitchens and furniture, restoration of banisters, doors, skirting boards and timber windows, and dust-free sanding with extraction, for homes, businesses and heritage properties. It covers Southampton, Winchester, Eastleigh, Chandler's Ford, Romsey, Bishop's Waltham, Lymington and the New Forest. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.paintinghampshire.co.uk/" },
+    ],
+  },
+  {
+    slug: "paul-hopkins-decorating-services",
+    trade: "painters-and-decorators",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Paul Hopkins Decorating Services",
+    area: "hedge-end",
+    address: "Hedge End, Southampton, SO30",
+    phone: "01489 795188",
+    website: "https://www.paulhopkinsdec.co.uk/",
+    services: ["Interior and exterior painting", "Paper hanging", "Feature walls and paint effects", "Tiling", "Period feature restoration", "Listed building decorating", "Property maintenance"],
+    credentials: [
+      { label: "City and Guilds qualified", detail: "Stated on the company's website." },
+    ],
+    summary: "Paul Hopkins Decorating Services is a decorating business in Hedge End (SO30), according to a local business directory, with the same landline shown on its website. The website describes more than 30 years in the trade and lists domestic and commercial decorating, interior and exterior painting, paper hanging, feature walls and paint effects, tiling, period feature restoration, listed building decorating and maintenance, and small property maintenance jobs across Southampton and Hampshire. It also publishes a mobile number, 07985 699499.",
+    sources: [
+      { label: "Company website", href: "https://www.paulhopkinsdec.co.uk/" },
+      { label: "Southampton.co.uk directory", href: "https://www.southampton.co.uk/painters-decorators/" },
+    ],
+  },
+  {
+    slug: "neil-bull-painters-and-decorators",
+    trade: "painters-and-decorators",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Neil Bull Painters and Decorators",
+    area: "winchester",
+    address: "Waltham Chase, SO32",
+    phone: "01489 891324",
+    website: "https://www.neilbulldecorators.co.uk/",
+    services: ["Interior decorating", "Exterior decorating", "Artex and special finishes", "Domestic and commercial work"],
+    credentials: [
+      { label: "Dulux Select Decorator", detail: "The company's website says its work is covered by the Dulux Decorators Trade Select scheme." },
+      { label: "Established 1993", detail: "Year stated on the company's website." },
+    ],
+    summary: "Neil Bull Painters and Decorators is based in Waltham Chase, near Bishop's Waltham in the Winchester district, according to a local business directory that lists Neil Bull Ltd with the same office number as its website. The website says the business was established in 1993, does internal and external decorating, Artex and other special finishes for domestic and commercial clients, and is a Dulux Select Decorator. It covers Hampshire, particularly Southampton, Winchester, Fareham and Portsmouth. It also publishes a mobile number, 07885 275114.",
+    sources: [
+      { label: "Company website", href: "https://www.neilbulldecorators.co.uk/" },
+      { label: "Southampton.co.uk directory", href: "https://www.southampton.co.uk/painters-decorators/" },
+    ],
+  },
+  {
+    slug: "alan-farrar-and-son",
+    trade: "painters-and-decorators",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Alan Farrar & Son",
+    area: "new-forest",
+    address: "Unit 7, Lymington Enterprise Centre, Ampress Lane, Lymington, SO41 8LZ",
+    phone: "01590 230516",
+    website: "https://www.alanfarrarandson.co.uk/",
+    services: ["Painting and decorating", "Floor and kitchen tiling", "Property maintenance", "Domestic and commercial work"],
+    credentials: [
+      { label: "Trading since 1974", detail: "The company's website says it has worked from its Lymington base since 1974." },
+    ],
+    summary: "Alan Farrar & Son is a decorating business at Lymington Enterprise Centre on Ampress Lane, Lymington, which its website says has operated from Lymington since 1974. It lists painting and decorating, floor and kitchen tiling and property maintenance for homes and businesses across Hampshire, and gives opening hours of 7:30am to 5pm on weekdays and Saturday mornings.",
+    sources: [
+      { label: "Company website", href: "https://www.alanfarrarandson.co.uk/" },
+    ],
+  },
+
+  // Landscapers
+  {
+    slug: "the-driveway-division",
+    trade: "landscapers",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "The Driveway Division",
+    area: "southampton",
+    address: "Unit 20, Longbridge Industrial Park, Southampton, SO14 3FL",
+    phone: "023 8046 3778",
+    website: "https://thedrivewaydivision.co.uk/",
+    services: ["Resin bound driveways", "Block paving", "Patios and paths", "Tarmac", "Natural stone and porous surfacing", "Dropped kerbs", "Fencing", "Drainage and groundwork"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "Marshalls approved installer", detail: "Stated on its Which? Trusted Traders listing." },
+      { label: "Licensed for dropped kerbs", detail: "Its Which? listing says it is licensed to install dropped kerbs and vehicle crossings." },
+    ],
+    summary: "The Driveway Division works from Longbridge Industrial Park in Southampton (SO14). Its Which? Trusted Traders listing covers resin bound and porous driveways, block paving, tarmac, pattern imprinted concrete, natural stone, patios and paths, drainage, groundwork, concrete bases, fencing, brickwork and dropped kerbs, and says it is a Marshalls approved installer licensed to fit dropped kerbs and vehicle crossings. It names Southampton, Eastleigh, Romsey, Hedge End, West End and the New Forest among the areas it covers. It also publishes a mobile number, 07720 709049.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/the-driveway-division/" },
+      { label: "Company website", href: "https://thedrivewaydivision.co.uk/" },
+    ],
+  },
+  {
+    slug: "andamar-landscapes",
+    trade: "landscapers",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Andamar Landscapes",
+    area: "fareham",
+    address: "Tide Mark, Swanwick Shore Road, Lower Swanwick, Southampton, SO31 7EF",
+    phone: "07802 222827",
+    website: "https://www.andamar.co.uk/",
+    services: ["Garden design", "Hard landscaping and patios", "Decking", "Turfing and artificial lawns", "Garden maintenance", "Resin bound surfacing", "Garden rooms", "Drystone walling"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "SafeContractor accredited", detail: "Stated on its Which? Trusted Traders listing." },
+    ],
+    summary: "Andamar Landscapes is based on Swanwick Shore Road in Lower Swanwick, on the Hamble in Fareham borough. Its Which? Trusted Traders listing covers garden design, hard landscaping, patios, driveways and resin bound surfacing, decking, ponds and water gardens, turfing and artificial lawns, drystone walling, sheds and garden rooms, plus garden maintenance such as mowing, hedge trimming and clearance. It names Southampton, Fareham, Eastleigh, Winchester, Botley, Bishop's Waltham, Wickham and Gosport among the areas covered, and says it is SafeContractor accredited.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/andamar-landscapes/" },
+      { label: "Company website", href: "https://www.andamar.co.uk/" },
+    ],
+  },
+  {
+    slug: "prime-patios-and-landscapes",
+    trade: "landscapers",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Prime Patios & Landscapes",
+    area: "new-forest",
+    address: "Blackfield, Southampton, SO45",
+    phone: "023 8089 8751",
+    website: "https://www.primepatios.co.uk/",
+    services: ["Patios", "Driveways", "Hard landscaping", "Decking", "Turfing and artificial lawns", "Sheds and shed bases"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "Prime Patios & Landscapes is based in Blackfield, near Fawley on the Waterside (SO45). Its Which? Trusted Traders listing covers patio and driveway installation and maintenance, hard landscaping, decking, turfing, artificial lawns, and sheds and shed bases, across Southampton and the SO14 to SO19, SO30 to SO32, SO40 to SO45 and SO50 to SO53 postcode areas. It also publishes a mobile number, 07562 562285.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/prime-patios-landscapes/" },
     ],
   },
 ];
