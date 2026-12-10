@@ -45,9 +45,32 @@ export type Trader = {
   sources: Array<{ label: string; href: string }>;
   /** Set when the same business also has a builder profile, so the two pages link to each other. */
   builderSlug?: string;
+  /** When the profile was researched, if not the first research date. */
+  researchedOn?: string;
 };
 
 export const TRADE_RESEARCH_DATE = "9 December 2026";
+/** Second research pass (see research/trades-2026-12-10.md). */
+export const TRADE_SECOND_RESEARCH_DATE = "10 December 2026";
+/** Shown on hub and town pages, which mix profiles from both research passes. */
+export const TRADE_LISTINGS_CHECKED = "9 and 10 December 2026";
+
+/**
+ * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
+ * should ask, so each town page says something the other town pages do not.
+ */
+export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading: string; body: string }>>> = {
+  plumbers: {
+    southampton: { heading: "Hard water in Southampton", body: "Southampton's mains water is hard, so limescale builds up in combi boilers, immersion heaters, showers and taps. When you get a boiler or cylinder quote, ask whether it includes a scale reducer or filter, and whether a water softener is worth fitting. A softener needs a separate unsoftened drinking water tap." },
+    eastleigh: { heading: "Hard water and older heating in Eastleigh", body: "Eastleigh's mains water is hard, so ask whether a new boiler or cylinder quote includes scale protection, and whether a softener makes sense for your home. Older homes often still have an open-vented system with a tank in the loft: ask whether a combi or system boiler suits your hot water use before you replace it like for like." },
+    winchester: { heading: "Oil, LPG and older homes around Winchester", body: "Many villages around Winchester are off the mains gas grid and use oil or LPG. Oil boilers and tanks should be fitted and serviced by an OFTEC registered technician, while LPG appliances need a Gas Safe engineer qualified for LPG, so ask which you need. In the city's conservation areas and listed buildings, check with Winchester City Council before adding new flues or external pipework." },
+  },
+  electricians: {
+    southampton: { heading: "Rented homes in Southampton", body: "Southampton has a large private rented sector, and private landlords in England must have an electrical installation condition report (EICR) at least every five years. Many houses in multiple occupation in the city also need a licence from Southampton City Council, which asks for electrical safety evidence. Ask whether the EICR price includes any remedial work and the follow-up certificate." },
+    eastleigh: { heading: "Building control in Eastleigh", body: "If an electrician is not registered with a competent person scheme such as NICEIC or NAPIT, notifiable work like a new circuit or consumer unit must be approved through building control before it starts, which adds a fee and an inspection. Using a registered electrician avoids that: they notify the work themselves and you get a compliance certificate afterwards." },
+    winchester: { heading: "Listed buildings and conservation areas in Winchester", body: "Much of central Winchester is a conservation area and the district has many listed buildings. Rewiring a listed building can need listed building consent if it affects historic fabric, such as chasing old plaster, lifting historic floors or fitting new external lights. Ask Winchester City Council before work starts, and ask the electrician whether they have rewired period homes before." },
+  },
+};
 
 /** Minimum listings before a trade-in-town page is published, matching the builder pages. */
 export const MIN_TRADE_AREA_PROFILES = 3;
@@ -281,6 +304,150 @@ export const traders: Trader[] = [
     ],
   },
 
+  {
+    slug: "gair-home-services",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "plumbers",
+    name: "Gair Home Services",
+    area: "eastleigh",
+    address: "Lakewood House, 50-52 Hiltingbury Road, Chandler's Ford, Eastleigh, SO53 5SS",
+    phone: "023 8036 3838",
+    website: "https://www.gairgas.co.uk/",
+    services: ["Boiler installation, servicing and repair", "Central heating", "Gas safety testing", "Gas cooker and fire repairs", "Power flushing", "Underfloor heating", "Oil-fired heating"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Gair Gas Limited, trading as Gair Home Services, was listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "Buy with Confidence member", detail: "Its Which? listing says it is a member of Hampshire's Buy with Confidence trading standards scheme." },
+    ],
+    summary: "Gair Home Services is the trading name of Gair Gas Limited, based at Lakewood House on Hiltingbury Road, Chandler's Ford. Its Which? Trusted Traders listing covers boiler installation, servicing and repair, central heating, immersion heaters, oil-fired heating, gas cooker and gas fire repairs, gas safety testing, power flushing, underfloor heating and radiators, and says all of its engineers are Gas Safe registered. It names Eastleigh, Southampton, Winchester, Fareham, Totton, Portsmouth and Waterlooville among the areas it covers. Ask for the engineer's Gas Safe number before any gas work.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/gair-gas-limited/" },
+      { label: "Company website", href: "https://www.gairgas.co.uk/" },
+    ],
+  },
+  {
+    slug: "l-w-gas-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "plumbers",
+    name: "L W Gas Ltd",
+    area: "eastleigh",
+    address: "Unit 1a, Vicarage Farm Business Park, Winchester Road, Eastleigh, SO50 7HD",
+    phone: "023 8069 3233",
+    website: "https://www.lwgas.co.uk/",
+    services: ["Boiler installation, servicing and repair", "Landlord gas safety certificates", "Central heating", "Unvented cylinders", "Water softeners", "Power flushing", "Oil and LPG heating", "Emergency plumbing"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "Established 2003", detail: "Year given on its Which? Trusted Traders listing." },
+      { label: "Buy with Confidence member", detail: "Its Which? listing names it as a partner of the Buy with Confidence trading standards scheme." },
+    ],
+    summary: "L W Gas Ltd is a heating and plumbing business at Vicarage Farm Business Park on Winchester Road, Eastleigh, established in 2003 according to its Which? Trusted Traders listing. The listing covers boiler installation, servicing, repair and replacement, gas safety testing and landlord certificates, central heating, unvented cylinders, water softeners, power flushing, oil, LPG and warm air systems and emergency plumbing. It names Eastleigh, Winchester, Southampton, Hedge End, Fareham, Bishop's Waltham, Twyford and Wickham among the areas covered, and also publishes a Winchester number, 01962 671313. Ask for the engineer's Gas Safe number before any gas work.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/lw-gas-ltd/" },
+      { label: "Company website", href: "https://www.lwgas.co.uk/" },
+    ],
+  },
+  {
+    slug: "s-j-king-plumbing-and-heating",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "plumbers",
+    name: "S J King Plumbing & Heating",
+    area: "winchester",
+    address: "Unit 1, Beeches Industrial Park, Littleton Road, Crawley, Winchester, SO21 2QD",
+    phone: "01962 882782",
+    website: "https://www.sjkingplumbingandheating.co.uk/",
+    services: ["Boiler installation, servicing and repair", "Central heating", "Gas safety inspections", "Landlord safety certificates", "Bathroom and shower fitting", "Underfloor heating", "Power flushing", "Leak and burst pipe repairs"],
+    credentials: [
+      { label: "Gas Safe registered", detail: "Worcester Bosch's installer finder gives Gas Safe number 42691. Check it on the Gas Safe Register before gas work starts." },
+      { label: "Established 1991", detail: "Year stated by the business on its own website." },
+      { label: "Worcester Bosch installer", detail: "Listed in Worcester Bosch's installer finder when this profile was researched." },
+    ],
+    summary: "S J King Plumbing & Heating is based at Beeches Industrial Park on Littleton Road in Crawley, a village just north-west of Winchester, and says on its website that it has worked in the area since 1991. The website lists boiler installation, servicing, repair and replacement, central heating, gas safety inspections and landlord certificates, power flushing, underfloor heating, immersion tanks, bathroom and shower fitting, toilets, taps and leak repairs. It also publishes a mobile number, 07808 649454. Worcester Bosch's installer finder gives its Gas Safe number as 42691.",
+    sources: [
+      { label: "Company website", href: "https://www.sjkingplumbingandheating.co.uk/" },
+      { label: "Worcester Bosch installer listing", href: "https://www.worcester-bosch.co.uk/installers/s-j-king" },
+    ],
+  },
+  {
+    slug: "worthy-heating-and-plumbing-services-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "plumbers",
+    name: "Worthy Heating & Plumbing Services Ltd",
+    area: "winchester",
+    address: "Sparsholt, Winchester, SO21 (registered office)",
+    phone: "01962 392734",
+    website: "",
+    services: ["Gas boiler installation, servicing and repair", "Gas safety checks (CP12)", "Oil boiler and oil heating installation", "LPG central heating", "Smart thermostats", "Gas cooker installation", "Bathroom fitting"],
+    credentials: [
+      { label: "Companies House: active", detail: "Worthy Heating and Plumbing Services Limited (company 05921270) was recorded as active, with a plumbing and heating business code, incorporated on 31 August 2006." },
+      { label: "Gas Safe and OFTEC registered", detail: "Stated on its Checkatrade profile, without registration numbers. Ask for the engineer's Gas Safe ID or OFTEC number before work starts." },
+      { label: "Which? Trusted Trader", detail: "Shown as endorsed by Which? Trusted Traders on its Checkatrade profile, and listed in the Which? directory." },
+    ],
+    summary: "Worthy Heating & Plumbing Services Ltd is registered at Companies House (company 05921270) with its registered office in Sparsholt, west of Winchester. Its Checkatrade profile describes a fourth-generation family business that has served the area for more than 40 years, and lists gas, oil and LPG boiler and central heating installation and servicing, gas safety checks, gas cookers, smart thermostats and bathroom fitting. It covers about 15 miles around Winchester, naming Stockbridge, Romsey, Chandler's Ford, Twyford, Colden Common, Alresford and Sutton Scotney. The phone number is the one shown on its Checkatrade profile.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/worthyheatingservices" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/05921270" },
+    ],
+  },
+  {
+    slug: "hayes-plumbing-and-heating-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "plumbers",
+    name: "Hayes Plumbing & Heating Ltd",
+    area: "fareham",
+    address: "16 Hayes Close, Fareham, PO15 6EN",
+    phone: "01329 888108",
+    website: "https://www.hayesofhampshire.co.uk/",
+    services: ["Boiler installation, repair and servicing", "Central heating", "Gas safety testing", "Unvented cylinders", "Underfloor heating", "Power flushing", "Emergency plumbing"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "Established 2016", detail: "Year given on its Which? Trusted Traders listing." },
+      { label: "CIPHE member", detail: "Its Which? listing says it is a member of the Chartered Institute of Plumbing and Heating Engineering." },
+    ],
+    summary: "Hayes Plumbing & Heating Ltd is based at Hayes Close in Fareham (PO15) and was established in 2016, according to its Which? Trusted Traders listing. The listing covers boiler installation, repair and servicing, central heating and radiators, gas cookers and fires, gas safety testing, immersion heaters, power flushing, underfloor heating, unvented cylinders and emergency plumbing, and names Fareham, Locks Heath, Sarisbury Green, Park Gate, Warsash, Wickham, Gosport, Hedge End and Southampton among the areas covered. Ask for the engineer's Gas Safe number before any gas work.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/hayes-plumbing-heating-ltd/" },
+      { label: "Company website", href: "https://www.hayesofhampshire.co.uk/" },
+    ],
+  },
+  {
+    slug: "prestige-plumbers",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "plumbers",
+    name: "Prestige Plumbers",
+    area: "fareham",
+    address: "52 High Street, Southwick, Fareham, PO17 6EF",
+    phone: "01489 222059",
+    website: "https://www.prestige-plumbers.co.uk/",
+    services: ["Boiler installation, repair and servicing", "Central heating and radiators", "Gas safety testing", "Power flushing", "Unvented cylinders", "Saniflo and macerator repairs"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Shedfield Plumbers Ltd, trading as Prestige Plumbers, was listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "Prestige Plumbers is the trading name of Shedfield Plumbers Ltd, at 52 High Street in Southwick, north of Fareham. Its Which? Trusted Traders listing covers boiler installation, repair and servicing, central heating and radiators, gas safety testing, power flushing, unvented and pressurised cylinders, and Saniflo and macerator work. It names Portsmouth, Gosport and Southampton and the PO14, PO17, SO31 and SO32 postcode areas among those it covers, and also publishes a freephone number, 0800 088 6417. Ask for the engineer's Gas Safe number before any gas work.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/shedfield-plumbers-ltd-t-a-prestige-plumbers/" },
+      { label: "Company website", href: "https://www.prestige-plumbers.co.uk/" },
+    ],
+  },
+  {
+    slug: "will-stone-gas-plumbing-and-heating-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "plumbers",
+    name: "Will Stone Gas, Plumbing & Heating Ltd",
+    area: "new-forest",
+    address: "Unit 13, Kings Farm Rural Workshops, Kings Farm Lane, Everton Road, Hordle, SO41 0HD",
+    phone: "01425 540950",
+    website: "https://willstoneplumbing.co.uk/",
+    services: ["Boiler installation, repair and servicing", "Central heating", "Gas safety testing", "LPG and oil boilers", "Unvented cylinders", "Bathroom refurbishment", "Emergency plumbing"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "Gas Safe and OFTEC registered", detail: "Stated on its Which? Trusted Traders listing, without registration numbers. Ask for the engineer's Gas Safe ID or OFTEC number before work starts." },
+    ],
+    summary: "Will Stone Gas, Plumbing & Heating Ltd works from Kings Farm Rural Workshops in Hordle, between Lymington and New Milton. Its Which? Trusted Traders listing covers boiler installation, repair and servicing, central heating, gas safety testing, gas cookers, LPG and oil boilers, unvented cylinders, underfloor heating, bathroom refurbishment and emergency plumbing, and says the business is Gas Safe, OFTEC and RefCom registered. It names Lymington, New Milton, Brockenhurst, Beaulieu and Christchurch among the areas it covers.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/will-stone-gas-plumbing-heating/" },
+      { label: "Company website", href: "https://willstoneplumbing.co.uk/" },
+    ],
+  },
+
   // Electricians
   {
     slug: "m-tech-electrical-services-south-ltd",
@@ -351,6 +518,106 @@ export const traders: Trader[] = [
     summary: "Moores Electrical Services Ltd is a Hedge End electrical contractor at Reservoir Lane, SO30. Its Which? Trusted Traders listing covers electrical installations, testing, rewiring, fuse boards, landlord safety certificates, outdoor wiring and electric showers, plus ventilation, LED, outdoor and emergency lighting, storage and immersion heaters, PAT testing and TV points. It names Hedge End, Whiteley, Hamble, Warsash, Netley Abbey, Bursledon, Sholing and Bitterne as areas covered and says its work is regularly vetted by NICEIC.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/moore-electrical-services" },
+    ],
+  },
+
+  {
+    slug: "amberley-electrical-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "electricians",
+    name: "Amberley Electrical Ltd",
+    area: "eastleigh",
+    address: "15 Ford Avenue, Chandler's Ford, Eastleigh, SO53 3BA",
+    phone: "023 8027 0696",
+    website: "https://www.amberleyelectricalltd.com/",
+    services: ["Electrical condition reports (EICRs)", "Domestic and commercial installations", "Fault finding and repairs", "EV charger installation", "Smart home installations", "Fire alarms", "Emergency lighting", "Data cabling"],
+    credentials: [
+      { label: "NICEIC approved, Part P registered", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
+      { label: "Established 1986", detail: "Year stated on the company's website, which gives company number 01978524." },
+    ],
+    summary: "Amberley Electrical Ltd is an electrical contractor in Chandler's Ford, Eastleigh, listed at Ford Avenue, SO53. Its website says it was established in 1986, gives company number 01978524 with a registered office in Fareham, and describes the business as Part P registered and NICEIC approved. It lists electrical condition reports, domestic and commercial installations, inspections, fault finding and repairs, smart home and EV charger installations, data cabling, fire alarm testing and fitting, and emergency lighting, and says it covers a 50-mile radius of Eastleigh. It also publishes a mobile number, 07980 772206.",
+    sources: [
+      { label: "Company website", href: "https://www.amberleyelectricalltd.com/" },
+      { label: "Construction.co.uk listing", href: "https://www.construction.co.uk/c/594257/amberley-electrical-ltd" },
+    ],
+  },
+  {
+    slug: "autumn-electrical-services-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "electricians",
+    name: "Autumn Electrical Services Ltd",
+    area: "eastleigh",
+    address: "18 Boyatt Crescent, Eastleigh, SO50 4LP",
+    phone: "023 8000 0271",
+    website: "https://www.autumnelectrical.com/",
+    services: ["Testing and inspection (EICRs)", "Electrical installations", "Fuse boards", "House rewiring", "Fault finding", "Outdoor electrics", "Electric showers", "Home automation"],
+    credentials: [
+      { label: "NICEIC approved contractor", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
+      { label: "Registered company 07300786", detail: "Company number given on the company's website." },
+    ],
+    summary: "Autumn Electrical Services Ltd gives its address as Boyatt Crescent, Eastleigh (SO50), and its company number as 07300786 on its website, where it describes itself as a fully approved NICEIC contractor and installer. It lists testing and inspection, electrical installations, fuse boards, outdoor electrics, fault finding, home automation and emergency call-outs, and its Checkatrade profile adds house rewiring, electric showers and cookers, smoke alarms and emergency lighting. It covers Eastleigh, Chandler's Ford, Bishopstoke, Fair Oak, Otterbourne, Hedge End, Botley, Romsey, North Baddesley and Winchester. It also publishes a mobile number, 07971 817903.",
+    sources: [
+      { label: "Company website", href: "https://www.autumnelectrical.com/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/AutumnElectricalServices" },
+    ],
+  },
+  {
+    slug: "d-and-b-electrical-contractors-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "electricians",
+    name: "D&B Electrical Contractors Ltd",
+    area: "winchester",
+    address: "Unit 1, Mckenzie Feeds, Underdown Farm, Pitcot Lane, Owslebury, Winchester, SO21 1LR",
+    phone: "01962 809225",
+    website: "https://www.winchesterelectricians.com/",
+    services: ["Full rewires", "Consumer unit changes", "EICRs and safety checks", "LED and commercial lighting", "EV charging points", "Solar panels and batteries", "Electric underfloor heating", "Fault finding"],
+    credentials: [
+      { label: "NICEIC approved contractor", detail: "Stated on the company's website and Checkatrade profile. Check it on the NICEIC or Electrical Competent Person register." },
+    ],
+    summary: "D&B Electrical Contractors Ltd is a family-run Winchester electrical company based at Underdown Farm on Pitcot Lane, Owslebury, south-east of the city. Its website describes it as NICEIC and Part P approved and lists full rewires, consumer unit changes, domestic and commercial electrics, LED and commercial lighting, solar panels and batteries and EV charging points. Its Checkatrade profile adds EICRs and safety checks, electric underfloor heating, fault finding, extra sockets, smoke and heat alarms, smart lighting and CCTV. It also publishes mobile numbers, 07796 633911 and 07788 247292.",
+    sources: [
+      { label: "Company website", href: "https://www.winchesterelectricians.com/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dandbelectricalcontractorsltd" },
+    ],
+  },
+  {
+    slug: "tidal-current-electrical-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "electricians",
+    name: "Tidal Current Electrical Ltd",
+    area: "winchester",
+    address: "South Wonston, Winchester, SO21 (registered office)",
+    phone: "07792 224409",
+    website: "https://www.tidalcurrentelectrical.co.uk/",
+    services: ["Fault finding", "Fuse board replacements and upgrades", "Extra sockets, lights and circuits", "EV home charger installation", "EICRs for landlords and homeowners", "Domestic and commercial installations"],
+    credentials: [
+      { label: "NAPIT registered", detail: "The company's website says it is a member of the NAPIT competent person scheme. Check it on the NAPIT or Electrical Competent Person register." },
+      { label: "Companies House: active", detail: "Tidal Current Electrical Limited (company 13333225) was recorded as active, with an electrical installation business code, incorporated on 14 April 2021." },
+    ],
+    summary: "Tidal Current Electrical Ltd is registered at Companies House (company 13333225) with its registered office in South Wonston, north of Winchester. Its website covers domestic, commercial and industrial electrical work in Winchester and the surrounding Hampshire towns and villages, listing fault finding, fuse board replacements and upgrades, extra sockets, lights and circuits, EV home charger installation as an OZEV approved installer, and electrical installation condition reports for landlords and homeowners. The website says the business is a member of the NAPIT competent person scheme.",
+    sources: [
+      { label: "Company website", href: "https://www.tidalcurrentelectrical.co.uk/about" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/13333225" },
+    ],
+  },
+  {
+    slug: "chase-farm-electrical-ltd",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    trade: "electricians",
+    name: "Chase Farm Electrical Ltd",
+    area: "winchester",
+    address: "Corhampton, SO32 (registered office)",
+    phone: "07813 720204",
+    website: "https://www.chasefarmelectrical.co.uk/",
+    services: ["Rewires", "Fuse board upgrades", "EICRs and electrical testing", "Domestic and commercial lighting", "EV charger installation", "Smoke and heat alarms", "PAT and emergency lighting testing", "24-hour call-out"],
+    credentials: [
+      { label: "NICEIC approved", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
+      { label: "Incorporated 2017", detail: "Chase Farm Electrical Limited (company 10809646) was incorporated on 8 June 2017, with its registered office in Corhampton." },
+    ],
+    summary: "Chase Farm Electrical Ltd is an NICEIC approved electrical company, according to its website, with its registered office in Corhampton in the Meon Valley, part of the Winchester district (company 10809646). Its Winchester page lists rewires, fuse board upgrades, EICRs, fixed wiring and electrical testing, domestic and commercial lighting, EV chargers, smoke and heat alarms, PAT and emergency lighting testing, 3-phase power and 24-hour call-outs. It names Winchester city centre, Winnall, Shawford, Twyford, Hursley, Kings Worthy, Alresford, Owslebury, Cheriton and Eastleigh among the areas it covers.",
+    sources: [
+      { label: "Company website: Winchester", href: "https://www.chasefarmelectrical.co.uk/areas/winchester" },
+      { label: "Company record (companiesintheuk.co.uk)", href: "https://www.companiesintheuk.co.uk/ltd/chase-farm-electrical" },
     ],
   },
 

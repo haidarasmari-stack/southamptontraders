@@ -15,7 +15,9 @@ import {
   getTradersInArea,
   hasTradeAreaPage,
   phoneHref,
+  TRADE_LISTINGS_CHECKED,
   TRADE_RESEARCH_DATE,
+  tradeAreaNotes,
   tradeAreaGroups,
   traderPath,
   tradeTotal,
@@ -115,7 +117,7 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
     <div className="page-heading">
       <p className="eyebrow">{trade.plural} · Southampton &amp; Hampshire</p>
       <h1>{trade.plural} in Southampton and nearby Hampshire</h1>
-      <p className="section-intro">{trade.intro} Southampton Traders currently lists {total} {trade.plural.toLowerCase()} across {groups.length} {groups.length === 1 ? "area" : "areas"}. Details were checked on {TRADE_RESEARCH_DATE}. Coverage is not exhaustive, and listing is not an endorsement.</p>
+      <p className="section-intro">{trade.intro} Southampton Traders currently lists {total} {trade.plural.toLowerCase()} across {groups.length} {groups.length === 1 ? "area" : "areas"}. Details were checked on {TRADE_LISTINGS_CHECKED}. Coverage is not exhaustive, and listing is not an endorsement.</p>
       {areaPages.length > 0 && <div className="inline-link-list">{areaPages.map((page) => <Link key={page.path} href={page.path}><MapPin size={14} aria-hidden="true" />{trade.plural} in {page.location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>}
     </div>
 
@@ -145,6 +147,7 @@ export function TradeArea({ tradeSlug }: { tradeSlug: TradeSlug }) {
   const catalog = getCatalogTradeProfiles(trade.slug, place.slug);
   const count = list.length + catalog.length;
   const nearby = tradeAreaGroups(trade.slug).filter((group) => group.location.slug !== place.slug);
+  const localNote = tradeAreaNotes[trade.slug]?.[place.slug];
   const breadcrumb = crumbs([{ name: "Home", href: "/" }, { name: trade.plural, href: `/${trade.slug}/` }, { name: place.name }], pageUrl);
 
   return <div className="page wrap">
@@ -154,12 +157,13 @@ export function TradeArea({ tradeSlug }: { tradeSlug: TradeSlug }) {
     <div className="page-heading">
       <p className="eyebrow">{trade.plural} · {place.name} ({place.postcodeCoverage})</p>
       <h1>{trade.plural} in {place.name}</h1>
-      <p className="section-intro">Southampton Traders currently lists {count} {trade.plural.toLowerCase()} based in or listed under {place.name}. Compare their profiles, then call or visit each company's website. Details were checked on {TRADE_RESEARCH_DATE}. Coverage is not exhaustive, and listing is not an endorsement.</p>
+      <p className="section-intro">Southampton Traders currently lists {count} {trade.plural.toLowerCase()} based in or listed under {place.name}. Compare their profiles, then call or visit each company's website. Details were checked on {TRADE_LISTINGS_CHECKED}. Coverage is not exhaustive, and listing is not an endorsement.</p>
     </div>
     <section className="section-block">
       <div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{count} {trade.plural.toLowerCase()} listed in {place.name}</h2></div><Link className="text-link" href={`/${trade.slug}/`}>All {trade.plural.toLowerCase()} <ArrowRight size={16} aria-hidden="true" /></Link></div>
       <Listings list={list} catalog={catalog} />
     </section>
+    {localNote && <section className="section-block"><div className="section-heading"><div><p className="eyebrow">Local know-how</p><h2>{localNote.heading}</h2></div></div><p>{localNote.body}</p></section>}
     <TradeChecks trade={trade} placeName={place.name} />
     <FaqSection faqs={trade.faqs} title={`${trade.plural} in ${place.name}: common questions`} pageUrl={pageUrl} />
     {nearby.length > 0 && <section className="browse-more"><h2>{trade.plural} in nearby areas</h2><div className="inline-link-list">{nearby.map((group) => <Link key={group.location.slug} href={hasTradeAreaPage(trade.slug, group.location.slug) ? `/${trade.slug}/${group.location.slug}/` : `/${trade.slug}/#area-${group.location.slug}`}><MapPin size={14} aria-hidden="true" />{group.location.name} ({group.traders.length + group.catalog.length})<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
@@ -209,7 +213,7 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
         <section className="content-panel"><p className="eyebrow">From public sources</p><h2>Services listed</h2><ul className="service-chip-list profile-service-list">{trader.services.map((item) => <li className="service-chip" key={item}>{item}</li>)}</ul></section>
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Listed under</dt><dd>{areaHref ? <Link href={areaHref}>{areaName}</Link> : areaName}</dd></div><div><dt>Address in source</dt><dd>{trader.address || "Not listed"}</dd></div></dl></section>
         {trader.credentials.length > 0 && <section className="content-panel"><p className="eyebrow">At a glance</p><h2>Registrations and records</h2><dl className="profile-fact-list">{trader.credentials.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.detail}</dd></div>)}</dl></section>}
-        <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>This profile was compiled on {TRADE_RESEARCH_DATE} from the sources below. Southampton Traders does not endorse the business or display ratings, reviews or availability claims. Registrations can lapse, so check them on the official register before work starts:</p><ul className="related-profile-list">{trader.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul><p>Official registers: {trade.registers.map((register, index) => <span key={register.href}>{index > 0 ? ", " : ""}<a href={register.href} target="_blank" rel="noopener noreferrer">{register.label}</a></span>)}.</p></div></section>
+        <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>This profile was compiled on {trader.researchedOn ?? TRADE_RESEARCH_DATE} from the sources below. Southampton Traders does not endorse the business or display ratings, reviews or availability claims. Registrations can lapse, so check them on the official register before work starts:</p><ul className="related-profile-list">{trader.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul><p>Official registers: {trade.registers.map((register, index) => <span key={register.href}>{index > 0 ? ", " : ""}<a href={register.href} target="_blank" rel="noopener noreferrer">{register.label}</a></span>)}.</p></div></section>
         <section className="content-panel"><p className="eyebrow">Before you call</p><h2>Checks for {trade.plural.toLowerCase()}</h2><ul className="guidance-list">{trade.checks.slice(0, 3).map((check) => <li key={check.heading}><strong>{check.heading}.</strong> {check.body}</li>)}</ul><p><Link className="text-link" href={`/${trade.slug}/`}>More on checking {trade.plural.toLowerCase()}</Link></p></section>
         {trader.builderSlug && <section className="content-panel"><p className="eyebrow">Also in the directory</p><h2>Building work by {trader.name}</h2><p>{trader.name} also has a <Link href={`/builder/${trader.builderSlug}/`}>builder profile</Link> covering its building and renovation work.</p></section>}
         {others.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {trade.plural.toLowerCase()} in {areaName}</h2><ul className="related-profile-list">{others.map((item) => <li key={item.href}><Link href={item.href}>{item.name}</Link></li>)}</ul><p><Link className="text-link" href={areaHref ?? `/${trade.slug}/`}>See all {trade.plural.toLowerCase()}{areaHref ? ` in ${areaName}` : ""}</Link></p></section>}
