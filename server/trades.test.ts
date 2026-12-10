@@ -60,7 +60,7 @@ describe("plumbers, electricians and locksmiths", () => {
 describe("trade town pages", () => {
   it("are not built from firms based elsewhere", () => {
     expect(getTradeAreaPages().map((page) => page.path).sort()).toEqual([
-      "/electricians/eastleigh/", "/electricians/hedge-end/", "/electricians/southampton/", "/electricians/winchester/",
+      "/electricians/eastleigh/", "/electricians/fareham/", "/electricians/hedge-end/", "/electricians/southampton/", "/electricians/winchester/",
       "/locksmiths/southampton/", "/plumbers/eastleigh/", "/plumbers/fareham/", "/plumbers/new-forest/", "/plumbers/southampton/", "/plumbers/winchester/",
     ]);
   });

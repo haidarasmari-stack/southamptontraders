@@ -70,6 +70,7 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   electricians: {
     southampton: { heading: "Rented homes in Southampton", body: "Southampton has a large private rented sector, and private landlords in England must have an electrical installation condition report (EICR) at least every five years. Many houses in multiple occupation in the city also need a licence from Southampton City Council, which asks for electrical safety evidence. Ask whether the EICR price includes any remedial work and the follow-up certificate." },
     eastleigh: { heading: "Building control in Eastleigh", body: "If an electrician is not registered with a competent person scheme such as NICEIC or NAPIT, notifiable work like a new circuit or consumer unit must be approved through building control before it starts, which adds a fee and an inspection. Using a registered electrician avoids that: they notify the work themselves and you get a compliance certificate afterwards." },
+    fareham: { heading: "Coastal homes around Fareham", body: "Homes near the water at Fareham Creek, Portchester, Hill Head and Warsash get salty air, which corrodes outdoor sockets, lights and EV charger fittings. Ask for weatherproof fittings with a suitable IP rating outdoors, and for an RCD-protected circuit for anything in the garden. Many businesses here also cover Gosport and Portsmouth, so say exactly where the job is when you call." },
     winchester: { heading: "Listed buildings and conservation areas in Winchester", body: "Much of central Winchester is a conservation area and the district has many listed buildings. Rewiring a listed building can need listed building consent if it affects historic fabric, such as chasing old plaster, lifting historic floors or fitting new external lights. Ask Winchester City Council before work starts, and ask the electrician whether they have rewired period homes before." },
   },
 };
@@ -661,6 +662,66 @@ export const traders: Trader[] = [
     sources: [
       { label: "Company website: Winchester", href: "https://www.chasefarmelectrical.co.uk/areas/winchester" },
       { label: "Company record (companiesintheuk.co.uk)", href: "https://www.companiesintheuk.co.uk/ltd/chase-farm-electrical" },
+    ],
+  },
+
+  {
+    slug: "danco-electrical-ltd",
+    trade: "electricians",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Danco Electrical Ltd",
+    area: "fareham",
+    address: "Lancaster House, 8 Barnes Wallis Road, Fareham, PO15 5TU",
+    phone: "01329 830334",
+    website: "https://www.dancoelectrical.co.uk/",
+    services: ["EICRs and electrical testing", "Rewires", "Consumer unit upgrades", "Commercial installations", "PAT testing", "Fire alarm and emergency lighting testing", "CCTV and access control", "24/7 emergency call-out"],
+    credentials: [
+      { label: "NICEIC approved contractor", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
+      { label: "Registered company 10300158", detail: "Company number given on the company's website." },
+    ],
+    summary: "Danco Electrical Ltd, trading as Danco Electrical Contractors, is based at Lancaster House on Barnes Wallis Road, Segensworth, Fareham, and gives its company number as 10300158 on its website, where it describes itself as an NICEIC approved contractor. It lists domestic electrical testing and EICRs, rewires and consumer unit upgrades, commercial installations and maintenance, PAT, fire alarm and emergency lighting testing, CCTV, access control, electric gates and air conditioning. It names Fareham, Portchester, Locks Heath, Titchfield, Whiteley, Bishop's Waltham, Portsmouth and Southampton among the areas it covers, and publishes a 24-hour number, 07415 207477.",
+    sources: [
+      { label: "Company website", href: "https://www.dancoelectrical.co.uk/" },
+    ],
+  },
+  {
+    slug: "sota-electrical-ltd",
+    trade: "electricians",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "SOTA Electrical Ltd",
+    area: "fareham",
+    address: "Units 8 & 9 Northern Galleries, Fort Fareham Industrial Estate, Newgate Lane, Fareham, PO14 1AH",
+    phone: "01329 623101",
+    website: "https://www.sota-electrical.com/",
+    services: ["Domestic electrical work", "Commercial electrical work", "Industrial electrical work", "EV charger installation", "High-voltage work"],
+    credentials: [
+      { label: "NAPIT registered", detail: "The company's website says it is a NAPIT registered company. Check it on the NAPIT or Electrical Competent Person register." },
+      { label: "TrustMark logo shown", detail: "The company's website shows a TrustMark membership logo. Check it on the TrustMark website." },
+    ],
+    summary: "SOTA Electrical Ltd is based at Northern Galleries on the Fort Fareham Industrial Estate, Newgate Lane (PO14). Its website describes a fully insured NAPIT registered company founded by Adam Stears, with more than 20 years in the trade, doing domestic, commercial and industrial electrical work, high-voltage work and EV charger installation within about 40 miles of Portsmouth. It is also listed among Fareham electrical contractors on construction.co.uk.",
+    sources: [
+      { label: "Company website", href: "https://www.sota-electrical.com/" },
+      { label: "Construction.co.uk: Fareham electrical contractors", href: "https://www.construction.co.uk/d_t/2/14999/fareham/electrical-contractors" },
+    ],
+  },
+  {
+    slug: "reset-electrical-ltd",
+    trade: "electricians",
+    researchedOn: TRADE_SECOND_RESEARCH_DATE,
+    name: "Reset Electrical Ltd",
+    area: "fareham",
+    address: "Unit B5, Segensworth Business Centre, Segensworth Road, Fareham, PO15 5RQ",
+    phone: "023 9200 7690",
+    website: "https://www.resetelectrical.co.uk/",
+    services: ["Lighting installations", "Rewires", "EV charger installation", "Smart home automation", "Commercial electrical work"],
+    credentials: [
+      { label: "NAPIT member", detail: "The company's website says it is a NAPIT member and offers a NAPIT insurance-backed warranty. Check it on the NAPIT or Electrical Competent Person register." },
+      { label: "Registered company 08165280", detail: "Company number given on the company's website, which gives a registered office in Southampton." },
+    ],
+    summary: "Reset Electrical Ltd says on its website that it is based in Fareham, and construction.co.uk lists it at Segensworth Business Centre (PO15); its registered office is in Southampton (company 08165280). The website focuses on commercial work, listing lighting installations, commercial rewires, EV charger installation and smart home automation, and describes the company as a NAPIT member able to offer a NAPIT insurance-backed warranty. It covers Fareham, Portsmouth, Southampton, Winchester and Havant. Ask whether it takes on smaller domestic jobs. It also publishes a mobile number, 07540 249327.",
+    sources: [
+      { label: "Company website", href: "https://www.resetelectrical.co.uk/" },
+      { label: "Construction.co.uk: Fareham electrical contractors", href: "https://www.construction.co.uk/d_t/2/14999/fareham/electrical-contractors" },
     ],
   },
 
