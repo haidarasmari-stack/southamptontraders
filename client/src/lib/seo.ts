@@ -212,8 +212,8 @@ function headServiceMeta(serviceSlug: string, count: number): Pick<PageMeta, "ti
   return undefined;
 }
 
-const tradeNoun: Record<string, string> = { plumbers: "plumbing and heating firms", electricians: "electricians", locksmiths: "MLA approved locksmiths", "painters-and-decorators": "painters and decorators", landscapers: "landscapers and driveway installers" };
-const tradeCheck: Record<string, string> = { plumbers: "Gas Safe checks", electricians: "NICEIC and NAPIT checks", locksmiths: "price checks", "painters-and-decorators": "quote checks", landscapers: "planning rules for driveways" };
+const tradeNoun: Record<string, string> = { plumbers: "plumbing and heating firms", electricians: "electricians", locksmiths: "MLA approved locksmiths", "painters-and-decorators": "painters and decorators", landscapers: "landscapers and driveway installers", "tree-surgeons": "tree surgeons" };
+const tradeCheck: Record<string, string> = { plumbers: "Gas Safe checks", electricians: "NICEIC and NAPIT checks", locksmiths: "price checks", "painters-and-decorators": "quote checks", landscapers: "planning rules for driveways", "tree-surgeons": "tree preservation order checks" };
 
 /** Title and description for a plumber, electrician or locksmith profile, led by the business name like builder profiles. */
 export function traderProfileMeta(trader: Trader, trade: Trade): Pick<PageMeta, "title" | "description"> {
@@ -245,7 +245,7 @@ export function traderProfileMeta(trader: Trader, trade: Trade): Pick<PageMeta, 
 }
 
 function tradeMetaForPath(path: string, canonicalPath: string): PageMeta | undefined {
-  const hubMatch = path.match(/^\/(plumbers|electricians|locksmiths|painters-and-decorators|landscapers)$/);
+  const hubMatch = path.match(/^\/(plumbers|electricians|locksmiths|painters-and-decorators|landscapers|tree-surgeons)$/);
   if (hubMatch) {
     const trade = getTrade(hubMatch[1])!;
     const count = tradeTotal(trade.slug);
@@ -259,7 +259,7 @@ function tradeMetaForPath(path: string, canonicalPath: string): PageMeta | undef
       path: canonicalPath,
     };
   }
-  const areaMatch = path.match(/^\/(plumbers|electricians|locksmiths|painters-and-decorators|landscapers)\/([^/]+)$/);
+  const areaMatch = path.match(/^\/(plumbers|electricians|locksmiths|painters-and-decorators|landscapers|tree-surgeons)\/([^/]+)$/);
   if (areaMatch) {
     const [, tradeSlug, areaSlug] = areaMatch;
     const trade = getTrade(tradeSlug)!;
@@ -275,7 +275,7 @@ function tradeMetaForPath(path: string, canonicalPath: string): PageMeta | undef
       path: canonicalPath,
     };
   }
-  const profileMatch = path.match(/^\/(plumber|electrician|locksmith|decorator|landscaper)\/([^/]+)$/);
+  const profileMatch = path.match(/^\/(plumber|electrician|locksmith|decorator|landscaper|tree-surgeon)\/([^/]+)$/);
   if (profileMatch) {
     const trade = getTradeByProfileBase(profileMatch[1])!;
     const trader = getTrader(trade.slug, profileMatch[2]);

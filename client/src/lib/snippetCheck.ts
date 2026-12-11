@@ -13,7 +13,7 @@ export const DESCRIPTION_MIN = 70;
 export const DESCRIPTION_MAX = 160;
 
 /** Words that show what a trades business does. Used when no trade is typed in. */
-const TRADE_WORDS = ["builder", "builders", "building", "roofer", "roofing", "plumber", "plumbing", "electrician", "electrical", "plasterer", "plastering", "bricklayer", "brickwork", "carpenter", "joiner", "joinery", "decorator", "painter", "landscaper", "landscaping", "extension", "extensions", "loft", "kitchen", "kitchens", "bathroom", "bathrooms", "groundworks", "scaffolding", "tiler", "tiling", "gas", "heating", "boiler", "glazing", "windows", "fencing", "driveways", "paving", "renovation", "renovations", "handyman"];
+const TRADE_WORDS = ["builder", "builders", "building", "roofer", "roofing", "plumber", "plumbing", "electrician", "electrical", "plasterer", "plastering", "bricklayer", "brickwork", "carpenter", "joiner", "joinery", "decorator", "painter", "landscaper", "landscaping", "arborist", "arboriculture", "extension", "extensions", "loft", "kitchen", "kitchens", "bathroom", "bathrooms", "groundworks", "scaffolding", "tiler", "tiling", "gas", "heating", "boiler", "glazing", "windows", "fencing", "driveways", "paving", "renovation", "renovations", "handyman"];
 const ACTION_WORDS = /\b(call|phone|ring|contact|get a (free )?quote|book|request|enquire|message|email|visit|see|view|compare)\b/i;
 const PHONE = /(\+44\s?|0)\d[\d\s]{8,12}\d/;
 const GENERIC_TITLES = /^(home|homepage|welcome|untitled|index|new page|about|contact)$/i;
