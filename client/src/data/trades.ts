@@ -7,7 +7,7 @@ import { builders, getLocation, locations, phoneHref, type BuilderProfile } from
  * Only facts found in those sources are used: no ratings, reviews or availability claims.
  */
 
-export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers";
+export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers" | "tree-surgeons";
 
 export type TradeRegister = { label: string; href: string };
 
@@ -98,6 +98,7 @@ const NICEIC: TradeRegister = { label: "NICEIC contractor search", href: "https:
 const NAPIT: TradeRegister = { label: "NAPIT member search", href: "https://www.napit.org.uk/" };
 const MLA: TradeRegister = { label: "Master Locksmiths Association", href: "https://www.locksmiths.co.uk/" };
 const PDA: TradeRegister = { label: "Painting and Decorating Association", href: "https://www.paintingdecoratingassociation.co.uk/" };
+const ARB: TradeRegister = { label: "Arboricultural Association approved contractors", href: "https://www.trees.org.uk/Find-a-Tree-Surgeon" };
 const APL: TradeRegister = { label: "Association of Professional Landscapers", href: "https://www.landscaper.org.uk/" };
 const TRUSTMARK: TradeRegister = { label: "TrustMark", href: "https://www.trustmark.org.uk/" };
 const COMPANIES_HOUSE: TradeRegister = { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/" };
@@ -233,6 +234,32 @@ export const trades: Trade[] = [
       { question: "Do I need planning permission for a new driveway?", answer: "Not if it is permeable or drains onto your own garden. Paving more than 5 m² of a front garden with an impermeable surface that drains to the road needs planning permission. A dropped kerb always needs approval from the highway authority." },
       { question: "When is the best time to landscape a garden?", answer: "Hard landscaping such as patios and driveways can be built most of the year, but frost and heavy rain cause delays. Turf and planting do best in autumn or spring. Good landscapers are often booked months ahead for spring, so ask early." },
       { question: "What is the difference between resin bound and resin bonded?", answer: "Resin bound mixes stone and resin into a smooth, porous surface, which usually meets the permeable-surface rule. Resin bonded scatters stone onto a resin layer, which gives a gravel-like finish but is not porous." },
+    ],
+  },
+  {
+    slug: "tree-surgeons",
+    profileBase: "tree-surgeon",
+    singular: "Tree surgeon",
+    plural: "Tree surgeons",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Tree surgeons and arborists working in Southampton and nearby Hampshire, researched from council contractor lists, Companies House and company websites. Many trees in the area are protected, so check before any work is booked.",
+    registers: [ARB, TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Tree preservation orders and conservation areas", body: "Many trees are protected by a tree preservation order (TPO), and any tree in a conservation area is protected too. You need consent from the council before pruning or felling a TPO tree, and you must give the council six weeks' notice before work on a tree in a conservation area. Check with your council, such as Southampton City Council, Eastleigh Borough Council or Test Valley Borough Council, and ask the tree surgeon who will apply." },
+      { heading: "Approved contractors and qualifications", body: "Tree surgery is not a regulated trade. The Arboricultural Association's ARB Approved Contractor scheme assesses firms' work and safety, and climbers and chainsaw operators should hold NPTC (City & Guilds) certificates. Ask what qualifications the team holds, and whether the work will follow the British Standard for tree work, BS 3998." },
+      { heading: "Insurance", body: "Tree work is dangerous and can damage buildings, cars and neighbours' property. Ask for proof of public liability insurance, many councils suggest at least £5 million, and employer's liability insurance if the firm has staff." },
+      { heading: "Nesting birds and waste", body: "It is an offence to damage an active bird's nest, so most cutting and hedge work is best planned outside the main nesting season, roughly March to August, unless a check finds no nests. Ask whether the quote includes removing the wood and green waste, grinding the stump, and VAT." },
+    ],
+    callTips: [
+      "Say what you want done: pruning, crown reduction, felling, stump grinding, a hedge or a survey.",
+      "Give the rough height of the tree and its species if you know it, and send photos.",
+      "Mention access, nearby buildings, power lines and whether the tree overhangs a neighbour.",
+      "Ask whether the tree has a preservation order or is in a conservation area, and who will apply for consent.",
+    ],
+    faqs: [
+      { question: "Do I need permission to cut down a tree in my garden?", answer: "Not usually, unless the tree has a tree preservation order or you live in a conservation area, or a planning condition protects it. Ask your council before any work. Felling a protected tree without consent is a criminal offence." },
+      { question: "Can I cut back branches from my neighbour's tree?", answer: "You can usually cut branches that overhang your property back to the boundary, unless the tree is protected, but you should not go onto the neighbour's land or harm the tree's health. Offer the branches back to the neighbour, and talk to them first." },
+      { question: "How do I check a tree surgeon is qualified?", answer: "Ask whether they are an ARB Approved Contractor, which you can check in the Arboricultural Association's directory, what NPTC certificates the team holds, and for proof of insurance. Ask for a written quote that describes the work to the British Standard, BS 3998." },
     ],
   },
 ];
@@ -1538,6 +1565,88 @@ export const traders: Trader[] = [
     summary: "Alex Webster Landscapes gives its address as Mainstone House, Romsey. Its website lists landscaping, block paving, patios, fencing, resin driveways and garden design, says the business has 25 years of experience, and covers Romsey, Southampton, Eastleigh, Chandler's Ford, Winchester and the rest of the local area.",
     sources: [
       { label: "Company website", href: "https://www.alexwebsterlandscapes.co.uk/" },
+    ],
+  },
+  // Tree surgeons (third pass)
+  {
+    slug: "langley-arboriculture-ltd",
+    trade: "tree-surgeons",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Langley Arboriculture Ltd",
+    area: "romsey",
+    address: "Unit 3 Shelley Farm, Shelley Lane, Ower, Romsey, SO51 6AS",
+    phone: "0800 038 5434",
+    website: "https://langleyarb.com/",
+    services: ["Tree surgery", "Emergency tree work", "Stump grinding and site clearance", "Tree surveys and health reports", "Woodland management", "Utility arboriculture"],
+    credentials: [
+      { label: "ARB Approved Contractor", detail: "The company's website says it has been an Arboricultural Association approved contractor since 2016. Check it in the Arboricultural Association directory." },
+      { label: "Established 2009", detail: "Year stated by the business on its own website." },
+      { label: "TrustMark registered", detail: "Stated on the company's website." },
+    ],
+    summary: "Langley Arboriculture Ltd, also known as Langley Arb, has an office at Shelley Farm in Ower, near Romsey, and says on its website it was founded in 2009. It lists tree surgery, emergency tree work, stump grinding and site clearance, tree health reports, consultancy and surveys, woodland management, utility arboriculture and training. It says it has been an ARB Approved Contractor since 2016 and names TrustMark, NPTC and ISO 9001 among its accreditations. It covers Southampton, the New Forest and the rest of Hampshire, and works across much of southern England.",
+    sources: [
+      { label: "Company website", href: "https://langleyarb.com/about-us/" },
+    ],
+  },
+  {
+    slug: "climbers-way-tree-care-ltd",
+    trade: "tree-surgeons",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Climbers Way Tree Care Ltd",
+    area: "southampton",
+    address: "Southampton",
+    phone: "023 8036 1062",
+    website: "https://climberswaytreecare.co.uk/",
+    services: ["Residential tree surgery", "Commercial tree work", "Tree surveys", "Arboricultural consultancy"],
+    credentials: [
+      { label: "ARB Approved Contractor", detail: "Stated on the company's website. Check it in the Arboricultural Association directory." },
+      { label: "Fareham council framework contractor", detail: "Named by Fareham Borough Council as one of the tree surgeons on its Tree Maintenance Framework." },
+    ],
+    summary: "Climbers Way Tree Care Ltd (company 09154379) is a Southampton tree surgery company. Its website lists residential and commercial tree work, tree surveying and arboricultural consultancy, says it is an Arboricultural Association ARB Approved Contractor with ISO 9001 certification, and describes projects across Hampshire, including Winchester and Portsmouth. Fareham Borough Council names it among the tree surgeons it uses under its Tree Maintenance Framework. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://climberswaytreecare.co.uk/" },
+      { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
+    ],
+  },
+  {
+    slug: "hrg-tree-surgeons-ltd",
+    trade: "tree-surgeons",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "HRG Tree Surgeons Ltd",
+    area: "southampton",
+    address: "Mountbatten House, Grosvenor Square, Southampton, SO15 2JU",
+    phone: "023 8244 0473",
+    website: "https://www.hrgtreesurgeons.co.uk/",
+    services: ["Tree pruning", "Tree felling", "Tree surveys (BS 5837)", "Stump removal", "Woodland and vegetation clearance", "Tree planting"],
+    credentials: [
+      { label: "ARB Approved Contractor", detail: "Stated on the company's website, which also says it is TrustMark registered. Check it in the Arboricultural Association directory." },
+      { label: "Fareham council framework contractor", detail: "Named by Fareham Borough Council as one of the tree surgeons on its Tree Maintenance Framework." },
+    ],
+    summary: "HRG Tree Surgeons Ltd gives its address as Mountbatten House on Grosvenor Square, Southampton, and says on its website it has worked in Eastleigh borough since 2008. It lists tree pruning, felling, BS 5837 tree surveys, woodland and vegetation clearance, tree planting and maintenance and stump removal, and says it is an ARB Approved Contractor, TrustMark registered and CHAS accredited, with NPTC-qualified arborists. It covers Eastleigh, Chandler's Ford, Hedge End, Southampton, Winchester, Romsey, Totton, Fareham, Hythe and the New Forest, and is on Fareham Borough Council's tree contractor framework.",
+    sources: [
+      { label: "Company website", href: "https://www.hrgtreesurgeons.co.uk/tree-surgeon-eastleigh" },
+      { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
+    ],
+  },
+  {
+    slug: "titchfield-tree-services-ltd",
+    trade: "tree-surgeons",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Titchfield Tree Services Ltd",
+    area: "fareham",
+    address: "Burridge, Southampton, SO31",
+    phone: "01489 571103",
+    website: "",
+    services: ["Tree surgery", "Crown reduction", "Tree pruning", "Tree felling"],
+    credentials: [
+      { label: "Fareham council framework contractor", detail: "Named by Fareham Borough Council as one of the tree surgeons on its Tree Maintenance Framework." },
+      { label: "Incorporated 2014", detail: "Titchfield Tree Services Limited (company 09011233) was incorporated on 25 April 2014 and recorded as active, according to Companies House." },
+    ],
+    summary: "Titchfield Tree Services Ltd (company 09011233) has its registered office on Botley Road in Burridge, in Fareham borough, according to Companies House, which records it as active since 2014. Fareham Borough Council names it among the tree surgeons it uses under its Tree Maintenance Framework and gives the phone number 01489 571103. Its public trade listings describe tree surgery, crown reduction, pruning and felling. No website was found, so ask for a written quote and proof of insurance before work starts.",
+    sources: [
+      { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/09011233" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/TitchfieldTreeServices" },
     ],
   },
 ];

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Bath, KeyRound, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bath, KeyRound, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, TreeDeciduous, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import SearchPanel from "@/components/SearchPanel";
@@ -23,7 +23,7 @@ const serviceIcons: Record<string, LucideIcon> = {
   plumbing: Wrench,
 };
 
-const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel };
+const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel, "tree-surgeons": TreeDeciduous };
 
 const featuredGuides = [
   { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder", summary: "Company records, insurance, written quotes and the questions worth asking first." },
