@@ -1,8 +1,10 @@
-import { ArrowRight, CheckCircle2, ClipboardList, Flag, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardList, LockKeyhole, Mail, SearchCheck, Send, ShieldCheck } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import { builders, locations, services } from "@/data/catalog";
+import { traders } from "@/data/trades";
+import { sendSiteMessage } from "@/lib/siteMessage";
 import { usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 
@@ -11,21 +13,21 @@ const pages = {
     label: "How it works",
     eyebrow: "A clearer way to start",
     title: "Start with the work. Compare with care.",
-    description: "Browse a current, non-exhaustive set of Southampton and Hampshire builder profiles. Filter by the exact service and launch area; demo enquiry forms are not sent or saved.",
+    description: "Find researched builders, plumbers, electricians and locksmiths across Southampton and Hampshire. Filter by service and area, check the public records we found, read their reviews, then contact the business directly.",
     icon: "steps",
   },
   reviews: {
-    label: "Review rules",
-    eyebrow: "Trust, built carefully",
-    title: "Honest feedback starts with real work.",
-    description: "Reviews should come from a declared or completed job, describe a genuine customer experience, and be moderated consistently. Southampton Traders currently publishes no reviews or ratings.",
-    icon: "reviews",
+    label: "How we check listings",
+    eyebrow: "Checks and reviews",
+    title: "What we check before a business is listed.",
+    description: "Every Southampton Traders profile is researched from public records such as Companies House and the Gas Safe, NICEIC and Master Locksmiths registers, and links to the business's customer reviews.",
+    icon: "checks",
   },
   privacy: {
     label: "Privacy information",
     eyebrow: "Privacy information",
     title: "How directory requests are handled.",
-    description: "Builder listing requests are sent to the site owner for review; quote and feedback demonstrations do not submit their form details.",
+    description: "Listing requests, contact messages and profile reports are emailed to the site owner. Nothing you type into a form is published or passed to a listed business.",
     icon: "privacy",
   },
   cookies: {
@@ -38,20 +40,22 @@ const pages = {
   contact: {
     label: "Contact",
     eyebrow: "Questions & feedback",
-    title: "Help shape a useful local directory.",
-    description: "This contact page is a demonstration only. Its feedback form does not send or store a message. Please do not include personal or sensitive details.",
+    title: "Get in touch.",
+    description: "Questions, corrections or a business we should add? Send a message and it comes straight to the person who runs Southampton Traders.",
     icon: "contact",
   },
 } as const;
 
 type PageKey = keyof typeof pages;
-const icons = { steps: ClipboardList, reviews: Flag, privacy: LockKeyhole, cookies: ShieldCheck, contact: Mail };
+const icons = { steps: ClipboardList, checks: SearchCheck, privacy: LockKeyhole, cookies: ShieldCheck, contact: Mail };
 
 export default function ContentPages() {
   const { slug } = useParams<{ slug: string }>();
   const page = pages[slug as PageKey];
   const [submitted, setSubmitted] = useState(false);
-  usePageMeta({ title: `${page?.label ?? "Information"} | Southampton Traders`, description: page?.description ?? "Information about Southampton Traders and its directory.", path: `/${slug ?? "information"}/`, noindex: slug !== "how-it-works" });
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  usePageMeta({ title: `${page?.label ?? "Information"} | Southampton Traders`, description: page?.description ?? "Information about Southampton Traders and its directory.", path: `/${slug ?? "information"}/`, noindex: slug !== "how-it-works" && slug !== "reviews" });
   if (!page) return <NotFound />;
 
   const Icon = icons[page.icon];
@@ -60,10 +64,23 @@ export default function ContentPages() {
   const isContact = slug === "contact";
   const isHow = slug === "how-it-works";
   const isCookies = slug === "cookies";
-  const sendFeedback = (event: FormEvent<HTMLFormElement>) => {
+  const profileCount = builders.length + traders.length;
+  const sendFeedback = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    event.currentTarget.reset();
-    setSubmitted(true);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const text = (name: string) => String(data.get(name) ?? "").trim();
+    setSendError("");
+    setSending(true);
+    try {
+      await sendSiteMessage({ kind: "contact", name: text("name"), email: text("email"), subject: text("subject"), message: text("message"), honeypot: text("companyFax") });
+      form.reset();
+      setSubmitted(true);
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : "Your message could not be sent. Please try again later.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return <div className="page wrap narrow-page">
@@ -78,28 +95,45 @@ export default function ContentPages() {
     {isHow && <div className="step-list">
       <article><span>01</span><div><h2>Choose the work</h2><p>Filter across {services.length} listed categories: {services.map((service, index) => <span key={service.slug}>{index > 0 ? (index === services.length - 1 ? ", and " : ", ") : ""}{service.name}</span>)}.</p></div></article>
       <article><span>02</span><div><h2>Choose an area</h2><p>Explore {locations.length} launch areas: {locations.map((location, index) => <span key={location.slug}>{index > 0 ? (index === locations.length - 1 ? ", and " : ", ") : ""}{location.name}</span>)}. Each area has its own current listing count.</p></div></article>
-      <article><span>03</span><div><h2>Compare the details</h2><p>The current dataset contains {builders.length} profiles and is not exhaustive. Profiles use public company or trade-source information; no ratings, reviews or unsupported claims are added. Short "at a glance" facts, such as Companies House status, appear only where a public record supports them.</p></div></article>
-      <article><span>04</span><div><h2>Save profiles to compare</h2><p>Use “Save to shortlist” on a profile to collect a few options in this browser. No account is needed, and only the saved public profile IDs are stored locally.</p></div></article>
-      <article><span>05</span><div><h2>Contact a business directly</h2><p>Call or visit a company website only where a direct detail is listed. Quote and profile-report forms are previews and are not sent. Builders may separately submit a directory listing request, which goes to the site owner for manual review and is not automatically published.</p></div></article>
-      <article><span>06</span><div><h2>Spot sponsored placements</h2><p>Some service searches show a clearly labelled Sponsored listing. This is a promotional placement, not a recommendation or verification badge. Payment for sponsored placement is not currently processed by this website.</p></div></article>
-      <article><span>07</span><div><h2>Prepare a project brief</h2><p>Use the project brief tool to create a draft for your own use. It stays in page memory and is not submitted, sent or stored. Copy or print it only if you choose, then contact businesses yourself.</p></div></article>
-      <div className="content-page-cta"><Link className="button" href="/locations/southampton/">Browse current profiles <ArrowRight size={16} /></Link><Link className="button button-outline" href="/project-brief/">Prepare a project brief <ArrowRight size={16} /></Link><Link className="text-link" href="/request-quote/">Preview a quote request</Link></div>
+      <article><span>03</span><div><h2>Compare the details</h2><p>Southampton Traders lists {profileCount} researched profiles, and we add more as each one is checked. Every profile is built from public sources, such as the business's own website, Companies House and trade registers, and shows short "at a glance" facts like Companies House status or Gas Safe, NICEIC or Master Locksmiths Association registration where a public record supports them. <Link href="/reviews/">See what we check</Link>.</p></div></article>
+      <article><span>04</span><div><h2>Read their reviews</h2><p>Each profile links to the business's customer reviews on Google Maps and on review sites such as Which? Trusted Traders or Checkatrade where it has a page, so you read real reviews at the source.</p></div></article>
+      <article><span>05</span><div><h2>Save profiles to compare</h2><p>Use “Save to shortlist” on a profile to collect a few options in this browser. No account is needed, and only the saved public profile IDs are stored locally.</p></div></article>
+      <article><span>06</span><div><h2>Contact a business directly</h2><p>Call the number or visit the website on the profile. You deal with the business yourself: there is no middleman fee, and we never pass your details on. Spotted a mistake? Use "Report a profile detail" on the profile and it comes straight to us. Businesses can ask to be listed from the <Link href="/builder-area/">for builders page</Link>; every request is checked before anything is published.</p></div></article>
+      <article><span>07</span><div><h2>Spot sponsored placements</h2><p>Some service searches show a clearly labelled Sponsored listing. This is a promotional placement, not a recommendation or verification badge. Payment for sponsored placement is not currently processed by this website.</p></div></article>
+      <article><span>08</span><div><h2>Prepare a project brief</h2><p>Use the project brief tool to create a draft for your own use. It stays in page memory and is not submitted, sent or stored. Copy or print it only if you choose, then contact businesses yourself.</p></div></article>
+      <div className="content-page-cta"><Link className="button" href="/locations/southampton/">Browse current profiles <ArrowRight size={16} /></Link><Link className="button button-outline" href="/project-brief/">Prepare a project brief <ArrowRight size={16} /></Link><Link className="text-link" href="/request-quote/">How to get quotes</Link></div>
     </div>}
 
     {isReviews && <section className="policy-content">
-      <h2>When reviews are eligible</h2><p>In a future live service, a customer could submit a review only after declaring a job with the builder or confirming that the work was completed. The site should explain the eligibility check and ask for relevant, first-hand feedback.</p>
-      <h2>Moderation and replies</h2><p>Businesses should be able to respond professionally. Customers and businesses should be able to report content for review. Moderators should apply published rules consistently and keep a decision record.</p>
-      <h2>What we show today</h2><p>There are no customer reviews, star ratings or verification badges in the directory. Some listings show short "at a glance" facts, such as an active Companies House record, a Federation of Master Builders directory profile or the year a business says it started trading, only where that public record is cited in the profile. Profiles are factual listings, not recommendations. Sponsored listings are clearly labelled promotional placements and do not indicate verification or endorsement. Payment for sponsored placement is not currently processed by this website.</p>
+      <h2>What we check for every profile</h2>
+      <ul className="guidance-list">
+        <li><strong>The business is real and local.</strong> Its name, address or postcode district and the areas it covers come from its own website or a public directory, and each profile shows when it was researched.</li>
+        <li><strong>Contact details are its own.</strong> Phone numbers and websites are taken from the business's own published sources, not from lead-generation sites that pass enquiries on for a fee.</li>
+        <li><strong>Companies House.</strong> For limited companies we look up the company record and show "Companies House: active" and the incorporation year where the record supports it.</li>
+      </ul>
+      <h2>Trade registers we check</h2>
+      <ul className="guidance-list">
+        <li><strong>Locksmiths:</strong> every locksmith listed was an approved company in the Master Locksmiths Association directory when we researched it, and the profile gives its MLA details.</li>
+        <li><strong>Plumbers and heating engineers:</strong> Gas Safe registration, with the registration number where a public source gives one.</li>
+        <li><strong>Electricians:</strong> NICEIC or NAPIT registration, which you can confirm on the Electrical Competent Person register.</li>
+        <li><strong>Builders:</strong> Federation of Master Builders directory profiles, where the business has one.</li>
+      </ul>
+      <p>Registrations can lapse, so each profile links to the official register for you to confirm before work starts.</p>
+      <h2>Customer reviews</h2><p>Every profile links to the business's customer reviews on Google Maps, and to its Which? Trusted Traders, Checkatrade or TrustATrader page where it has one. We don't copy star scores onto our pages: they change every day, and a score we can't check could mislead you. Read the newest and the lowest reviews, and how the business replied.</p>
+      <h2>What stays with you</h2><p>We don't inspect work, hold payments or set prices, so get at least three written quotes, agree a written contract and confirm insurance before work starts. Our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> walks through each step.</p>
+      <h2>Corrections and removals</h2><p>Every profile has a "Report a profile detail" button. Reports come straight to us, and we check them against public records before changing or removing a profile. Businesses can also <Link href="/claim-your-listing/">claim their listing</Link>.</p>
+      <h2>Sponsored listings</h2><p>Sponsored listings are clearly labelled promotional placements. They are not a recommendation and do not mean extra checks were made.</p>
       <Link className="button" href="/locations/southampton/">Browse the directory <ArrowRight size={16} /></Link>
     </section>}
 
     {isPrivacy && <section className="policy-content">
-      <div className="privacy-callout"><ShieldCheck size={20} aria-hidden="true" /><p><strong>Builder listing requests are sent to the site owner.</strong> The builder-area form transmits the business and contact details you enter to the website server and forwards them to the site owner through the platform's owner-notification service for manual review. They are not displayed publicly or sent to listed builders, and no account or listing is created automatically. The application does not maintain a separate submission database; notification-service handling and retention are governed by that service.</p></div>
-      <h2>Information included in a listing request</h2><p>The form asks for your business name, contact name and email, an optional phone number and website, services and launch areas, a short business description, and your confirmation that you are authorized to submit it and may be contacted about the request. Do not include passwords, identity documents, customer details or confidential information. The owner reviews submissions; a request is not verification, endorsement or guaranteed inclusion. There is no automated status page or confirmation email.</p>
-      <h2>Saved shortlist</h2><p>If you save profiles for comparison, the site stores only their public business-profile IDs in local storage in your current browser. This shortlist is not sent to the server and is separate from information typed into demonstration forms.</p>
-      <h2>Project brief builder</h2><p>The project brief is prepared in page memory only; it is not saved in local storage or sent anywhere. Copying places the draft on your device clipboard only when you choose that button. If you share it outside the site, you control where it goes.</p>
-      <h2>Other forms, security and analytics</h2><p>Quote-request, profile-report and general feedback forms remain demonstrations: their entries are not submitted. The project brief remains in page memory and is not sent or saved by this site. To limit automated listing requests, the application temporarily uses the connecting IP address in an in-memory rate limit (up to three attempts per ten-minute window); it is not stored with business details. Form values are not sent to the configured Umami or Plausible analytics. The site records a contact-click event when a listed phone or company-website link is clicked; it sends only the click type, not a builder name, phone number or form value. Standard hosting or CDN request logs may also process technical request data, including network information. See the <Link href="/cookies/">cookie information page</Link> for analytics-provider details.</p>
-      <h2>Directory decisions</h2><p>Submitting a request does not guarantee that a business will be listed. The site owner reviews the information before making any directory change. The request form does not create an account or let businesses edit a profile, upload evidence, or manage enquiries.</p>
+      <div className="privacy-callout"><ShieldCheck size={20} aria-hidden="true" /><p><strong>Forms go to the site owner by email.</strong> The listing request form, the contact form and the "Report a profile detail" form send what you type to the website server, which emails it to the site owner through the Resend email service. Nothing is published, sent to listed businesses or saved in a database by this site. Email handling and retention by Resend are governed by Resend's own terms.</p></div>
+      <h2>Information included in a listing request</h2><p>The form asks for your business name, contact name and email, an optional phone number and website, services and areas, a short business description, and your confirmation that you are authorized to submit it and may be contacted about the request. Do not include passwords, identity documents, customer details or confidential information. The owner reviews submissions; a request is not verification, endorsement or guaranteed inclusion.</p>
+      <h2>Contact messages and profile reports</h2><p>The contact form sends your name, email, subject and message. A profile report sends the profile address, the reason you chose, any details you add and your email if you give one. The owner uses them only to reply and to correct the directory.</p>
+      <h2>Saved shortlist</h2><p>If you save profiles for comparison, the site stores only their public business-profile IDs in local storage in your current browser. This shortlist is not sent to the server.</p>
+      <h2>Project brief builder and free tools</h2><p>The project brief and the free calculators and generators work in page memory only; they are not saved or sent anywhere. Copying places text on your device clipboard only when you choose that button.</p>
+      <h2>Security and analytics</h2><p>To limit automated messages, the server temporarily uses the connecting IP address in an in-memory rate limit; it is not stored with what you send. Form values are not sent to the configured Umami or Plausible analytics. The site records a contact-click event when a listed phone or company-website link is clicked; it sends only the click type, not a business name, phone number or form value. Standard hosting or CDN request logs may also process technical request data, including network information. See the <Link href="/cookies/">cookie information page</Link> for analytics-provider details.</p>
+      <h2>Directory decisions</h2><p>Submitting a request does not guarantee that a business will be listed. The site owner reviews the information before making any directory change.</p>
     </section>}
 
     {isCookies && <section className="policy-content">
@@ -110,11 +144,15 @@ export default function ContentPages() {
     </section>}
 
     {isContact && <section className="policy-content">
-      <div className="privacy-callout"><Mail size={20} aria-hidden="true" /><p><strong>Feedback is not delivered.</strong> This demonstration has no live support inbox, and the form below does not send or save messages.</p></div>
-      {submitted ? <div className="confirmation-card" role="status"><CheckCircle2 size={25} aria-hidden="true" /><div><h2>Demo complete</h2><p>Your message was cleared and not sent.</p></div></div> : <form className="form-card" onSubmit={sendFeedback}>
-        <label className="form-field"><span>Test subject</span><input name="subject" required maxLength={80} autoComplete="off" placeholder="Example only" /></label>
-        <label className="form-field"><span>Test message</span><textarea name="message" required maxLength={500} rows={4} placeholder="Do not include personal or confidential details." /></label>
-        <button className="button" type="submit">Preview message <ArrowRight size={16} /></button>
+      <div className="privacy-callout"><Mail size={20} aria-hidden="true" /><p><strong>Your message is emailed to the site owner.</strong> We reply to the email you give. To correct a listing, the "Report a profile detail" button on that profile is quickest. Businesses wanting a listing can use the <Link href="/builder-area/">listing request form</Link>.</p></div>
+      {submitted ? <div className="confirmation-card" role="status"><CheckCircle2 size={25} aria-hidden="true" /><div><h2>Message sent</h2><p>Thanks for getting in touch. We'll reply to the email address you gave.</p></div></div> : <form className="form-card" onSubmit={sendFeedback}>
+        <div className="form-row"><label className="form-field"><span>Your name <b>*</b></span><input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label><label className="form-field"><span>Your email <b>*</b></span><input name="email" type="email" required maxLength={254} autoComplete="email" /></label></div>
+        <label className="form-field"><span>Subject <b>*</b></span><input name="subject" required minLength={2} maxLength={120} /></label>
+        <label className="form-field"><span>Message <b>*</b></span><textarea name="message" required minLength={10} maxLength={2000} rows={5} /></label>
+        <div className="honeypot" aria-hidden="true"><label htmlFor="contact-company-fax">Leave this field blank</label><input id="contact-company-fax" name="companyFax" tabIndex={-1} autoComplete="off" /></div>
+        {sendError && <p className="form-error" role="alert">{sendError}</p>}
+        <button className="button" type="submit" disabled={sending}>{sending ? "Sending…" : "Send message"} <Send size={16} aria-hidden="true" /></button>
+        <p className="form-privacy-note">Handled as described in the <Link href="/privacy/">privacy information</Link>.</p>
       </form>}
     </section>}
   </div>;

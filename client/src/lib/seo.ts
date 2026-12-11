@@ -11,7 +11,7 @@ export const SHARE_IMAGE = `${SITE_ORIGIN}/images/projects/roof-tiling-in-progre
 export type PageMeta = { title: string; description: string; path: string; noindex?: boolean; ogType?: "website" | "article" };
 
 const informationPages: Record<string, PageMeta> = {
-  "/homeowner-guides": { title: "Homeowner Guides: Extensions & Lofts | Southampton Traders", description: "Practical guides to planning home extensions and loft conversions, choosing builders and comparing quotes in Southampton. Coverage is not exhaustive.", path: "/homeowner-guides/" },
+  "/homeowner-guides": { title: "Homeowner Guides: Extensions & Lofts | Southampton Traders", description: "Practical guides to planning home extensions and loft conversions, choosing builders and comparing quotes in Southampton. We add more businesses as each one is checked.", path: "/homeowner-guides/" },
   "/guides/home-extension-planning": { title: "Home Extension Planning Guide | Southampton Traders", description: "Plan a house extension with a clear brief, feasibility checks, approval questions and comparable builder quotes. Practical advice for Southampton homeowners.", path: "/guides/home-extension-planning/", ogType: "article" },
   "/guides/loft-conversion": { title: "Loft Conversion Guide | Southampton Traders", description: "Learn what a loft conversion involves, what to check before work starts and which questions to ask about design, approvals and builder quotes.", path: "/guides/loft-conversion/", ogType: "article" },
   "/guides/checking-a-builder": { title: "How to Check a Builder Before You Hire | Southampton Traders", description: "Seven checks to make before hiring a builder or tradesperson in Southampton: Companies House, insurance, TrustMark, Gas Safe, sign-off and written quotes.", path: "/guides/checking-a-builder/", ogType: "article" },
@@ -22,12 +22,12 @@ const informationPages: Record<string, PageMeta> = {
   "/guides/planning-permission-southampton": { title: "Planning Permission in Southampton: Timelines & Fees", description: "How long Southampton City Council takes to decide householder, prior approval and certificate applications, the fees from December 2026, and local rules.", path: "/guides/planning-permission-southampton/", ogType: "article" },
   "/guides/extension-costs-hampshire": { title: "Extension Costs in Hampshire: 2026 Prices", description: "How much a house extension, loft or garage conversion costs in Southampton, Winchester and South Hampshire in 2026, with fees, VAT and hidden costs.", path: "/guides/extension-costs-hampshire/", ogType: "article" },
   "/guides/extensions-totton-new-forest": { title: "Extensions in Totton & the New Forest: Planning Rules", description: "Extending a home in Totton or the New Forest: which planning authority applies, the National Park's 30% extension limit and permitted development rules.", path: "/guides/extensions-totton-new-forest/", ogType: "article" },
-  "/how-it-works": { title: "How Southampton Traders works | Southampton Traders", description: "A guide to browsing Hampshire builder profiles, saving a browser-local shortlist, preparing a project brief, and understanding demo enquiries.", path: "/how-it-works/" },
-  "/reviews": { title: "Review rules | Southampton Traders", description: "Learn how a future Southampton Traders service would handle genuine project reviews, business replies, reports and moderation. No reviews appear in the directory.", path: "/reviews/", noindex: true },
-  "/privacy": { title: "Privacy information | Southampton Traders", description: "Learn how business listing requests are delivered to the site owner for review and how the site's non-submitting demo forms work.", path: "/privacy/", noindex: true },
-  "/cookies": { title: "Cookie information | Southampton Traders", description: "Read about platform analytics, hosting and privacy considerations. Southampton Traders does not configure advertising pixels or send demo form values to analytics.", path: "/cookies/", noindex: true },
-  "/contact": { title: "Contact and feedback | Southampton Traders", description: "Preview a feedback form for Southampton Traders. Messages are not delivered or saved; do not include personal or sensitive details.", path: "/contact/", noindex: true },
-  "/request-quote": { title: "Request a quote · demo | Southampton Traders", description: "Try the Southampton Traders project enquiry form in demonstration mode. No personal details are sent or stored.", path: "/request-quote/", noindex: true },
+  "/how-it-works": { title: "How Southampton Traders works | Southampton Traders", description: "How to find, check and contact researched builders, plumbers, electricians and locksmiths in Southampton and Hampshire, and read their customer reviews.", path: "/how-it-works/" },
+  "/reviews": { title: "How we check listings | Southampton Traders", description: "What Southampton Traders checks for every profile: Companies House, Gas Safe, NICEIC and Master Locksmiths registers, plus links to each business's customer reviews.", path: "/reviews/" },
+  "/privacy": { title: "Privacy information | Southampton Traders", description: "How listing requests, contact messages and profile reports are emailed to the site owner, and what the site stores in your browser.", path: "/privacy/", noindex: true },
+  "/cookies": { title: "Cookie information | Southampton Traders", description: "Read about platform analytics, hosting and privacy considerations. Southampton Traders does not configure advertising pixels or send form values to analytics.", path: "/cookies/", noindex: true },
+  "/contact": { title: "Contact and feedback | Southampton Traders", description: "Send a question, correction or listing suggestion to the person who runs Southampton Traders.", path: "/contact/", noindex: true },
+  "/request-quote": { title: "How to get quotes from local businesses | Southampton Traders", description: "Get written quotes straight from Southampton and Hampshire businesses: shortlist three, send one brief, compare quotes and check registrations before you sign.", path: "/request-quote/", noindex: true },
   "/shortlist": { title: "Your builder shortlist | Southampton Traders", description: "Review builder profiles you saved in this browser and compare their listed services and contact details.", path: "/shortlist/", noindex: true },
   "/extension-cost-calculator": { title: "Extension Cost Calculator: Southampton & Hampshire", description: "Rough 2026 price ranges for house extensions, loft and garage conversions in Southampton, Eastleigh, Winchester and nearby. Free, instant, nothing saved.", path: "/extension-cost-calculator/" },
   "/free-tools": { title: "Free Tools for Homeowners & Builders | Southampton Traders", description: "Free calculators, checkers and templates for building work in Southampton: costs, planning permission, party wall notices, quotes, invoices and reviews.", path: "/free-tools/" },
@@ -40,7 +40,6 @@ const informationPages: Record<string, PageMeta> = {
   "/project-brief": { title: "Prepare a builder project brief | Southampton Traders", description: "Create a copy-ready project outline to discuss with builders. It stays in page memory and is not sent or saved by Southampton Traders.", path: "/project-brief/", noindex: true },
   "/claim-your-listing": { title: "Claim Your Listing & Get a Free Website Badge", description: "Listed on Southampton Traders? Correct your details for free and add a 'Listed on Southampton Traders' badge to your website that links to your profile.", path: "/claim-your-listing/" },
   "/builder-area": { title: "Get your building business listed | Southampton Traders", description: "Builders and companies can send Southampton Traders a request to be considered for the local directory. Requests are reviewed and are not published automatically.", path: "/builder-area/", noindex: true },
-  "/admin": { title: "Admin tools · demo | Southampton Traders", description: "A public demonstration of directory administration and moderation concepts. It is not a secure admin system and saves no actions.", path: "/admin/", noindex: true },
   "/404": { title: "Page not found | Southampton Traders", description: "That Southampton Traders page could not be found. Browse the local builder directory instead.", path: "/404", noindex: true },
 };
 
@@ -347,7 +346,7 @@ export function metaForPath(pathname: string): PageMeta {
         ? fitDescription([
           `Compare ${count} firms listing ${service.name.toLowerCase()} in Southampton, Winchester, Eastleigh, Totton and nearby Hampshire. See phone numbers and websites, then contact them directly.`,
           `Compare ${count} firms listing ${service.name.toLowerCase()} across Southampton and Hampshire. See phone numbers and websites, then contact them directly.`,
-          `Browse ${count} builder profiles for ${service.name.toLowerCase()} across Southampton and Hampshire. Public-source information; coverage is not exhaustive.`,
+          `Browse ${count} builder profiles for ${service.name.toLowerCase()} across Southampton and Hampshire. Researched from public records, with links to customer reviews.`,
         ])
         : "Browse building services in the Southampton Traders directory.",
       path: canonicalPath,
@@ -372,7 +371,7 @@ export function metaForPath(pathname: string): PageMeta {
         ] : []),
         `Compare ${count} builders in ${place.name} (${place.postcodeCoverage}) for ${topServicesIn(place.slug)}. See phone numbers and websites, then contact firms directly.`,
         `Compare ${count} builders in ${place.name} for ${topServicesIn(place.slug)}. See phone numbers and websites, then contact local firms directly.`,
-        `Browse ${count} business profiles listed in ${place.name}. Filter by service and contact firms directly; coverage is not exhaustive.`,
+        `Browse ${count} business profiles listed in ${place.name}. Filter by service, read their reviews and contact firms directly.`,
       ])
       : "Browse the Southampton Traders directory across Hampshire launch areas.";
     const title = place && !isResults

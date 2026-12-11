@@ -1,6 +1,5 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Admin from "@/pages/Admin";
 import BlogAdmin from "@/pages/BlogAdmin";
 import BlogIndex from "@/pages/BlogIndex";
 import BlogPost from "@/pages/BlogPost";
@@ -99,7 +98,6 @@ function Router() {
     <Route path="/shortlist/" component={Shortlist} />
     <Route path="/builder-area/" component={BuilderArea} />
     <Route path="/claim-your-listing/" component={ClaimListing} />
-    <Route path="/admin/" component={Admin} />
     <Route path="/404" component={NotFound} />
     <Route path="/:slug/" component={ContentPages} />
     <Route component={NotFound} />

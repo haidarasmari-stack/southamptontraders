@@ -5,7 +5,7 @@ import { usePageMeta } from "@/lib/seo";
 
 const pageMeta = {
   title: "Homeowner Guides: Extensions & Lofts | Southampton Traders",
-  description: "Practical guides to planning home extensions and loft conversions, choosing builders and comparing quotes in Southampton. Coverage is not exhaustive.",
+  description: "Practical guides to planning home extensions and loft conversions, choosing builders and comparing quotes in Southampton, with checks to make before you hire.",
   path: "/homeowner-guides/",
 };
 
@@ -18,7 +18,7 @@ export default function HomeownerGuides() {
       <span className="browse-icon"><BookOpenCheck size={21} aria-hidden="true" /></span>
       <p className="eyebrow">Plan with clearer questions</p>
       <h1>Homeowner guides to building work and builders</h1>
-      <p className="section-intro">Use these practical prompts to shape your project, speak with tradespeople and compare the information in their quotes. Southampton Traders is a directory, not a vetting or quote-checking service.</p>
+      <p className="section-intro">Use these practical prompts to shape your project, speak with tradespeople and compare the information in their quotes. Every business we list is researched from public records; <Link href="/reviews/">see what we check</Link> and what to confirm yourself before you sign.</p>
       <div className="content-page-cta" aria-label="Detailed project guides">
         <Link className="button button-outline" href="/extension-cost-calculator/">Extension cost calculator <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/home-extension-planning/">House extension planning guide <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -45,7 +45,7 @@ export default function HomeownerGuides() {
         <p>Start with the work you need and look for builders whose stated services and area fit the project. Ask for relevant examples, who will manage the job, what work is included, and whether the people doing specialist tasks are appropriately qualified for them. Contact previous clients if the builder can provide references, and check business details and any relevant insurance or credentials directly with the provider. Ask questions, check the answers, and make your own decision: a directory listing is not a guarantee or endorsement.</p>
         <h3>Questions to ask builders</h3>
         <p>Ask who your main contact will be, who will carry out each part of the work, what is excluded, how changes are agreed, how the site will be kept safe and accessible, what the expected sequence is, and how delays or defects will be handled. Request written answers and make sure you understand them before agreeing to proceed.</p>
-        <p>People searching for the <strong>best builders in Southampton</strong> should compare fit for their particular project rather than rely on a universal ranking. Our <Link href="/locations/southampton/">Southampton builder directory</Link> shows the businesses currently listed and the service information available for each; coverage is not exhaustive and listings are not recommendations.</p>
+        <p>People searching for the <strong>best builders in Southampton</strong> should compare fit for their particular project rather than rely on a universal ranking. Our <Link href="/locations/southampton/">Southampton builder directory</Link> shows the businesses currently listed and the service information available for each; listings are not recommendations.</p>
       </section>
 
       <section aria-labelledby="project-choice">

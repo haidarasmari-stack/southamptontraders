@@ -50,7 +50,7 @@ export default function ServiceAreaLanding() {
       <div className="page-heading">
         <p className="eyebrow">{service.name} · {place.name} ({place.postcodeCoverage})</p>
         <h1>{heading}</h1>
-        <p className="section-intro">Southampton Traders currently lists {profiles.length} businesses in {place.name} that include {service.name.toLowerCase()} among their services. Compare their profiles, then call or visit each company's website to discuss your project. Coverage is not exhaustive, and listing is not an endorsement.</p>
+        <p className="section-intro">Southampton Traders currently lists {profiles.length} businesses in {place.name} that include {service.name.toLowerCase()} among their services. Compare their profiles, then call or visit each company's website to discuss your project. We add more as each business is checked, and listing is not an endorsement.</p>
       </div>
 
       {(service.slug === "plumbing" || service.slug === "electrical-services") && <p className="results-disclaimer">Looking for a dedicated {service.slug === "plumbing" ? "plumber or heating engineer" : "electrician"}? See our researched <Link href={`/${service.slug === "plumbing" ? "plumbers" : "electricians"}/${hasTradeAreaPage(service.slug === "plumbing" ? "plumbers" : "electricians", place.slug) ? `${place.slug}/` : ""}`}>{service.slug === "plumbing" ? "plumbers" : "electricians"} in Southampton and Hampshire</Link>, with {service.slug === "plumbing" ? "Gas Safe" : "NICEIC and NAPIT"} checks.</p>}
@@ -81,7 +81,7 @@ export default function ServiceAreaLanding() {
 
       {otherAreas.length > 0 && <section className="browse-more"><h2>{trade} in nearby areas</h2><div className="inline-link-list">{otherAreas.map((location) => <Link key={location.slug} href={`/services/${service.slug}/${location.slug}/`}><MapPin size={14} aria-hidden="true" />{location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
       {otherServices.length > 0 && <section className="browse-more"><h2>Other building services in {place.name}</h2><div className="inline-link-list">{otherServices.map((item) => <Link key={item.slug} href={`/services/${item.slug}/${place.slug}/`}>{serviceTrade(item.slug)}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
-      <p className="results-disclaimer">Business details are compiled from public company or trade sources. Southampton Traders does not endorse listed businesses; details and availability can change. <Link href={`/locations/${place.slug}/`}>See all builders in {place.name}</Link>.</p>
+      <p className="results-disclaimer">Business details are compiled from public company or trade sources. Being listed is not an endorsement; details and availability can change. <Link href={`/locations/${place.slug}/`}>See all builders in {place.name}</Link>.</p>
     </div>
   );
 }

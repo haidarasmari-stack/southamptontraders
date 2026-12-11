@@ -3,6 +3,8 @@ import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import BuilderCard from "@/components/BuilderCard";
 import TraderCard from "@/components/TraderCard";
+import ReportProfileForm from "@/components/ReportProfileForm";
+import ReviewsElsewhere from "@/components/ReviewsElsewhere";
 import { FaqSection } from "@/components/HomeownerGuidance";
 import { getLocation, getService, type BuilderProfile } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildTradeCollectionJsonLd, buildTraderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
@@ -125,7 +127,7 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
     <div className="page-heading">
       <p className="eyebrow">{trade.plural} · Southampton &amp; Hampshire</p>
       <h1>{trade.plural} in Southampton and nearby Hampshire</h1>
-      <p className="section-intro">{trade.intro} Southampton Traders currently lists {total} {trade.plural.toLowerCase()} across {groups.length} {groups.length === 1 ? "area" : "areas"}. Details were checked on {TRADE_LISTINGS_CHECKED}. Coverage is not exhaustive, and listing is not an endorsement.</p>
+      <p className="section-intro">{trade.intro} Southampton Traders currently lists {total} {trade.plural.toLowerCase()} across {groups.length} {groups.length === 1 ? "area" : "areas"}. Details were checked on {TRADE_LISTINGS_CHECKED}. We add more as each business is checked, and listing is not an endorsement.</p>
       {areaPages.length > 0 && <div className="inline-link-list">{areaPages.map((page) => <Link key={page.path} href={page.path}><MapPin size={14} aria-hidden="true" />{trade.plural} in {page.location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>}
     </div>
 
@@ -138,7 +140,7 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
     <FaqSection faqs={trade.faqs} title={`${trade.plural}: common questions`} pageUrl={pageUrl} />
     <RelatedBuilderService trade={trade} />
     <OtherTrades current={trade.slug} />
-    <p className="results-disclaimer">Business details are compiled from public company, trade-scheme and directory sources. Southampton Traders does not endorse listed businesses or show ratings; details and availability can change. <Link href="/builder-area/">Ask for your business to be listed</Link>.</p>
+    <p className="results-disclaimer">Business details are compiled from public company, trade-scheme and directory sources. Being listed is not an endorsement; each profile links to the business's customer reviews. Details and availability can change. <Link href="/builder-area/">Ask for your business to be listed</Link>.</p>
   </div>;
 }
 
@@ -165,7 +167,7 @@ export function TradeArea({ tradeSlug }: { tradeSlug: TradeSlug }) {
     <div className="page-heading">
       <p className="eyebrow">{trade.plural} · {place.name} ({place.postcodeCoverage})</p>
       <h1>{trade.plural} in {place.name}</h1>
-      <p className="section-intro">Southampton Traders currently lists {count} {trade.plural.toLowerCase()} based in or listed under {place.name}. Compare their profiles, then call or visit each company's website. Details were checked on {TRADE_LISTINGS_CHECKED}. Coverage is not exhaustive, and listing is not an endorsement.</p>
+      <p className="section-intro">Southampton Traders currently lists {count} {trade.plural.toLowerCase()} based in or listed under {place.name}. Compare their profiles, then call or visit each company's website. Details were checked on {TRADE_LISTINGS_CHECKED}. We add more as each business is checked, and listing is not an endorsement.</p>
     </div>
     <section className="section-block">
       <div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{count} {trade.plural.toLowerCase()} listed in {place.name}</h2></div><Link className="text-link" href={`/${trade.slug}/`}>All {trade.plural.toLowerCase()} <ArrowRight size={16} aria-hidden="true" /></Link></div>
@@ -221,7 +223,8 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
         <section className="content-panel"><p className="eyebrow">From public sources</p><h2>Services listed</h2><ul className="service-chip-list profile-service-list">{trader.services.map((item) => <li className="service-chip" key={item}>{item}</li>)}</ul></section>
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Listed under</dt><dd>{areaHref ? <Link href={areaHref}>{areaName}</Link> : areaName}</dd></div><div><dt>Address in source</dt><dd>{trader.address || "Not listed"}</dd></div></dl></section>
         {trader.credentials.length > 0 && <section className="content-panel"><p className="eyebrow">At a glance</p><h2>Registrations and records</h2><dl className="profile-fact-list">{trader.credentials.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.detail}</dd></div>)}</dl></section>}
-        <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>This profile was compiled on {trader.researchedOn ?? TRADE_RESEARCH_DATE} from the sources below. Southampton Traders does not endorse the business or display ratings, reviews or availability claims. Registrations can lapse, so check them on the official register before work starts:</p><ul className="related-profile-list">{trader.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul><p>Official registers: {trade.registers.map((register, index) => <span key={register.href}>{index > 0 ? ", " : ""}<a href={register.href} target="_blank" rel="noopener noreferrer">{register.label}</a></span>)}.</p></div></section>
+        <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>This profile was compiled on {trader.researchedOn ?? TRADE_RESEARCH_DATE} from the sources below. Being listed is not an endorsement. Registrations can lapse, so check them on the official register before work starts:</p><ul className="related-profile-list">{trader.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul><p>Official registers: {trade.registers.map((register, index) => <span key={register.href}>{index > 0 ? ", " : ""}<a href={register.href} target="_blank" rel="noopener noreferrer">{register.label}</a></span>)}.</p></div></section>
+        <ReviewsElsewhere name={trader.name} place={trader.address.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? areaName} sources={trader.sources} />
         <section className="content-panel"><p className="eyebrow">Before you call</p><h2>Checks for {trade.plural.toLowerCase()}</h2><ul className="guidance-list">{trade.checks.slice(0, 3).map((check) => <li key={check.heading}><strong>{check.heading}.</strong> {check.body}</li>)}</ul><p><Link className="text-link" href={`/${trade.slug}/`}>More on checking {trade.plural.toLowerCase()}</Link></p></section>
         <section className="content-panel"><p className="eyebrow">For the business</p><h2>Is this your business?</h2><p><Link href={`/claim-your-listing/?profile=${encodeURIComponent(path)}`}>Claim this listing</Link> to correct or add to these details, and get a free "Listed on Southampton Traders" badge for your website.</p></section>
         {trader.builderSlug && <section className="content-panel"><p className="eyebrow">Also in the directory</p><h2>Building work by {trader.name}</h2><p>{trader.name} also has a <Link href={`/builder/${trader.builderSlug}/`}>builder profile</Link> covering its building and renovation work.</p></section>}
@@ -235,6 +238,7 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
         </div>
         <div className="sidebar-card"><p className="eyebrow">Services</p><ul className="check-list">{trader.services.map((item) => <li key={item}><span className="check-dot" aria-hidden="true" />{item}</li>)}</ul></div>
         <div className="sidebar-card trust-card"><BadgeInfo size={19} aria-hidden="true" /><p><strong>Directory information, not endorsement</strong><span>Public details can change. Confirm them with the business before making a decision.</span></p></div>
+        <ReportProfileForm profilePath={path} />
       </aside>
     </div>
     {(trader.phone || trader.website) && <div className={trader.phone && trader.website ? "mobile-contact-bar has-two" : "mobile-contact-bar"} role="region" aria-label={`Contact ${trader.name}`}>
