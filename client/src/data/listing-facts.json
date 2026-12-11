@@ -401,5 +401,81 @@
   },
   "prime-plumbing-and-heating": {
     "companiesHouseActive": true
+  },
+  "test-valley-driveways-limited": {
+    "fmbListed": true
+  },
+  "red-oak-builders-ltd": {
+    "fmbListed": true
+  },
+  "kierda-construction": {
+    "fmbListed": true
+  },
+  "carlito-s-group-ltd": {
+    "fmbListed": true
+  },
+  "hampshire-building-contractors": {
+    "fmbListed": true
+  },
+  "durabilis-limited": {
+    "fmbListed": true,
+    "since": {
+      "year": 1996,
+      "source": "company"
+    }
+  },
+  "jg-projects": {
+    "fmbListed": true
+  },
+  "leading-edge-builders-ltd": {
+    "fmbListed": true
+  },
+  "hoare-fareham-limited": {
+    "fmbListed": true
+  },
+  "majengo-ltd": {
+    "fmbListed": true
+  },
+  "i-and-i-carpentry-limited": {
+    "fmbListed": true
+  },
+  "forest-edge-building-services-limited": {
+    "fmbListed": true
+  },
+  "djb-construction-south-limited": {
+    "fmbListed": true
+  },
+  "j-white-developments-ltd": {
+    "fmbListed": true
+  },
+  "j-c-barstow-ltd": {
+    "fmbListed": true
+  },
+  "tim-marolia-construction": {
+    "fmbListed": true
+  },
+  "l-a-carpentry-and-construction-ltd": {
+    "fmbListed": true
+  },
+  "hakon-ltd": {
+    "fmbListed": true
+  },
+  "j-ash-builders-ltd": {
+    "fmbListed": true
+  },
+  "ian-king-building-and-decorating-contractor-limited": {
+    "fmbListed": true
+  },
+  "silk-services-limited": {
+    "fmbListed": true
+  },
+  "amg-wombell-ltd": {
+    "fmbListed": true
+  },
+  "rosemead-developments-limited": {
+    "fmbListed": true
+  },
+  "waltham-contracting-ltd": {
+    "fmbListed": true
   }
 }
