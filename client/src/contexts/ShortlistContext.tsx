@@ -1,8 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { builders } from "@/data/catalog";
+import { traders, traderShortlistKey } from "@/data/trades";
 
 const STORAGE_KEY = "southampton-traders:shortlist:v1";
-const knownBuilderSlugs = new Set(builders.map((builder) => builder.slug));
+/** Builder slugs plus trade profile keys such as "plumber/gair-home-services". */
+const knownBuilderSlugs = new Set([...builders.map((builder) => builder.slug), ...traders.map(traderShortlistKey)]);
 
 export function normalizeShortlist(value: unknown) {
   if (!Array.isArray(value)) return [];

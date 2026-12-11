@@ -48,11 +48,12 @@ function SiteHeader() {
         <BrandMark />
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/locations/southampton/">Find a builder</Link>
+          <a href="/#other-trades">Trades</a>
           <Link href="/extension-cost-calculator/">Cost calculator</Link>
           <Link href="/free-tools/">Free tools</Link>
           <Link href="/how-it-works/">How it works</Link>
           <Link href="/blog/">Blog</Link>
-          <Link href="/builder-area/">For builders</Link>
+          <Link href="/builder-area/">For businesses</Link>
         </nav>
         <Link className="button button-small header-cta" href="/shortlist/" aria-label={`Open shortlist with ${savedBuilderSlugs.length} saved ${savedBuilderSlugs.length === 1 ? "profile" : "profiles"}`}><BookmarkCheck size={16} aria-hidden="true" /> Shortlist <span className="shortlist-count">{savedBuilderSlugs.length}</span></Link>
         <details className="mobile-nav">
@@ -69,7 +70,7 @@ function SiteHeader() {
             <Link href="/how-it-works/">How it works</Link>
             <Link href="/blog/">Blog</Link>
             <Link href="/homeowner-guides/">Homeowner guides</Link>
-            <Link href="/builder-area/">For builders</Link>
+            <Link href="/builder-area/">For businesses</Link>
             <Link href="/reviews/">How we check listings</Link>
             <Link href="/request-quote/">Get quotes</Link>
           </nav>
@@ -86,9 +87,9 @@ function SiteFooter() {
         <div className="footer-brand-block"><BrandMark /><p>Builders, plumbers, electricians and locksmiths across Southampton and seven nearby Hampshire areas.</p></div>
         <div className="footer-links">
           <div><strong>Explore</strong><Link href="/locations/southampton/">Find a builder</Link><Link href="/extension-cost-calculator/">Extension cost calculator</Link><Link href="/free-tools/">Free tools</Link><Link href="/planning-permission-checker/">Planning permission checker</Link><Link href="/party-wall-notice-generator/">Party wall notice generator</Link><Link href="/project-brief/">Prepare a project brief</Link><Link href="/shortlist/">Your shortlist</Link><Link href="/how-it-works/">How it works</Link><Link href="/homeowner-guides/">Homeowner guides</Link><Link href="/guides/checking-a-builder/">How to check a builder</Link><Link href="/blog/">Blog</Link><Link href="/claim-your-listing/">Claim your listing</Link><Link href="/reviews/">How we check listings</Link></div>
-          <div><strong>Popular</strong><Link href="/locations/southampton/">Builders in Southampton</Link><Link href="/locations/winchester/">Builders in Winchester</Link><Link href="/services/extensions/">House extension builders</Link><Link href="/services/loft-conversions/southampton/">Loft conversions in Southampton</Link><Link href="/services/new-builds/">New build builders</Link><Link href="/guides/party-wall-agreements/">Party wall agreements</Link><Link href="/plumbers/">Plumbers</Link><Link href="/electricians/">Electricians</Link><Link href="/locksmiths/">Locksmiths</Link></div>
+          <div><strong>Popular</strong><Link href="/locations/southampton/">Builders in Southampton</Link><Link href="/locations/winchester/">Builders in Winchester</Link><Link href="/services/extensions/">House extension builders</Link><Link href="/services/loft-conversions/southampton/">Loft conversions in Southampton</Link><Link href="/services/new-builds/">New build builders</Link><Link href="/guides/party-wall-agreements/">Party wall agreements</Link><Link href="/plumbers/">Plumbers</Link><Link href="/electricians/">Electricians</Link><Link href="/locksmiths/">Locksmiths</Link><Link href="/roofers/">Roofers</Link></div>
           <div><strong>Information</strong><Link href="/privacy/">Privacy</Link><Link href="/cookies/">Cookies</Link><Link href="/contact/">Contact</Link></div>
-          <div><strong>For builders</strong><Link href="/builder-area/">Request a listing</Link><Link href="/quote-and-invoice-maker/">Quote and invoice maker</Link><Link href="/google-search-preview-tool/">Google search preview tool</Link><Link href="/review-request-message-maker/">Review request messages</Link></div>
+          <div><strong>For businesses</strong><Link href="/builder-area/">Request a listing</Link><Link href="/quote-and-invoice-maker/">Quote and invoice maker</Link><Link href="/google-search-preview-tool/">Google search preview tool</Link><Link href="/review-request-message-maker/">Review request messages</Link></div>
         </div>
       </div>
       <div className="wrap footer-bottom"><span>Southampton Traders · Every profile is researched from public records, and we add more businesses as each one is checked.</span><span>Illustrative images are not evidence of work by a listed business.</span></div>

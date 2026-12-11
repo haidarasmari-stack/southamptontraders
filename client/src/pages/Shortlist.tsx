@@ -3,15 +3,23 @@ import { Link } from "wouter";
 import BuilderCard from "@/components/BuilderCard";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import { useShortlist } from "@/contexts/ShortlistContext";
-import { getBuilder } from "@/data/catalog";
+import TraderCard from "@/components/TraderCard";
+import { getBuilder, type BuilderProfile } from "@/data/catalog";
+import { getTraderByShortlistKey, type Trader } from "@/data/trades";
 import { usePageMeta } from "@/lib/seo";
 
 export default function Shortlist() {
   const { savedBuilderSlugs, ready, clearShortlist } = useShortlist();
-  const savedBuilders = savedBuilderSlugs.map((slug) => getBuilder(slug)).filter((builder) => builder !== undefined);
+  const saved = savedBuilderSlugs.flatMap((key): Array<{ key: string; builder?: BuilderProfile; trader?: Trader }> => {
+    const builder = getBuilder(key);
+    if (builder) return [{ key, builder }];
+    const trader = getTraderByShortlistKey(key);
+    return trader ? [{ key, trader }] : [];
+  });
+  const savedBuilders = saved;
   usePageMeta({
-    title: "Your builder shortlist | Southampton Traders",
-    description: "Review builder profiles you saved in this browser and compare their listed services and contact details.",
+    title: "Your shortlist | Southampton Traders",
+    description: "Review builder and tradesperson profiles you saved in this browser and compare their listed services and contact details.",
     path: "/shortlist/",
     noindex: true,
   });
@@ -21,7 +29,7 @@ export default function Shortlist() {
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Your shortlist" }]} />
       <div className="page-heading shortlist-heading">
         <p className="eyebrow">Compare at your pace · Southampton Traders</p>
-        <h1>Your builder shortlist</h1>
+        <h1>Your shortlist</h1>
         <p className="section-intro">Save profiles while you browse, then compare their listed services and contact details. Your shortlist is stored in this browser only; it is not an enquiry or recommendation.</p>
         <Link className="button button-outline project-brief-shortlist-link" href="/project-brief/">Prepare a brief to compare quotes <ArrowRight size={16} aria-hidden="true" /></Link>
         {ready && savedBuilders.length > 0 && (
@@ -38,7 +46,7 @@ export default function Shortlist() {
           <section className="section-block" aria-labelledby="saved-profiles-title">
             <div className="section-heading"><div><p className="eyebrow">Saved in this browser</p><h2 id="saved-profiles-title">{savedBuilders.length} {savedBuilders.length === 1 ? "profile" : "profiles"} to compare</h2></div></div>
             <div className="builder-card-list">
-              {savedBuilders.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={builder.sponsoredServiceSlugs.length > 0} />)}
+              {saved.map((item) => item.builder ? <BuilderCard key={item.key} builder={item.builder} sponsored={item.builder.sponsoredServiceSlugs.length > 0} /> : <TraderCard key={item.key} trader={item.trader!} />)}
             </div>
           </section>
           <section className="shortlist-guide" aria-labelledby="compare-title">
@@ -57,8 +65,8 @@ export default function Shortlist() {
         <section className="empty-state shortlist-empty">
           <span className="empty-icon"><BookmarkCheck size={21} aria-hidden="true" /></span>
           <h2>No saved profiles yet</h2>
-          <p>Choose “Save to shortlist” on any builder card or profile to collect a few options here. Saved profile IDs stay in this browser.</p>
-          <Link className="button" href="/locations/southampton/">Find builders <ArrowRight size={16} aria-hidden="true" /></Link>
+          <p>Choose “Save to shortlist” on any listing card to collect a few options here. Saved profile IDs stay in this browser.</p>
+          <Link className="button" href="/">Find local trades <ArrowRight size={16} aria-hidden="true" /></Link>
         </section>
       )}
     </div>

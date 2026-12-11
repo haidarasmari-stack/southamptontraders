@@ -148,8 +148,8 @@ describe("researched builder catalog", () => {
     const southampton = metaForPath("/locations/southampton/");
     const filteredResults = metaForPath("/builders/southampton/");
 
-    expect(home.title).toContain("builders in Southampton");
-    expect(home.description).toContain("89 builder profiles in Southampton");
+    expect(home.title).toContain("Builders & Local Trades in Southampton");
+    expect(home.description).toMatch(/^Find \d+ local builders, plumbers, electricians/);
     expect(home.description.length).toBeLessThanOrEqual(160);
     expect(southampton.title).toMatch(/^Builders in Southampton \(SO14–SO19\) – compare \d+ local firms$/);
     expect(southampton.title.length).toBeLessThanOrEqual(60);

@@ -56,6 +56,7 @@ p { margin-bottom: 1rem; }
 .brand-wordmark strong { font-family: Georgia, serif; font-size: 17px; font-weight: 600; }
 .brand-wordmark span { font-size: 12px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
 .desktop-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); margin-left: auto; }
+@media (max-width: 1180px) { .desktop-nav { gap: 14px; } .desktop-nav a { font-size: .8rem; } .header-cta { padding-inline: 12px; } }
 .desktop-nav a, .mobile-nav a { text-decoration: none; color: #35433e; font-size: .91rem; font-weight: 600; }
 .desktop-nav a:hover, .mobile-nav a:hover { color: var(--clay); }
 .mobile-nav { display: none; position: relative; }
@@ -880,3 +881,20 @@ p { margin-bottom: 1rem; }
 .page-detail-subheading { margin: 28px 0 0; font-size: 1.2rem; }
 
 .area-service-counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 20px; margin: 0; padding-left: 18px; }
+
+/* Trade page filters */
+.trade-filter { display: grid; gap: 10px; margin: 6px 0 18px; padding: 14px; border: 1px solid var(--line); background: var(--white); }
+.trade-filter-row { display: grid; grid-template-columns: 1fr minmax(160px, 220px); gap: 9px; }
+.trade-filter-row:has(> :only-child) { grid-template-columns: 1fr; }
+.trade-filter-search { position: relative; display: block; }
+.trade-filter-search svg { position: absolute; top: 50%; left: 11px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.trade-filter-search input, .trade-filter-area select { width: 100%; min-height: 44px; border: 1px solid #cbd3cc; border-radius: 3px; padding: 9px 10px; background: var(--white); color: var(--ink); font-size: 1rem; }
+.trade-filter-search input { padding-left: 34px; }
+.trade-filter-search input:focus, .trade-filter-area select:focus { outline: 3px solid rgba(31, 85, 75, .17); border-color: var(--green); }
+.trade-filter-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.trade-chip { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: .85rem; cursor: pointer; }
+.trade-chip:hover { border-color: var(--green); }
+.trade-chip-on { border-color: var(--green); background: var(--green); color: var(--white); }
+.trade-filter-status { margin: 0; color: var(--muted); font-size: .82rem; }
+.trade-filter-clear { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: none; cursor: pointer; font-size: .82rem; }
+@media (max-width: 640px) { .trade-filter-row { grid-template-columns: 1fr; } }

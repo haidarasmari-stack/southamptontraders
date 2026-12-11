@@ -2229,3 +2229,34 @@ export function tradeAreaGroups(tradeSlug: TradeSlug) {
 }
 
 export { phoneHref };
+
+/** Shortlist key for a trade profile, e.g. "plumber/gair-home-services". Builder slugs never contain a slash. */
+export function traderShortlistKey(trader: Pick<Trader, "trade" | "slug">) {
+  return traderPath(trader).replace(/^\/|\/$/g, "");
+}
+
+export function getTraderByShortlistKey(key: string) {
+  const [base, slug] = key.split("/");
+  const trade = getTradeByProfileBase(base);
+  return trade ? getTrader(trade.slug, slug) : undefined;
+}
+
+/** Distinct businesses in the directory: every builder, plus trade profiles that have no builder profile. */
+export function directoryProfileTotal() {
+  return builders.length + traders.filter((trader) => !trader.builderSlug).length;
+}
+
+/** Registration and scheme filters offered on trade pages, shown only where a listing on the page matches. */
+export const tradeFilterChips: Array<{ id: string; label: string; pattern: RegExp; field: "credentials" | "services" }> = [
+  { id: "gas-safe", label: "Gas Safe", pattern: /gas safe/i, field: "credentials" },
+  { id: "oftec", label: "OFTEC (oil)", pattern: /oftec/i, field: "credentials" },
+  { id: "niceic", label: "NICEIC", pattern: /niceic/i, field: "credentials" },
+  { id: "napit", label: "NAPIT", pattern: /napit/i, field: "credentials" },
+  { id: "mla", label: "MLA locksmith", pattern: /\bmla\b|master locksmith/i, field: "credentials" },
+  { id: "which", label: "Which? Trusted Trader", pattern: /which\?/i, field: "credentials" },
+  { id: "bwc", label: "Buy with Confidence", pattern: /buy with confidence|trading standards approved/i, field: "credentials" },
+  { id: "trustmark", label: "TrustMark", pattern: /trustmark/i, field: "credentials" },
+  { id: "arb", label: "ARB Approved", pattern: /\barb approved/i, field: "credentials" },
+  { id: "nfrc", label: "NFRC roofer", pattern: /nfrc|national federation of roofing/i, field: "credentials" },
+  { id: "emergency", label: "Emergency or 24-hour", pattern: /emergency|24.?hour|24\/7|out of hours/i, field: "services" },
+];

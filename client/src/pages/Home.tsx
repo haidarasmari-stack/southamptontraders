@@ -4,8 +4,8 @@ import { Link } from "wouter";
 import SearchPanel from "@/components/SearchPanel";
 import { builders, getBuildersForLocation, getBuildersForService, locations, services } from "@/data/catalog";
 import { buildSiteJsonLd, serializeJsonLd } from "@/data/jsonld";
-import { tradeTotal, trades } from "@/data/trades";
-import { SITE_ORIGIN, usePageMeta } from "@/lib/seo";
+import { directoryProfileTotal, tradeTotal, trades } from "@/data/trades";
+import { homePageMeta, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 
 const photo = "/images/projects/roof-tiling-in-progress.webp";
 const serviceIcons: Record<string, LucideIcon> = {
@@ -26,15 +26,17 @@ const serviceIcons: Record<string, LucideIcon> = {
 const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel, "tree-surgeons": TreeDeciduous, roofers: House, "kitchen-fitters": Sofa, "bathroom-fitters": Bath, "fencing-contractors": Fence };
 
 const featuredGuides = [
-  { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder", summary: "Company records, insurance, written quotes and the questions worth asking first." },
+  { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder or tradesperson", summary: "Company records, insurance, written quotes and the questions worth asking first." },
   { href: "/guides/planning-permission/", tag: "Planning", title: "Do I need planning permission?", summary: "Permitted development, local councils and when to ask before you build." },
-  { href: "/guides/home-extension-planning/", tag: "Extensions", title: "Planning a house extension", summary: "Budget, design, approvals and how to brief builders for comparable quotes." },
   { href: "/guides/extension-costs-hampshire/", tag: "Costs", title: "Extension costs in Hampshire", summary: "2026 price ranges for extensions, lofts and garage conversions, plus the costs people forget." },
   { href: "/guides/planning-permission-southampton/", tag: "Southampton", title: "Planning permission in Southampton", summary: "How long the city council takes, the fees from December 2026 and the local rules to check." },
-  { href: "/guides/loft-conversions-southampton/", tag: "Southampton", title: "Loft conversions in Southampton", summary: "Local house types, the city council and what to check for SO14 to SO19." },
+  { href: "/guides/boiler-replacement-cost-southampton/", tag: "Costs", title: "New boiler cost in Southampton", summary: "What a combi, system or regular boiler costs to fit, and what to ask a Gas Safe engineer." },
+  { href: "/guides/rewiring-cost-southampton/", tag: "Costs", title: "House rewiring cost in Southampton", summary: "Prices by house size, how long a rewire takes and the Part P paperwork you need." },
 ];
 
 const areaListingTotal = locations.reduce((total, location) => total + getBuildersForLocation(location.slug).length, 0);
+const profileTotal = directoryProfileTotal();
+const tradeCount = trades.length + 1;
 
 export default function Home() {
   const [photoFailed, setPhotoFailed] = useState(false);
@@ -44,11 +46,7 @@ export default function Home() {
     const image = photoRef.current;
     if (image && image.complete && image.naturalWidth === 0) setPhotoFailed(true);
   }, []);
-  usePageMeta({
-    title: "Find local builders in Southampton | Southampton Traders",
-    description: `Browse ${getBuildersForLocation("southampton").length} builder profiles in Southampton. Building and renovation trades first: filter by service, find contact details, and explore seven nearby areas.`,
-    path: "/",
-  });
+  usePageMeta(homePageMeta());
 
   return (
     <>
@@ -56,11 +54,11 @@ export default function Home() {
       <section className="hero wrap">
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-rule" />Southampton & nearby Hampshire</p>
-          <h1>Find builders in Southampton and nearby Hampshire.</h1>
-          <p className="hero-focus">We started with building and renovation trades: extensions, loft conversions, renovations, roofing, brickwork and the finishing trades. We now also list <Link href="/plumbers/">plumbers</Link>, <Link href="/electricians/">electricians</Link> and <Link href="/locksmiths/">locksmiths</Link>.</p>
-          <p className="hero-lede">Search {builders.length} researched profiles by service and area. Profiles with a phone number and website are shown first, so you can get in touch straight away.</p>
+          <h1>Find builders and local trades in Southampton.</h1>
+          <p className="hero-focus">Builders for extensions, lofts and renovations, plus <Link href="/plumbers/">plumbers</Link>, <Link href="/electricians/">electricians</Link>, <Link href="/roofers/">roofers</Link>, <Link href="/locksmiths/">locksmiths</Link> and <a href="#other-trades">more local trades</a>, with the checks that matter for each one.</p>
+          <p className="hero-lede">Search {profileTotal} researched profiles by trade and area. Profiles with a phone number and website are shown first, so you can get in touch straight away.</p>
           <SearchPanel />
-          <div className="hero-proof"><span><Check size={15} aria-hidden="true" /> {builders.length} current profiles</span><span><Check size={15} aria-hidden="true" /> {locations.length} launch areas</span><span><Check size={15} aria-hidden="true" /> No invented ratings</span></div>
+          <div className="hero-proof"><span><Check size={15} aria-hidden="true" /> {profileTotal} local businesses</span><span><Check size={15} aria-hidden="true" /> {tradeCount} trades, {locations.length} areas</span><span><Check size={15} aria-hidden="true" /> No invented ratings</span></div>
         </div>
         <div className={photoFailed ? "hero-visual hero-visual-fallback" : "hero-visual"}>
           {photoFailed ? <div className="hero-fallback-art" aria-hidden="true"><House size={88} strokeWidth={1.1} /></div> : <img ref={photoRef} onError={() => setPhotoFailed(true)} src={photo} alt="Red roof tiles being fitted across a residential roof with scaffolding visible below" fetchPriority="high" />}
@@ -74,7 +72,7 @@ export default function Home() {
       </section>
 
       <section className="section wrap homeowner-guides-promo">
-        <div className="section-heading"><div><p className="eyebrow">Plan before you call</p><h2>Choosing a builder and planning your project</h2><p className="section-intro">Read practical guidance on comparing quotes, deciding between a renovation, extension or loft conversion, and preparing questions for builders.</p></div><Link className="text-link" href="/homeowner-guides/">All homeowner guides <ArrowRight size={17} aria-hidden="true" /></Link></div>
+        <div className="section-heading"><div><p className="eyebrow">Plan before you call</p><h2>Choosing a tradesperson and planning your project</h2><p className="section-intro">Read practical guidance on checking a business, comparing quotes, what common jobs cost locally, and the questions to ask before work starts.</p></div><Link className="text-link" href="/homeowner-guides/">All homeowner guides <ArrowRight size={17} aria-hidden="true" /></Link></div>
         <div className="guide-card-grid">
           {featuredGuides.map((guide) => (
             <Link className="guide-card" href={guide.href} key={guide.href}>
@@ -106,7 +104,7 @@ export default function Home() {
       </section>
 
       <section className="section wrap" id="other-trades" aria-labelledby="other-trades-title">
-        <div className="section-heading"><div><p className="eyebrow">Beyond building work</p><h2 id="other-trades-title">Plumbers, electricians, roofers and more</h2><p className="section-intro">Researched local profiles for ten more trades, with the checks that matter for each one: Gas Safe for gas work, NICEIC or NAPIT for electricians, the Master Locksmiths Association for locksmiths and tree preservation orders before tree work.</p></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Local trades</p><h2 id="other-trades-title">Plumbers, electricians, roofers and more</h2><p className="section-intro">Researched local profiles for {trades.length} more trades, with the checks that matter for each one: Gas Safe for gas work, NICEIC or NAPIT for electricians, the Master Locksmiths Association for locksmiths and tree preservation orders before tree work.</p></div></div>
         <div className="service-grid">
           {trades.map((trade, index) => {
             const Icon = tradeIcons[trade.slug] ?? Wrench;
@@ -125,7 +123,7 @@ export default function Home() {
 
       <section className="feature-strip">
         <div className="wrap feature-strip-inner">
-          <div className="feature-strip-title"><p className="eyebrow eyebrow-light">A better starting point</p><h2>Clarity comes before the first call.</h2><p>Filter by exact service category and location. Profiles with a phone number and website come first, and every profile without them points to other ways to check the business.</p><Link className="button button-light" href="/locations/southampton/">Browse current profiles <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button button-light project-brief-home-link" href="/project-brief/">Prepare a project brief <ArrowRight size={17} aria-hidden="true" /></Link></div>
+          <div className="feature-strip-title"><p className="eyebrow eyebrow-light">A better starting point</p><h2>Clarity comes before the first call.</h2><p>Filter by trade, service, registration and location. Profiles with a phone number and website come first, and every profile without them points to other ways to check the business.</p><Link className="button button-light" href="/locations/southampton/">Browse current profiles <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button button-light project-brief-home-link" href="/project-brief/">Prepare a project brief <ArrowRight size={17} aria-hidden="true" /></Link></div>
           <div className="feature-list">
             <div><span className="feature-icon"><Compass size={20} aria-hidden="true" /></span><p><strong>Search by project</strong><small>Choose a trade and a place before you compare.</small></p></div>
             <div><span className="feature-icon"><ShieldCheck size={20} aria-hidden="true" /></span><p><strong>Trust, clearly labelled</strong><small>No invented ratings, badges or credentials.</small></p></div>
@@ -135,15 +133,15 @@ export default function Home() {
       </section>
 
       <section className="section wrap nearby-section">
-        <div className="section-heading"><div><p className="eyebrow">{locations.length} launch areas</p><h2>Southampton, then outwards.</h2><p className="section-intro">Each area shows the number of businesses listed there today.{areaListingTotal > builders.length ? ` Some businesses cover more than one area, so the area counts add up to ${areaListingTotal} listings for ${builders.length} businesses.` : ""}</p></div><span className="location-count">{locations.length} places</span></div>
+        <div className="section-heading"><div><p className="eyebrow">{locations.length} areas covered</p><h2>Builders by area: Southampton, then outwards.</h2><p className="section-intro">Each area shows the number of building firms listed there today; plumbers, electricians and other trades have their own area pages.{areaListingTotal > builders.length ? ` Some businesses cover more than one area, so the area counts add up to ${areaListingTotal} listings for ${builders.length} businesses.` : ""}</p></div><span className="location-count">{locations.length} places</span></div>
         <div className="location-list">
           {locations.map((location) => <Link href={`/locations/${location.slug}/`} key={location.slug}><MapPin size={16} aria-hidden="true" />{location.name}<span className="area-link-count">{getBuildersForLocation(location.slug).length} listed</span><ArrowUpRight size={15} aria-hidden="true" /></Link>)}
         </div>
       </section>
 
-      <section className="closing-cta wrap"><div><p className="eyebrow">For local builders</p><h2>Make your business easier to find.</h2><p>Send your business details to Southampton Traders for consideration in the directory. Each request is reviewed before any listing is added.</p></div><Link className="button" href="/builder-area/">Request a business listing <ArrowRight size={17} aria-hidden="true" /></Link></section>
+      <section className="closing-cta wrap"><div><p className="eyebrow">For local businesses</p><h2>Make your business easier to find.</h2><p>Send your business details to Southampton Traders for consideration in the directory. Each request is reviewed before any listing is added.</p></div><Link className="button" href="/builder-area/">Request a business listing <ArrowRight size={17} aria-hidden="true" /></Link></section>
 
-      <section className="sr-only" aria-label="Directory coverage"><h2>Current directory coverage</h2><p>{builders.length} building and renovation business profiles are listed across {locations.length} launch areas.</p></section>
+      <section className="sr-only" aria-label="Directory coverage"><h2>Current directory coverage</h2><p>{profileTotal} local business profiles are listed across {tradeCount} trades and {locations.length} areas: {builders.length} building and renovation firms, plus plumbers, electricians, roofers, locksmiths and other trades.</p></section>
     </>
   );
 }

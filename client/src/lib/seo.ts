@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { areaDetails } from "@/data/pageContent";
 import { southamptonBudget } from "@/data/serviceGuidance";
 import { costGuides } from "@/data/costGuides";
-import { getTrade, getTradeByProfileBase, getTrader, hasTradeAreaPage, tradeAreaCount, tradeAreaGroups, tradeTotal, type Trade, type Trader } from "@/data/trades";
+import { directoryProfileTotal, getTrade, getTradeByProfileBase, getTrader, hasTradeAreaPage, tradeAreaCount, tradeAreaGroups, tradeTotal, type Trade, type Trader } from "@/data/trades";
 import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
@@ -28,7 +28,7 @@ const informationPages: Record<string, PageMeta> = {
   "/cookies": { title: "Cookie information | Southampton Traders", description: "Read about platform analytics, hosting and privacy considerations. Southampton Traders does not configure advertising pixels or send form values to analytics.", path: "/cookies/", noindex: true },
   "/contact": { title: "Contact and feedback | Southampton Traders", description: "Send a question, correction or listing suggestion to the person who runs Southampton Traders.", path: "/contact/", noindex: true },
   "/request-quote": { title: "How to get quotes from local businesses | Southampton Traders", description: "Get written quotes straight from Southampton and Hampshire businesses: shortlist three, send one brief, compare quotes and check registrations before you sign.", path: "/request-quote/", noindex: true },
-  "/shortlist": { title: "Your builder shortlist | Southampton Traders", description: "Review builder profiles you saved in this browser and compare their listed services and contact details.", path: "/shortlist/", noindex: true },
+  "/shortlist": { title: "Your shortlist | Southampton Traders", description: "Review builder and tradesperson profiles you saved in this browser and compare their listed services and contact details.", path: "/shortlist/", noindex: true },
   "/extension-cost-calculator": { title: "Extension Cost Calculator: Southampton & Hampshire", description: "Rough 2026 price ranges for house extensions, loft and garage conversions in Southampton, Eastleigh, Winchester and nearby. Free, instant, nothing saved.", path: "/extension-cost-calculator/" },
   "/free-tools": { title: "Free Tools for Homeowners & Builders | Southampton Traders", description: "Free calculators, checkers and templates for building work in Southampton: costs, planning permission, party wall notices, quotes, invoices and reviews.", path: "/free-tools/" },
   "/loft-conversion-cost-calculator": { title: "Loft Conversion Cost Calculator: Southampton (2026)", description: "How much does a loft conversion cost in Southampton and Hampshire? Rough 2026 prices for roof-window and dormer lofts, with fees and VAT. Free, nothing saved.", path: "/loft-conversion-cost-calculator/" },
@@ -284,10 +284,19 @@ function tradeMetaForPath(path: string, canonicalPath: string): PageMeta | undef
   return undefined;
 }
 
+/** Homepage title and description: builders first (the main search term), then the other trades. */
+export function homePageMeta(): PageMeta {
+  return {
+    title: "Builders & Local Trades in Southampton | Southampton Traders",
+    description: `Find ${directoryProfileTotal()} local builders, plumbers, electricians, roofers, locksmiths and more in Southampton and nearby Hampshire, with the checks explained.`,
+    path: "/",
+  };
+}
+
 export function metaForPath(pathname: string): PageMeta {
   const path = pathname.split("?")[0].replace(/\/$/, "") || "/";
   const canonicalPath = path === "/" || path === "/404" ? path : `${path}/`;
-  if (path === "/") return { title: "Find local builders in Southampton | Southampton Traders", description: `Browse ${getBuildersForLocation("southampton").length} builder profiles in Southampton. Building and renovation trades first: filter by service, find contact details, and explore seven nearby areas.`, path: "/" };
+  if (path === "/") return homePageMeta();
   if (informationPages[path]) return { ...informationPages[path], path: canonicalPath };
 
   if (path === "/blog") return { title: "Blog | Southampton Traders", description: "Read practical articles about building work, choosing a builder and planning a home project in Southampton and nearby areas.", path: "/blog/" };

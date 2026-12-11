@@ -1,7 +1,8 @@
 import { ArrowUpRight, Check, Globe2, MapPin, Phone, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { locationName } from "@/data/catalog";
-import { phoneHref, traderPath, type Trader } from "@/data/trades";
+import { phoneHref, traderPath, traderShortlistKey, type Trader } from "@/data/trades";
+import ShortlistToggle from "@/components/ShortlistToggle";
 import { trackContactClick } from "@/lib/analytics";
 
 const POSTCODE = /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/;
@@ -26,6 +27,7 @@ export default function TraderCard({ trader }: { trader: Trader }) {
         {trader.credentials.map((fact) => <li className="glance-chip" key={fact.label} title={fact.detail}><Check size={13} aria-hidden="true" />{fact.label}</li>)}
       </ul>}
       <div className="builder-card-actions">
+        <ShortlistToggle builderSlug={traderShortlistKey(trader)} builderName={trader.name} />
         <Link className="builder-card-action" href={profilePath}>View profile <ArrowUpRight size={15} aria-hidden="true" /></Link>
         {trader.phone && <a className="builder-card-action" href={phoneHref(trader.phone)} onClick={() => trackContactClick("phone")}><Phone size={15} aria-hidden="true" />Call {trader.phone}</a>}
         {trader.website && <a className="builder-card-action" href={trader.website} target="_blank" rel="noreferrer" onClick={() => trackContactClick("company_website")}><Globe2 size={15} aria-hidden="true" />Company website <ArrowUpRight size={14} aria-hidden="true" /></a>}
