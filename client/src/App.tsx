@@ -31,6 +31,7 @@ import PartyWallGuide from "@/pages/PartyWallGuide";
 import LoftConversionsSouthamptonGuide from "@/pages/LoftConversionsSouthamptonGuide";
 import HouseExtensionsWinchesterGuide from "@/pages/HouseExtensionsWinchesterGuide";
 import ExtensionsTottonNewForestGuide from "@/pages/ExtensionsTottonNewForestGuide";
+import SouthamptonTradesReport from "@/pages/SouthamptonTradesReport";
 import PlanningPermissionGuide from "@/pages/PlanningPermissionGuide";
 import ProjectBrief from "@/pages/ProjectBrief";
 import ServiceAreaLanding from "@/pages/ServiceAreaLanding";
@@ -66,6 +67,9 @@ function Router() {
     <Route path="/builders/:location/" component={Directory} />
     <Route path="/builder/reds-builders-limited/" component={BusinessListing} />
     <Route path="/builder/:slug/" component={BuilderProfile} />
+    <Route path="/services/:slug/page/:page/" component={ServiceLanding} />
+    <Route path="/locations/:slug/page/:page/" component={LocationLanding} />
+    <Route path="/services/:slug/:area/page/:page/" component={ServiceAreaLanding} />
     <Route path="/services/:slug/:area/" component={ServiceAreaLanding} />
     <Route path="/services/:slug/" component={ServiceLanding} />
     <Route path="/locations/:slug/" component={LocationLanding} />
@@ -98,6 +102,7 @@ function Router() {
     <Route path="/guides/planning-permission-southampton/" component={PlanningPermissionSouthamptonGuide} />
     <Route path="/guides/extension-costs-hampshire/" component={ExtensionCostsHampshireGuide} />
     <Route path="/guides/extensions-totton-new-forest/" component={ExtensionsTottonNewForestGuide} />
+    <Route path="/guides/southampton-trades-report-2026/" component={SouthamptonTradesReport} />
     {costGuides.map((guide) => <Route key={guide.slug} path={guide.path}><CostGuidePage slug={guide.slug} /></Route>)}
     <Route path="/shortlist/" component={Shortlist} />
     <Route path="/builder-area/" component={BuilderArea} />

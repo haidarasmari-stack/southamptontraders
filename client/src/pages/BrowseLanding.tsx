@@ -1,7 +1,6 @@
 import { ArrowRight, MapPin } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
-import BuilderCard from "@/components/BuilderCard";
+import PagedBuilderList from "@/components/PagedBuilderList";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import OwnerProjectGallery from "@/components/OwnerProjectGallery";
 import { getBuildersForLocation, getBuildersForService, getLocation, getService, hasServiceAreaPage, locations, serviceHeading, services, serviceTrade, sortSponsoredBuilders } from "@/data/catalog";
@@ -12,9 +11,7 @@ import NotFound from "@/pages/NotFound";
 import { CostFactors, FaqSection, HiringSummary, MaterialCalculators } from "@/components/HomeownerGuidance";
 import { AreaCostSection, AreaCoverageSection, AreaDetailSection, ServiceCostSection, ServiceDetailSection } from "@/components/PageDetail";
 import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
-
-const INITIAL_SERVICE_PROFILES = 12;
-const SERVICE_PROFILE_BATCH = 12;
+import { LISTINGS_PER_PAGE, pageCount, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
 
 const servicePhotos = {
   "loft-conversions": [ownerProjectPhotos.roofFrame, ownerProjectPhotos.rafterDetail],
@@ -23,11 +20,10 @@ const servicePhotos = {
 };
 
 export default function BrowseLanding({ kind }: { kind: "service" | "location" }) {
-  const { slug } = useParams<{ slug: string }>();
-  const [visibleServiceProfiles, setVisibleServiceProfiles] = useState(INITIAL_SERVICE_PROFILES);
+  const { slug, page: pageParam } = useParams<{ slug: string; page?: string }>();
   const item = kind === "service" ? getService(slug) : getLocation(slug);
   const name = item?.name ?? "Local building work";
-  const path = kind === "service" ? `/services/${slug}/` : `/locations/${slug}/`;
+  const basePath = kind === "service" ? `/services/${slug}/` : `/locations/${slug}/`;
   const relatedBuilders = kind === "service" ? getBuildersForService(slug) : sortSponsoredBuilders(getBuildersForLocation(slug));
   const pageLabel = kind === "service" ? `${serviceTrade(slug)} in Southampton & Hampshire` : `Builders in ${name}`;
   const crossLinkHref = (relatedSlug: string) => {
@@ -38,39 +34,54 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
   const crossLinkLabel = (relatedSlug: string) => kind === "service"
     ? `${serviceTrade(slug)} in ${getLocation(relatedSlug)?.name ?? relatedSlug}`
     : `${serviceTrade(relatedSlug)} in ${name}`;
-  usePageMeta(metaForPath(path));
-  useEffect(() => { setVisibleServiceProfiles(INITIAL_SERVICE_PROFILES); }, [kind, slug]);
-  if (!item) return <NotFound />;
+  const page = parsePageParam(pageParam, relatedBuilders.length);
+  const path = pagePath(basePath, page ?? 1);
+  const meta = metaForPath(path);
+  usePageMeta(meta);
+  if (!item || !page) return <NotFound />;
 
-  const visibleBuilders = kind === "service" ? relatedBuilders.slice(0, visibleServiceProfiles) : relatedBuilders;
+  const { local, regional } = kind === "location" ? splitLocalRegional(relatedBuilders, slug) : { local: relatedBuilders, regional: [] };
+  const ordered = [...local, ...regional];
+  const firstPosition = (page - 1) * LISTINGS_PER_PAGE;
+  const visibleBuilders = ordered.slice(firstPosition, firstPosition + LISTINGS_PER_PAGE);
+  const pages = pageCount(ordered.length);
+  const isFirstPage = page === 1;
   const crossLinks = kind === "service" ? locations.filter((location) => relatedBuilders.some((builder) => builder.locationSlugs.includes(location.slug))) : services.filter((service) => relatedBuilders.some((builder) => builder.serviceSlugs.includes(service.slug)));
   const southamptonServices = kind === "location" && slug === "southampton"
     ? services.filter((service) => relatedBuilders.some((builder) => builder.serviceSlugs.includes(service.slug)))
     : [];
   const breadcrumbData = buildBreadcrumbJsonLd([
     { name: "Home", url: `${SITE_ORIGIN}/` },
-    { name: pageLabel, url: `${SITE_ORIGIN}${path}` },
+    { name: pageLabel, url: `${SITE_ORIGIN}${basePath}` },
+    ...(isFirstPage ? [] : [{ name: `Page ${page}`, url: `${SITE_ORIGIN}${path}` }]),
   ]);
-  const collectionStructuredData = kind === "location" && slug === "southampton"
-    ? buildSouthamptonLandingJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, relatedBuilders)
-    : kind === "location"
-      ? buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, relatedBuilders, "postcodeCoverage" in item ? { name: item.name, postalCode: item.postcodeCoverage } : undefined)
-      : buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: metaForPath(path).title, description: metaForPath(path).description }, visibleBuilders);
+  // ItemList markup lists only the profiles visible on this page, numbered from their place in the full list.
+  const collectionStructuredData = kind === "location" && slug === "southampton" && isFirstPage
+    ? buildSouthamptonLandingJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, visibleBuilders, relatedBuilders.length)
+    : buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: meta.title, description: meta.description }, visibleBuilders, kind === "location" && "postcodeCoverage" in item ? { name: item.name, postalCode: item.postcodeCoverage } : undefined, firstPosition);
   const localGuide = kind === "location" ? localGuides[slug] : undefined;
   const relevantPhotos = kind === "service" ? servicePhotos[slug as keyof typeof servicePhotos] ?? [] : [];
   return (
     <div className="page wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />
       {collectionStructuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionStructuredData) }} />}
-      <Breadcrumbs schema={false} items={[{ label: "Home", href: "/" }, { label: pageLabel }]} />
-      <div className="page-heading"><p className="eyebrow">{kind === "service" ? "Building service" : "Hampshire launch area"} · Southampton Traders</p><h1>{kind === "service" ? `${serviceHeading(slug)} in Southampton and Hampshire` : `Builders in ${name}`}</h1><p className="section-intro">{item.description} There are {relatedBuilders.length} matching business profiles currently listed. Confirm current details directly with each company.</p></div>
+      <Breadcrumbs schema={false} items={isFirstPage ? [{ label: "Home", href: "/" }, { label: pageLabel }] : [{ label: "Home", href: "/" }, { label: pageLabel, href: basePath }, { label: `Page ${page}` }]} />
+      <div className="page-heading"><p className="eyebrow">{kind === "service" ? "Building service" : "Hampshire launch area"} · Southampton Traders</p><h1>{kind === "service" ? `${serviceHeading(slug)} in Southampton and Hampshire` : `Builders in ${name}`}{isFirstPage ? "" : `: page ${page} of ${pages}`}</h1><p className="section-intro">{item.description} There are {relatedBuilders.length} matching business profiles currently listed{kind === "location" && regional.length ? `: ${local.length} based in or near ${name}, then ${regional.length} regional firms that also cover it` : ""}. Confirm current details directly with each company.</p></div>
       {kind === "service" && (slug === "plumbing" || slug === "electrical-services") && <p className="results-disclaimer">Looking for a dedicated {slug === "plumbing" ? "plumber or heating engineer" : "electrician"}? See our researched <Link href={slug === "plumbing" ? "/plumbers/" : "/electricians/"}>{slug === "plumbing" ? "plumbers" : "electricians"} in Southampton and Hampshire</Link>, with {slug === "plumbing" ? "Gas Safe" : "NICEIC and NAPIT"} checks.</p>}
+      {isFirstPage && <>
       {kind === "location" && "areaGuide" in item && item.areaGuide && <section className="section-block southampton-answer-section" aria-labelledby="area-guide-title">
         <p className="eyebrow">{name} ({item.postcodeCoverage})</p><h2 id="area-guide-title">Building work in {name}</h2>
         <p>{item.areaGuide}</p>
         {localGuide && <p>Read our local guide: <Link href={localGuide.href}>{localGuide.label}</Link>.</p>}
+        {slug === "southampton" && <p>For figures across the whole directory, such as how many firms are local and which registrations they hold, see the <Link href="/guides/southampton-trades-report-2026/">Southampton trades report 2026</Link>.</p>}
         <div className="inline-link-list">{services.filter((service) => hasServiceAreaPage(service.slug, slug)).map((service) => <Link key={service.slug} href={`/services/${service.slug}/${slug}/`}>{serviceHeading(service.slug)} in {name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>
       </section>}
+      </>}
+      <section className="section-block" aria-labelledby="listings-title"><div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2 id="listings-title">{relatedBuilders.length} {relatedBuilders.length === 1 ? "business profile" : "business profiles"}</h2></div><Link className="text-link" href={kind === "service" ? `/builders/${relatedBuilders[0]?.locationSlugs[0] ?? "southampton"}/?service=${slug}` : `/builders/${slug}/`}>Open filtered results <ArrowRight size={16} aria-hidden="true" /></Link></div>
+        {relatedBuilders.length ? <PagedBuilderList local={local} regional={regional} page={page} basePath={basePath} placeName={kind === "location" ? name : undefined} label={pageLabel} sponsoredFor={(builder) => kind === "service" ? builder.sponsoredServiceSlugs.includes(slug ?? "") : builder.sponsoredInGeneralSearch} />
+        : <div className="empty-state"><h3>No current profiles match this category</h3><p>We add more businesses as each one is checked. Try a related service or area for now.</p><Link className="button" href="/builder-area/">Request to be considered for the directory</Link></div>}
+      </section>
+      {isFirstPage && <>
       {kind === "location" && <AreaCoverageSection locationSlug={slug} />}
       {relevantPhotos.length > 0 && <OwnerProjectGallery title={`${name} work in progress`} photos={relevantPhotos} />}
       {kind === "location" && slug === "southampton" && <section className="section-block southampton-answer-section" aria-labelledby="southampton-answers-title">
@@ -82,13 +93,6 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
           <article><h3>Does Southampton Traders recommend or vet builders?</h3><p>No. Profiles are informational and are based on public company or trade-source information. Confirm a company’s services, credentials, availability and project suitability directly before proceeding.</p></article>
         </div>
       </section>}
-      <section className="section-block"><div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{relatedBuilders.length} {relatedBuilders.length === 1 ? "business profile" : "business profiles"}</h2></div><Link className="text-link" href={kind === "service" ? `/builders/${relatedBuilders[0]?.locationSlugs[0] ?? "southampton"}/?service=${slug}` : `/builders/${slug}/`}>Open filtered results <ArrowRight size={16} aria-hidden="true" /></Link></div>
-        {relatedBuilders.length ? <>
-          {kind === "service" && <p className="results-disclaimer">Showing {visibleBuilders.length} of {relatedBuilders.length} profiles in this service listing. Reveal more to browse the full set.</p>}
-          <div className="builder-card-list">{visibleBuilders.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={kind === "service" ? builder.sponsoredServiceSlugs.includes(slug ?? "") : builder.sponsoredInGeneralSearch} />)}</div>
-          {kind === "service" && visibleBuilders.length < relatedBuilders.length && <div className="content-page-cta"><button className="button button-outline" type="button" onClick={() => setVisibleServiceProfiles((count) => Math.min(count + SERVICE_PROFILE_BATCH, relatedBuilders.length))}>Show next {Math.min(SERVICE_PROFILE_BATCH, relatedBuilders.length - visibleBuilders.length)} profiles</button></div>}
-        </> : <div className="empty-state"><h3>No current profiles match this category</h3><p>We add more businesses as each one is checked. Try a related service or area for now.</p><Link className="button" href="/builder-area/">Request to be considered for the directory</Link></div>}
-      </section>
       {kind === "location" && <AreaDetailSection locationSlug={slug} />}
       {kind === "location" && <AreaCostSection locationSlug={slug} />}
       {kind === "service" && <ServiceCostSection serviceSlug={slug} title={`How much do ${name.toLowerCase()} cost in Southampton?`} />}
@@ -97,6 +101,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       {kind === "service" && <MaterialCalculators serviceSlug={slug} serviceName={name} />}
       <HiringSummary />
       <FaqSection faqs={kind === "service" ? faqsForService(slug) : faqsForLocation(slug)} title={kind === "service" ? `${serviceTrade(slug)}: common questions` : `Builders in ${name}: common questions`} pageUrl={`${SITE_ORIGIN}${path}`} />
+      </>}
       <section className="browse-more"><h2>{kind === "service" ? `Find ${serviceTrade(slug).toLowerCase()} by area` : `Building services in ${name}`}</h2><div className="inline-link-list">{crossLinks.map((related) => <Link key={related.slug} href={crossLinkHref(related.slug)}>{crossLinkLabel(related.slug)}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>
       {kind === "location" && <section className="browse-more"><h2>Builders in nearby areas</h2><div className="inline-link-list">{locations.filter((location) => location.slug !== slug).map((location) => <Link key={location.slug} href={`/locations/${location.slug}/`}><MapPin size={14} aria-hidden="true" />{location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
       <p className="results-disclaimer">Business details are compiled from public company or trade sources. Being listed is not an endorsement; details and availability can change.</p>

@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { splitLocalRegional } from "@/data/locality";
 import { Link } from "wouter";
 import { areaDetails, serviceDetails, type AreaCostExample, type ContentLink, type ContentStep } from "@/data/pageContent";
 import { getBuildersForLocation, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, serviceHeading, services } from "@/data/catalog";
@@ -70,7 +71,7 @@ export function AreaCoverageSection({ locationSlug }: { locationSlug: string }) 
   const place = getLocation(locationSlug);
   if (!detail?.places || !place) return null;
   const listed = getBuildersForLocation(locationSlug);
-  const basedHere = listed.filter((builder) => builder.Primary_Location === place.name).length;
+  const { local, regional } = splitLocalRegional(listed, locationSlug);
   const serviceCounts = services
     .map((service) => ({ service, count: getBuildersForServiceInLocation(service.slug, locationSlug).length }))
     .filter((entry) => entry.count > 0)
@@ -78,7 +79,7 @@ export function AreaCoverageSection({ locationSlug }: { locationSlug: string }) 
   return <section className="section-block southampton-answer-section" aria-labelledby="area-coverage-title">
     <p className="eyebrow">{place.name} ({place.postcodeCoverage})</p>
     <h2 id="area-coverage-title">Local builders in {place.name} at a glance</h2>
-    <p>{listed.length} business profiles are listed for {place.name}. {basedHere} of them give an address in {place.name} itself; the others are based nearby and list it as part of their area. This page covers {detail.places.slice(0, -1).join(", ")} and {detail.places[detail.places.length - 1]}.</p>
+    <p>{listed.length} business profiles are listed for {place.name}. {regional.length ? `${local.length} are based in or near ${place.name}, or publish no address; ${regional.length} are regional firms based further away that list it as part of their area, shown after the local firms.` : `All of them are based in or near ${place.name}, or publish no address.`} This page covers {detail.places.slice(0, -1).join(", ")} and {detail.places[detail.places.length - 1]}.</p>
     <h3 className="page-detail-subheading">What {place.name} builders list</h3>
     <ul className="area-service-counts">{serviceCounts.map(({ service, count }) => <li key={service.slug}>
       {hasServiceAreaPage(service.slug, locationSlug)

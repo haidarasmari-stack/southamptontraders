@@ -151,14 +151,14 @@ describe("researched builder catalog", () => {
     expect(home.title).toContain("Builders & Local Trades in Southampton");
     expect(home.description).toMatch(/^Find \d+ local builders, plumbers, electricians/);
     expect(home.description.length).toBeLessThanOrEqual(160);
-    expect(southampton.title).toMatch(/^Builders in Southampton \(SO14–SO19\) – compare \d+ local firms$/);
+    expect(southampton.title).toMatch(/^Builders in Southampton \(SO14–SO19\) – compare \d+ firms$/);
     expect(southampton.title.length).toBeLessThanOrEqual(60);
     expect(southampton.description).toContain("Compare 89 builders in Southampton");
     expect(southampton.description.length).toBeLessThanOrEqual(160);
     expect(southampton.noindex).toBe(false);
     expect(filteredResults.noindex).toBe(true);
     const newForest = metaForPath("/locations/new-forest/");
-    expect(newForest.title).toMatch(/^Builders in New Forest – compare \d+ local firms$/);
+    expect(newForest.title).toMatch(/^Builders in New Forest – compare \d+ firms$/);
     expect(newForest.description).toContain("New Forest");
     expect(newForest.noindex).toBe(false);
   });

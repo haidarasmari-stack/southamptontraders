@@ -3,6 +3,7 @@ import { areaDetails } from "@/data/pageContent";
 import { southamptonBudget } from "@/data/serviceGuidance";
 import { costGuides } from "@/data/costGuides";
 import { directoryProfileTotal, getTrade, getTradeByProfileBase, getTrader, hasTradeAreaPage, tradeAreaCount, tradeAreaGroups, tradeTotal, type Trade, type Trader } from "@/data/trades";
+import { pageCount, parsePageParam } from "@/data/locality";
 import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
@@ -21,6 +22,7 @@ const informationPages: Record<string, PageMeta> = {
   "/guides/house-extensions-winchester": { title: "House Extensions in Winchester: Planning Guide", description: "Planning a house extension in Winchester: conservation areas, the South Downs National Park, permitted development limits and building regulations.", path: "/guides/house-extensions-winchester/", ogType: "article" },
   "/guides/planning-permission-southampton": { title: "Planning Permission in Southampton: Timelines & Fees", description: "How long Southampton City Council takes to decide householder, prior approval and certificate applications, the fees from December 2026, and local rules.", path: "/guides/planning-permission-southampton/", ogType: "article" },
   "/guides/extension-costs-hampshire": { title: "Extension Costs in Hampshire: 2026 Prices", description: "How much a house extension, loft or garage conversion costs in Southampton, Winchester and South Hampshire in 2026, with fees, VAT and hidden costs.", path: "/guides/extension-costs-hampshire/", ogType: "article" },
+  "/guides/southampton-trades-report-2026": { title: "Southampton Trades Report 2026: Builders and Trades in Numbers", description: "Original figures from our own Southampton and Hampshire profiles: builders and trades by area, services offered, Gas Safe, NICEIC and FMB records.", path: "/guides/southampton-trades-report-2026/", ogType: "article" },
   "/guides/extensions-totton-new-forest": { title: "Extensions in Totton & the New Forest: Planning Rules", description: "Extending a home in Totton or the New Forest: which planning authority applies, the National Park's 30% extension limit and permitted development rules.", path: "/guides/extensions-totton-new-forest/", ogType: "article" },
   "/how-it-works": { title: "How Southampton Traders works | Southampton Traders", description: "How to find, check and contact researched builders, plumbers, electricians and locksmiths in Southampton and Hampshire, and read their customer reviews.", path: "/how-it-works/" },
   "/reviews": { title: "How we check listings | Southampton Traders", description: "What Southampton Traders checks for every profile: Companies House, Gas Safe, NICEIC and Master Locksmiths registers, plus links to each business's customer reviews.", path: "/reviews/" },
@@ -297,6 +299,8 @@ export function metaForPath(pathname: string): PageMeta {
   const path = pathname.split("?")[0].replace(/\/$/, "") || "/";
   const canonicalPath = path === "/" || path === "/404" ? path : `${path}/`;
   if (path === "/") return homePageMeta();
+  const pagedMatch = path.match(/^(\/(?:locations|services)\/.+)\/page\/([^/]+)$/);
+  if (pagedMatch) return pagedListMeta(pagedMatch[1], pagedMatch[2], canonicalPath);
   if (informationPages[path]) return { ...informationPages[path], path: canonicalPath };
 
   if (path === "/blog") return { title: "Blog | Southampton Traders", description: "Read practical articles about building work, choosing a builder and planning a home project in Southampton and nearby areas.", path: "/blog/" };
@@ -384,11 +388,39 @@ export function metaForPath(pathname: string): PageMeta {
       ])
       : "Browse the Southampton Traders directory across Hampshire launch areas.";
     const title = place && !isResults
-      ? firstFitting(`Builders in ${place.name} (${place.postcodeCoverage}) – compare ${count} local firms`, `Builders in ${place.name} – compare ${count} local firms`) ?? `Builders in ${place.name} | Southampton Traders`
+      ? firstFitting(`Builders in ${place.name} (${place.postcodeCoverage}) – compare ${count} firms`, `Builders in ${place.name} – compare ${count} firms`) ?? `Builders in ${place.name} | Southampton Traders`
       : `Builders in ${place?.name ?? "Hampshire"} | Southampton Traders`;
     return { title, description, path: canonicalPath, noindex: isResults || !place };
   }
   return { title: "Page not found | Southampton Traders", description: informationPages["/404"].description, path: "/404", noindex: true };
+}
+
+/** Page 2 onwards of a location, service or service-area list. Page 1 keeps the base URL. */
+function pagedListMeta(basePath: string, pageValue: string, canonicalPath: string): PageMeta {
+  const notFound: PageMeta = { title: "Page not found | Southampton Traders", description: informationPages["/404"].description, path: "/404", noindex: true };
+  const location = basePath.match(/^\/locations\/([^/]+)$/);
+  const service = basePath.match(/^\/services\/([^/]+)$/);
+  const serviceArea = basePath.match(/^\/services\/([^/]+)\/([^/]+)$/);
+  let label: string | undefined;
+  let count = 0;
+  if (location && getLocation(location[1])) {
+    label = `Builders in ${getLocation(location[1])!.name}`;
+    count = getBuildersForLocation(location[1]).length;
+  } else if (service && getService(service[1])) {
+    label = `${serviceHeading(service[1])} in Southampton & Hampshire`;
+    count = getBuildersForService(service[1]).length;
+  } else if (serviceArea && getLocation(serviceArea[2]) && hasServiceAreaPage(serviceArea[1], serviceArea[2])) {
+    label = `${serviceHeading(serviceArea[1])} in ${getLocation(serviceArea[2])!.name}`;
+    count = getBuildersForServiceInLocation(serviceArea[1], serviceArea[2]).length;
+  }
+  const page = label ? parsePageParam(pageValue, count) : undefined;
+  if (!label || !page || page === 1) return notFound;
+  const pages = pageCount(count);
+  return {
+    title: fitTitle(`${label} – page ${page} of ${pages}`, `${label} – page ${page}`),
+    description: `${label}, page ${page} of ${pages}. ${count} profiles listed, 20 per page, each with services, phone number and website where published.`,
+    path: canonicalPath,
+  };
 }
 
 function setMeta(selector: string, attribute: "name" | "property", key: string, content: string) {
