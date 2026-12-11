@@ -1,10 +1,10 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeInfo, Globe2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
-import BuilderCard from "@/components/BuilderCard";
-import TraderCard from "@/components/TraderCard";
 import ReportProfileForm from "@/components/ReportProfileForm";
 import ReviewsElsewhere from "@/components/ReviewsElsewhere";
+import ShortlistToggle from "@/components/ShortlistToggle";
+import TradeListingFilter from "@/components/TradeListingFilter";
 import { FaqSection } from "@/components/HomeownerGuidance";
 import { getLocation, getService, type BuilderProfile } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildTradeCollectionJsonLd, buildTraderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
@@ -22,6 +22,7 @@ import {
   tradeAreaNotes,
   tradeAreaGroups,
   traderPath,
+  traderShortlistKey,
   tradeTotal,
   trades,
   type Trade,
@@ -49,13 +50,6 @@ function collection(pageUrl: string, path: string, list: Trader[], catalog: Buil
     ...list.map((trader) => ({ name: trader.name, url: `${SITE_ORIGIN}${traderPath(trader)}` })),
     ...catalog.map((builder) => ({ name: builder.Business_Name, url: `${SITE_ORIGIN}/builder/${builder.slug}/` })),
   ]);
-}
-
-function Listings({ list, catalog }: { list: Trader[]; catalog: BuilderProfile[] }) {
-  return <div className="builder-card-list">
-    {list.map((trader) => <TraderCard key={trader.slug} trader={trader} />)}
-    {catalog.map((builder) => <BuilderCard key={builder.slug} builder={builder} />)}
-  </div>;
 }
 
 /** "How to check before you hire": the trade's own checks, the official registers, and what to say when you call. */
@@ -131,10 +125,13 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
       {areaPages.length > 0 && <div className="inline-link-list">{areaPages.map((page) => <Link key={page.path} href={page.path}><MapPin size={14} aria-hidden="true" />{trade.plural} in {page.location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>}
     </div>
 
-    {groups.map((group) => <section className="section-block" key={group.location.slug} aria-labelledby={`area-${group.location.slug}`}>
-      <div className="section-heading"><div><p className="eyebrow">{group.location.postcodeCoverage}</p><h2 id={`area-${group.location.slug}`}>{trade.plural} in {group.location.name}</h2></div>{hasTradeAreaPage(trade.slug, group.location.slug) && <Link className="text-link" href={`/${trade.slug}/${group.location.slug}/`}>{trade.plural} in {group.location.name} <ArrowRight size={16} aria-hidden="true" /></Link>}</div>
-      <Listings list={group.traders} catalog={group.catalog} />
-    </section>)}
+    <TradeListingFilter tradeLabel={trade.plural.toLowerCase()} showAreaFilter groups={groups.map((group) => ({
+      id: group.location.slug,
+      label: group.location.name,
+      traders: group.traders,
+      catalog: group.catalog,
+      heading: <div className="section-heading"><div><p className="eyebrow">{group.location.postcodeCoverage}</p><h2 id={`area-${group.location.slug}`}>{trade.plural} in {group.location.name}</h2></div>{hasTradeAreaPage(trade.slug, group.location.slug) && <Link className="text-link" href={`/${trade.slug}/${group.location.slug}/`}>{trade.plural} in {group.location.name} <ArrowRight size={16} aria-hidden="true" /></Link>}</div>,
+    }))} />
 
     <TradeChecks trade={trade} />
     <FaqSection faqs={trade.faqs} title={`${trade.plural}: common questions`} pageUrl={pageUrl} />
@@ -171,7 +168,7 @@ export function TradeArea({ tradeSlug }: { tradeSlug: TradeSlug }) {
     </div>
     <section className="section-block">
       <div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{count} {trade.plural.toLowerCase()} listed in {place.name}</h2></div><Link className="text-link" href={`/${trade.slug}/`}>All {trade.plural.toLowerCase()} <ArrowRight size={16} aria-hidden="true" /></Link></div>
-      <Listings list={list} catalog={catalog} />
+      <TradeListingFilter tradeLabel={trade.plural.toLowerCase()} groups={[{ id: place.slug, label: place.name, traders: list, catalog }]} />
     </section>
     {localNote && <section className="section-block"><div className="section-heading"><div><p className="eyebrow">Local know-how</p><h2>{localNote.heading}</h2></div></div><p>{localNote.body}</p></section>}
     <TradeChecks trade={trade} placeName={place.name} />
@@ -231,7 +228,7 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
         {others.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {trade.plural.toLowerCase()} in {areaName}</h2><ul className="related-profile-list">{others.map((item) => <li key={item.href}><Link href={item.href}>{item.name}</Link></li>)}</ul><p><Link className="text-link" href={areaHref ?? `/${trade.slug}/`}>See all {trade.plural.toLowerCase()}{areaHref ? ` in ${areaName}` : ""}</Link></p></section>}
       </section>
       <aside className="profile-sidebar">
-        <div className="sidebar-card"><p className="eyebrow contact-card-heading">Contact the business</p>
+        <div className="sidebar-card"><p className="eyebrow">Save for comparison</p><ShortlistToggle builderSlug={traderShortlistKey(trader)} builderName={trader.name} /><p className="eyebrow contact-card-heading">Contact the business</p>
           {trader.phone && <a className="button button-full" href={telLink} onClick={() => trackContactClick("phone")}><Phone size={17} aria-hidden="true" />Call {trader.phone}</a>}
           {trader.website && <a className="button button-outline button-full contact-secondary" href={trader.website} target="_blank" rel="noreferrer" onClick={() => trackContactClick("company_website")}><Globe2 size={17} aria-hidden="true" />Visit company website <ArrowUpRight size={15} aria-hidden="true" /></a>}
           <p className="contact-confirm-note">Ask for the full price, including VAT and any call-out charge, before work starts.</p>
