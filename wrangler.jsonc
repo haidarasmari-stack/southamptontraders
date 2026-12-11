@@ -13,8 +13,10 @@
     "html_handling": "auto-trailing-slash",
     // Unknown URLs get dist/public/404.html with a real 404 status.
     "not_found_handling": "404-page",
-    // Only API calls run the Worker; pages and images are served directly.
-    "run_worker_first": ["/api/builder-application", "/api/health"]
+    // Pages and API calls run the Worker so www, workers.dev and http requests
+    // get a 301 to https://southamptontraders.co.uk (see canonicalRedirect).
+    // Built files (scripts, styles, images) skip it and are served directly.
+    "run_worker_first": ["/*", "!/assets/*", "!/images/*", "!/manus-storage/*", "!/badge/*", "!/brand-mark.svg"]
   },
   "observability": { "enabled": true },
   // Builder listing requests are emailed via Resend. In the Cloudflare dashboard
