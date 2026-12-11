@@ -54,6 +54,10 @@ const tradeRoutes = [
   { slug: "painters-and-decorators", profile: "decorator" },
   { slug: "landscapers", profile: "landscaper" },
   { slug: "tree-surgeons", profile: "tree-surgeon" },
+  { slug: "roofers", profile: "roofer" },
+  { slug: "kitchen-fitters", profile: "kitchen-fitter" },
+  { slug: "bathroom-fitters", profile: "bathroom-fitter" },
+  { slug: "fencing-contractors", profile: "fencing-contractor" },
 ] as const;
 
 function Router() {

@@ -7,7 +7,7 @@ import { builders, getLocation, locations, phoneHref, type BuilderProfile } from
  * Only facts found in those sources are used: no ratings, reviews or availability claims.
  */
 
-export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers" | "tree-surgeons";
+export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers" | "tree-surgeons" | "roofers" | "kitchen-fitters" | "bathroom-fitters" | "fencing-contractors";
 
 export type TradeRegister = { label: string; href: string };
 
@@ -18,7 +18,7 @@ export type Trade = {
   singular: string;
   plural: string;
   /** schema.org LocalBusiness subtype. */
-  schemaType: "Plumber" | "Electrician" | "Locksmith" | "HousePainter" | "HomeAndConstructionBusiness";
+  schemaType: "Plumber" | "Electrician" | "Locksmith" | "HousePainter" | "RoofingContractor" | "HomeAndConstructionBusiness";
   /** Builder service whose page lists building firms that also offer this work. */
   relatedServiceSlug?: string;
   intro: string;
@@ -86,6 +86,23 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   landscapers: {
     southampton: { heading: "Terraced gardens and skips in Southampton", body: "Many Southampton terraces have no side access, so soil, slabs and waste have to go through the house or over a back lane. Ask how the landscaper will protect floors and how waste will be removed. A skip on the road or pavement needs a permit from Southampton City Council, which the skip company usually arranges: ask who is responsible for it." },
   },
+  roofers: {
+    southampton: { heading: "Terraces, slate roofs and scaffold licences in Southampton", body: "Many Victorian and Edwardian terraces in Shirley, Freemantle, Portswood and Woolston still have natural slate roofs and shared chimney stacks. Ask whether the roofer will reuse or replace the slates, and talk to your neighbour before work on a shared stack. Scaffolding on a pavement or road needs a licence from Southampton City Council: ask whether the scaffolder arranges it." },
+    fareham: { heading: "Wind on the coast around Fareham", body: "Homes near the water at Hill Head, Stubbington, Warsash and Portchester take strong south-westerly winds, which lift poorly fixed tiles, ridges and flat roof edges. On a re-roof, ask whether every tile and the ridge will be mechanically fixed to BS 5534, and whether dry-fix ridge and verge systems are included rather than mortar alone." },
+    eastleigh: { heading: "Building control for re-roofs in Eastleigh", body: "If a roofer is not registered with a competent person scheme such as CompetentRoofer, a re-roof that replaces more than a quarter of the roof covering has to be notified to Eastleigh Borough Council's building control, which adds a fee and an inspection. Ask who will notify the work, and whether the price includes upgrading loft insulation if building control asks for it." },
+    "hedge-end": { heading: "Bats and older roofs around Hedge End and Botley", body: "Bats often roost in roof spaces and under tiles, especially in older houses near the countryside around Botley and Curdridge. All bat species are protected, so if there are droppings or other signs of bats, work should stop until an ecologist has advised. Ask the roofer whether they check for bats before stripping a roof." },
+  },
+  "kitchen-fitters": {
+    southampton: { heading: "Gas hobs and new circuits in Southampton kitchens", body: "Many Southampton homes switching from gas to induction hobs need a new cooker circuit, which is notifiable electrical work under Part P. Capping off the gas supply must be done by a Gas Safe engineer. Ask whether the kitchen fitter's price includes both, and who will issue the electrical certificate and Building Regulations compliance certificate." },
+    eastleigh: { heading: "Knocking through in Eastleigh homes", body: "Many 1930s and post-war houses in Eastleigh, Bishopstoke and Chandler's Ford have a separate kitchen and dining room. Removing the wall between them usually means a steel beam, a structural engineer's calculations and approval from Eastleigh Borough Council's building control. Ask the fitter whether they organise the structural work or only fit the kitchen afterwards." },
+  },
+  "bathroom-fitters": {
+    southampton: { heading: "Bathrooms in Southampton flats", body: "If you own a flat, your lease may need the freeholder's consent before you move a bathroom, change the floor or fit a wet room, and a leak can damage the flat below. Check the lease and ask the fitter how the floor and shower will be waterproofed. Many Southampton flats have small bathrooms with no window, so ask what extractor fan will be fitted." },
+    fareham: { heading: "Accessible bathrooms in Fareham", body: "If someone in the home needs a level-access shower or other adaptations, Fareham Borough Council may be able to help through a Disabled Facilities Grant, after an assessment by an occupational therapist. Apply before work starts, because work already done may not be covered, and ask the fitter whether they have built accessible bathrooms before." },
+  },
+  "fencing-contractors": {
+    "new-forest": { heading: "Commoners' animals and fencing in the New Forest", body: "Ponies, cattle and donkeys graze freely across much of the New Forest, so gates must be kept shut and gardens next to open forest need fencing that keeps them out. If your boundary adjoins Forestry England land, check who owns the fence before replacing it. Inside the National Park, a new fence or wall over 1 metre next to a road needs planning permission from the National Park Authority." },
+  },
 };
 
 /** Minimum listings before a trade-in-town page is published, matching the builder pages. */
@@ -99,6 +116,8 @@ const NAPIT: TradeRegister = { label: "NAPIT member search", href: "https://www.
 const MLA: TradeRegister = { label: "Master Locksmiths Association", href: "https://www.locksmiths.co.uk/" };
 const PDA: TradeRegister = { label: "Painting and Decorating Association", href: "https://www.paintingdecoratingassociation.co.uk/" };
 const ARB: TradeRegister = { label: "Arboricultural Association approved contractors", href: "https://www.trees.org.uk/Find-a-Tree-Surgeon" };
+const NFRC: TradeRegister = { label: "National Federation of Roofing Contractors", href: "https://www.nfrc.co.uk/" };
+const COMPETENT_ROOFER: TradeRegister = { label: "CompetentRoofer register", href: "https://www.competentroofer.co.uk/" };
 const APL: TradeRegister = { label: "Association of Professional Landscapers", href: "https://www.landscaper.org.uk/" };
 const TRUSTMARK: TradeRegister = { label: "TrustMark", href: "https://www.trustmark.org.uk/" };
 const COMPANIES_HOUSE: TradeRegister = { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/" };
@@ -260,6 +279,113 @@ export const trades: Trade[] = [
       { question: "Do I need permission to cut down a tree in my garden?", answer: "Not usually, unless the tree has a tree preservation order or you live in a conservation area, or a planning condition protects it. Ask your council before any work. Felling a protected tree without consent is a criminal offence." },
       { question: "Can I cut back branches from my neighbour's tree?", answer: "You can usually cut branches that overhang your property back to the boundary, unless the tree is protected, but you should not go onto the neighbour's land or harm the tree's health. Offer the branches back to the neighbour, and talk to them first." },
       { question: "How do I check a tree surgeon is qualified?", answer: "Ask whether they are an ARB Approved Contractor, which you can check in the Arboricultural Association's directory, what NPTC certificates the team holds, and for proof of insurance. Ask for a written quote that describes the work to the British Standard, BS 3998." },
+    ],
+  },
+  {
+    slug: "roofers",
+    profileBase: "roofer",
+    singular: "Roofer",
+    plural: "Roofers",
+    schemaType: "RoofingContractor",
+    relatedServiceSlug: "roofing",
+    intro: "Roofers and roofing contractors in Southampton and nearby Hampshire, researched from public sources. Building firms whose main listed service is roofing are included, so you can compare everyone in the directory in one place.",
+    registers: [NFRC, COMPETENT_ROOFER, TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Re-roofing and building regulations", body: "Replacing more than a quarter of a roof's covering, or renovating more than half of it, is controlled under the Building Regulations, which usually means upgrading the insulation too. A roofer registered with a competent person scheme such as CompetentRoofer can self-certify the work; otherwise it has to go through your council's building control. Ask which applies and who will notify it." },
+      { heading: "Tiles fixed to the current standard", body: "Since 2015 the British Standard for slating and tiling, BS 5534, has said every tile on a new or re-laid roof should be mechanically fixed, with ridges and hips fixed mechanically rather than only bedded in mortar. Ask whether the quote follows BS 5534 and includes new breathable membrane and battens." },
+      { heading: "Scaffolding and access", body: "Most roof work needs scaffolding. Ask whether it is included in the price, who arranges it, and whether a licence is needed from the council because it stands on the pavement. Check the scaffold firm's insurance as well as the roofer's." },
+      { heading: "Guarantees and waste", body: "Ask how long the work is guaranteed, whether the guarantee is insurance-backed if the business stops trading, and whether skips and removal of old tiles, felt and asbestos (if any) are included." },
+    ],
+    callTips: [
+      "Say what is wrong: a leak, slipped or missing tiles, a flat roof, chimney, gutters or a full re-roof.",
+      "Say whether the roof is pitched or flat, and what it is covered with if you know: slate, clay or concrete tiles, felt or rubber.",
+      "Send photos from the ground or from a window, and say where any water is coming in.",
+      "Ask whether scaffolding, skips and VAT are in the price.",
+    ],
+    faqs: [
+      { question: "Do I need planning permission to replace my roof?", answer: "Not usually, if the roof keeps the same shape and similar-looking materials. Listed buildings need listed building consent, and conservation areas or the New Forest National Park can restrict changes to materials, roof lights and dormers, so check with your council first. Building regulations can still apply to a re-roof." },
+      { question: "How do I check a roofer is qualified?", answer: "Ask whether the business is a member of the National Federation of Roofing Contractors (NFRC) or registered with CompetentRoofer, and check it on their websites. Ask for proof of public liability insurance and a written quote that describes the materials and the standard of work." },
+      { question: "Should I get a flat roof repaired or replaced?", answer: "A small split in felt can often be patched, but an old felt roof that leaks in several places is usually better replaced with a modern system such as GRP fibreglass, EPDM rubber or torch-on felt. Ask the roofer to explain the options and how long each is guaranteed." },
+    ],
+  },
+  {
+    slug: "kitchen-fitters",
+    profileBase: "kitchen-fitter",
+    singular: "Kitchen fitter",
+    plural: "Kitchen fitters",
+    schemaType: "HomeAndConstructionBusiness",
+    relatedServiceSlug: "kitchens-and-bathrooms",
+    intro: "Kitchen fitters and kitchen design and installation companies in Southampton and nearby Hampshire, researched from public sources. Building firms whose main listed service is kitchens and bathrooms are included too.",
+    registers: [GAS_SAFE, ELECTRICAL_CP, TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Who does the gas and electrics", body: "Moving or connecting a gas hob or cooker must be done by a Gas Safe registered engineer. A new circuit, for example for an induction hob or electric oven, is notifiable electrical work under Part P, so it needs a registered electrician or building control approval. Ask whether the fitter does this work or brings in registered trades, and who issues the certificates." },
+      { heading: "Supply only or fit only", body: "Some companies design and supply the kitchen and fit it; others fit a kitchen you have bought elsewhere. If you buy the units yourself, agree who checks the delivery, who deals with damaged or missing parts, and whether the fitter's price includes worktop cutting, plinths, end panels and appliances." },
+      { heading: "What the quote should list", body: "A written quote should list removing the old kitchen, plumbing and electrical work, worktop templating and fitting, tiling or splashbacks, flooring, plastering and decorating, and waste removal. Gaps between quotes are often in these extras." },
+      { heading: "Knocking through", body: "Opening a kitchen into a dining room often means removing a load-bearing wall, which needs a structural engineer's design and Building Regulations approval. Ask whether the company arranges this or only fits the kitchen afterwards." },
+    ],
+    callTips: [
+      "Say whether you need design and supply as well as fitting, or fitting only.",
+      "Give the room size and send photos and a rough plan, including where the sink, hob and boiler are now.",
+      "Say whether anything is moving: the sink, the hob, the boiler or a wall.",
+      "Ask how long the kitchen will be out of use and when they could start.",
+    ],
+    faqs: [
+      { question: "How long does it take to fit a kitchen?", answer: "A like-for-like replacement often takes one to two weeks of work, plus a gap of a week or two while stone or quartz worktops are templated and made. Moving plumbing, gas or walls, and plastering and tiling, add time." },
+      { question: "Do I need building regulations approval for a new kitchen?", answer: "Not for replacing units like for like. Approval is needed for new electrical circuits (unless a registered electrician self-certifies them), new drainage, removing load-bearing walls and changes to ventilation, so ask the fitter what applies." },
+      { question: "Can I buy the kitchen and get someone else to fit it?", answer: "Yes. Many fitters work on kitchens from retailers and trade suppliers. Agree in writing who is responsible for checking the delivery and for missing or damaged parts before work starts." },
+    ],
+  },
+  {
+    slug: "bathroom-fitters",
+    profileBase: "bathroom-fitter",
+    singular: "Bathroom fitter",
+    plural: "Bathroom fitters",
+    schemaType: "HomeAndConstructionBusiness",
+    relatedServiceSlug: "kitchens-and-bathrooms",
+    intro: "Bathroom fitters, wet room installers and bathroom design and installation companies in Southampton and nearby Hampshire, researched from public sources. Building firms whose main listed service is kitchens and bathrooms are included too.",
+    registers: [WATERSAFE, ELECTRICAL_CP, GAS_SAFE, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Electrics in a bathroom", body: "New electrical work in a bathroom, such as a new circuit for an electric shower or underfloor heating, is notifiable under Part P, and lights and fittings must suit the zones around the bath and shower. Ask whether the fitter uses a registered electrician and who issues the certificate." },
+      { heading: "Ventilation", body: "A bathroom needs mechanical extraction under the Building Regulations. If the fan is being replaced or a bathroom is being created, ask what extract rate the new fan gives and whether it is ducted to the outside, not into the loft." },
+      { heading: "Waterproofing and tiling", body: "Wet rooms and walk-in showers need a proper waterproof membrane or tanking under the tiles and a correct fall to the drain. Ask which system will be used and whether it carries a guarantee, and whether the floor needs strengthening or raising." },
+      { heading: "What the quote covers", body: "Ask whether the price includes removal of the old suite, plumbing, electrics, plastering, tiling, flooring, the extractor fan, decorating and waste, and whether you or the fitter supply the sanitaryware. Many 'fit only' prices exclude tiling and electrics." },
+    ],
+    callTips: [
+      "Say whether you want a like-for-like replacement, a new layout, a wet room or an accessible bathroom.",
+      "Give the room size and send photos, including the boiler or hot water cylinder if the shower depends on it.",
+      "Say whether you will supply the suite and tiles or want the fitter to.",
+      "Ask how many days the bathroom will be out of use.",
+    ],
+    faqs: [
+      { question: "How long does a bathroom refit take?", answer: "A straightforward replacement usually takes one to two weeks. A new layout, a wet room or replastering adds time, as does waiting for tiles or a made-to-measure shower screen." },
+      { question: "Will my water pressure work with a new shower?", answer: "It depends on your hot water system. Combi boilers and unvented cylinders give mains pressure; older gravity-fed systems may need a pump or an electric shower. Ask the fitter to check before you choose a shower." },
+      { question: "Can I get help paying for an accessible bathroom?", answer: "If someone in the home is disabled, your council may be able to help through a Disabled Facilities Grant, which can pay for changes such as a level-access shower. Contact your council's housing or adaptations team before work starts, because work done first may not be covered." },
+    ],
+  },
+  {
+    slug: "fencing-contractors",
+    profileBase: "fencing-contractor",
+    singular: "Fencing contractor",
+    plural: "Fencing contractors",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Fencing contractors and gate installers in Southampton and nearby Hampshire, researched from company websites, Companies House and public listings.",
+    registers: [TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Height and planning", body: "In England you can usually put up a fence, wall or gate up to 2 metres high without planning permission, or up to 1 metre next to a road or footpath used by vehicles. Listed buildings, conservation areas and some newer estates (through a planning condition or covenant) can have tighter rules, so check first." },
+      { heading: "Whose fence is it?", body: "Check your title plan and deeds for which boundaries you own before replacing a shared fence, and talk to your neighbour. A fence should go on your side of the boundary line, and the neighbour's agreement is needed to work from their garden." },
+      { heading: "Posts and materials", body: "Most failures are posts. Ask whether the quote uses concrete or pressure-treated timber posts, how deep they are set, whether gravel boards keep the panels off the soil, and how long the timber is guaranteed against rot." },
+      { heading: "Electric gates", body: "Automatic gates can trap or crush people and must be installed and maintained safely. Ask whether the installer follows the Gate Safe guidance and fits safety edges or photocells, and who will service the gate." },
+    ],
+    callTips: [
+      "Say how many metres of fence and how high, and what type: panels, close-board, post and rail or security fencing.",
+      "Send photos, and say whether the old fence and posts need removing.",
+      "Mention slopes, tree roots, concrete and access to the garden.",
+      "Ask whether removal of the old fence and waste is in the price.",
+    ],
+    faqs: [
+      { question: "How high can my garden fence be?", answer: "Usually up to 2 metres without planning permission, or 1 metre next to a highway used by vehicles. Trellis on top counts towards the height. Check with your council if the property is listed, in a conservation area or covered by a planning condition." },
+      { question: "Which side of the fence should face my neighbour?", answer: "There is no legal rule, but it is customary for the smooth face to face the neighbour, with posts and rails on the owner's side. Talk to your neighbour before work starts." },
+      { question: "Close-board or panels?", answer: "Close-board fencing is built in place from overlapping vertical boards and is usually stronger in wind. Panel fencing is quicker and cheaper to fit and to replace a section at a time. Ask the contractor which suits an exposed garden." },
     ],
   },
 ];
@@ -1647,6 +1773,383 @@ export const traders: Trader[] = [
       { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/09011233" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/TitchfieldTreeServices" },
+    ],
+  },
+  // Roofers, kitchen fitters, bathroom fitters and fencing (fourth pass, 11 December 2026)
+  {
+    slug: "the-roofing-division-ltd",
+    trade: "roofers",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "The Roofing Division Ltd",
+    area: "southampton",
+    address: "Unit 20, Longbridge Industrial Park, Floating Bridge Road, Southampton, SO14 3FL",
+    phone: "023 8046 3778",
+    website: "https://www.theroofingdivision.com/",
+    services: ["Flat, GRP and EPDM rubber roofing", "Roof repairs and emergency roofing", "Chimneys and lead work", "Guttering, fascias and soffits", "Roof lights and skylights", "Conservatory roof conversions"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "FMB listed", detail: "Has a profile in the Federation of Master Builders directory. Check current membership on the FMB website." },
+    ],
+    summary: "The Roofing Division Ltd is a roofing contractor at Longbridge Industrial Park on Floating Bridge Road, near Ocean Village in Southampton. Its Which? Trusted Traders listing covers chimneys, cladding, conservatory roof conversions, emergency roofing, flat, GRP and EPDM rubber roofing, guttering, fascias and soffits, lead work, roof lights and repointing, alongside building work such as extensions, porches and garage conversions. It also has a Federation of Master Builders profile, and publishes a mobile number, 07720 709049.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/the-roofing-division-ltd/" },
+      { label: "FMB profile", href: "https://www.fmb.org.uk/builder/the-roofing-division-limited.html" },
+    ],
+  },
+  {
+    slug: "j-woods-guttering-and-property-repairs",
+    trade: "roofers",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "J Wood's Guttering & Property Repairs",
+    area: "hedge-end",
+    address: "Hedge End, Southampton, SO30",
+    phone: "01489 782851",
+    website: "https://www.jwoodsguttering.co.uk/",
+    services: ["Guttering, fascias and soffits", "Cast iron guttering", "Emergency roof repairs", "EPDM rubber roofing", "Chimney repointing and lead work", "Masonry painting"],
+    credentials: [
+      { label: "Established 2001", detail: "Year given on its Which? Trusted Traders listing." },
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "J Wood's Guttering & Property Repairs is a Hedge End business that its Which? Trusted Traders listing says was formed in 2001. The listing covers guttering, fascias and soffits including cast iron guttering, emergency roof repairs, EPDM rubber roofing, chimneys, chimney repointing, lead work, masonry painting and general property maintenance, across SO30, Southampton and the SO21, SO31, SO32, SO40 and SO50 to SO53 postcodes. It also publishes a mobile number, 07890 389858.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/j-wood-s-guttering-property-repairs/" },
+    ],
+  },
+  {
+    slug: "pristine-property-maintenance-ltd",
+    trade: "roofers",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Pristine Property Maintenance Ltd",
+    area: "eastleigh",
+    address: "Bursledon, Southampton, SO31",
+    phone: "07958 347101",
+    website: "",
+    services: ["Flat roofing", "Chimneys", "Guttering, fascias and soffits", "Roof lights", "Tiled conservatory roofs", "Emergency roofing"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "Pristine Property Maintenance Ltd is based in Bursledon, in Eastleigh borough, according to its Which? Trusted Traders listing. The listing covers chimneys, cladding, flat roofing, guttering, fascias and soffits, roof lights and skylights, tiled conservatory roofs and emergency roofing, plus exterior decorating and general property maintenance, across Hampshire. No website was found, so ask for a written quote and proof of insurance before work starts.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/pristine-property-maintenance-ltd/" },
+    ],
+  },
+  {
+    slug: "harris-roofing-limited",
+    trade: "roofers",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Harris Roofing Limited",
+    area: "totton",
+    address: "Brookfield, Beechwood Road, Bartley, Southampton, SO40 2LP",
+    phone: "023 8029 3232",
+    website: "https://www.harrisroofinglimited.co.uk/",
+    services: ["Re-roofing and repairs", "Heritage and listed building roofs", "Clay tiles and natural slate", "Lead work", "Flat roofing", "Chimney rebuilds"],
+    credentials: [
+      { label: "NFRC member", detail: "The company's website says it has been a member of the National Federation of Roofing Contractors since 2012. Check it on the NFRC website." },
+      { label: "Established 1986", detail: "Year stated by the business on its own website." },
+    ],
+    summary: "Harris Roofing Limited, formerly Harris Whitehorn Roofing, is based in Bartley, near Totton (SO40), and says on its website it was established in 1986. It lists new build roofing, re-roofing and repairs, work on conservation, heritage, listed and period buildings, hand-made and machine-made clay tiles, natural slate, lead work, felt and single-ply flat roofing, chimney rebuilds and emergency and insurance work, and says it has been an NFRC member since 2012. It works throughout the New Forest, including Ashurst, Lyndhurst, Brockenhurst, Lymington and Cadnam, and has an on-site number, 07801 930610.",
+    sources: [
+      { label: "Company website", href: "https://www.harrisroofinglimited.co.uk/" },
+    ],
+  },
+  {
+    slug: "evermore-kitchens-ltd",
+    trade: "kitchen-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Evermore Kitchens Ltd",
+    area: "southampton",
+    address: "Southampton, SO16",
+    phone: "023 8155 0320",
+    website: "https://www.evermorekitchens.co.uk/",
+    services: ["Kitchen design", "Kitchen installation", "Kitchen refurbishment", "Granite and other worktops", "Kitchen tiling"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "Evermore Kitchens Ltd is a Southampton kitchen company in the SO16 postcode, according to its Which? Trusted Traders listing. The listing covers kitchen design, installation and refurbishment, granite and other worktops and kitchen tiling, and names Southampton, Totton, Marchwood, Hythe, Romsey, North Baddesley, Eastleigh, Hedge End, Winchester, Bishop's Waltham, Whiteley, Fareham and the New Forest among the areas covered.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/evermore-kitchens-ltd/" },
+    ],
+  },
+  {
+    slug: "solent-kitchen-design-ltd",
+    trade: "kitchen-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Solent Kitchen Design Ltd",
+    area: "southampton",
+    address: "110 Macnaghten Road, Bitterne, Southampton, SO18 1GH",
+    phone: "023 8022 6000",
+    website: "https://solent-kitchen-design.co.uk/",
+    services: ["Kitchen design and installation", "Bathroom and wet room design and installation", "Bespoke furniture", "Tiling and splashbacks", "Accessible bathrooms"],
+    credentials: [
+      { label: "Companies House number 01312165", detail: "Company number given on the company's website." },
+    ],
+    summary: "Solent Kitchen Design Ltd (company 01312165) has a kitchen and bathroom showroom on Macnaghten Road in Bitterne, Southampton. Its website says it has fitted kitchens for about 50 years, and lists kitchen design and installation, bathroom and wet room design, full bathroom installation by an in-house fitting team, bespoke furniture, tiling and splashbacks and accessible bathrooms. It covers Southampton, Hedge End, Chandler's Ford, Winchester, Locks Heath, Fareham, Lymington and the New Forest.",
+    sources: [
+      { label: "Company website", href: "https://solent-kitchen-design.co.uk/bathrooms-southampton-fitted-bedrooms-southampton/bathrooms-southampton/" },
+    ],
+  },
+  {
+    slug: "mark-lloyd-carpentry",
+    trade: "kitchen-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Mark Lloyd Carpentry & Associated Works",
+    area: "southampton",
+    address: "Southampton, SO18",
+    phone: "07970 649742",
+    website: "https://www.marklloydcarpentry.co.uk/",
+    services: ["Kitchen fitting", "Worktop replacement", "Staircases", "Internal doors", "Carpentry", "Disabled adaptations"],
+    credentials: [],
+    summary: "Mark Lloyd Carpentry & Associated Works is a Southampton carpenter in SO18. Its website lists kitchen fitting and worktop replacement alongside staircase repairs and oak cladding, fitted internal doors, general carpentry and disabled adaptations, says the business has operated for more than 30 years, and covers Southampton, Winchester, Romsey and Eastleigh. It also publishes a landline, 023 8055 2763.",
+    sources: [
+      { label: "Company website", href: "https://www.marklloydcarpentry.co.uk/services/kitchen-fitting-southampton/" },
+    ],
+  },
+  {
+    slug: "mint-kitchens-and-bathrooms-ltd",
+    trade: "kitchen-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Mint Kitchens and Bathrooms Ltd",
+    area: "eastleigh",
+    address: "Chandler's Ford, Eastleigh, SO53",
+    phone: "07974 662726",
+    website: "https://mintkitchensandbathrooms.co.uk/",
+    services: ["Kitchen fitting", "Bathroom fitting", "Carpentry"],
+    credentials: [],
+    summary: "Mint Kitchens and Bathrooms Ltd is based in Chandler's Ford, in Eastleigh borough. Its website lists kitchen fitting, bathroom fitting and carpentry, says the team has more than 25 years of qualified carpentry experience, and covers Eastleigh, Southampton, Winchester, Bishop's Waltham, Fareham and Portsmouth. No full street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://mintkitchensandbathrooms.co.uk/kitchen-fitters/" },
+    ],
+  },
+  {
+    slug: "simon-frampton-ltd",
+    trade: "kitchen-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Simon Frampton Ltd",
+    area: "fareham",
+    address: "Fareham, PO15",
+    phone: "07838 236893",
+    website: "https://www.simonframptonltd.co.uk/",
+    services: ["Kitchen design and installation", "Kitchen refurbishment", "Bathrooms", "Extensions and conversions", "Double glazing and doors"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "Simon Frampton Ltd is a Fareham building and kitchen business in the PO15 postcode, according to its Which? Trusted Traders listing. The listing covers kitchen design, installation and refurbishment, bathrooms, extensions, loft and garage conversions, conservatories, double glazing, bi-fold and composite doors, rubber roofs and landscaping, and names Fareham, Warsash, Sarisbury Green, Wickham, Bishop's Waltham, Gosport, Southampton and Portsmouth among the areas covered.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/simon-frampton-ltd/" },
+    ],
+  },
+  {
+    slug: "imagine-home-improvements-ltd",
+    trade: "bathroom-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Imagine Home Improvements Ltd",
+    area: "southampton",
+    address: "Southampton, SO19",
+    phone: "07570 150663",
+    website: "https://www.imaginehomeimprovements.co.uk/",
+    services: ["Bathroom design and installation", "Bathroom refurbishment and tiling", "Electric showers", "Plumbing", "Windows and doors", "Roofline and conservatory roofs"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "Imagine Home Improvements Ltd is based in the SO19 area of Southampton, according to its Which? Trusted Traders listing, which says it was founded by two cousins with more than 40 years of combined experience. The listing covers bathroom design, installation, refurbishment and tiling, electric showers, plumbing, doors and windows, guttering, fascias and soffits, conservatory roof conversions and decking, and names Southampton, Hedge End, Eastleigh, Romsey, Fareham, Totton and Winchester among the areas covered.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/imagine-home-improvements-ltd/" },
+    ],
+  },
+  {
+    slug: "sm-systems-plumbing-and-heating-ltd",
+    trade: "bathroom-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "SM Systems Plumbing & Heating Ltd",
+    area: "southampton",
+    address: "Lordshill, Southampton, SO16",
+    phone: "07850 127689",
+    website: "https://smsystemsplumbing.co.uk/",
+    services: ["Full bathroom installation", "General plumbing", "Central heating", "Boiler servicing", "Power flushing"],
+    credentials: [
+      { label: "Gas Safe registered", detail: "Stated on the company's website, without a registration number. Ask for the engineer's Gas Safe ID before gas work starts." },
+    ],
+    summary: "SM Systems Plumbing & Heating Ltd is a plumbing and heating business in Lordshill, Southampton. Its website describes full bathroom installations from start to finish, alongside general plumbing, central heating, boiler servicing and power flushing, says it is Gas Safe registered, and covers Southampton, Eastleigh, Winchester and Romsey.",
+    sources: [
+      { label: "Company website", href: "https://smsystemsplumbing.co.uk/bathroom-installations-southampton/" },
+    ],
+  },
+  {
+    slug: "southern-bathroom-installations-ltd",
+    trade: "bathroom-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Southern Bathroom Installations Ltd",
+    area: "fareham",
+    address: "Warsash, Southampton, SO31",
+    phone: "07468 497504",
+    website: "https://www.southernbathroominstallations.co.uk/",
+    services: ["Bathroom design, supply and installation", "Cloakrooms", "Wet rooms", "Accessible bathrooms"],
+    credentials: [
+      { label: "Buy with Confidence member", detail: "The company's website says it is approved under the Buy with Confidence trading standards scheme." },
+    ],
+    summary: "Southern Bathroom Installations Ltd (company 15289324) is registered in Warsash, in Fareham borough. Its website lists the design, supply and installation of bathrooms, cloakrooms and wet rooms, including disabled-access bathrooms, says it is Buy with Confidence approved, and names Warsash, Locks Heath, Whiteley, Fareham, Gosport, Eastleigh and Winchester among the areas covered.",
+    sources: [
+      { label: "Company website", href: "https://www.southernbathroominstallations.co.uk/" },
+    ],
+  },
+  {
+    slug: "aqua-bathrooms-installations-ltd",
+    trade: "bathroom-fitters",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Aqua Bathrooms Installations Ltd",
+    area: "fareham",
+    address: "Locks Heath, Southampton, SO31",
+    phone: "01489 579461",
+    website: "https://aquabathrooms.com/",
+    services: ["Bathroom design and installation", "Shower rooms and wet rooms", "Disabled adaptations", "Tiling and plumbing", "Electrical work", "Water softeners"],
+    credentials: [
+      { label: "Companies House number 4490857", detail: "Company number given on the company's website, with a registered office in Chandler's Ford." },
+    ],
+    summary: "Aqua Bathrooms Installations Ltd (company 4490857) says on its website that it is based in Locks Heath, with a registered office in Chandler's Ford. It lists bathroom, shower room, WC and wet room design and installation, special needs rooms and disabled adaptations, plumbing, tiling, carpentry, electrical work certified to NICEIC standards, water softeners, and building, plastering and decorating. It usually works within about 20 miles, naming Locks Heath, Warsash, Hamble, Bursledon, Hedge End, Whiteley, Fareham, Stubbington and Chandler's Ford.",
+    sources: [
+      { label: "Company website", href: "https://aquabathrooms.com/" },
+    ],
+  },
+  {
+    slug: "perimeter-fencing-and-gates-ltd",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Perimeter Fencing and Gates Ltd",
+    area: "southampton",
+    address: "Unit 104 Solent Business Centre, 343 Millbrook Road West, Southampton, SO15 0HW",
+    phone: "023 8155 0345",
+    website: "https://perimeterfencingandgates.co.uk/",
+    services: ["Garden and boundary fencing", "Security fencing", "Driveway and aluminium gates", "Electric gates and automation", "Gate servicing and repairs", "Barriers and access control"],
+    credentials: [
+      { label: "Gate Safe accredited installer (13368)", detail: "Accreditation number given on the company's website." },
+      { label: "Established 2015", detail: "Year stated by the business on its own website." },
+    ],
+    summary: "Perimeter Fencing and Gates Ltd (company 16323525) has its registered office at the Solent Business Centre on Millbrook Road West, Southampton, and says it is based near Romsey and Totton. Its website lists garden, boundary and security fencing, bespoke and aluminium driveway gates, electric gates and automation, gate servicing and repairs, intercoms, barriers and CCTV, gives Gate Safe accredited installer number 13368, and says the business started in 2015. It covers Southampton, Totton, Romsey, Eastleigh, Chandler's Ford, Winchester, Fareham, Lymington and Ringwood.",
+    sources: [
+      { label: "Company website", href: "https://perimeterfencingandgates.co.uk/" },
+    ],
+  },
+  {
+    slug: "eastleigh-fencing",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Eastleigh Fencing",
+    area: "eastleigh",
+    address: "Unit 1, Withy Park, Withy Meadows, Dutton Lane, Eastleigh",
+    phone: "023 8001 1777",
+    website: "https://eastleighfencing.co.uk/",
+    services: ["Fence supply and installation", "Gates", "Security fencing", "Decking and trellis", "Timber, concrete and aggregates"],
+    credentials: [
+      { label: "Trading since 2010", detail: "Year stated by the business on its own website." },
+    ],
+    summary: "Eastleigh Fencing trades from Withy Park on Dutton Lane, Eastleigh, and says on its website it has been a fencing specialist since 2010. It supplies and installs fencing, gates, security fencing, decking and trellis, and sells timber, concrete products, aggregates and ironmongery. It covers Eastleigh, Southampton and the rest of Hampshire.",
+    sources: [
+      { label: "Company website", href: "https://eastleighfencing.co.uk/about-us/" },
+    ],
+  },
+  {
+    slug: "clarke-fencing",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Clarke Fencing",
+    area: "eastleigh",
+    address: "Eastleigh",
+    phone: "07518 943073",
+    website: "https://www.clarke1fencing.com/",
+    services: ["Garden fence installation", "Fence repairs", "Gates", "Pergolas"],
+    credentials: [],
+    summary: "Clarke Fencing is a family-run fencing business based in Eastleigh. Its website lists garden fence installation, fence repairs, gates and pergolas, and covers Eastleigh, Southampton and Winchester. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.clarke1fencing.com/" },
+    ],
+  },
+  {
+    slug: "aline-construction",
+    trade: "fencing-contractors",
+    builderSlug: "aline-construction",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Aline Construction",
+    area: "totton",
+    address: "Totton, Southampton, SO40",
+    phone: "023 8272 1949",
+    website: "https://alineconstruction.co.uk/",
+    services: ["Close-board and feather-edge fencing", "Bespoke timber fencing", "Gates", "Fence repairs", "Patios and resin driveways"],
+    credentials: [
+      { label: "City and Guilds qualified", detail: "Stated on the company's website." },
+    ],
+    summary: "Aline Construction is a Totton building firm that also installs garden fencing. Its fencing page lists close-board, feather-edge and bespoke timber fencing, gates and fence repairs, alongside its building work such as extensions, groundworks, patios and resin driveways. It covers Totton, Calmore, Eling, Hounsdown, Marchwood, Ashurst, Netley Marsh, Southampton and the New Forest, and gives a correspondence address on Severn Road, Southampton.",
+    sources: [
+      { label: "Company website", href: "https://alineconstruction.co.uk/garden-fencing-installation" },
+    ],
+  },
+  {
+    slug: "rts-fencing",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "RTS Fencing",
+    area: "new-forest",
+    address: "Emery Down, Lyndhurst, SO43",
+    phone: "07760 228798",
+    website: "https://rtsfencing.co.uk/",
+    services: ["Domestic fencing", "Security fencing", "Deer and stock fencing", "Equestrian fencing", "Gates"],
+    credentials: [],
+    summary: "RTS Fencing is based at Emery Down, near Lyndhurst, in the New Forest. Its website lists domestic, security, deer and stock, and equestrian fencing and gates, says the team has more than 20 years of experience and carries £5 million public liability insurance, and covers the New Forest, Southampton, Romsey and Bournemouth.",
+    sources: [
+      { label: "Company website", href: "https://rtsfencing.co.uk/sitefiles/" },
+    ],
+  },
+  {
+    slug: "outpost-fencing",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Outpost Fencing",
+    area: "new-forest",
+    address: "New Forest, Hampshire",
+    phone: "07377 657053",
+    website: "https://outpostfencing.com/",
+    services: ["Fencing and fence repairs", "Gates", "Pergolas and shelters", "Patios and decking", "Timber cladding and bin stores", "Hedge work and stump grinding"],
+    credentials: [],
+    summary: "Outpost Fencing is a New Forest fencing business. Its website lists fencing, including repairs to fences damaged by wind, gates, pergolas and shelters, patios and decking, timber cladding, wood and bin stores, tree and hedge work and stump grinding, and names Lyndhurst, Brockenhurst, Lymington, New Milton, Hythe, Holbury, Marchwood, Totton, Cadnam, Romsey and parts of Southampton among the areas covered. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://outpostfencing.com/" },
+    ],
+  },
+  {
+    slug: "turners-fencing-and-landscaping",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Turners Fencing & Landscaping",
+    area: "new-forest",
+    address: "Lymington, Hampshire",
+    phone: "07541 082075",
+    website: "https://turnersfencingandlandscaping.co.uk/",
+    services: ["Close-boarded and panel fencing", "Post and rail and stock fencing", "Gates", "Landscaping", "Block, gravel and resin driveways", "Patios and brickwork"],
+    credentials: [
+      { label: "Family run since 2001", detail: "Year stated by the business on its own website." },
+      { label: "Registered waste carrier", detail: "The company's website gives Environment Agency waste carrier registration CBDU592434." },
+    ],
+    summary: "Turners Fencing & Landscaping is a family business based in Lymington that says on its website it has worked in the New Forest since 2001. It lists close-boarded, panel, post and rail and stock fencing, slatted screens and gates, plus landscaping, block, gravel and resin driveways, patios and brickwork, and gives an Environment Agency waste carrier registration. It covers Lymington, Brockenhurst, Sway, Lyndhurst, Boldre, Burley, Milford on Sea, Hordle, New Milton, Ringwood and Fordingbridge, and also lists a landline, 01590 466567.",
+    sources: [
+      { label: "Company website", href: "https://turnersfencingandlandscaping.co.uk/fencing-and-gates/" },
+    ],
+  },
+  {
+    slug: "swift-fencing-and-landscaping-ltd",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_THIRD_RESEARCH_DATE,
+    name: "Swift Fencing and Landscaping Ltd",
+    area: "new-forest",
+    address: "Lymington, Hampshire",
+    phone: "01590 479940",
+    website: "https://www.swiftfnl.co.uk/",
+    services: ["Domestic fencing and gates", "Commercial and security fencing", "Agricultural fencing", "Patios, paths and decking", "Garden buildings and sheds"],
+    credentials: [
+      { label: "Jacksons Fencing approved installer", detail: "Stated on the company's website." },
+      { label: "Registered waste carrier", detail: "The company's website gives Environment Agency waste carrier registration CBDU603337." },
+    ],
+    summary: "Swift Fencing and Landscaping Ltd (company 15817690) is based in Lymington and New Milton. Its website lists domestic fencing and gates, commercial fencing such as chain link, steel security fencing and site hoarding, agricultural fencing, patios, paths, decking, raised beds, garden buildings and sheds, and waste removal, and says it is an approved installer for Jacksons Fencing. It covers Lymington, New Milton, Brockenhurst, Sway, Lyndhurst, Beaulieu, Milford on Sea, Burley, Ringwood and nearby Dorset.",
+    sources: [
+      { label: "Company website", href: "https://www.swiftfnl.co.uk/" },
     ],
   },
 ];
