@@ -7,6 +7,7 @@
  */
 import { TRPCError } from "@trpc/server";
 import { submitBuilderApplication } from "../server/builderApplications";
+import { submitSiteMessage } from "../server/siteMessages";
 import type { DeliveryEnv } from "../server/ownerDelivery";
 
 type Env = DeliveryEnv & {
@@ -34,6 +35,12 @@ const json = (body: unknown, status = 200) =>
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });
 
+/** Form endpoints: each emails the owner and stores nothing. */
+const FORM_ROUTES: Record<string, (body: unknown, ip: string, env: DeliveryEnv) => Promise<unknown>> = {
+  "/api/builder-application": submitBuilderApplication,
+  "/api/site-message": submitSiteMessage,
+};
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -43,18 +50,19 @@ export default {
 
     if (url.pathname === "/api/health") return json({ status: "ok" });
 
-    if (url.pathname === "/api/builder-application") {
+    const handler = FORM_ROUTES[url.pathname];
+    if (handler) {
       if (request.method !== "POST") return json({ message: "Method not allowed." }, 405);
       const ip = request.headers.get("cf-connecting-ip") || "unknown";
       try {
         const body = await request.json().catch(() => null);
-        return json(await submitBuilderApplication(body, ip, env));
+        return json(await handler(body, ip, env));
       } catch (error) {
         if (error instanceof TRPCError) {
           const status = error.code === "BAD_REQUEST" ? 400 : error.code === "TOO_MANY_REQUESTS" ? 429 : 503;
           return json({ message: error.message }, status);
         }
-        console.error("[Builder application] Request delivery failed.", error instanceof Error ? error.message : "Unknown error");
+        console.error(`[${url.pathname}] Request delivery failed.`, error instanceof Error ? error.message : "Unknown error");
         return json({ message: "The request could not be delivered. Please try again later." }, 503);
       }
     }

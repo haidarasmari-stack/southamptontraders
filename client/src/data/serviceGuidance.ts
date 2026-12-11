@@ -281,7 +281,7 @@ export function faqsForServiceArea(serviceSlug: string, locationSlug: string): F
   const count = getBuildersForServiceInLocation(serviceSlug, locationSlug).length;
   const council = councilAnswer(locationSlug);
   return [
-    { question: `How many ${trade} are listed in ${place.name}?`, answer: `Southampton Traders currently lists ${count} businesses in ${place.name} (${place.postcodeCoverage}) that include ${service.name.toLowerCase()} among their services. The list is not exhaustive.` },
+    { question: `How many ${trade} are listed in ${place.name}?`, answer: `Southampton Traders currently lists ${count} businesses in ${place.name} (${place.postcodeCoverage}) that include ${service.name.toLowerCase()} among their services. We add more as each business is checked.` },
     ...(serviceFaqs[serviceSlug] ?? []),
     ...(council ? [{ question: `Who handles planning and building control in ${place.name}?`, answer: council }] : []),
     ...(serviceSlug === "extensions" || serviceSlug === "loft-conversions" ? [planningFaq(locationSlug)].filter((faq): faq is Faq => Boolean(faq)) : []),
@@ -328,7 +328,7 @@ export function faqsForLocation(locationSlug: string): Faq[] {
   const count = getBuildersForLocation(locationSlug).length;
   const council = councilAnswer(locationSlug);
   return [
-    { question: `How many builders are listed in ${place.name}?`, answer: `Southampton Traders currently lists ${count} business profiles in ${place.name} (${place.postcodeCoverage}). Some businesses cover more than one area. The list is not exhaustive.` },
+    { question: `How many builders are listed in ${place.name}?`, answer: `Southampton Traders currently lists ${count} business profiles in ${place.name} (${place.postcodeCoverage}). Some businesses cover more than one area. We add more as each business is checked.` },
     ...(council ? [{ question: `Who handles planning and building control in ${place.name}?`, answer: council }] : []),
     ...[planningFaq(locationSlug)].filter((faq): faq is Faq => Boolean(faq)),
     ...(areaDetails[locationSlug]?.faqs ?? []),

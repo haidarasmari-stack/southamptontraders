@@ -1,13 +1,15 @@
 # Southampton Traders
 
-Southampton Traders is a public directory of builder profiles covering Southampton and nearby Hampshire launch areas. Profile details are compiled from public company or trade sources. The directory is not exhaustive and does not publish ratings or reviews. Users should confirm services and availability directly with each business.
+Southampton Traders is a local directory of builders, plumbers, electricians, locksmiths and other trades covering Southampton and nearby Hampshire areas. Every profile is researched from public records: the business's own website, Companies House, and trade registers such as Gas Safe, NICEIC/NAPIT and the Master Locksmiths Association. Each profile links to the business's customer reviews on Google Maps and on review sites such as Which? Trusted Traders or Checkatrade, rather than copying star scores. Homeowners contact businesses directly, with no middleman fee. New businesses are added as each one is checked.
 
 ## Main pages
 - [Home](https://southamptontraders.co.uk/): Search builder profiles by service and location.
 - [Southampton builders](https://southamptontraders.co.uk/locations/southampton/): Directory listings for Southampton, covering SO14–SO19.
 - [Browse launch areas](https://southamptontraders.co.uk/): The home page links to the site's eight launch areas: Southampton, Eastleigh, Fareham, New Forest, Winchester, Totton, Hedge End and Romsey.
 - [Building services](https://southamptontraders.co.uk/services/extensions/): Browse profiles by the site's exact service categories.
-- [How the directory works](https://southamptontraders.co.uk/how-it-works/): Scope and limitations of the listings.
+- [How the directory works](https://southamptontraders.co.uk/how-it-works/): How to find, check and contact listed businesses.
+- [How we check listings](https://southamptontraders.co.uk/reviews/): The public records and trade registers checked for each profile, and where to read customer reviews.
+- [Plumbers](https://southamptontraders.co.uk/plumbers/), [Electricians](https://southamptontraders.co.uk/electricians/), [Locksmiths](https://southamptontraders.co.uk/locksmiths/): Trade directories with registration details.
 - [Extension cost calculator](https://southamptontraders.co.uk/extension-cost-calculator/): Rough cost ranges for extensions in Southampton and Hampshire.
 - [Free tools](https://southamptontraders.co.uk/free-tools/): All free calculators, checkers and templates for homeowners and trades.
 - [Homeowner guides](https://southamptontraders.co.uk/homeowner-guides/): Practical guides to planning building work and choosing a builder.
@@ -37,4 +39,4 @@ Southampton Traders is a public directory of builder profiles covering Southampt
 Extensions, Renovations, Loft conversions, New builds, Brickwork, Roofing, Plastering, Groundworks, Kitchens & bathrooms.
 
 ## Site policies
-Listings are not endorsements or recommendations. Contact the relevant company to confirm current details. Quote-request, report and admin interfaces are demonstrations; they do not persist submissions or create accounts. Businesses can ask to be listed through the builder area.
+Listings are not endorsements or recommendations. Contact the relevant company to confirm current details. Homeowners get quotes by contacting businesses directly. Anyone can report an incorrect profile detail from the profile page, and the contact form reaches the site owner; both are emailed to the owner and checked before any change. Businesses can ask to be listed through the builder area; requests are checked before anything is published.

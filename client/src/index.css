@@ -298,6 +298,9 @@ p { margin-bottom: 1rem; }
 .report-link, .text-button { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 6px 0; border: 0; background: transparent; color: #72513e; font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .report-box { display: grid; gap: 9px; padding: 13px; border: 1px solid #eadccf; background: #fffaf3; font-size: .83rem; }
 .report-box select { min-height: 38px; }
+.report-box textarea, .report-box input { width: 100%; border: 1px solid #cbd3cc; border-radius: 3px; padding: 8px 10px; background: var(--white); color: var(--ink); font: inherit; }
+.reviews-elsewhere-list { display: grid; gap: 6px; margin: 4px 0 10px; padding-left: 0; list-style: none; font-size: .92rem; }
+.reviews-elsewhere-list a { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
 .report-box p { margin: 0; color: var(--muted); font-size: .75rem; }
 .button-small { min-height: 36px; }
 .inline-success { display: flex; align-items: center; gap: 8px; margin: 13px 0 0; padding: 10px 12px; border: 1px solid #bad4c4; background: #eff7f0; color: #245743; font-size: .83rem; }

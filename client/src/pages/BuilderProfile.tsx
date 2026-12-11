@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowUpRight, BadgeInfo, Flag, Globe2, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { ArrowLeft, ArrowUpRight, BadgeInfo, Globe2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import ReportProfileForm from "@/components/ReportProfileForm";
+import ReviewsElsewhere from "@/components/ReviewsElsewhere";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import { companiesHouseSearchUrl, getBuilder, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, phoneHref, serviceName, serviceTrade } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
@@ -29,8 +30,6 @@ function profileGuideLinks(serviceSlugs: string[]) {
 export default function BuilderProfile() {
   const { slug } = useParams<{ slug: string }>();
   const builder = getBuilder(slug);
-  const [reportOpen, setReportOpen] = useState(false);
-  const [reportDone, setReportDone] = useState(false);
   const profilePath = builder ? `/builder/${builder.slug}/` : "/404/";
   const location = builder ? getLocation(builder.locationSlugs[0]) : undefined;
 
@@ -70,7 +69,8 @@ export default function BuilderProfile() {
       <section className="profile-main">
         <section className="content-panel"><p className="eyebrow">Service categories</p><h2>Services listed</h2><ul className="service-chip-list profile-service-list">{builder.serviceSlugs.map((item) => <li className="service-chip" key={item}><Link href={serviceHref(item)}>{serviceName(item)}</Link></li>)}</ul><p className="profile-primary-service"><strong>Primary service:</strong> {builder.Primary_Service}</p></section>
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Primary location</dt><dd>{location ? <Link href={`/locations/${location.slug}/`}>{builder.Primary_Location}</Link> : builder.Primary_Location}</dd></div><div><dt>Address or postcode in source</dt><dd>{builder.Full_Address_Or_Postcode || "Not listed"}</dd></div></dl></section>
-        <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>Profile details are compiled from public company or trade-source information. Southampton Traders does not endorse the business or display ratings, reviews or availability claims. Any "at a glance" facts above, such as Companies House status, come from the public records described in this profile. Contact the company to confirm current details, and use our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> before you hire.</p></div></section>
+        <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>Profile details are compiled from public company or trade-source information. Any "at a glance" facts above, such as Companies House status, come from the public records described in this profile. Being listed is not an endorsement: confirm current details with the company, and use our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> before you hire. <Link href="/reviews/">See what we check</Link>.</p></div></section>
+        <ReviewsElsewhere name={builder.Business_Name} place={builder.Full_Address_Or_Postcode.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? builder.Primary_Location} />
         {guideLinks.length > 0 && <section className="content-panel"><p className="eyebrow">Planning a project?</p><h2>Before you call</h2><p>Free guides for homeowners in {location?.name ?? builder.Primary_Location} and across South Hampshire:</p><ul className="related-profile-list">{guideLinks.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></section>}
         {tradeProfile && <section className="content-panel"><p className="eyebrow">Also in the directory</p><h2>{getTrade(tradeProfile.trade)?.singular} profile</h2><p>{builder.Business_Name} is also listed with our {getTrade(tradeProfile.trade)?.plural.toLowerCase()}: <Link href={traderPath(tradeProfile)}>see its {getTrade(tradeProfile.trade)?.singular.toLowerCase()} profile</Link>.</p></section>}
         {relatedProfiles.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</h2><ul className="related-profile-list">{relatedProfiles.map((item) => <li key={item.slug}><Link href={`/builder/${item.slug}/`}>{item.Business_Name}</Link></li>)}</ul>{hasServiceAreaPage(relatedService, areaSlug) && <p><Link className="text-link" href={`/services/${relatedService}/${areaSlug}/`}>See all {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</Link></p>}</section>}
@@ -94,8 +94,7 @@ export default function BuilderProfile() {
         <div className="sidebar-card"><p className="eyebrow">Services</p><ul className="check-list">{builder.serviceSlugs.map((item) => <li key={item}><span className="check-dot" aria-hidden="true" />{serviceName(item)}</li>)}</ul></div>
         <div className="sidebar-card trust-card"><BadgeInfo size={19} aria-hidden="true" /><p><strong>Directory information, not endorsement</strong><span>Public details can change. Confirm them with the business before making a decision.</span></p></div>
         <p className="contact-claim-note">Is this your business? <Link href={`/claim-your-listing/?profile=${encodeURIComponent(`/builder/${builder.slug}/`)}`}>Claim this listing</Link> to update it and get a free badge for your website.</p>
-        <button className="report-link" type="button" onClick={() => { setReportOpen((open) => !open); setReportDone(false); }}><Flag size={15} aria-hidden="true" /> Report a profile detail</button>
-        {reportOpen && <form className="report-box" onSubmit={(event) => { event.preventDefault(); setReportDone(true); }}><label htmlFor="profile-report">Reason for report</label><select id="profile-report" required defaultValue=""><option value="" disabled>Choose a reason</option><option>Incorrect business information</option><option>Incorrect contact link</option><option>Other directory feedback</option></select><p>Demonstration only. Reports are not sent or saved.</p><button className="button button-small" type="submit">Preview report</button>{reportDone && <p className="inline-success" role="status">Preview complete—nothing was sent or stored.</p>}</form>}
+        <ReportProfileForm profilePath={profilePath} />
       </aside>
     </div>
     {(builder.Phone_Number || builder.Website_URL) && <div className={builder.Phone_Number && builder.Website_URL ? "mobile-contact-bar has-two" : "mobile-contact-bar"} role="region" aria-label={`Contact ${builder.Business_Name}`}>

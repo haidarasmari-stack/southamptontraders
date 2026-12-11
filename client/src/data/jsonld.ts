@@ -91,7 +91,7 @@ export function buildSouthamptonLandingJsonLd(
         "@id": pageId,
         url: pageUrl,
         name: "Builders in Southampton | Southampton Traders",
-        description: `A directory of ${profiles.length} builder profiles assigned to the Southampton launch area. Coverage is not exhaustive; confirm details directly with each company.`,
+        description: `A directory of ${profiles.length} builder profiles assigned to the Southampton launch area. Each profile is researched from public records; confirm details directly with each company.`,
         isPartOf: { "@id": `${origin}/#website` },
         publisher: { "@id": organizationId },
         mainEntity: {

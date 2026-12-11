@@ -33,7 +33,7 @@ export default function Directory() {
   usePageMeta({
     title: `Builders in ${place?.name ?? "Southampton"} | Southampton Traders`,
     description: place
-      ? `Browse ${locationBuilders.length} business profiles listed in ${place.name} (${place.postcodeCoverage}). Filter by service and contact companies directly; coverage is not exhaustive.`
+      ? `Browse ${locationBuilders.length} business profiles listed in ${place.name} (${place.postcodeCoverage}). Filter by service, read their reviews and contact companies directly.`
       : "Browse builder profiles across the Southampton Traders launch areas.",
     path: `/builders/${locationSlug}/`,
     noindex: true,
@@ -130,7 +130,7 @@ export default function Directory() {
         </div>
         {filtered.length > 0 ? <><div className="builder-card-list">{visible.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={isBuilderSponsoredForSearch(builder, sponsoredService || undefined)} />)}</div>
           {remaining > 0 && <div className="results-more"><p>Showing {visible.length} of {filtered.length}</p><button type="button" className="button button-outline" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>Show {Math.min(PAGE_SIZE, remaining)} more</button></div>}</> : <div className="empty-state"><span className="empty-icon"><Filter size={21} aria-hidden="true" /></span><h2>No businesses match those filters</h2><p>Try a different service, search term or launch area.</p><button type="button" className="button" onClick={clearFilters}>Show all businesses <ArrowLeft size={16} aria-hidden="true" /></button></div>}
-        <p className="results-disclaimer">Business details are compiled from public company or trade sources. Southampton Traders does not endorse listed firms or publish ratings/reviews. Details and availability can change; confirm them directly.</p>
+        <p className="results-disclaimer">Business details are compiled from public company or trade sources. Being listed is not an endorsement; each profile links to the business's customer reviews. Details and availability can change; confirm them directly.</p>
       </section>
     </div>
     <section className="browse-more"><h2>Browse another launch area</h2><div className="inline-link-list">{locations.filter((item) => item.slug !== locationSlug).map((item) => <Link key={item.slug} href={`/builders/${item.slug}/`}>{item.name} <span className="area-link-count">({getBuildersForLocation(item.slug).length})</span><ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>
