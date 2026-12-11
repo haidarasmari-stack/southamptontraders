@@ -54,7 +54,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (path.startsWith("/services/") || path.startsWith("/locations/")) return ["client/src/pages/BrowseLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (GUIDE_PAGES[path]) return [GUIDE_PAGES[path], GUIDE_LAYOUT];
   if (COST_GUIDE_PATHS.includes(path)) return ["client/src/data/costGuides.ts", "client/src/pages/CostGuidePage.tsx", GUIDE_LAYOUT];
-  if (/^\/(plumbers|electricians|locksmiths|painters-and-decorators|landscapers|tree-surgeons|plumber|electrician|locksmith|decorator|landscaper|tree-surgeon)(\/|$)/.test(path)) return TRADE_SOURCES;
+  if (/^\/(plumbers|electricians|locksmiths|painters-and-decorators|landscapers|tree-surgeons|roofers|kitchen-fitters|bathroom-fitters|fencing-contractors|plumber|electrician|locksmith|decorator|landscaper|tree-surgeon|roofer|kitchen-fitter|bathroom-fitter|fencing-contractor)(\/|$)/.test(path)) return TRADE_SOURCES;
   return [];
 }
 

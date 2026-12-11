@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Bath, KeyRound, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, TreeDeciduous, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bath, KeyRound, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, Fence, ShieldCheck, Sofa, TreeDeciduous, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import SearchPanel from "@/components/SearchPanel";
@@ -23,7 +23,7 @@ const serviceIcons: Record<string, LucideIcon> = {
   plumbing: Wrench,
 };
 
-const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel, "tree-surgeons": TreeDeciduous };
+const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel, "tree-surgeons": TreeDeciduous, roofers: House, "kitchen-fitters": Sofa, "bathroom-fitters": Bath, "fencing-contractors": Fence };
 
 const featuredGuides = [
   { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder", summary: "Company records, insurance, written quotes and the questions worth asking first." },
@@ -106,7 +106,7 @@ export default function Home() {
       </section>
 
       <section className="section wrap" id="other-trades" aria-labelledby="other-trades-title">
-        <div className="section-heading"><div><p className="eyebrow">Beyond building work</p><h2 id="other-trades-title">Plumbers, electricians and locksmiths</h2><p className="section-intro">Researched local profiles with the registration that matters for each trade: Gas Safe for gas work, NICEIC or NAPIT for electricians, and the Master Locksmiths Association for locksmiths.</p></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Beyond building work</p><h2 id="other-trades-title">Plumbers, electricians, roofers and more</h2><p className="section-intro">Researched local profiles for ten more trades, with the checks that matter for each one: Gas Safe for gas work, NICEIC or NAPIT for electricians, the Master Locksmiths Association for locksmiths and tree preservation orders before tree work.</p></div></div>
         <div className="service-grid">
           {trades.map((trade, index) => {
             const Icon = tradeIcons[trade.slug] ?? Wrench;
