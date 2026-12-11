@@ -13,6 +13,21 @@ type Env = DeliveryEnv & {
   ASSETS: { fetch(request: Request): Promise<Response> };
 };
 
+const CANONICAL_HOST = "southamptontraders.co.uk";
+
+/**
+ * Google should only see one copy of the site. Send www, the workers.dev test
+ * address and plain http to https://southamptontraders.co.uk with a 301.
+ * Local development hosts (localhost, 127.0.0.1) are left alone.
+ */
+export function canonicalRedirect(url: URL): string | null {
+  const host = url.hostname;
+  const isDuplicateHost = host === `www.${CANONICAL_HOST}` || host.endsWith(".workers.dev");
+  const isInsecureApex = host === CANONICAL_HOST && url.protocol === "http:";
+  if (!isDuplicateHost && !isInsecureApex) return null;
+  return `https://${CANONICAL_HOST}${url.pathname}${url.search}`;
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -22,6 +37,9 @@ const json = (body: unknown, status = 200) =>
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    const redirectTo = canonicalRedirect(url);
+    if (redirectTo) return Response.redirect(redirectTo, 301);
 
     if (url.pathname === "/api/health") return json({ status: "ok" });
 
@@ -41,6 +59,13 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    // Static assets add a missing trailing slash with a 307. Make it a 301 so
+    // Google treats /plumbers and /plumbers/ as one permanent address.
+    if (response.status === 307) {
+      const location = response.headers.get("location");
+      if (location) return Response.redirect(new URL(location, url).toString(), 301);
+    }
+    return response;
   },
 };
