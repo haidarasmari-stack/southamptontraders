@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, Globe2, MapPin, Phone, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { companiesHouseSearchUrl, locationName, phoneHref, type BuilderProfile } from "@/data/catalog";
-import { cardBase, cardSpeciality, glanceFacts } from "@/data/listingFacts";
+import { cardBase, cardSpeciality, cardSummary, glanceFacts } from "@/data/listingFacts";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import { trackContactClick } from "@/lib/analytics";
 
@@ -10,6 +10,7 @@ export default function BuilderCard({ builder, sponsored = false }: { builder: B
   const profilePath = `/builder/${builder.slug}/`;
   const telLink = phoneHref(builder.Phone_Number);
   const facts = glanceFacts(builder);
+  const summary = cardSummary(builder);
   const hasPhone = Boolean(builder.Phone_Number.trim());
   const hasWebsite = Boolean(builder.Website_URL.trim());
   const missing = hasPhone && hasWebsite ? "" : !hasPhone && !hasWebsite
@@ -20,6 +21,7 @@ export default function BuilderCard({ builder, sponsored = false }: { builder: B
     <div className="builder-card-content">
       <div className="card-topline"><span className="eyebrow-small">{locationName(builder.locationSlugs[0] ?? "")}</span><span className="status-unverified">Directory listing</span>{sponsored && <span className="sponsored-placement">Sponsored</span>}</div>
       <h3><Link href={profilePath}>{builder.Business_Name}</Link></h3>
+      {summary && <p className="builder-card-summary">{summary}</p>}
       <ul className="builder-card-lines">
         <li><Wrench size={14} aria-hidden="true" /><span>{cardSpeciality(builder)}</span></li>
         <li><MapPin size={14} aria-hidden="true" /><span>{cardBase(builder)}</span></li>

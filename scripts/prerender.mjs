@@ -17,7 +17,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist", "public");
 const fixedRoutes = [
   "/", "/builder/reds-builders-limited/", "/request-quote/", "/project-brief/", "/extension-cost-calculator/", "/free-tools/", "/loft-conversion-cost-calculator/", "/planning-permission-checker/", "/party-wall-notice-generator/", "/quote-and-invoice-maker/", "/google-search-preview-tool/", "/review-request-message-maker/", "/builder-area/", "/claim-your-listing/", "/admin/blog/",
-  "/how-it-works/", "/homeowner-guides/", "/blog/", "/guides/home-extension-planning/", "/guides/loft-conversion/", "/guides/checking-a-builder/", "/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/planning-permission-southampton/", "/guides/extension-costs-hampshire/", "/guides/extensions-totton-new-forest/", "/reviews/", "/privacy/", "/cookies/", "/contact/", "/shortlist/", "/404",
+  "/how-it-works/", "/homeowner-guides/", "/blog/", "/guides/home-extension-planning/", "/guides/loft-conversion/", "/guides/checking-a-builder/", "/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/planning-permission-southampton/", "/guides/extension-costs-hampshire/", "/guides/extensions-totton-new-forest/", "/guides/southampton-trades-report-2026/", "/reviews/", "/privacy/", "/cookies/", "/contact/", "/shortlist/", "/404",
 ];
 
 const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
@@ -36,7 +36,7 @@ const vite = await createServer({
 });
 
 try {
-  const [{ default: App }, { metaForPath, SITE_ORIGIN, SHARE_IMAGE }, { builders, locations, services, getServiceAreaPages }, { trades, traders, traderPath, getTradeAreaPages }, { trpc }, { costGuides }] = await Promise.all([
+  const [{ default: App }, { metaForPath, SITE_ORIGIN, SHARE_IMAGE }, { builders, locations, services, getServiceAreaPages, getPagedListPaths }, { trades, traders, traderPath, getTradeAreaPages }, { trpc }, { costGuides }] = await Promise.all([
     vite.ssrLoadModule("/src/App.tsx"),
     vite.ssrLoadModule("/src/lib/seo.ts"),
     vite.ssrLoadModule("/src/data/catalog.ts"),
@@ -53,6 +53,7 @@ try {
     ...locations.flatMap((location) => [`/builders/${location.slug}/`, `/locations/${location.slug}/`]),
     ...services.map((service) => `/services/${service.slug}/`),
     ...getServiceAreaPages().map((page) => page.path),
+    ...getPagedListPaths(),
     ...builders.map((builder) => `/builder/${builder.slug}/`),
     ...trades.map((trade) => `/${trade.slug}/`),
     ...getTradeAreaPages().map((page) => page.path),

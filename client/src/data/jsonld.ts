@@ -71,6 +71,8 @@ export function buildSouthamptonLandingJsonLd(
   siteOrigin: string,
   pageUrl: string,
   profiles: Array<Pick<BuilderProfile, "Business_Name" | "slug">>,
+  /** All profiles in the area, when `profiles` is only the first page of them. */
+  totalProfiles = profiles.length,
 ) {
   const origin = siteOrigin.replace(/\/$/, "");
   const organizationId = `${origin}/#organization`;
@@ -91,7 +93,7 @@ export function buildSouthamptonLandingJsonLd(
         "@id": pageId,
         url: pageUrl,
         name: "Builders in Southampton | Southampton Traders",
-        description: `A directory of ${profiles.length} builder profiles assigned to the Southampton launch area. Each profile is researched from public records; confirm details directly with each company.`,
+        description: `A directory of ${totalProfiles} builder profiles assigned to the Southampton launch area. Each profile is researched from public records; confirm details directly with each company.`,
         isPartOf: { "@id": `${origin}/#website` },
         publisher: { "@id": organizationId },
         mainEntity: {
@@ -216,6 +218,31 @@ export function buildArticleJsonLd(
   };
 }
 
+/** Dataset markup for the trades report. The data are counts of the directory's own profiles. */
+export function buildDatasetJsonLd(
+  siteOrigin: string,
+  pageUrl: string,
+  dataset: { name: string; description: string; datePublished: string; variables: string[] },
+) {
+  const origin = siteOrigin.replace(/\/$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": `${pageUrl}#dataset`,
+    name: dataset.name,
+    description: dataset.description,
+    url: pageUrl,
+    datePublished: dataset.datePublished,
+    dateModified: dataset.datePublished,
+    inLanguage: "en-GB",
+    isAccessibleForFree: true,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    spatialCoverage: { "@type": "Place", name: "Southampton and south Hampshire, England" },
+    variableMeasured: dataset.variables,
+    creator: { "@type": "Organization", "@id": `${origin}/#organization`, name: "Southampton Traders", url: `${origin}/` },
+  };
+}
+
 export function serializeJsonLd(value: unknown) {
   return JSON.stringify(value)
     .replace(/</g, "\\u003c")
@@ -229,6 +256,8 @@ export function buildCollectionPageJsonLd(
   page: { name: string; description: string },
   profiles: Array<Pick<BuilderProfile, "Business_Name" | "slug">>,
   place?: { name: string; postalCode: string },
+  /** Profiles before this page, on paginated lists, so positions continue from the previous page. */
+  startPosition = 0,
 ) {
   const origin = siteOrigin.replace(/\/$/, "");
   return {
@@ -253,7 +282,7 @@ export function buildCollectionPageJsonLd(
       numberOfItems: profiles.length,
       itemListElement: profiles.map((profile, index) => {
         const profileUrl = `${origin}/builder/${encodeURIComponent(profile.slug)}/`;
-        return { "@type": "ListItem", position: index + 1, item: { "@type": "WebPage", "@id": profileUrl, url: profileUrl, name: profile.Business_Name } };
+        return { "@type": "ListItem", position: startPosition + index + 1, item: { "@type": "WebPage", "@id": profileUrl, url: profileUrl, name: profile.Business_Name } };
       }),
     },
   };

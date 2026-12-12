@@ -1,4 +1,5 @@
 import importedBuilders from "./builders.json";
+import { pageCount, pagePath } from "./locality";
 import placementOverrides from "./listing-placement-overrides.json";
 
 export type Service = {
@@ -322,4 +323,14 @@ export function getServiceAreaPages() {
   return services.flatMap((service) => locations
     .filter((location) => hasServiceAreaPage(service.slug, location.slug))
     .map((location) => ({ service, location, path: `/services/${service.slug}/${location.slug}/` })));
+}
+
+/** Page 2 onwards of every location, service and service-area list (20 profiles a page). */
+export function getPagedListPaths() {
+  const paged = (basePath: string, count: number) => Array.from({ length: Math.max(0, pageCount(count) - 1) }, (_, index) => pagePath(basePath, index + 2));
+  return [
+    ...locations.flatMap((location) => paged(`/locations/${location.slug}/`, getBuildersForLocation(location.slug).length)),
+    ...services.flatMap((service) => paged(`/services/${service.slug}/`, getBuildersForService(service.slug).length)),
+    ...getServiceAreaPages().flatMap((page) => paged(page.path, getBuildersForServiceInLocation(page.service.slug, page.location.slug).length)),
+  ];
 }

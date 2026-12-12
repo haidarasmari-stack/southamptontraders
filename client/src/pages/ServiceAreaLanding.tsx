@@ -1,6 +1,7 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import { Link, useParams } from "wouter";
-import BuilderCard from "@/components/BuilderCard";
+import PagedBuilderList from "@/components/PagedBuilderList";
+import { LISTINGS_PER_PAGE, pageCount, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import {
   getBuildersForServiceInLocation,
@@ -21,26 +22,37 @@ import { CostFactors, FaqSection, HiringSummary, MaterialCalculators } from "@/c
 import { faqsForServiceArea, localGuides, localPlanningContext } from "@/data/serviceGuidance";
 
 export default function ServiceAreaLanding() {
-  const { slug: serviceSlug, area: locationSlug } = useParams<{ slug: string; area: string }>();
-  const path = `/services/${serviceSlug}/${locationSlug}/`;
-  const meta = metaForPath(path);
-  usePageMeta(meta);
+  const { slug: serviceSlug, area: locationSlug, page: pageParam } = useParams<{ slug: string; area: string; page?: string }>();
+  const basePath = `/services/${serviceSlug}/${locationSlug}/`;
   const service = getService(serviceSlug);
   const place = getLocation(locationSlug);
-  if (!service || !place || !hasServiceAreaPage(serviceSlug, locationSlug)) return <NotFound />;
+  const valid = Boolean(service && place && hasServiceAreaPage(serviceSlug, locationSlug));
+  const allProfiles = valid ? getBuildersForServiceInLocation(serviceSlug, locationSlug) : [];
+  const page = parsePageParam(pageParam, allProfiles.length);
+  const path = pagePath(basePath, page ?? 1);
+  const meta = metaForPath(path);
+  usePageMeta(meta);
+  if (!service || !place || !valid || !page) return <NotFound />;
 
   const trade = serviceTrade(service.slug);
   const heading = `${serviceHeading(service.slug)} in ${place.name}`;
   const planningContext = localPlanningContext(place.slug);
-  const profiles = getBuildersForServiceInLocation(service.slug, place.slug);
+  const profiles = allProfiles;
+  const { local, regional } = splitLocalRegional(profiles, place.slug);
+  const firstPosition = (page - 1) * LISTINGS_PER_PAGE;
+  const visibleProfiles = [...local, ...regional].slice(firstPosition, firstPosition + LISTINGS_PER_PAGE);
+  const isFirstPage = page === 1;
   const pageUrl = `${SITE_ORIGIN}${path}`;
   const checks = serviceSearchCopy[service.slug]?.checks ?? [];
   const otherAreas = locations.filter((location) => location.slug !== place.slug && hasServiceAreaPage(service.slug, location.slug));
   const otherServices = services.filter((item) => item.slug !== service.slug && hasServiceAreaPage(item.slug, place.slug));
 
-  const breadcrumbItems = serviceAreaBreadcrumbItems(service, place, pageUrl, SITE_ORIGIN);
+  const breadcrumbItems = [
+    ...serviceAreaBreadcrumbItems(service, place, `${SITE_ORIGIN}${basePath}`, SITE_ORIGIN).map((crumb, index, all) => index === all.length - 1 && !isFirstPage ? { ...crumb, href: basePath } : crumb),
+    ...(isFirstPage ? [] : [{ name: `Page ${page}`, url: pageUrl }]),
+  ];
   const breadcrumbData = buildBreadcrumbJsonLd(breadcrumbItems.map(({ name, url }) => ({ name, url })));
-  const collectionData = buildCollectionPageJsonLd(SITE_ORIGIN, pageUrl, { name: meta.title, description: meta.description }, profiles);
+  const collectionData = buildCollectionPageJsonLd(SITE_ORIGIN, pageUrl, { name: meta.title, description: meta.description }, visibleProfiles, undefined, firstPosition);
 
   return (
     <div className="page wrap">
@@ -49,16 +61,17 @@ export default function ServiceAreaLanding() {
       <Breadcrumbs schema={false} items={breadcrumbItems.map(({ name, href }) => ({ label: name, ...(href ? { href } : {}) }))} />
       <div className="page-heading">
         <p className="eyebrow">{service.name} · {place.name} ({place.postcodeCoverage})</p>
-        <h1>{heading}</h1>
+        <h1>{heading}{isFirstPage ? "" : `: page ${page} of ${pageCount(profiles.length)}`}</h1>
         <p className="section-intro">Southampton Traders currently lists {profiles.length} businesses in {place.name} that include {service.name.toLowerCase()} among their services. Compare their profiles, then call or visit each company's website to discuss your project. We add more as each business is checked, and listing is not an endorsement.</p>
       </div>
 
       {(service.slug === "plumbing" || service.slug === "electrical-services") && <p className="results-disclaimer">Looking for a dedicated {service.slug === "plumbing" ? "plumber or heating engineer" : "electrician"}? See our researched <Link href={`/${service.slug === "plumbing" ? "plumbers" : "electricians"}/${hasTradeAreaPage(service.slug === "plumbing" ? "plumbers" : "electricians", place.slug) ? `${place.slug}/` : ""}`}>{service.slug === "plumbing" ? "plumbers" : "electricians"} in Southampton and Hampshire</Link>, with {service.slug === "plumbing" ? "Gas Safe" : "NICEIC and NAPIT"} checks.</p>}
       <section className="section-block">
         <div className="section-heading"><div><p className="eyebrow">Current directory listings</p><h2>{profiles.length} {trade.toLowerCase()} listed in {place.name}</h2></div><Link className="text-link" href={`/builders/${place.slug}/?service=${service.slug}`}>Filter and sort these results <ArrowRight size={16} aria-hidden="true" /></Link></div>
-        <div className="builder-card-list">{profiles.map((builder) => <BuilderCard key={builder.slug} builder={builder} sponsored={builder.sponsoredServiceSlugs.includes(service.slug)} />)}</div>
+        <PagedBuilderList local={local} regional={regional} page={page} basePath={basePath} placeName={place.name} label={heading} sponsoredFor={(builder) => builder.sponsoredServiceSlugs.includes(service.slug)} />
       </section>
 
+      {isFirstPage && <>
       {planningContext && <section className="section-block local-planning-context" aria-labelledby="local-planning-context-title">
         <p className="eyebrow">Local project context</p>
         <h2 id="local-planning-context-title">Planning checks for {place.name}</h2>
@@ -78,6 +91,7 @@ export default function ServiceAreaLanding() {
       <MaterialCalculators serviceSlug={service.slug} serviceName={service.name} />
       <HiringSummary title={`How to check ${trade.toLowerCase()} before you hire`} />
       <FaqSection faqs={faqsForServiceArea(service.slug, place.slug)} title={`${trade} in ${place.name}: common questions`} pageUrl={pageUrl} />
+      </>}
 
       {otherAreas.length > 0 && <section className="browse-more"><h2>{trade} in nearby areas</h2><div className="inline-link-list">{otherAreas.map((location) => <Link key={location.slug} href={`/services/${service.slug}/${location.slug}/`}><MapPin size={14} aria-hidden="true" />{location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
       {otherServices.length > 0 && <section className="browse-more"><h2>Other building services in {place.name}</h2><div className="inline-link-list">{otherServices.map((item) => <Link key={item.slug} href={`/services/${item.slug}/${place.slug}/`}>{serviceTrade(item.slug)}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}

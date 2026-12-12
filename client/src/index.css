@@ -898,3 +898,14 @@ p { margin-bottom: 1rem; }
 .trade-filter-status { margin: 0; color: var(--muted); font-size: .82rem; }
 .trade-filter-clear { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: none; cursor: pointer; font-size: .82rem; }
 @media (max-width: 640px) { .trade-filter-row { grid-template-columns: 1fr; } }
+
+/* Card summary, regional group and crawlable pagination on list pages. */
+.builder-card-content > p.builder-card-summary { margin: 0 0 9px; color: #3f4f47; font-size: .86rem; line-height: 1.45; -webkit-line-clamp: 3; }
+.regional-group { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line, #d9e2dc); }
+.regional-group h3 { margin: 4px 0 0; font-size: 1.35rem; }
+.listing-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 26px 0 6px; }
+.listing-pager ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.listing-pager a, .listing-pager-current, .listing-pager-step { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 40px; min-height: 40px; padding: 0 12px; border: 1px solid #cfdad3; border-radius: 8px; color: var(--green); font-weight: 700; text-decoration: none; }
+.listing-pager a:hover { background: #eef5f0; }
+.listing-pager-current { background: var(--green); border-color: var(--green); color: #fff; }
+.listing-pager-step.is-disabled { color: #a5b1aa; border-color: #e3e9e5; }

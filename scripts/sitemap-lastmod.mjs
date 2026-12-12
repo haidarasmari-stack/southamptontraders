@@ -16,6 +16,7 @@ export const GUIDE_PAGES = {
   "/guides/planning-permission-southampton": "client/src/pages/PlanningPermissionSouthamptonGuide.tsx",
   "/guides/extension-costs-hampshire": "client/src/pages/ExtensionCostsHampshireGuide.tsx",
   "/guides/extensions-totton-new-forest": "client/src/pages/ExtensionsTottonNewForestGuide.tsx",
+  "/guides/southampton-trades-report-2026": "client/src/pages/SouthamptonTradesReport.tsx",
 };
 
 /** Data-driven cost guides (client/src/data/costGuides.ts). Keep in step with that file; a test checks it. */
@@ -50,7 +51,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (path === "/reviews") return ["client/src/pages/ContentPages.tsx"];
   if (path === "/builder/reds-builders-limited") return ["client/src/pages/BusinessListing.tsx"];
   if (path.startsWith("/builder/")) return ["client/src/pages/BuilderProfile.tsx", ...CATALOG];
-  if (/^\/services\/[^/]+\/[^/]+$/.test(path)) return ["client/src/pages/ServiceAreaLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
+  if (/^\/services\/[^/]+\/[^/]+(\/page\/\d+)?$/.test(path) && !/^\/services\/[^/]+\/page\/\d+$/.test(path)) return ["client/src/pages/ServiceAreaLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (path.startsWith("/services/") || path.startsWith("/locations/")) return ["client/src/pages/BrowseLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (GUIDE_PAGES[path]) return [GUIDE_PAGES[path], GUIDE_LAYOUT];
   if (COST_GUIDE_PATHS.includes(path)) return ["client/src/data/costGuides.ts", "client/src/pages/CostGuidePage.tsx", GUIDE_LAYOUT];

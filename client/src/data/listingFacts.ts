@@ -1,5 +1,6 @@
 import facts from "./listing-facts.json";
 import { serviceName, type BuilderProfile } from "./catalog";
+import { namedOutOfAreaTown } from "./locality";
 
 /**
  * "At a glance" facts for listing cards. Each one comes from evidence already written into the
@@ -43,5 +44,21 @@ const POSTCODE = /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/;
 /** One short line for where the business is based: postcode (if published) and area. */
 export function cardBase(builder: Pick<BuilderProfile, "Full_Address_Or_Postcode" | "Primary_Location">) {
   const postcode = builder.Full_Address_Or_Postcode.match(POSTCODE)?.[0];
+  const town = namedOutOfAreaTown(builder.Full_Address_Or_Postcode);
+  if (town) return postcode ? `${postcode}, ${town}` : town;
+  // A postcode outside the SO area is shown on its own rather than paired with the launch area's name.
+  if (postcode && !postcode.startsWith("SO")) return postcode;
   return postcode ? `${postcode}, ${builder.Primary_Location}` : builder.Primary_Location;
+}
+
+const CARD_SUMMARY_LIMIT = 190;
+
+/** The first sentence of the profile write-up, cut at a word if it runs long. The full write-up stays on the profile page. */
+export function cardSummary(builder: Pick<BuilderProfile, "Unique_Profile_Summary">) {
+  const text = builder.Unique_Profile_Summary.trim();
+  if (!text) return "";
+  const first = text.match(/^.+?[.!?](?=\s+[A-Z]|$)/)?.[0] ?? text;
+  if (first.length <= CARD_SUMMARY_LIMIT) return first;
+  const cut = first.slice(0, CARD_SUMMARY_LIMIT);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
 }
