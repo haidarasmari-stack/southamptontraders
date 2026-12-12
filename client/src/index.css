@@ -909,3 +909,7 @@ p { margin-bottom: 1rem; }
 .listing-pager a:hover { background: #eef5f0; }
 .listing-pager-current { background: var(--green); border-color: var(--green); color: #fff; }
 .listing-pager-step.is-disabled { color: #a5b1aa; border-color: #e3e9e5; }
+
+/* "Find a builder" links at the end of cost and planning guides */
+.find-builders-panel { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line); border-left: 4px solid var(--green); background: #f7f8f4; }
+.find-builders-panel > h2 { margin-top: 0; }

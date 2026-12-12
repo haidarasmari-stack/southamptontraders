@@ -1,4 +1,6 @@
 import { ArrowRight, MapPin } from "lucide-react";
+import { AreaCostSection, ServiceCostSection } from "@/components/PageDetail";
+import { PlanYourProjectSection, type FindBuildersFocus } from "@/components/MoneyPageLinks";
 import { Link, useParams } from "wouter";
 import PagedBuilderList from "@/components/PagedBuilderList";
 import { LISTINGS_PER_PAGE, pageCount, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
@@ -19,7 +21,7 @@ import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { hasTradeAreaPage } from "@/data/trades";
 import { CostFactors, FaqSection, HiringSummary, MaterialCalculators } from "@/components/HomeownerGuidance";
-import { faqsForServiceArea, localGuides, localPlanningContext } from "@/data/serviceGuidance";
+import { faqsForServiceArea, localPlanningContext } from "@/data/serviceGuidance";
 
 export default function ServiceAreaLanding() {
   const { slug: serviceSlug, area: locationSlug, page: pageParam } = useParams<{ slug: string; area: string; page?: string }>();
@@ -85,7 +87,12 @@ export default function ServiceAreaLanding() {
         <div className="southampton-answer-grid">{checks.map((check) => <article key={check.heading}><h3>{check.heading}</h3><p>{check.body}</p></article>)}</div>
       </section>}
 
-      {(service.slug === "extensions" || service.slug === "loft-conversions") && localGuides[place.slug] && <p className="results-disclaimer">Planning in {place.name}: read our local guide, <Link href={localGuides[place.slug].href}>{localGuides[place.slug].label}</Link>.</p>}
+      {(service.slug === "extensions" || service.slug === "loft-conversions") && <>
+        {place.slug === "southampton"
+          ? <ServiceCostSection serviceSlug={service.slug} title={`How much ${service.slug === "extensions" ? "does an extension" : "does a loft conversion"} cost in Southampton?`} />
+          : <AreaCostSection locationSlug={place.slug} />}
+        <PlanYourProjectSection locationSlug={place.slug} focus={service.slug as FindBuildersFocus} />
+      </>}
 
       <CostFactors serviceSlug={service.slug} title={`What affects the price of ${service.name.toLowerCase()} in ${place.name}`} />
       <MaterialCalculators serviceSlug={service.slug} serviceName={service.name} />

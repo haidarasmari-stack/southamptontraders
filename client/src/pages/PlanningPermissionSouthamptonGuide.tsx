@@ -17,7 +17,7 @@ const external = (href: string, label: string) => <a href={href} target="_blank"
  * - GOV.UK "Building regulations approval: how to apply": full plans within 5 weeks, or 2 months with consent; building notice 2 days.
  */
 export default function PlanningPermissionSouthamptonGuide() {
-  return <GuideArticleLayout path={pagePath} headline="Planning permission in Southampton: timelines, fees and the city council" section="Local guides" publishedDate="2026-12-09">
+  return <GuideArticleLayout findBuilders="extensions" path={pagePath} headline="Planning permission in Southampton: timelines, fees and the city council" section="Local guides" publishedDate="2026-12-09">
     <section aria-labelledby="who">
       <h2 id="who">Who decides</h2>
       <p>For homes in the city (postcodes SO14 to SO19), <strong>Southampton City Council</strong> is the planning authority and also runs a building control service. Hampshire County Council does not decide householder planning applications. If your address is near the city boundary, for example in Chandler's Ford, Totton or West End, check which council covers it on GOV.UK first: those areas are handled by Eastleigh Borough Council or New Forest District Council.</p>

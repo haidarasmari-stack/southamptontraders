@@ -5,7 +5,7 @@ import GuideArticleLayout from "@/components/GuideArticleLayout";
 const pagePath = "/guides/home-extension-planning";
 
 export default function HomeExtensionGuide() {
-  return <GuideArticleLayout path={pagePath} headline="House extension planning guide for Southampton homeowners" section="Home extension planning">
+  return <GuideArticleLayout findBuilders="extensions" path={pagePath} headline="House extension planning guide for Southampton homeowners" section="Home extension planning">
     <section aria-labelledby="extension-goals">
       <h2 id="extension-goals">Start with what the new space needs to do</h2>
       <p>Before looking at drawings or asking for a price, write down the problem you want the extension to solve. Note which rooms or activities need more space, how the new area should connect to the existing home, and which parts of the house need to remain usable during the work. A clear outcome helps a designer and builders discuss the same project rather than make different assumptions.</p>
@@ -33,7 +33,7 @@ export default function HomeExtensionGuide() {
 
     <section aria-labelledby="extension-quotes">
       <h2 id="extension-quotes">Compare extension quotes on the same scope</h2>
-      <p>Give each builder the same drawings, specification and written brief where possible. Compare the work items, exclusions, material allowances, access arrangements, duration assumptions, payment stages and process for variations—not just the headline total. Site preparation, structural work, access, roof and brickwork choices, services, finishes and waste arrangements are examples of details to clarify. They are questions to ask about, not local price estimates; ask for an itemised assessment based on your property and the agreed work.</p>
+      <p>Give each builder the same drawings, specification and written brief where possible. Compare the work items, exclusions, material allowances, access arrangements, duration assumptions, payment stages and process for variations—not just the headline total. Site preparation, structural work, access, roof and brickwork choices, services, finishes and waste arrangements are examples of details to clarify. They are questions to ask about, not local price estimates; ask for an itemised assessment based on your property and the agreed work. For rough 2026 budgets, see <Link href="/guides/extension-costs-hampshire/">extension costs in Hampshire</Link>.</p>
     </section>
 
     <section aria-labelledby="extension-or-loft">

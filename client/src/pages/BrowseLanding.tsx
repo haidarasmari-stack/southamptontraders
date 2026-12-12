@@ -3,6 +3,7 @@ import { Link, useParams } from "wouter";
 import PagedBuilderList from "@/components/PagedBuilderList";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import OwnerProjectGallery from "@/components/OwnerProjectGallery";
+import { PlanYourProjectSection, type FindBuildersFocus } from "@/components/MoneyPageLinks";
 import { getBuildersForLocation, getBuildersForService, getLocation, getService, hasServiceAreaPage, locations, serviceHeading, services, serviceTrade, sortSponsoredBuilders } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildSouthamptonLandingJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { ownerProjectPhotos } from "@/data/projectPhotos";
@@ -99,6 +100,8 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       {kind === "service" && <ServiceDetailSection serviceSlug={slug} />}
       {kind === "service" && <CostFactors serviceSlug={slug} title={`What affects the price of ${name.toLowerCase()}`} />}
       {kind === "service" && <MaterialCalculators serviceSlug={slug} serviceName={name} />}
+      {kind === "location" && <PlanYourProjectSection locationSlug={slug} />}
+      {kind === "service" && (slug === "extensions" || slug === "loft-conversions") && <PlanYourProjectSection focus={slug as FindBuildersFocus} />}
       <HiringSummary />
       <FaqSection faqs={kind === "service" ? faqsForService(slug) : faqsForLocation(slug)} title={kind === "service" ? `${serviceTrade(slug)}: common questions` : `Builders in ${name}: common questions`} pageUrl={`${SITE_ORIGIN}${path}`} />
       </>}

@@ -21,7 +21,7 @@ export const partyWallFaqs: Faq[] = [
 ];
 
 export default function PartyWallGuide() {
-  return <GuideArticleLayout
+  return <GuideArticleLayout findBuilders="extensions"
     path={pagePath}
     headline="Party wall agreements: notices, costs and timescales"
     section="Planning and approvals"

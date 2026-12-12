@@ -5,7 +5,7 @@ import GuideArticleLayout from "@/components/GuideArticleLayout";
 const pagePath = "/guides/loft-conversion";
 
 export default function LoftConversionGuide() {
-  return <GuideArticleLayout path={pagePath} headline="Loft conversion guide for Southampton homeowners" section="Loft conversion guidance">
+  return <GuideArticleLayout findBuilders="loft-conversions" path={pagePath} headline="Loft conversion guide for Southampton homeowners" section="Loft conversion guidance">
     <section aria-labelledby="what-is-loft-conversion">
       <h2 id="what-is-loft-conversion">What is a loft conversion?</h2>
       <p>A loft conversion adapts some or all of the space beneath a roof so it can be used as part of the home. Depending on the building and proposal, the design may involve a new staircase, insulation, roof windows or other structural changes. The work needed is specific to the property; a directory listing or general guide cannot establish whether a particular loft is suitable.</p>

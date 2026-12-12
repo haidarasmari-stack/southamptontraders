@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BookOpenCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import { FindBuildersPanel, type FindBuildersFocus } from "@/components/MoneyPageLinks";
 import { buildArticleJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 
@@ -18,11 +19,13 @@ type GuideArticleLayoutProps = {
   updatedDate?: string;
   /** Extra content after the article, such as a FAQ section. */
   after?: ReactNode;
+  /** Ends the article with links to the builder directory pages for this kind of project. */
+  findBuilders?: FindBuildersFocus;
 };
 
 const formatDate = (iso: string) => iso === PUBLISHED_DATE ? DISPLAY_DATE : new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-export default function GuideArticleLayout({ path, headline, section, children, publishedDate = PUBLISHED_DATE, updatedDate, after }: GuideArticleLayoutProps) {
+export default function GuideArticleLayout({ path, headline, section, children, publishedDate = PUBLISHED_DATE, updatedDate, after, findBuilders }: GuideArticleLayoutProps) {
   const displayDate = formatDate(publishedDate);
   const meta = metaForPath(path);
   const canonicalUrl = new URL(meta.path, SITE_ORIGIN).toString();
@@ -53,6 +56,7 @@ export default function GuideArticleLayout({ path, headline, section, children, 
           : <p className="guide-byline">By Southampton Traders · First published and last updated <time dateTime={publishedDate}>{displayDate}</time></p>}
       </div>
       {children}
+      {findBuilders && <FindBuildersPanel focus={findBuilders} />}
     </article>
     {after}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
