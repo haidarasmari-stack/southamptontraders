@@ -7,7 +7,7 @@ import { builders, getLocation, locations, phoneHref, type BuilderProfile } from
  * Only facts found in those sources are used: no ratings, reviews or availability claims.
  */
 
-export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers" | "tree-surgeons" | "roofers" | "kitchen-fitters" | "bathroom-fitters" | "fencing-contractors" | "security-companies";
+export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers" | "tree-surgeons" | "roofers" | "kitchen-fitters" | "bathroom-fitters" | "fencing-contractors" | "security-companies" | "heating-engineers" | "window-and-door-fitters" | "solar-installers" | "drainage-engineers" | "damp-proofing-specialists" | "pest-control" | "plasterers" | "flooring-fitters" | "driveway-installers";
 
 export type TradeRegister = { label: string; href: string };
 
@@ -107,6 +107,12 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   "fencing-contractors": {
     "new-forest": { heading: "Commoners' animals and fencing in the New Forest", body: "Ponies, cattle and donkeys graze freely across much of the New Forest, so gates must be kept shut and gardens next to open forest need fencing that keeps them out. If your boundary adjoins Forestry England land, check who owns the fence before replacing it. Inside the National Park, a new fence or wall over 1 metre next to a road needs planning permission from the National Park Authority." },
   },
+  "heating-engineers": {
+    southampton: { heading: "Flats, flues and older boilers in Southampton", body: "Many Southampton homes are flats or terraces where a new boiler's flue has to go through a wall near windows, doors or a neighbour's boundary, and the rules on flue position are strict. Ask the engineer to check the flue route at the survey. If you rent your home out, the landlord gas safety record must be renewed every 12 months, and Southampton City Council licenses many houses in multiple occupation, which also need it." },
+  },
+  plasterers: {
+    southampton: { heading: "Victorian walls and lime plaster in Southampton", body: "Many terraced houses in Shirley, Portswood, Freemantle and Bevois Valley have solid brick walls and original lime plaster. Patching them with modern gypsum can trap moisture and cause blown plaster or damp patches. Ask the plasterer whether they work with lime, and whether a wall really needs hacking off or just a skim. Artex in older homes may contain asbestos, so have it tested before it is sanded." },
+  },
 };
 
 /** Minimum listings before a trade-in-town page is published, matching the builder pages. */
@@ -124,6 +130,15 @@ const NFRC: TradeRegister = { label: "National Federation of Roofing Contractors
 const COMPETENT_ROOFER: TradeRegister = { label: "CompetentRoofer register", href: "https://www.competentroofer.co.uk/" };
 const APL: TradeRegister = { label: "Association of Professional Landscapers", href: "https://www.landscaper.org.uk/" };
 const TRUSTMARK: TradeRegister = { label: "TrustMark", href: "https://www.trustmark.org.uk/" };
+const OFTEC: TradeRegister = { label: "OFTEC (oil heating) register", href: "https://www.oftec.org/" };
+const MCS: TradeRegister = { label: "MCS certified installers", href: "https://mcscertified.com/" };
+const RECC: TradeRegister = { label: "Renewable Energy Consumer Code", href: "https://www.recc.org.uk/" };
+const FENSA: TradeRegister = { label: "FENSA installer search", href: "https://www.fensa.org.uk/" };
+const CERTASS: TradeRegister = { label: "Certass", href: "https://www.certass.co.uk/" };
+const PCA: TradeRegister = { label: "Property Care Association", href: "https://www.property-care.org/" };
+const BPCA: TradeRegister = { label: "British Pest Control Association", href: "https://bpca.org.uk/" };
+const NPTA: TradeRegister = { label: "National Pest Technicians Association", href: "https://www.npta.org.uk/" };
+const MARSHALLS: TradeRegister = { label: "Marshalls Register", href: "https://www.marshalls.co.uk/homeowners/find-an-installer" };
 const SIA: TradeRegister = { label: "SIA register of licence holders", href: "https://services.sia.homeoffice.gov.uk/rolh" };
 const SIA_ACS: TradeRegister = { label: "SIA approved contractors", href: "https://www.gov.uk/guidance/sia-approved-contractor-scheme" };
 const COMPANIES_HOUSE: TradeRegister = { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/" };
@@ -419,6 +434,241 @@ export const trades: Trade[] = [
       { question: "Does a security guard need a licence?", answer: "Yes, if they are supplied under contract. Security guards, door supervisors, public space CCTV operators, close protection officers and keyholders working for a security company must hold the right SIA licence and carry it while working." },
       { question: "What is keyholding?", answer: "A keyholding service holds the keys to your premises and sends someone to attend when the alarm goes off or there is a problem out of hours. Keyholding for others under contract is an SIA licensable activity." },
       { question: "How do I check an SIA licence?", answer: "Search the licence number or the holder's name on the SIA register of licence holders on GOV.UK. It shows whether the licence is valid and which activities it covers." },
+    ],
+  },
+  {
+    slug: "heating-engineers",
+    profileBase: "heating-engineer",
+    singular: "Heating engineer",
+    plural: "Heating engineers",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Boiler and central heating engineers in Southampton and nearby Hampshire, researched from company websites, Companies House and the schemes they name. Plumbing and heating firms that also do general plumbing are listed under plumbers.",
+    registers: [GAS_SAFE, OFTEC, MCS, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Gas Safe registration", body: "Anyone fitting, repairing or servicing a gas boiler, fire or cooker for pay must be on the Gas Safe Register. Ask to see the engineer's Gas Safe ID card, check the back shows the work you need (for example domestic boilers), and search the number on the register." },
+      { heading: "Building regulations certificate", body: "A new boiler is notifiable building work. A Gas Safe engineer can self-certify it, and you should get a Building Regulations Compliance Certificate in the post within a few weeks. Keep it with the benchmark checklist for the warranty and for when you sell." },
+      { heading: "Warranty and servicing", body: "Manufacturer warranties often run longer when the installer is accredited by that brand, but most need a yearly service by a Gas Safe engineer to stay valid. Ask who registers the warranty and what the service will cost." },
+      { heading: "Heat pumps and oil", body: "For the Boiler Upgrade Scheme grant on an air source heat pump, the installer must be MCS certified. Oil boilers are not covered by Gas Safe; look for OFTEC registration instead." },
+    ],
+    callTips: [
+      "Say what you have now: combi, system or regular boiler, gas, oil or LPG, and roughly how old it is.",
+      "Give the number of bedrooms and bathrooms, so the engineer can size a replacement.",
+      "Say whether the boiler is in the same place or needs moving, and whether the flue goes through a wall or the roof.",
+      "Ask whether the quote includes a system flush, a filter, controls and the building regulations notification.",
+    ],
+    faqs: [
+      { question: "How do I check a heating engineer is Gas Safe registered?", answer: "Ask for the engineer's Gas Safe ID card and search the licence number or business name on the Gas Safe Register website. The back of the card lists the types of gas work the engineer is qualified for." },
+      { question: "How often should a boiler be serviced?", answer: "Manufacturers usually ask for a service every 12 months to keep the warranty valid. Landlords must also have a gas safety check done every year and give tenants a copy of the record." },
+      { question: "Can I get a grant for a heat pump?", answer: "In England the Boiler Upgrade Scheme offers a grant towards an air source or ground source heat pump. The installer must be MCS certified and applies for the grant on your behalf. Check the current amount on GOV.UK." },
+    ],
+  },
+  {
+    slug: "window-and-door-fitters",
+    profileBase: "window-fitter",
+    singular: "Window and door fitter",
+    plural: "Window and door fitters",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Double glazing, window, door and conservatory firms in Southampton and nearby Hampshire, researched from manufacturer installer listings, Companies House and company websites.",
+    registers: [FENSA, CERTASS, COMPANIES_HOUSE],
+    checks: [
+      { heading: "FENSA or Certass certificate", body: "Replacement windows and external doors must meet building regulations. Installers registered with a competent person scheme such as FENSA or Certass can self-certify the work. Ask which scheme the firm uses and make sure you receive the certificate, because buyers' solicitors ask for it." },
+      { heading: "Deposit and guarantee protection", body: "Ask how your deposit is protected and whether the guarantee is insurance-backed, so it still holds if the company stops trading. Many firms offer this through their competent person scheme or a separate insurer." },
+      { heading: "Survey before manufacture", body: "Windows are made to measure. Make sure the firm's own surveyor measures every opening before the order is placed, and check the quote names the frame material, glass specification, locks and colour." },
+      { heading: "Fire escape and safety glass", body: "Upstairs rooms usually need at least one window big enough to escape through, and glass in doors and low panes must be safety glass. Ask the fitter to confirm both on the quote." },
+    ],
+    callTips: [
+      "Say how many windows and doors, and the material you want: uPVC, aluminium, timber or composite.",
+      "Send photos of the outside of the house, and mention a conservation area or listed building.",
+      "Ask whether the price includes removing the old frames, making good inside and out, and disposal.",
+      "Ask which competent person scheme will certify the work and how long the guarantee runs.",
+    ],
+    faqs: [
+      { question: "What is a FENSA certificate?", answer: "It shows that replacement windows or doors were fitted by a FENSA-registered installer and meet building regulations. Certass and some other schemes issue an equivalent certificate. You can check or replace a certificate on the scheme's website." },
+      { question: "Do I need planning permission for new windows?", answer: "Usually not, if the new windows look similar to the old ones. Listed buildings, flats and homes in some conservation areas covered by an Article 4 direction can need consent, so check with your council first." },
+      { question: "uPVC, aluminium or composite?", answer: "uPVC windows are usually the cheapest. Aluminium frames are slimmer and often used for bi-fold and sliding doors. Composite doors combine a solid core with a tough outer skin. Ask for thermal performance figures to compare quotes." },
+    ],
+  },
+  {
+    slug: "solar-installers",
+    profileBase: "solar-installer",
+    singular: "Solar and EV charger installer",
+    plural: "Solar and EV charger installers",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Solar panel, battery storage and electric car charger installers in Southampton and nearby Hampshire, researched from company websites, Companies House and certification schemes.",
+    registers: [MCS, RECC, NICEIC, COMPANIES_HOUSE],
+    checks: [
+      { heading: "MCS certification", body: "Choose an MCS certified installer for solar panels, batteries installed with them and heat pumps. You need an MCS certificate to be paid for exported electricity under the Smart Export Guarantee, and it shows the system was designed and installed to the standard." },
+      { heading: "Consumer code", body: "Most MCS installers belong to a consumer code such as RECC or HIES. It covers deposits, sales practices and complaints. Check the firm on the code's member list before you sign." },
+      { heading: "Realistic savings", body: "Ask for a written performance estimate based on your roof direction, pitch and shading, and your own electricity use. Be wary of savings claims that assume high energy prices or that you use all the power you generate." },
+      { heading: "EV chargers", body: "A home charger needs a dedicated circuit and is notifiable electrical work. Use a registered electrician who will give you an electrical installation certificate and notify building control, and ask whether your supply or fuse needs upgrading first." },
+    ],
+    callTips: [
+      "Say which way your roof faces, roughly how big it is and whether trees or buildings shade it.",
+      "Have a recent electricity bill to hand showing your yearly use.",
+      "Say whether you want a battery, an EV charger or both, now or later.",
+      "Ask for the MCS certificate number and the consumer code the firm belongs to.",
+    ],
+    faqs: [
+      { question: "Do I need planning permission for solar panels?", answer: "Usually not on a house, as long as the panels do not stick out more than 20cm from the roof and are not higher than the highest part of the roof. Listed buildings and flats need consent, and conservation areas have extra limits." },
+      { question: "What is the Smart Export Guarantee?", answer: "It is a scheme where energy suppliers pay you for electricity you send back to the grid. To join you usually need an MCS certificate for the installation and an export-capable smart meter. Rates vary by supplier." },
+      { question: "Who can install an EV charger at home?", answer: "A qualified electrician, ideally one who is approved by the charger manufacturer and registered with a scheme such as NICEIC or NAPIT. The work must meet the wiring regulations and you should get an electrical installation certificate." },
+    ],
+  },
+  {
+    slug: "drainage-engineers",
+    profileBase: "drainage-engineer",
+    singular: "Drainage engineer",
+    plural: "Drainage engineers",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Drain unblocking, CCTV drain survey and drain repair firms in Southampton and nearby Hampshire, researched from company websites, Companies House and Which? Trusted Traders.",
+    registers: [COMPANIES_HOUSE, TRUSTMARK],
+    checks: [
+      { heading: "Whose drain is it?", body: "Since 2011 most shared drains and lateral drains outside your property boundary belong to the water company, which in most of Southampton is Southern Water. If the blockage is in a shared pipe or the public sewer, call the water company first, as it may clear it free." },
+      { heading: "Price before the van arrives", body: "Ask for the call-out charge, the hourly or fixed rate, and what happens if the first visit does not clear the blockage. Emergency and out-of-hours rates can be much higher." },
+      { heading: "CCTV surveys", body: "For a repair or a house purchase, ask for a CCTV survey with a written report and the video. A good report shows where any defect is and how deep it is, so you can compare repair quotes." },
+      { heading: "Insurance claims", body: "Home insurance sometimes covers accidental damage to drains. Check your policy before agreeing to a repair, and ask the engineer for the survey report your insurer will need." },
+    ],
+    callTips: [
+      "Say what is blocked: a sink, toilet, outside gully or manhole, and whether neighbours are affected.",
+      "Say whether water is coming up anywhere, and if it is sewage.",
+      "Ask for the call-out charge and the price to clear the blockage before the engineer comes.",
+      "For a survey, ask whether you will get the video and a written report.",
+    ],
+    faqs: [
+      { question: "Is a blocked drain my responsibility or Southern Water's?", answer: "Pipes that serve only your home and are within your boundary are yours. Shared pipes and pipes outside your boundary are usually the water company's. Southern Water's website explains how to report a sewer blockage." },
+      { question: "What is a CCTV drain survey?", answer: "An engineer pushes a camera through the drain and records the inside of the pipe. It shows cracks, root ingress, collapses and the cause of repeated blockages, and is often requested before buying a house or extending over a drain." },
+      { question: "Do I need permission to build over a drain?", answer: "If you plan to build within 3 metres of a public sewer, you usually need a build-over agreement with the water company before work starts." },
+    ],
+  },
+  {
+    slug: "damp-proofing-specialists",
+    profileBase: "damp-specialist",
+    singular: "Damp proofing specialist",
+    plural: "Damp proofing specialists",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Damp proofing, timber treatment and damp survey firms in Southampton and nearby Hampshire, researched from the Property Care Association member list, Which? Trusted Traders and company websites.",
+    registers: [PCA, TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Find the cause first", body: "Most damp in Southampton homes is condensation or water getting in from leaking gutters, high ground levels or failed render, not rising damp. Ask for a written survey that names the cause before anyone sells you an injected damp course." },
+      { heading: "Qualified surveyors", body: "Look for a surveyor with the CSRT qualification (Certificated Surveyor in Remedial Treatment) or a firm that is a member of the Property Care Association. An independent surveyor who does not sell treatments can give a second opinion." },
+      { heading: "Guarantees", body: "Ask how long the guarantee lasts, what it covers and whether it is insurance-backed, so it still holds if the company stops trading. Guarantees often need you to keep gutters and ventilation in good order." },
+      { heading: "Ventilation and mould", body: "Condensation and black mould are usually fixed with better ventilation and heating, such as extractor fans or a positive input ventilation unit, rather than chemical treatments. Landlords must deal with damp and mould that affects tenants' health." },
+    ],
+    callTips: [
+      "Say where the damp is, how high up the wall it goes and whether there is mould or a musty smell.",
+      "Mention recent leaks, rendering or changes to the ground level outside.",
+      "Say whether you need a survey for a house purchase or mortgage.",
+      "Ask whether the survey fee is deducted from any later work, and whether the surveyor is CSRT qualified.",
+    ],
+    faqs: [
+      { question: "How do I know if it is rising damp?", answer: "Rising damp usually shows as a tide mark up to about a metre above the floor on ground floor walls, with salts on the plaster. Many cases called rising damp are really condensation or penetrating damp. A qualified surveyor should check before any treatment." },
+      { question: "What is the Property Care Association?", answer: "It is a trade body for damp, timber, waterproofing and structural repair firms. Members are assessed and must follow its code, and it runs the CSRT qualification for surveyors." },
+      { question: "Do I need an independent damp survey?", answer: "If a mortgage lender or survey asks for a damp report, an independent surveyor who does not sell treatments can give an unbiased view. Treatment firms usually offer surveys too, and many deduct the fee from the work." },
+    ],
+  },
+  {
+    slug: "pest-control",
+    profileBase: "pest-control-company",
+    singular: "Pest control company",
+    plural: "Pest control companies",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Pest control firms for rats, mice, wasps, insects and birds in Southampton and nearby Hampshire, researched from company websites and the trade bodies they name.",
+    registers: [BPCA, NPTA, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Trade body membership", body: "Pest control is not licensed, but members of the British Pest Control Association (BPCA) or the National Pest Technicians Association (NPTA) must hold recognised qualifications and insurance. Check membership on the body's own website." },
+      { heading: "Safe use of poisons", body: "Professional rodenticides can only be bought and used by people who hold a recognised qualification, and should be placed in locked bait boxes away from children, pets and wildlife. Ask what will be used and where." },
+      { heading: "Proofing, not just poison", body: "A good technician will find how rats or mice are getting in and offer to block the gaps, check drains and remove food sources, so the problem does not return. Ask whether proofing is included or extra." },
+      { heading: "Council services", body: "Southampton City Council and other local councils offer some pest control services or advice for residents. Check their website for current prices and which pests they deal with." },
+    ],
+    callTips: [
+      "Say which pest you have, where you have seen it and for how long.",
+      "Mention children, pets or anyone vulnerable in the home.",
+      "Ask how many visits are included and the price for each extra visit.",
+      "Ask whether the technician is BPCA or NPTA qualified.",
+    ],
+    faqs: [
+      { question: "Should I deal with a wasp nest myself?", answer: "It is safer to call a professional, especially if the nest is near a door, in a roof space or you are allergic to stings. Nests are only active from spring to autumn and are not reused the following year." },
+      { question: "How long does rat treatment take?", answer: "Usually several visits over two to three weeks, as rats take time to take bait. The technician should also look for entry points and damaged drains so the treatment lasts." },
+      { question: "Does the council deal with rats?", answer: "Many councils, including Southampton City Council, offer a pest control service or advice for residents. Check the council website for what is covered and the current charges." },
+    ],
+  },
+  {
+    slug: "plasterers",
+    profileBase: "plasterer",
+    singular: "Plasterer",
+    plural: "Plasterers",
+    schemaType: "HomeAndConstructionBusiness",
+    relatedServiceSlug: "plastering",
+    intro: "Plasterers, renderers and dry liners in Southampton and nearby Hampshire, researched from company websites, Companies House and the builder catalogue.",
+    registers: [TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Skim, re-plaster or board?", body: "A skim coat goes over sound plaster. Blown or cracked plaster may need hacking off and replacing, and older homes may need lime plaster so the walls can breathe. Ask the plasterer to explain what the walls need and why." },
+      { heading: "Rendering and building control", body: "Rendering or cladding more than a quarter of an external wall can count as renovation under the building regulations, which may mean adding insulation. Ask the renderer whether building control needs to be told." },
+      { heading: "Drying time", body: "New plaster needs time to dry before it is painted, often a week or more depending on thickness and weather. Ask when you can decorate, and use a mist coat first." },
+      { heading: "Mess and protection", body: "Plastering is messy. Ask whether floors and furniture will be covered, whether old plaster will be taken away and if waste removal is in the price." },
+    ],
+    callTips: [
+      "Say which rooms or walls, roughly how big, and whether it is a skim, re-plaster, ceiling or render.",
+      "Send photos showing any cracks, blown plaster or Artex.",
+      "Say whether the room will be empty, and whether there is parking near the door.",
+      "Ask whether the price includes beads, boarding, waste removal and making good around sockets.",
+    ],
+    faqs: [
+      { question: "Can you plaster over Artex?", answer: "Usually yes, with a bonding coat and skim. Artex applied before 2000 may contain asbestos, so it should not be sanded or scraped. If in doubt, have it tested first." },
+      { question: "How long before I can paint new plaster?", answer: "Wait until it is evenly light pink with no dark patches, which often takes several days to a couple of weeks. Use a mist coat of watered-down emulsion first." },
+      { question: "What is K-Rend?", answer: "K-Rend is a brand of through-coloured silicone render that does not usually need painting. Many installers are trained by the manufacturer, so ask whether the guarantee depends on that." },
+    ],
+  },
+  {
+    slug: "flooring-fitters",
+    profileBase: "flooring-fitter",
+    singular: "Flooring fitter",
+    plural: "Flooring fitters",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Carpet, vinyl, LVT, laminate and wood flooring shops and fitters in Southampton and nearby Hampshire, researched from company websites and public listings.",
+    registers: [COMPANIES_HOUSE],
+    checks: [
+      { heading: "Measure and quote", body: "Ask for a free measure at home and a written quote that lists the flooring, underlay, gripper, door bars, fitting and any furniture moving or uplift of the old floor, so quotes can be compared." },
+      { heading: "Subfloor preparation", body: "LVT and vinyl show every bump, so the floor may need latex levelling or plywood first. Ask whether preparation is included, and whether a damp-proof membrane is needed on concrete floors." },
+      { heading: "Door trimming", body: "New flooring and underlay can stop doors opening. Ask whether the fitter will trim doors and whether that is in the price." },
+      { heading: "Flats and noise", body: "Many leases for flats require carpet or a sound-rated underlay. Check your lease before ordering hard flooring." },
+    ],
+    callTips: [
+      "Say which rooms and roughly how big, including stairs and landings.",
+      "Say what flooring you want and what is down now.",
+      "Ask whether uplift and disposal of the old floor is in the price.",
+      "Ask how soon after the measure the floor can be fitted.",
+    ],
+    faqs: [
+      { question: "What is LVT?", answer: "Luxury vinyl tile is a layered vinyl floor made to look like wood or stone. It is water resistant and warm underfoot, and needs a smooth, level subfloor." },
+      { question: "Can flooring go over underfloor heating?", answer: "Many carpets, LVT and engineered woods can, within limits on thickness and tog rating. Ask the fitter to confirm the product is suitable for your heating system." },
+      { question: "How long does carpet fitting take?", answer: "A typical room takes a few hours. A whole house with stairs can take a day or more, depending on preparation and furniture moving." },
+    ],
+  },
+  {
+    slug: "driveway-installers",
+    profileBase: "driveway-installer",
+    singular: "Driveway installer",
+    plural: "Driveway installers",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Block paving, tarmac and resin driveway installers in Southampton and nearby Hampshire, researched from company websites and public listings.",
+    registers: [MARSHALLS, TRUSTMARK, COMPANIES_HOUSE],
+    checks: [
+      { heading: "Permeable surfaces", body: "A new or replacement front driveway over 5 square metres needs planning permission unless it uses a permeable surface, such as permeable block paving or resin bound, or the water runs to a lawn or border. Ask how the installer will deal with surface water." },
+      { heading: "Dropped kerbs", body: "If you need to cross the pavement, you need the highway authority's permission for a dropped kerb. In Southampton that is the city council; elsewhere it is usually Hampshire County Council. Apply before the driveway is built." },
+      { heading: "Doorstep sellers", body: "Driveway work is a common doorstep scam. Never agree work with someone who knocks on your door, and do not pay large sums up front. Ask for a written quote, an address and a landline." },
+      { heading: "Sub-base and guarantee", body: "The depth and type of the sub-base matters more than the surface. Ask what depth of compacted stone will go down, whether a membrane is used, and what the guarantee covers." },
+    ],
+    callTips: [
+      "Say roughly how big the area is and what surface you want: block paving, tarmac, resin, gravel or concrete.",
+      "Send photos, and say what is there now and whether it needs digging out.",
+      "Say whether you need a dropped kerb or drainage.",
+      "Ask for the sub-base depth, the guarantee and the payment stages in writing.",
+    ],
+    faqs: [
+      { question: "Do I need planning permission for a new driveway?", answer: "Not if it is permeable or drains to a lawn or border on your property. A front driveway over 5 square metres made of a non-permeable surface that drains onto the road needs permission." },
+      { question: "Resin bound or block paving?", answer: "Resin bound is smooth, permeable and quick to lay, but needs a sound base. Block paving can be lifted and relaid for repairs. Ask installers for examples of each that are a few years old." },
+      { question: "How do I get a dropped kerb?", answer: "Apply to the highway authority: Southampton City Council for addresses in the city, Hampshire County Council for most of the rest of Hampshire. Only an approved contractor can build it." },
     ],
   },
 ];
@@ -2205,6 +2455,545 @@ export const traders: Trader[] = [
       { label: "Endole business listing", href: "https://open.endole.co.uk/insight/brand/85322-executive-securities-personnel-ltd" },
     ],
   },
+  // heating-engineers: researched 12 December 2026
+  {
+    slug: "gasworks-limited",
+    trade: "heating-engineers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Gasworks",
+    area: "southampton",
+    address: "299 Shirley Road, Southampton, SO15 3HU",
+    phone: "023 8078 3031",
+    website: "https://gasworks.co.uk/",
+    services: ["Boiler installation", "Boiler servicing and repairs", "Central heating and radiators", "Heating controls", "Hot water cylinders", "Gas fires"],
+    credentials: [
+      { label: "Gas Safe registered", detail: "Stated on the company's website. Ask for the engineer's Gas Safe number and check it on the register." },
+    ],
+    summary: "Gasworks Limited (company 04808939) gives its address as 299 Shirley Road, Southampton, and says it has served Hampshire since 1969. Its website lists boiler installation, servicing and repair, central heating, radiators, controls, cylinders and water heaters, warm air heating, gas fires, plumbing and renewables, and publishes separate numbers for Winchester (01962 877735), the New Forest (023 8084 0257), Salisbury and Portsmouth.",
+    sources: [
+      { label: "Company website", href: "https://gasworks.co.uk/boiler-installation-southampton/" },
+    ],
+  },
+  {
+    slug: "rlph-heating-and-plumbing",
+    trade: "heating-engineers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "RLPH Heating & Plumbing",
+    area: "southampton",
+    address: "Southampton",
+    phone: "0800 999 1568",
+    website: "https://rlphplumbing.co.uk/",
+    services: ["Boiler installation", "Boiler servicing", "Central heating", "Unvented cylinders and water systems", "Bathroom plumbing"],
+    credentials: [
+      { label: "Gas Safe registered", detail: "Stated on the company's website." },
+      { label: "Buy With Confidence", detail: "The company's website says it is approved by the Trading Standards Buy With Confidence scheme." },
+      { label: "Worcester Bosch accredited installer", detail: "Stated on the company's website." },
+      { label: "Viessmann approved installer", detail: "Stated on the company's website." },
+    ],
+    summary: "RLPH Heating & Plumbing is the trading name of RLPH Ltd (company 12855475), which says on its website that it is based in Southampton. It lists boiler installation and servicing, central heating, hot and cold water systems including unvented cylinders, bathroom plumbing and general plumbing, and covers Eastleigh, Chandler's Ford, Hedge End, Totton, Romsey, Winchester, Fareham, Gosport and Portsmouth. Ask for the engineer's Gas Safe number before any gas work.",
+    sources: [
+      { label: "Company website", href: "https://rlphplumbing.co.uk/" },
+    ],
+  },
+  {
+    slug: "better-call-wes",
+    trade: "heating-engineers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Better Call Wes",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07700 155655",
+    website: "https://bettercallwes.co.uk/",
+    services: ["Boiler installation", "Boiler repairs and breakdowns", "Boiler servicing", "Central heating", "Power flushing", "Plumbing repairs"],
+    credentials: [
+      { label: "Gas Safe registered", detail: "The website gives Gas Safe registration number 558654." },
+    ],
+    summary: "Better Call Wes is a Southampton gas engineer whose website gives Gas Safe registration number 558654. It lists boiler installation, repairs, emergency breakdowns and servicing, central heating, power flushing and plumbing and toilet repairs, covering the SO14 to SO53 postcodes including Eastleigh, Chandler's Ford and Hedge End, Monday to Friday. It offers a 12-month workmanship guarantee.",
+    sources: [
+      { label: "Company website", href: "https://bettercallwes.co.uk/" },
+    ],
+  },
+  // window-and-door-fitters: researched 12 December 2026
+  {
+    slug: "ridon-glass-limited",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Ridon Glass Limited",
+    area: "southampton",
+    address: "Bridge House, 120-124 Macnaghten Road, Southampton, SO18 1GH",
+    phone: "023 8022 5622",
+    website: "https://www.ridonglass.co.uk/",
+    services: ["Double glazed windows", "Replacement doors", "Composite doors", "Glass supply, fitting and repair", "Mirrors"],
+    credentials: [
+      { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
+    ],
+    summary: "Ridon Glass Limited (company 02242342) was incorporated in April 1988 and trades from Bridge House on Macnaghten Road in Bitterne, Southampton. Solidor's installer listing describes double glazed window and door replacement, a full glazing service of supply, installation and repair, and mirrors, and says it has worked for Hampshire and Southampton councils, main contractors and property management companies. Ask which competent person scheme will certify your windows.",
+    sources: [
+      { label: "Solidor installer listing", href: "https://www.solidor.co.uk/installers/ridon-glass" },
+      { label: "Endole company record", href: "https://open.endole.co.uk/insight/company/02242342-ridon-glass-limited" },
+    ],
+  },
+  {
+    slug: "p-and-k-lacey-southampton-ltd",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "P & K Lacey (Southampton) Ltd",
+    area: "southampton",
+    address: "5-7 Park Road, Freemantle, Southampton, SO15 3AS",
+    phone: "023 8063 1555",
+    website: "https://www.pklacey-southampton.co.uk/",
+    services: ["Windows made and fitted", "Doors made and fitted", "Composite doors", "Conservatories", "Commercial and new-build glazing"],
+    credentials: [
+      { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
+    ],
+    summary: "P & K Lacey (Southampton) Ltd is based at Park Road in Freemantle, Southampton. Solidor's installer listing says it makes and installs windows and doors and builds conservatories for homes and commercial projects, including new builds and renovations along the south coast, and gives opening hours of 8am to 4.30pm on weekdays. It is also in the builder catalogue for renovation work.",
+    sources: [
+      { label: "Solidor installer listing", href: "https://solidor.co.uk/installers/p-k-lacey-southampton-ltd" },
+    ],
+    builderSlug: "p-and-k-lacey-southampton-ltd",
+  },
+  {
+    slug: "aldridge-installations-ltd",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Aldridge Installations Ltd",
+    area: "totton",
+    address: "60 High Street, Totton, Southampton, SO40 9HN",
+    phone: "023 8086 5685",
+    website: "https://aldridgeinstallations.co.uk/",
+    services: ["Double glazed windows", "Composite, uPVC and aluminium doors", "Bi-fold, patio and sliding doors", "Conservatories", "Roof lanterns and rooflights"],
+    credentials: [
+      { label: "FENSA", detail: "The company's website shows FENSA registration." },
+      { label: "REHAU Authorised Partner", detail: "Stated on the company's website." },
+    ],
+    summary: "Aldridge Installations Ltd has a base on Totton High Street and says on its website that it was established in 2013. It lists double glazed windows, composite, uPVC, aluminium, French, patio, bi-fold and sliding doors, conservatories, roof lanterns, rooflights and outdoor living spaces, and covers Southampton, Totton, the New Forest, Winchester and the rest of Hampshire.",
+    sources: [
+      { label: "Company website", href: "https://aldridgeinstallations.co.uk/" },
+    ],
+  },
+  {
+    slug: "south-coast-window-solutions-ltd",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "South Coast Window Solutions Ltd",
+    area: "fareham",
+    address: "Unit 1, Horseshoe Paddocks Business Centre, Laveys Lane, Titchfield, Fareham, PO15 6RT",
+    phone: "01489 799964",
+    website: "https://southcoastinstallations.co.uk/",
+    services: ["Windows", "Composite front and back doors", "French and stable doors", "Conservatories"],
+    credentials: [
+      { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "South Coast Window Solutions Ltd is a family-owned window, door and conservatory firm with a showroom near Titchfield, Fareham. Solidor's installer listing says it has been established in the Southampton area since 1985 and uses its own workforce rather than subcontractors or commission-only sales staff. Its Which? Trusted Traders listing also mentions a showroom on West Street, Fareham.",
+    sources: [
+      { label: "Solidor installer listing", href: "https://www.solidor.co.uk/installers/south-coast-window-solutions-ltd" },
+      { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/south-coast-window-solutions-ltd" },
+    ],
+  },
+  // solar-installers: researched 12 December 2026
+  {
+    slug: "powerforce-renewables",
+    trade: "solar-installers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Powerforce Renewables",
+    area: "eastleigh",
+    address: "Unit 16, East Horton Business Park, Eastleigh, SO50 7DZ",
+    phone: "023 8155 0161",
+    website: "https://pfrenewables.co.uk/",
+    services: ["Solar panels", "Home battery storage", "EV charger installation", "Heat pumps", "Commercial solar"],
+    credentials: [
+      { label: "MCS certified", detail: "Stated on the company's website." },
+      { label: "NICEIC", detail: "The company's website says it is NICEIC approved." },
+      { label: "RECC", detail: "The company's website says it is a Renewable Energy Consumer Code member." },
+    ],
+    summary: "Powerforce Renewables is based at East Horton Business Park near Fair Oak, Eastleigh. Its website lists solar panels, home battery storage, EV charger installation, heat pumps and air conditioning, commercial solar, solar for flats and maintenance, and covers Southampton, Eastleigh, Winchester, Romsey, Totton, Fareham, Portsmouth and the rest of Hampshire. Ask for its MCS certificate number before you sign.",
+    sources: [
+      { label: "Company website", href: "https://pfrenewables.co.uk/home-solar-installer-southampton/" },
+    ],
+  },
+  {
+    slug: "energize-uk-limited",
+    trade: "solar-installers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Energize (UK) Limited",
+    area: "eastleigh",
+    address: "Unit 8, East Horton Business Park, Knowle Lane, Eastleigh, SO50 7DZ",
+    phone: "01329 800680",
+    website: "https://energize.uk.com/",
+    services: ["Solar panels", "Battery storage", "Air source heat pumps", "Underfloor heating"],
+    credentials: [
+      { label: "MCS certified", detail: "Stated on the company's website." },
+      { label: "RECC", detail: "The company's website says it is a Renewable Energy Consumer Code member." },
+      { label: "Tesla Certified installer", detail: "Stated on the company's website." },
+    ],
+    summary: "Energize (UK) Limited (company 08256452) says on its website that it was founded in 2012 and works from East Horton Business Park near Eastleigh. It lists solar panels, battery storage, heat pumps and underfloor heating, says it is an Octopus Energy trusted partner and Tesla certified, offers IWA insurance-backed warranties, and covers Hampshire, Dorset, Wiltshire, Surrey, Sussex, Berkshire, Oxfordshire and Somerset.",
+    sources: [
+      { label: "Company website", href: "https://energize.uk.com/" },
+    ],
+  },
+  {
+    slug: "infinity-energy-services-ltd",
+    trade: "solar-installers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Infinity Energy Services Ltd",
+    area: "fareham",
+    address: "Swanwick, Hampshire",
+    phone: "0800 909 8882",
+    website: "https://www.infinity-energy.co.uk/",
+    services: ["Solar panels", "Battery storage", "EV charging points", "Air source heat pumps", "Air conditioning"],
+    credentials: [
+      { label: "MCS certified", detail: "Stated on the company's website." },
+      { label: "RECC", detail: "The company's website says it is a Renewable Energy Consumer Code member." },
+    ],
+    summary: "Infinity Energy Services Ltd (company 07776432) says on its website that it is based at Swanwick, between Southampton and Fareham, and has installed solar since 2011. It lists solar panels, battery storage, EV charging points, air source heat pumps, air conditioning and commercial LED lighting, covering Southampton, Totton, Chandler's Ford, Hedge End, Netley, Hamble, Warsash, Eastleigh, Fareham, Winchester and Portsmouth.",
+    sources: [
+      { label: "Company website", href: "https://www.infinity-energy.co.uk/solar-panels-southampton/" },
+    ],
+  },
+  // drainage-engineers: researched 12 December 2026
+  {
+    slug: "1st-porter-call-ltd",
+    trade: "drainage-engineers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "1st Porter Call Ltd",
+    area: "eastleigh",
+    address: "Chandler's Ford, SO53",
+    phone: "023 8026 5599",
+    website: "https://1stportercall.co.uk/",
+    services: ["Drain unblocking", "CCTV drain surveys", "Emergency drain clearance", "Drain repairs", "Rat-proofing drains", "Water supply pipe replacement"],
+    credentials: [
+      { label: "Buy With Confidence", detail: "The company's website says it is a member of the Trading Standards Buy With Confidence scheme." },
+      { label: "DBS-checked engineers", detail: "Stated on the company's website." },
+    ],
+    summary: "1st Porter Call Ltd (company 09447759) was founded in 2008 by Alan Porter and gives a trading address in Chandler's Ford, with engineers based around Eastleigh. Its website lists drain unblocking, CCTV drain surveys, 24-hour emergency drain clearance, drain repairs, rat-proofing and water supply pipe replacement across Southampton, Eastleigh, Chandler's Ford, Hedge End, Romsey, Winchester, Fareham and Portsmouth. It also lists a mobile, 07920 752572.",
+    sources: [
+      { label: "Company website", href: "https://1stportercall.co.uk/" },
+    ],
+  },
+  {
+    slug: "clear-drainage-ltd",
+    trade: "drainage-engineers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Clear Drainage Ltd",
+    area: "southampton",
+    address: "Southampton, SO18",
+    phone: "023 8198 0110",
+    website: "https://clear-drainage.co.uk/",
+    services: ["Drain unblocking", "24-hour emergency call-outs", "Drain jetting", "CCTV drain surveys", "Drain repairs", "Commercial drainage"],
+    credentials: [
+      { label: "Companies House", detail: "Private limited company 17027788 registered in England and Wales." },
+    ],
+    summary: "Clear Drainage Ltd (company 17027788) has a registered office in the SO18 area of Southampton. Its website lists 24-hour drain unblocking, jetting and cleaning, CCTV surveys, drain repairs and maintenance, commercial drainage and blocked toilets, sinks and showers, and says it covers Southampton and towns within about 60 miles. It is a recently incorporated company, so ask how long the engineers have worked in drainage.",
+    sources: [
+      { label: "Company website", href: "https://clear-drainage.co.uk/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/17027788" },
+    ],
+  },
+  {
+    slug: "smart-drainz-ltd",
+    trade: "drainage-engineers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Smart Drainz Ltd",
+    area: "new-forest",
+    address: "Unit 3, Old Brickyard Road, Sandleheath, Fordingbridge, SP6 1PA",
+    phone: "0333 202 7129",
+    website: "https://www.smartdrainz.co.uk/",
+    services: ["Blocked drains", "CCTV drain surveys", "Drain relining and repairs", "Septic tanks and treatment plants", "Soakaways"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+    ],
+    summary: "Smart Drainz Ltd is based at Sandleheath, near Fordingbridge on the western edge of the New Forest. Its Which? Trusted Traders listing covers blocked drains, CCTV drain surveys, emergency drain clearance, drain installation, high-pressure jetting, drain relining, septic tank emptying and installation, treatment plant servicing, pump stations and soakaways, across Hampshire, Dorset and Wiltshire including Winchester and Salisbury.",
+    sources: [
+      { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/smart-drainz-ltd" },
+    ],
+  },
+  // damp-proofing-specialists: researched 12 December 2026
+  {
+    slug: "timberwise-warsash",
+    trade: "damp-proofing-specialists",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Timberwise (UK) Ltd, Warsash",
+    area: "fareham",
+    address: "24 Shore Road, Warsash, Southampton, SO31 9FU",
+    phone: "01489 807063",
+    website: "https://www.timberwise.co.uk/locations/south-west/southampton/",
+    services: ["Damp surveys and reports", "Rising and penetrating damp", "Condensation and mould control", "Dry rot, wet rot and woodworm", "Basement waterproofing", "Wall tie replacement"],
+    credentials: [
+      { label: "Property Care Association", detail: "Listed as a PCA member, and the PCA logo is shown on the company's website." },
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "TrustMark", detail: "Listed on TrustMark at the Warsash address." },
+    ],
+    summary: "Timberwise (UK) Ltd is a national damp and timber firm with a branch at Shore Road in Warsash, between Southampton and Fareham. Its website lists damp surveys, rising and penetrating damp, condensation and mould, dry rot, wet rot and woodworm, structural repairs, basement waterproofing and wall tie replacement. Its Which? Trusted Traders listing covers Southampton, Eastleigh, Fareham and Portsmouth, and the PCA member list also shows a Winchester office on 01962 706120.",
+    sources: [
+      { label: "Company website", href: "https://www.timberwise.co.uk/locations/south-west/southampton/" },
+      { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/timberwise-fareham" },
+      { label: "Damp register (PCA members)", href: "https://thedampregister.co.uk/city/southampton/" },
+    ],
+  },
+  {
+    slug: "new-forest-property-care-ltd",
+    trade: "damp-proofing-specialists",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "New Forest Property Care Ltd",
+    area: "new-forest",
+    address: "Lymington, SO41",
+    phone: "01590 610069",
+    website: "https://newforestpropertycare.co.uk/",
+    services: ["Damp proofing", "Timber preservation", "Condensation and ventilation", "Structural repairs"],
+    credentials: [
+      { label: "Property Care Association", detail: "Listed as a PCA member contractor when this profile was researched." },
+    ],
+    summary: "New Forest Property Care Ltd is a damp and timber contractor based in Lymington, listed as a Property Care Association member. The PCA member listing covers damp proofing, timber preservation, condensation and ventilation, and structural repairs. Ask for a written survey that names the cause of the damp before agreeing to treatment.",
+    sources: [
+      { label: "Damp register (PCA members)", href: "https://thedampregister.co.uk/city/southampton/" },
+    ],
+  },
+  {
+    slug: "iddis-independent-damp-and-decay-inspection",
+    trade: "damp-proofing-specialists",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "IDDIS (Independent Damp & Decay Inspection Services)",
+    area: "southampton",
+    address: "Southampton, SO31",
+    phone: "07789 200833",
+    website: "https://johngoble.com/",
+    services: ["Independent damp surveys", "Timber decay and woodworm inspections", "Basement waterproofing advice", "Structural repair advice"],
+    credentials: [
+      { label: "Property Care Association", detail: "Listed as a PCA member independent surveyor when this profile was researched." },
+    ],
+    summary: "IDDIS (Independent Damp & Decay Inspection Services) is an independent damp and timber surveyor in the SO31 area of Southampton, listed as a Property Care Association member. An independent surveyor reports on the cause of damp or decay without selling the treatment, which can help when a mortgage lender asks for a damp report or you want a second opinion.",
+    sources: [
+      { label: "Damp register (PCA members)", href: "https://thedampregister.co.uk/city/southampton/" },
+    ],
+  },
+  // pest-control: researched 12 December 2026
+  {
+    slug: "hampshire-pest-control-247",
+    trade: "pest-control",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Hampshire Pest Control 247",
+    area: "southampton",
+    address: "Southampton",
+    phone: "023 8218 2784",
+    website: "https://hpc247.co.uk/",
+    services: ["Rats and mice", "Wasp nests", "Bird proofing", "Insects and bed bugs", "Commercial pest control contracts"],
+    credentials: [
+      { label: "BPCA member", detail: "The company's website shows British Pest Control Association membership." },
+      { label: "SafeContractor approved", detail: "Stated on the company's website." },
+    ],
+    summary: "Hampshire Pest Control 247 (HPC247) says on its website that it has worked for nearly 30 years and covers Southampton, Portsmouth, Eastleigh, Winchester and Basingstoke. It lists rodent, wasp, bird, flying and crawling insect control, bed bug heat treatment, solar panel bird proofing and commercial pest control, washroom and hygiene services. It is a member of the Hampshire Chamber of Commerce and has a Portsmouth number, 023 9309 2974.",
+    sources: [
+      { label: "Company website", href: "https://hpc247.co.uk/" },
+    ],
+  },
+  {
+    slug: "mikes-pest-solutions",
+    trade: "pest-control",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Mike's Pest Solutions",
+    area: "eastleigh",
+    address: "Eastleigh, SO50",
+    phone: "07985 330920",
+    website: "https://www.mikes-pest-solutions.co.uk/",
+    services: ["Rats and mice", "Wasps and ants", "Fleas, bed bugs and cockroaches", "Pest surveys and proofing", "Mole control"],
+    credentials: [
+      { label: "NPTA", detail: "The website shows National Pest Technicians Association membership." },
+      { label: "BASIS PROMPT", detail: "The website shows BASIS PROMPT registration." },
+      { label: "British Mole Catchers Register", detail: "Stated on the website." },
+    ],
+    summary: "Mike's Pest Solutions is based in Eastleigh. Its website lists rat and mouse control, wasps, ants, cockroaches, fleas and bed bugs, sanitation and remedial proofing work, pest surveys and inspections and drainage surveys, and covers Eastleigh, Southampton, the New Forest and the rest of Hampshire.",
+    sources: [
+      { label: "Company website", href: "https://www.mikes-pest-solutions.co.uk/" },
+    ],
+  },
+  {
+    slug: "latham-pest-control",
+    trade: "pest-control",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Latham Pest Control",
+    area: "eastleigh",
+    address: "Chandler's Ford, SO53",
+    phone: "023 8027 1491",
+    website: "https://www.lathampestcontrol.co.uk/",
+    services: ["Rats and mice", "Wasp nests", "Ants and bed bugs", "Commercial pest contracts", "Loft clearance"],
+    credentials: [
+      { label: "Local business", detail: "Gives a Chandler's Ford address and a landline on its website." },
+    ],
+    summary: "Latham Pest Control is based in Chandler's Ford. Its website lists rodent prevention and removal, wasps, ants, bed bugs, commercial pest control contracts and loft clearance, covering Eastleigh, Southampton, Hampshire and Wiltshire, Monday to Saturday from 8am to 8pm. The website does not name a trade body, so ask about the technician's qualifications.",
+    sources: [
+      { label: "Company website", href: "https://www.lathampestcontrol.co.uk/" },
+    ],
+  },
+  // plasterers: researched 12 December 2026
+  {
+    slug: "gj-lovell-plastering-ltd",
+    trade: "plasterers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "GJ Lovell Plastering Ltd",
+    area: "southampton",
+    address: "Southampton, SO16",
+    phone: "07718 316961",
+    website: "https://www.gjlovellplastering.co.uk/",
+    services: ["Plastering and skimming", "Rendering", "K-Rend", "Dry lining", "Floor screeding", "Coving"],
+    credentials: [
+      { label: "Companies House", detail: "Private limited company 08348362 registered in England and Wales." },
+      { label: "K-Rend installer", detail: "The website says the company is a certified K-Rend installer." },
+    ],
+    summary: "GJ Lovell Plastering Ltd (company 08348362) is based in the SO16 area of Southampton. Its website lists general plastering, rendering including K-Rend silicone render, dry lining, floor screeding and coving, and covers Southampton, Eastleigh, Romsey, Winchester and the rest of Hampshire, with office hours of 8am to 6pm on weekdays.",
+    sources: [
+      { label: "Company website", href: "https://www.gjlovellplastering.co.uk/" },
+    ],
+  },
+  {
+    slug: "the-proper-plaster-company",
+    trade: "plasterers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "The Proper Plaster Company",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07842 840876",
+    website: "https://properplastercompany.co.uk/",
+    services: ["Plastering", "Skimming", "Dry lining", "Rendering", "Decorative plasterwork and repairs"],
+    credentials: [
+      { label: "Limited company", detail: "Trades as The Proper Plaster Company LTD, according to its website." },
+    ],
+    summary: "The Proper Plaster Company says on its website that it is based in Southampton and has more than 15 years of experience. It lists plastering, skimming, dry lining, rendering, decorative work and repairs, and covers Southampton, Chandler's Ford, Romsey, Winchester and the rest of Hampshire.",
+    sources: [
+      { label: "Company website", href: "https://properplastercompany.co.uk/plastering" },
+    ],
+  },
+  // flooring-fitters: researched 12 December 2026
+  {
+    slug: "mr-h-carpets-and-flooring",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Mr H Carpets & Flooring",
+    area: "southampton",
+    address: "1 Bevois Hill, Southampton, SO14 0SJ",
+    phone: "023 8063 7859",
+    website: "https://www.mrhcarpets.com/",
+    services: ["Carpets and stair runners", "LVT", "Vinyl flooring", "Hardwood flooring", "Rugs", "Fitting and installation"],
+    credentials: [
+      { label: "Carpet Foundation", detail: "The Carpet Foundation logo is shown on the company's website." },
+    ],
+    summary: "Mr H Carpets & Flooring has a showroom at Bevois Hill, Southampton, and describes itself as a family business with more than 45 years of experience. Its website lists carpets, stair runners, LVT, vinyl, hardwood flooring and rugs, with fitting and free quotes. The showroom opens 9.30am to 5pm on weekdays and 9.30am to 2pm on Saturdays.",
+    sources: [
+      { label: "Company website", href: "https://www.mrhcarpets.com/" },
+    ],
+  },
+  {
+    slug: "feature-floors-and-carpets",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Feature Floors & Carpets",
+    area: "southampton",
+    address: "12 Hann Road, Southampton, SO16 8LN",
+    phone: "023 8073 6004",
+    website: "https://www.featurefloorsandcarpets.co.uk/",
+    services: ["Carpets", "Laminate flooring", "Hardwood flooring", "Carpet fitting", "Uplift and disposal of old carpet", "Door trimming"],
+    credentials: [
+      { label: "Mobile showroom", detail: "Brings flooring samples to the customer's home, according to its website." },
+    ],
+    summary: "Feature Floors & Carpets is based on Hann Road, Southampton, and says it has traded for more than 20 years. Its website lists carpets, laminate and hardwood flooring, carpet fitting, uplift and disposal of old carpet, door trimming and home measuring with a visiting showroom, and covers Southampton, Eastleigh, Winchester, Fareham, Romsey and as far as Bournemouth and Poole.",
+    sources: [
+      { label: "Company website", href: "https://www.featurefloorsandcarpets.co.uk/carpets-southampton/" },
+    ],
+  },
+  {
+    slug: "waterside-carpets",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Waterside Carpets",
+    area: "new-forest",
+    address: "53 Long Lane, Holbury, Southampton, SO45 2LG",
+    phone: "023 8089 8460",
+    website: "https://www.watersidecarpets.co.uk/",
+    services: ["Carpets", "Sheet and cushioned vinyl", "LVT", "Laminate", "Fitting by its own fitters", "Uplift and disposal"],
+    credentials: [
+      { label: "Own fitters", detail: "The website says fitting is done by its own fitters." },
+    ],
+    summary: "Waterside Carpets has a showroom on Long Lane in Holbury, near Hythe on the Waterside. Its website lists carpets, sheet and cushioned vinyl, LVT and laminate, fitted by its own fitters, with free estimates and samples and uplift of old flooring. It covers Southampton, Hythe, Totton, Romsey, Eastleigh, the New Forest, Lyndhurst, Ringwood, Fordingbridge, Winchester and Fareham.",
+    sources: [
+      { label: "Company website", href: "https://www.watersidecarpets.co.uk/" },
+    ],
+  },
+  {
+    slug: "g-e-nichols-flooring-ltd",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "G E Nichols Flooring Ltd",
+    area: "eastleigh",
+    address: "Chandler's Ford, SO53",
+    phone: "023 8026 5048",
+    website: "https://www.gnicholsflooring.co.uk/",
+    services: ["Carpets and stair carpets", "LVT and vinyl", "Contract and safety flooring", "Wet room flooring", "Floor preparation and damp-proof membranes"],
+    credentials: [
+      { label: "Companies House", detail: "Private limited company 07988208 registered in England and Wales." },
+    ],
+    summary: "G E Nichols Flooring Ltd (company 07988208) trades from Chandler's Ford and says it has worked in flooring since 1980. Its website lists carpets and rugs, vinyl, LVT including Amtico and Karndean, contract and safety flooring, wet room flooring, stair carpets and floor preparation with damp-proof membranes, with a mobile showroom. It covers Eastleigh, Southampton, Romsey and Hampshire and also lists a mobile, 07860 348245.",
+    sources: [
+      { label: "Company website", href: "https://www.gnicholsflooring.co.uk/" },
+    ],
+  },
+  // driveway-installers: researched 12 December 2026
+  {
+    slug: "southern-surfacing-solutions-limited",
+    trade: "driveway-installers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Southern Surfacing Solutions Limited",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07360 270380",
+    website: "https://southern-surfacing.co.uk/",
+    services: ["Block paving driveways", "Tarmac surfacing", "Dropped kerbs", "Paths and hard landscaping", "Groundworks"],
+    credentials: [
+      { label: "Brett approved installer", detail: "Stated on its TrustATrader listing." },
+      { label: "NRSWA registered", detail: "Its TrustATrader listing says it is registered under the New Roads and Street Works Act, needed for work on the highway." },
+    ],
+    summary: "Southern Surfacing Solutions Limited was incorporated in May 2013 and is based in Southampton. Its TrustATrader listing covers block paving and driveways, tarmac, paths, drop kerbs, groundworks, hard landscaping, road and line marking, tarmac delivery and plant hire, across Southampton, Winchester and Hampshire.",
+    sources: [
+      { label: "TrustATrader listing", href: "https://www.trustatrader.com/traders/southern-surfacing-solutions-limited-blockpaving-driveways-portswood-and-bitterne" },
+    ],
+  },
+  {
+    slug: "county-block-paving-and-surfacing",
+    trade: "driveway-installers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "County Block Paving & Surfacing",
+    area: "romsey",
+    address: "Landford, SP5",
+    phone: "023 8235 7279",
+    website: "https://countyblockpaving.co.uk/",
+    services: ["Block paving", "Resin driveways", "Tarmac driveways", "Patios"],
+    credentials: [
+      { label: "Marshalls and Brett approved", detail: "The company's website lists Marshalls, Brett, Bradstone, Stonemarket and Tobermore." },
+      { label: "Guild of Master Craftsmen", detail: "Stated on the company's website." },
+    ],
+    summary: "County Block Paving & Surfacing is based at Landford, just over the Wiltshire border west of Romsey, and says on its website that it was established in 1990. It lists resin, tarmac and block paved driveways and patios, and covers Southampton, Romsey, Totton, Eastleigh, Winchester, the rest of Hampshire, Salisbury and parts of Dorset.",
+    sources: [
+      { label: "Company website", href: "https://countyblockpaving.co.uk/" },
+    ],
+  },
+  {
+    slug: "newdrives-fareham",
+    trade: "driveway-installers",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Newdrives",
+    area: "fareham",
+    address: "Fareham, Hampshire",
+    phone: "01329 847777",
+    website: "https://newdrives.co.uk/",
+    services: ["Driveways", "Block paving", "Tarmac and macadam", "Concrete", "Paths and patios", "Landscaping"],
+    credentials: [
+      { label: "Buy With Confidence", detail: "The website says it is a member of Hampshire Trading Standards' Buy With Confidence scheme." },
+      { label: "Marshalls and Brett approved", detail: "The website says it is on the Marshalls approved register and a Brett approved installer." },
+    ],
+    summary: "Newdrives is a Fareham driveway firm that says it has more than 40 years of experience. Its website lists driveways, roads, paths and patios in block paving, macadam, tarmac and concrete, resurfacing, landscaping and restoration, across Fareham, Gosport, Stubbington, Lee-on-the-Solent, Warsash, Locks Heath, Park Gate, Portchester, Portsmouth, Southampton and Romsey.",
+    sources: [
+      { label: "Company website", href: "https://newdrives.co.uk/" },
+    ],
+  },
 ];
 
 export function getTrade(slug: string | undefined) {
@@ -2311,5 +3100,9 @@ export const tradeFilterChips: Array<{ id: string; label: string; pattern: RegEx
   { id: "trustmark", label: "TrustMark", pattern: /trustmark/i, field: "credentials" },
   { id: "arb", label: "ARB Approved", pattern: /\barb approved/i, field: "credentials" },
   { id: "nfrc", label: "NFRC roofer", pattern: /nfrc|national federation of roofing/i, field: "credentials" },
+  { id: "fensa", label: "FENSA", pattern: /fensa/i, field: "credentials" },
+  { id: "mcs", label: "MCS certified", pattern: /\bmcs\b/i, field: "credentials" },
+  { id: "pca", label: "Property Care Association", pattern: /property care association/i, field: "credentials" },
+  { id: "bpca", label: "BPCA or NPTA", pattern: /\bbpca\b|\bnpta\b|pest control association|pest technicians/i, field: "credentials" },
   { id: "emergency", label: "Emergency or 24-hour", pattern: /emergency|24.?hour|24\/7|out of hours/i, field: "services" },
 ];

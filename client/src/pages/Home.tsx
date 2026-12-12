@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Bath, KeyRound, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, Fence, ShieldCheck, Sofa, TreeDeciduous, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bath, Bug, Car, DoorOpen, Droplets, Flame, Layers, LayoutGrid, Sun, Waves, KeyRound, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, Fence, ShieldCheck, Sofa, TreeDeciduous, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import SearchPanel from "@/components/SearchPanel";
@@ -23,7 +23,7 @@ const serviceIcons: Record<string, LucideIcon> = {
   plumbing: Wrench,
 };
 
-const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel, "tree-surgeons": TreeDeciduous, roofers: House, "kitchen-fitters": Sofa, "bathroom-fitters": Bath, "fencing-contractors": Fence, "security-companies": ShieldCheck };
+const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel, "tree-surgeons": TreeDeciduous, roofers: House, "kitchen-fitters": Sofa, "bathroom-fitters": Bath, "fencing-contractors": Fence, "security-companies": ShieldCheck, "heating-engineers": Flame, "window-and-door-fitters": DoorOpen, "solar-installers": Sun, "drainage-engineers": Waves, "damp-proofing-specialists": Droplets, "pest-control": Bug, plasterers: Layers, "flooring-fitters": LayoutGrid, "driveway-installers": Car };
 
 const featuredGuides = [
   { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder or tradesperson", summary: "Company records, insurance, written quotes and the questions worth asking first." },
