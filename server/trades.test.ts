@@ -60,9 +60,9 @@ describe("plumbers, electricians and locksmiths", () => {
 describe("trade town pages", () => {
   it("are not built from firms based elsewhere", () => {
     expect(getTradeAreaPages().map((page) => page.path).sort()).toEqual([
-      "/bathroom-fitters/fareham/", "/bathroom-fitters/southampton/",
+      "/bathroom-fitters/fareham/", "/bathroom-fitters/southampton/", "/carpenters/southampton/", "/cleaners/southampton/",
       "/electricians/eastleigh/", "/electricians/fareham/", "/electricians/hedge-end/", "/electricians/new-forest/", "/electricians/romsey/", "/electricians/southampton/", "/electricians/winchester/",
-      "/fencing-contractors/new-forest/", "/heating-engineers/southampton/", "/kitchen-fitters/eastleigh/", "/kitchen-fitters/southampton/",
+      "/fencing-contractors/new-forest/", "/glaziers/southampton/", "/handymen/southampton/", "/heating-engineers/southampton/", "/kitchen-fitters/eastleigh/", "/kitchen-fitters/southampton/",
       "/landscapers/southampton/", "/locksmiths/southampton/", "/painters-and-decorators/southampton/",
       "/plasterers/southampton/", "/plumbers/eastleigh/", "/plumbers/fareham/", "/plumbers/hedge-end/", "/plumbers/new-forest/", "/plumbers/romsey/", "/plumbers/southampton/", "/plumbers/totton/", "/plumbers/winchester/",
       "/roofers/eastleigh/", "/roofers/fareham/", "/roofers/hedge-end/", "/roofers/southampton/",
