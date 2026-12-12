@@ -7,7 +7,7 @@ const pagePath = "/guides/planning-permission";
 const external = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight size={13} aria-hidden="true" /></a>;
 
 export default function PlanningPermissionGuide() {
-  return <GuideArticleLayout path={pagePath} headline="Do I need planning permission? A guide for Hampshire homeowners" section="Planning and approvals" publishedDate="2026-11-27">
+  return <GuideArticleLayout findBuilders="extensions" path={pagePath} headline="Do I need planning permission? A guide for Hampshire homeowners" section="Planning and approvals" publishedDate="2026-11-27">
     <section aria-labelledby="short-answer">
       <h2 id="short-answer">The short answer</h2>
       <p>Some extensions, loft conversions and porches can be built without a planning application, under rules called <strong>permitted development</strong>. Many others need planning permission. Whether your project qualifies depends on the type of property, what has already been built, where the home is, and the exact size and design of the work. This guide covers England. It explains the main questions to ask, but it is not legal or planning advice, and the council's answer is the one that counts.</p>

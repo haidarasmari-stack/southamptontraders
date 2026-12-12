@@ -6,7 +6,7 @@ import { hiringChecks } from "@/data/serviceGuidance";
 const pagePath = "/guides/checking-a-builder";
 
 export default function CheckingABuilderGuide() {
-  return <GuideArticleLayout path={pagePath} headline="How to check a builder before you hire" section="Hiring guidance" publishedDate="2026-11-27">
+  return <GuideArticleLayout findBuilders="extensions" path={pagePath} headline="How to check a builder before you hire" section="Hiring guidance" publishedDate="2026-11-27">
     <section aria-labelledby="why-check">
       <h2 id="why-check">Why you should check for yourself</h2>
       <p>Southampton Traders lists businesses from public company and trade sources. We do not vet, rate or recommend them. Whichever site you use to find a builder, a few minutes of your own checks using official registers is the most reliable way to avoid problems.</p>

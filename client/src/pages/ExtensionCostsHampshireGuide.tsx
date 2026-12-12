@@ -21,10 +21,10 @@ const price = (projectType: ProjectTypeId, area: number, locationSlug: string) =
   formatRange(estimateCost({ projectType, area, locationSlug, finish: "standard", kitchen: false, bathroom: false, fees: true, includeVat: false }).total);
 
 export default function ExtensionCostsHampshireGuide() {
-  return <GuideArticleLayout path={pagePath} headline="How much does an extension cost in Hampshire? 2026 prices" section="Costs and budgets" publishedDate="2026-12-09">
+  return <GuideArticleLayout findBuilders="extensions" path={pagePath} headline="How much does an extension cost in Hampshire? 2026 prices" section="Costs and budgets" publishedDate="2026-12-09">
     <section aria-labelledby="short-answer">
       <h2 id="short-answer">The short answer</h2>
-      <p>Using our <Link href="/extension-cost-calculator/">cost calculator's</Link> 2026 rates, a 15 m² single-storey rear extension with a standard finish works out at roughly <strong>{price("single-storey", 15, "southampton")}</strong> in Southampton and most of South Hampshire, including design and approval fees but not VAT. These are estimates for planning a budget, not quotes from any listed business. Real prices depend on the house, the ground, the design and the finish, so compare written quotes from the same brief.</p>
+      <p>Using our <Link href="/extension-cost-calculator/">cost calculator's</Link> 2026 rates, a 15 m² single-storey rear extension with a standard finish works out at roughly <strong>{price("single-storey", 15, "southampton")}</strong> in Southampton and most of South Hampshire, including design and approval fees but not VAT. These are estimates for planning a budget, not quotes from any listed business. Real prices depend on the house, the ground, the design and the finish, so compare written quotes from the same brief. When you are ready, our directory lists <Link href="/services/extensions/southampton/">house extension builders in Southampton</Link> and <Link href="/locations/southampton/">all builders in Southampton</Link>, with each firm's contact details and services.</p>
     </section>
 
     <section aria-labelledby="examples">
@@ -75,7 +75,8 @@ export default function ExtensionCostsHampshireGuide() {
     </section>
 
     <div className="content-page-cta">
-      <Link className="button" href="/services/extensions/">Browse extension builders <ArrowRight size={16} aria-hidden="true" /></Link>
+      <Link className="button" href="/services/extensions/southampton/">Extension builders in Southampton <ArrowRight size={16} aria-hidden="true" /></Link>
+      <Link className="button button-outline" href="/services/extensions/">Extension builders across Hampshire <ArrowRight size={16} aria-hidden="true" /></Link>
       <Link className="button button-outline" href="/guides/home-extension-planning/">Plan your extension <ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
   </GuideArticleLayout>;
