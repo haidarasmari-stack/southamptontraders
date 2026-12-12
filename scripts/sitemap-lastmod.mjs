@@ -1,8 +1,13 @@
+import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const CATALOG = ["client/src/data/builders.json", "client/src/data/listing-placement-overrides.json", "client/src/data/catalog.ts"];
 const GUIDE_LAYOUT = "client/src/components/GuideArticleLayout.tsx";
-/** Plumber, electrician and locksmith pages: data, page components and card. */
+// Trade hub, town and profile path prefixes, read from the trade definitions (before the traders list) in trades.ts.
+const TRADE_DEFINITIONS = readFileSync("client/src/data/trades.ts", "utf8").split("export const traders")[0];
+const TRADE_PREFIXES = [...TRADE_DEFINITIONS.matchAll(/^    (?:slug|profileBase): "([a-z-]+)",$/gm)].map((match) => match[1]);
+const TRADE_PATH = new RegExp(`^/(${TRADE_PREFIXES.join("|")})(/|$)`);
+/** Trade pages: data, page components and card. */
 const TRADE_SOURCES = ["client/src/data/trades.ts", "client/src/pages/TradePages.tsx", "client/src/components/TraderCard.tsx"];
 /** Add new guides here; a test fails if an indexable guide has no entry. */
 export const GUIDE_PAGES = {
@@ -55,7 +60,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (path.startsWith("/services/") || path.startsWith("/locations/")) return ["client/src/pages/BrowseLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (GUIDE_PAGES[path]) return [GUIDE_PAGES[path], GUIDE_LAYOUT];
   if (COST_GUIDE_PATHS.includes(path)) return ["client/src/data/costGuides.ts", "client/src/pages/CostGuidePage.tsx", GUIDE_LAYOUT];
-  if (/^\/(plumbers|electricians|locksmiths|painters-and-decorators|landscapers|tree-surgeons|roofers|kitchen-fitters|bathroom-fitters|fencing-contractors|plumber|electrician|locksmith|decorator|landscaper|tree-surgeon|roofer|kitchen-fitter|bathroom-fitter|fencing-contractor)(\/|$)/.test(path)) return TRADE_SOURCES;
+  if (TRADE_PATH.test(path)) return TRADE_SOURCES;
   return [];
 }
 

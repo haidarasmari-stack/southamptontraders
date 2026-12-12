@@ -122,6 +122,7 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
       <p className="eyebrow">{trade.plural} · Southampton &amp; Hampshire</p>
       <h1>{trade.plural} in Southampton and nearby Hampshire</h1>
       <p className="section-intro">{trade.intro} Southampton Traders currently lists {total} {trade.plural.toLowerCase()} across {groups.length} {groups.length === 1 ? "area" : "areas"}. Details were checked on {TRADE_LISTINGS_CHECKED}. We add more as each business is checked, and listing is not an endorsement.</p>
+      {trade.listingInvite && <p className="results-disclaimer"><strong>{trade.listingInvite}</strong> <Link href="/builder-area/">Ask for your business to be listed</Link>.</p>}
       {areaPages.length > 0 && <div className="inline-link-list">{areaPages.map((page) => <Link key={page.path} href={page.path}><MapPin size={14} aria-hidden="true" />{trade.plural} in {page.location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>}
     </div>
 
