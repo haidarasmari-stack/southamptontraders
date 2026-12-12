@@ -65,7 +65,7 @@ describe("trade town pages", () => {
       "/fencing-contractors/new-forest/", "/glaziers/southampton/", "/handymen/southampton/", "/heating-engineers/southampton/", "/kitchen-fitters/eastleigh/", "/kitchen-fitters/southampton/",
       "/landscapers/southampton/", "/locksmiths/southampton/", "/painters-and-decorators/southampton/",
       "/plasterers/southampton/", "/plumbers/eastleigh/", "/plumbers/fareham/", "/plumbers/hedge-end/", "/plumbers/new-forest/", "/plumbers/romsey/", "/plumbers/southampton/", "/plumbers/totton/", "/plumbers/winchester/",
-      "/roofers/eastleigh/", "/roofers/fareham/", "/roofers/hedge-end/", "/roofers/southampton/",
+      "/roofers/eastleigh/", "/roofers/fareham/", "/roofers/hedge-end/", "/roofers/southampton/", "/solar-installers/eastleigh/", "/tree-surgeons/fareham/", "/window-and-door-fitters/southampton/",
     ]);
   });
 

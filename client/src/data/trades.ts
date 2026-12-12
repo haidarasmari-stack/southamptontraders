@@ -59,6 +59,8 @@ export const TRADE_SECOND_RESEARCH_DATE = "10 December 2026";
 export const TRADE_THIRD_RESEARCH_DATE = "11 December 2026";
 /** Research date for the fourth batch (12 December 2026). */
 export const TRADE_FOURTH_RESEARCH_DATE = "12 December 2026";
+/** Research date for the fifth batch (daily run, 12 December 2026). */
+export const TRADE_FIFTH_RESEARCH_DATE = "12 December 2026";
 export const TRADE_LISTINGS_CHECKED = "9 to 12 December 2026";
 
 /**
@@ -103,6 +105,15 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   "bathroom-fitters": {
     southampton: { heading: "Bathrooms in Southampton flats", body: "If you own a flat, your lease may need the freeholder's consent before you move a bathroom, change the floor or fit a wet room, and a leak can damage the flat below. Check the lease and ask the fitter how the floor and shower will be waterproofed. Many Southampton flats have small bathrooms with no window, so ask what extractor fan will be fitted." },
     fareham: { heading: "Accessible bathrooms in Fareham", body: "If someone in the home needs a level-access shower or other adaptations, Fareham Borough Council may be able to help through a Disabled Facilities Grant, after an assessment by an occupational therapist. Apply before work starts, because work already done may not be covered, and ask the fitter whether they have built accessible bathrooms before." },
+  },
+  "tree-surgeons": {
+    fareham: { heading: "Council tree contractors and protected trees in Fareham", body: "Fareham Borough Council publishes the tree contractors it uses under its Tree Maintenance Framework, and three of the four firms listed here are on it. Before pruning or felling, check whether the tree has a tree preservation order or stands in one of the borough's conservation areas, such as Titchfield village or Fareham High Street, because both need notice to or consent from Fareham Borough Council first. Ask the tree surgeon who will apply." },
+  },
+  "solar-installers": {
+    eastleigh: { heading: "Grid connection and flats in Eastleigh", body: "Eastleigh is on the Scottish and Southern Electricity Networks (SSEN) grid. Most home solar systems are notified to SSEN after fitting, but larger systems, or solar with a big battery, may need approval before installation, so ask your installer which applies and who will apply. If you own a flat or a leasehold house, check your lease and ask the freeholder before panels go on a shared roof." },
+  },
+  "window-and-door-fitters": {
+    southampton: { heading: "Flats and conservation areas in Southampton", body: "Many Southampton homes are flats, where the window frames are often part of the building the freeholder owns, so check your lease and get written consent before ordering. In conservation areas, and especially where an Article 4 direction applies, new windows on the front of a house may need planning permission, so check with Southampton City Council first. Replacement windows must meet building regulations: ask for the FENSA or Certass certificate when the job is finished." },
   },
   "fencing-contractors": {
     "new-forest": { heading: "Commoners' animals and fencing in the New Forest", body: "Ponies, cattle and donkeys graze freely across much of the New Forest, so gates must be kept shut and gardens next to open forest need fencing that keeps them out. If your boundary adjoins Forestry England land, check who owns the fence before replacing it. Inside the National Park, a new fence or wall over 1 metre next to a road needs planning permission from the National Park Authority." },
@@ -4015,6 +4026,232 @@ export const traders: Trader[] = [
     summary: "LW Plastering and Rendering Ltd is based in Totton and says it has served domestic and commercial customers for more than 22 years. Its website lists thin coat silicone render, K-Rend, coloured monocouche and spray render, external wall insulation and plastering across Southampton and Hampshire.",
     sources: [
       { label: "Company website", href: "https://lwplasteringandrendering.co.uk/" },
+    ],
+  },  // Fifth pass (12 December 2026 daily run): thin town pages for tree surgeons, solar and windows
+  {
+    slug: "wgs-tree-services",
+    trade: "tree-surgeons",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "WGS Tree Services",
+    area: "fareham",
+    address: "Lee Ground, Fareham, PO15",
+    phone: "07810 044420",
+    website: "https://wgstreeservices.co.uk/",
+    services: ["Tree removal and felling", "Tree pruning and crown reduction", "Hedge trimming", "Stump removal", "Site clearance", "Emergency call-outs", "Cabling and bracing"],
+    credentials: [
+      { label: "NPTC qualified", detail: "Its TrustATrader listing names an NPTC chainsaw qualification." },
+      { label: "Insurance on file", detail: "Its TrustATrader listing showed insurance that was checked in June 2026." },
+    ],
+    summary: "WGS Tree Services gives Lee Ground, between Titchfield and Fareham, as its base on its website. It lists tree removal, pruning, hedge trimming, stump removal, site clearance, tree planting, cabling and bracing, mobile milling and emergency call-outs, and publishes local numbers for Southampton, Hedge End, Portsmouth and Winchester. It also says it covers Salisbury and the New Forest. Ask whether a tree has a preservation order before any work is booked.",
+    sources: [
+      { label: "Company website", href: "https://wgstreeservices.co.uk/" },
+      { label: "TrustATrader profile", href: "https://trustatrader.com/traders/wgs-tree-services-tree-surgeons-east-leigh" },
+    ],
+  },
+  {
+    slug: "southern-arboriculture-ltd",
+    trade: "tree-surgeons",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "Southern Arboriculture Ltd",
+    area: "fareham",
+    address: "Southwick, Fareham, PO17",
+    phone: "07950 926525",
+    website: "https://www.southernarboriculture.co.uk/",
+    services: ["Tree felling and pruning", "Hedge cutting and reducing", "Stump grinding", "Tree planting", "Tree inspections and reports", "TPO and conservation area applications", "24-hour emergency call-outs"],
+    credentials: [
+      { label: "Fareham council contractor list", detail: "Named by Fareham Borough Council on its list of tree contractors under the Tree Maintenance Framework." },
+      { label: "Companies House: active", detail: "Southern Arboriculture Ltd (company 12284478) was incorporated on 28 October 2019, with its registered office in Southwick, according to Companies House." },
+      { label: "NPTC certified", detail: "The company's website says it is NPTC certified and works to BS 3998:2010." },
+    ],
+    summary: "Southern Arboriculture Ltd is registered at Companies House (company 12284478) with an office in Southwick, north of Portsdown Hill, and Fareham Borough Council names it on its list of tree contractors. Its website lists felling, pruning, hedge work, stump grinding, planting, site clearance, tree inspections, ash dieback and disease identification, written tree reports, and help with tree preservation order and conservation area applications. It says the director holds a level 4 diploma in arboriculture.",
+    sources: [
+      { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
+      { label: "Company website", href: "https://www.southernarboriculture.co.uk/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/12284478" },
+    ],
+  },
+  {
+    slug: "jn-treecare",
+    trade: "tree-surgeons",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "JN Treecare",
+    area: "fareham",
+    address: "Stubbington, Fareham, PO14",
+    phone: "07738 388726",
+    website: "https://www.jntreecare.co.uk/",
+    services: ["Tree pruning and canopy work", "Tree removal", "Woodland management", "Development site tree work", "Tree consultancy"],
+    credentials: [
+      { label: "Fareham council contractor list", detail: "Named by Fareham Borough Council on its list of tree contractors under the Tree Maintenance Framework." },
+      { label: "Lantra and City & Guilds", detail: "Shown on the company's website, which also says it works to BS 3998 and holds public and employer's liability insurance." },
+    ],
+    summary: "JN Treecare is based in Stubbington, according to its website, and Fareham Borough Council names it on its list of tree contractors. The website lists canopy work such as pruning and crown reduction, tree removal, woodland services, tree work for development sites and consultancy, and says the firm works to the British Standard for tree work, BS 3998. Ask for proof of insurance and whether the tree is protected before work starts.",
+    sources: [
+      { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
+      { label: "Company website", href: "https://www.jntreecare.co.uk/" },
+    ],
+  },
+  {
+    slug: "c2-renewable-solutions-ltd",
+    trade: "solar-installers",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "C2 Renewable Solutions Ltd",
+    area: "eastleigh",
+    address: "Horton Heath, Eastleigh, SO50",
+    phone: "023 8111 2296",
+    website: "https://www.c2renewablesolutions.co.uk/",
+    services: ["Solar panel installation", "Battery storage", "EV chargers", "Solar servicing and repairs", "Commercial solar"],
+    credentials: [
+      { label: "MCS certified", detail: "MCS is shown on the company's website and on its Checkatrade profile." },
+      { label: "NAPIT", detail: "Shown on the company's website and Checkatrade profile." },
+      { label: "RECC", detail: "The company's website shows Renewable Energy Consumer Code membership." },
+    ],
+    summary: "C2 Renewable Solutions Ltd is listed on Checkatrade as based in Horton Heath, Eastleigh. Its website lists solar panel systems for homes and businesses, battery storage including Tesla Powerwall, EV chargers and finance through a credit broker, and covers Hampshire and the Isle of Wight. Ask for the MCS certificate number and the battery and inverter warranties in writing.",
+    sources: [
+      { label: "Company website", href: "https://www.c2renewablesolutions.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/c2renewablesolutionsltd" },
+    ],
+  },
+  {
+    slug: "advanced-exterior-plastics-ltd",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "Advanced Exterior Plastics Ltd",
+    area: "eastleigh",
+    address: "168 Fair Oak Road, Eastleigh, SO50 8HA",
+    phone: "023 8069 2447",
+    website: "https://www.advancedexteriorplastics.co.uk/",
+    services: ["Double and triple glazed windows", "Composite, bi-fold, French and patio doors", "Conservatories and orangeries", "Replacement conservatory roofs", "Fascias, soffits and guttering", "Double glazing repairs"],
+    credentials: [
+      { label: "FENSA", detail: "The company's website gives FENSA registration 30945." },
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "Trading since 1997", detail: "Year stated on its Which? Trusted Traders listing." },
+    ],
+    summary: "Advanced Exterior Plastics Ltd (company 06408505) gives 168 Fair Oak Road, Eastleigh, as its address and says it has traded since 1997. Its website and Which? Trusted Traders listing cover uPVC and aluminium windows, composite, bi-fold, French and patio doors, conservatories, replacement conservatory roofs, fascias, soffits and guttering, cladding and repairs, across Eastleigh, Southampton, Winchester and Romsey.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/advanced-exterior-plastics-ltd/" },
+      { label: "Company website", href: "https://www.advancedexteriorplastics.co.uk/" },
+    ],
+  },
+  {
+    slug: "clearview-window-systems-ltd",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "Clearview Window Systems Ltd",
+    area: "southampton",
+    address: "Acorn Industrial Estate, 137a Warren Avenue, Shirley, Southampton, SO16 6AF",
+    phone: "023 8078 6004",
+    website: "https://www.clearviewsystemsltd.com/",
+    services: ["uPVC and aluminium windows", "Composite, French, patio and bi-fold doors", "Conservatories and porches", "Secondary glazing", "Glass replacement"],
+    credentials: [
+      { label: "Companies House: active", detail: "Clearview Window Systems Limited (company 03398769) was incorporated on 30 June 1997, according to Companies House." },
+      { label: "FENSA", detail: "Listed on its Checkatrade profile as self-certified by the business." },
+    ],
+    summary: "Clearview Window Systems Ltd (company 03398769) is based on the Acorn Industrial Estate off Warren Avenue in Shirley, Southampton, and says on its website that it was established in 1997. It covers windows, doors, conservatories and porches, and its Checkatrade profile adds secondary glazing, bay windows, stable doors, glass replacement and repairs. Ask for the FENSA certificate when the job is finished.",
+    sources: [
+      { label: "Company website", href: "https://www.clearviewsystemsltd.com/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/03398769" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/clearviewwindowsystems" },
+    ],
+  },
+  {
+    slug: "crofton-windows",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "Crofton Windows & Conservatories",
+    area: "fareham",
+    address: "Fareham, Hampshire",
+    phone: "01329 663901",
+    website: "https://www.croftonwindows.co.uk/",
+    services: ["uPVC, aluminium and hardwood windows", "Double glazed doors", "Conservatories", "Fascias and soffits", "Carports and canopies", "Sealed unit replacement"],
+    credentials: [
+      { label: "FENSA", detail: "FENSA logo shown on the company's website." },
+      { label: "Guarantees", detail: "The website states a 10-year guarantee on windows and 5 years on sealed glass units." },
+    ],
+    summary: "Crofton Windows & Conservatories is a Fareham business, according to its website and its Checkatrade profile, which shows membership since 2012. It lists uPVC, aluminium and hardwood windows, double glazed doors, lean-to, Victorian, Edwardian and gable-end conservatories, uPVC fascias and soffits, carports, canopies and replacement sealed units. No street address is published, so ask where the firm is based when you get a quote.",
+    sources: [
+      { label: "Company website", href: "https://www.croftonwindows.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/croftonwindows" },
+    ],
+  },
+  {
+    slug: "forest-edge-home-improvements-ltd",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "Forest Edge Home Improvements Ltd",
+    area: "new-forest",
+    address: "62-64 South Street, Pennington, Lymington, SO41 8DX",
+    phone: "01425 541100",
+    website: "https://www.forestedgehomeimprovements.com/",
+    services: ["Aluminium, uPVC, timber and sash windows", "Composite, bi-fold, French and patio doors", "Conservatories and orangeries", "Tiled conservatory roofs", "Fascias, soffits and guttering"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
+    ],
+    summary: "Forest Edge Home Improvements Ltd is based on South Street in Pennington, Lymington. Its Which? Trusted Traders listing covers aluminium, uPVC, timber and sash windows, double and triple glazing, composite, bi-fold, French and patio doors, conservatories, tiled conservatory roofs, orangeries, glass extensions and rooflines, and names Hampshire, Dorset, Lymington, Christchurch, Bournemouth and Southampton among the areas covered. It is also in the builder catalogue for extensions.",
+    sources: [
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/forest-edge-home-improvements-ltd/" },
+      { label: "Solidor installer finder", href: "https://www.solidor.co.uk/installer-results/?search_installer=Eastleigh#installers" },
+    ],
+    builderSlug: "forest-edge-home-improvements-ltd",
+  },
+  {
+    slug: "clear-vision-window-cleaning-ltd",
+    trade: "window-cleaners",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "Clear Vision Window Cleaning Ltd",
+    area: "romsey",
+    address: "Unit 1, Fernacre Business Park, Budds Lane, Romsey, SO51 0HA",
+    phone: "023 8047 7912",
+    website: "https://www.clearvisionservices.co.uk/",
+    services: ["Window cleaning", "Gutter clearance", "Fascia, soffit and conservatory roof cleaning", "Jet and soft washing", "Solar panel cleaning", "Commercial and office cleaning"],
+    credentials: [
+      { label: "Companies House", detail: "The company's website gives company number 09395179." },
+      { label: "CHAS", detail: "Listed on its Checkatrade profile as self-certified by the business." },
+    ],
+    summary: "Clear Vision Window Cleaning Ltd (company 09395179) gives its head office as Fernacre Business Park on Budds Lane, Romsey. Its website lists residential and commercial window cleaning, gutter clearance, cleaning of fascias, soffits and conservatory roofs, jet and soft washing and office cleaning, and names areas across Southampton, Eastleigh, Chandler's Ford, Totton, Hythe, Hedge End, Hamble, Warsash, Fareham and Gosport. It also publishes a freephone number, 0800 567 7169.",
+    sources: [
+      { label: "Company website", href: "https://www.clearvisionservices.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/clearvisionwindowcleaningltd" },
+    ],
+  },
+  {
+    slug: "ml-carpets-and-flooring-ltd",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "ML Carpets & Flooring Ltd",
+    area: "totton",
+    address: "223 Salisbury Road, Totton, Southampton, SO40 3PF",
+    phone: "023 8036 7098",
+    website: "https://mlcarpets.direct/",
+    services: ["Carpet supply and fitting", "Vinyl flooring", "Luxury vinyl tiles (LVT)", "Underlay and accessories", "Subfloor preparation", "Carpet whipping"],
+    credentials: [
+      { label: "Companies House: active", detail: "ML Carpets & Flooring Limited (company 05160873) was incorporated on 23 June 2004 at 223 Salisbury Road, Totton, according to Companies House." },
+      { label: "Family run since 1987", detail: "Year stated by the business on its website." },
+    ],
+    summary: "ML Carpets & Flooring Ltd has a showroom at 223 Salisbury Road, Totton, and is registered there at Companies House (company 05160873). Its website says the business has been family run since 1987 and sells carpets, vinyl and luxury vinyl tiles, with underlay, subfloor preparation and carpet whipping, measured and fitted by its own team. Free samples can be collected from the showroom, and it delivers around Southampton.",
+    sources: [
+      { label: "Company website", href: "https://mlcarpets.direct/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/05160873" },
+    ],
+  },
+  {
+    slug: "locks-heath-removals-ltd",
+    trade: "removals",
+    researchedOn: TRADE_FIFTH_RESEARCH_DATE,
+    name: "Locks Heath Removals Ltd",
+    area: "hedge-end",
+    address: "Grove Farm, Upper Northam Drive, Hedge End, Southampton, SO30 4BG",
+    phone: "023 8044 4319",
+    website: "https://www.locksheathremovals.co.uk/",
+    services: ["House removals", "Office and business moves", "Storage", "Packing materials", "Crate hire"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "Companies House: active", detail: "Locks Heath Removals Limited (company 08332100) was incorporated on 14 December 2012, according to Companies House." },
+    ],
+    summary: "Locks Heath Removals Ltd (company 08332100) runs its yard office at Grove Farm on Upper Northam Drive, Hedge End, according to its website, which says it has moved Hampshire households for more than 30 years. It lists household and office removals, storage and packing materials, and its Which? Trusted Traders listing names Southampton, Winchester, Fareham, Stubbington, Hedge End and Warsash among the areas covered, along with longer moves across England.",
+    sources: [
+      { label: "Company website", href: "https://www.locksheathremovals.co.uk/" },
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/locks-heath-removals/" },
     ],
   },
 ];
