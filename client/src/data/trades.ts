@@ -7,7 +7,7 @@ import { builders, getLocation, locations, phoneHref, type BuilderProfile } from
  * Only facts found in those sources are used: no ratings, reviews or availability claims.
  */
 
-export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers" | "tree-surgeons" | "roofers" | "kitchen-fitters" | "bathroom-fitters" | "fencing-contractors";
+export type TradeSlug = "plumbers" | "electricians" | "locksmiths" | "painters-and-decorators" | "landscapers" | "tree-surgeons" | "roofers" | "kitchen-fitters" | "bathroom-fitters" | "fencing-contractors" | "security-companies";
 
 export type TradeRegister = { label: string; href: string };
 
@@ -26,6 +26,8 @@ export type Trade = {
   checks: Array<{ heading: string; body: string }>;
   callTips: string[];
   faqs: Array<{ question: string; answer: string }>;
+  /** Shown on the hub when the trade is listed only on request (no proactive research). */
+  listingInvite?: string;
 };
 
 export type TraderCredential = { label: string; detail: string };
@@ -55,7 +57,9 @@ export const TRADE_SECOND_RESEARCH_DATE = "10 December 2026";
 /** Shown on hub and town pages, which mix profiles from both research passes. */
 /** Third research pass (see research/trades-2026-12-11.md). */
 export const TRADE_THIRD_RESEARCH_DATE = "11 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 11 December 2026";
+/** Research date for the fourth batch (12 December 2026). */
+export const TRADE_FOURTH_RESEARCH_DATE = "12 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 12 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -120,6 +124,8 @@ const NFRC: TradeRegister = { label: "National Federation of Roofing Contractors
 const COMPETENT_ROOFER: TradeRegister = { label: "CompetentRoofer register", href: "https://www.competentroofer.co.uk/" };
 const APL: TradeRegister = { label: "Association of Professional Landscapers", href: "https://www.landscaper.org.uk/" };
 const TRUSTMARK: TradeRegister = { label: "TrustMark", href: "https://www.trustmark.org.uk/" };
+const SIA: TradeRegister = { label: "SIA register of licence holders", href: "https://services.sia.homeoffice.gov.uk/rolh" };
+const SIA_ACS: TradeRegister = { label: "SIA approved contractors", href: "https://www.gov.uk/guidance/sia-approved-contractor-scheme" };
 const COMPANIES_HOUSE: TradeRegister = { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/" };
 
 export const trades: Trade[] = [
@@ -386,6 +392,33 @@ export const trades: Trade[] = [
       { question: "How high can my garden fence be?", answer: "Usually up to 2 metres without planning permission, or 1 metre next to a highway used by vehicles. Trellis on top counts towards the height. Check with your council if the property is listed, in a conservation area or covered by a planning condition." },
       { question: "Which side of the fence should face my neighbour?", answer: "There is no legal rule, but it is customary for the smooth face to face the neighbour, with posts and rails on the owner's side. Talk to your neighbour before work starts." },
       { question: "Close-board or panels?", answer: "Close-board fencing is built in place from overlapping vertical boards and is usually stronger in wind. Panel fencing is quicker and cheaper to fit and to replace a section at a time. Ask the contractor which suits an exposed garden." },
+    ],
+  },
+  {
+    slug: "security-companies",
+    profileBase: "security-company",
+    singular: "Security company",
+    plural: "Security companies",
+    schemaType: "HomeAndConstructionBusiness",
+    intro: "Security guarding, keyholding and patrol companies based in Southampton. Security businesses are added when they ask to be listed and their details have been checked against Companies House and the SIA.",
+    listingInvite: "Run a security company in Southampton or nearby Hampshire? We add security firms when they ask to be listed. Send your company name, SIA approved contractor status and contact details and we will check them before the listing goes live.",
+    registers: [SIA, SIA_ACS, COMPANIES_HOUSE],
+    checks: [
+      { heading: "SIA licences", body: "Anyone working under contract as a security guard, door supervisor, CCTV operator (public space surveillance) or keyholder must hold a Security Industry Authority licence. Ask for the licence numbers of the staff who will work your site and check them on the SIA register of licence holders." },
+      { heading: "Approved Contractor Scheme", body: "The SIA Approved Contractor Scheme is voluntary. Firms that hold it have been assessed against an industry standard. You can check a firm's status on the SIA approved contractor register; not every reputable small firm is in it, so ask." },
+      { heading: "Insurance and contract", body: "Ask for public liability and employer's liability insurance certificates, and a written assignment instruction that sets out the hours, duties, patrol routes, response times and what happens if a guard does not turn up." },
+      { heading: "Alarms and CCTV are different", body: "Intruder alarm and CCTV installers are not licensed by the SIA. For an alarm that calls the police, use an installer certified by NSI or SSAIB, because police response needs a recognised installer." },
+    ],
+    callTips: [
+      "Say what you need: static guarding, mobile patrols, keyholding and alarm response, event security or CCTV monitoring.",
+      "Give the site address, the hours or dates and how many staff you expect to need.",
+      "Ask for the SIA licence type and numbers of the staff who will attend.",
+      "Ask for a written quote showing the hourly rate, minimum hours and any call-out charges.",
+    ],
+    faqs: [
+      { question: "Does a security guard need a licence?", answer: "Yes, if they are supplied under contract. Security guards, door supervisors, public space CCTV operators, close protection officers and keyholders working for a security company must hold the right SIA licence and carry it while working." },
+      { question: "What is keyholding?", answer: "A keyholding service holds the keys to your premises and sends someone to attend when the alarm goes off or there is a problem out of hours. Keyholding for others under contract is an SIA licensable activity." },
+      { question: "How do I check an SIA licence?", answer: "Search the licence number or the holder's name on the SIA register of licence holders on GOV.UK. It shows whether the licence is valid and which activities it covers." },
     ],
   },
 ];
@@ -2150,6 +2183,26 @@ export const traders: Trader[] = [
     summary: "Swift Fencing and Landscaping Ltd (company 15817690) is based in Lymington and New Milton. Its website lists domestic fencing and gates, commercial fencing such as chain link, steel security fencing and site hoarding, agricultural fencing, patios, paths, decking, raised beds, garden buildings and sheds, and waste removal, and says it is an approved installer for Jacksons Fencing. It covers Lymington, New Milton, Brockenhurst, Sway, Lyndhurst, Beaulieu, Milford on Sea, Burley, Ringwood and nearby Dorset.",
     sources: [
       { label: "Company website", href: "https://www.swiftfnl.co.uk/" },
+    ],
+  },
+  // Security companies: listed on request only (owner, 12 Dec 2026). Do not research other security firms.
+  {
+    slug: "executive-securities-personnel-ltd",
+    trade: "security-companies",
+    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
+    name: "Executive Securities Personnel Ltd",
+    area: "southampton",
+    address: "Southampton, SO18",
+    phone: "023 8210 9211",
+    website: "",
+    services: ["Static guarding", "Keyholding", "Mobile patrols", "Event security", "CCTV operatives", "Front of house security", "Ad-hoc and short-notice security"],
+    credentials: [
+      { label: "Companies House", detail: "Private limited company 09482807, incorporated 11 March 2015, status active, nature of business private security activities (SIC 80100)." },
+    ],
+    summary: "Executive Securities Personnel Ltd is a private security company registered at Companies House (company 09482807) with a registered office in the SO18 area of Southampton. It was incorporated in March 2015 and its filings were up to date when this profile was researched. Public business listings describe keyholding, event security, static guarding, CCTV operatives, patrolling, specialised guarding, front of house and ad-hoc security. Ask for the SIA licence numbers of the officers who will attend and check them on the SIA register.",
+    sources: [
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/09482807" },
+      { label: "Endole business listing", href: "https://open.endole.co.uk/insight/brand/85322-executive-securities-personnel-ltd" },
     ],
   },
 ];

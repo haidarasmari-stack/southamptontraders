@@ -37,6 +37,7 @@ import ProjectBrief from "@/pages/ProjectBrief";
 import ServiceAreaLanding from "@/pages/ServiceAreaLanding";
 import Shortlist from "@/pages/Shortlist";
 import { TradeArea, TradeHub, TraderProfile } from "@/pages/TradePages";
+import { trades } from "@/data/trades";
 import { ShortlistProvider } from "@/contexts/ShortlistContext";
 import NotFound from "@/pages/NotFound";
 import QuoteRequest from "@/pages/QuoteRequest";
@@ -48,18 +49,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 function ServiceLanding() { return <BrowseLanding kind="service" />; }
 function LocationLanding() { return <BrowseLanding kind="location" />; }
 
-const tradeRoutes = [
-  { slug: "plumbers", profile: "plumber" },
-  { slug: "electricians", profile: "electrician" },
-  { slug: "locksmiths", profile: "locksmith" },
-  { slug: "painters-and-decorators", profile: "decorator" },
-  { slug: "landscapers", profile: "landscaper" },
-  { slug: "tree-surgeons", profile: "tree-surgeon" },
-  { slug: "roofers", profile: "roofer" },
-  { slug: "kitchen-fitters", profile: "kitchen-fitter" },
-  { slug: "bathroom-fitters", profile: "bathroom-fitter" },
-  { slug: "fencing-contractors", profile: "fencing-contractor" },
-] as const;
+const tradeRoutes = trades.map((trade) => ({ slug: trade.slug, profile: trade.profileBase }));
 
 function Router() {
   return <Switch>
