@@ -4,6 +4,7 @@ import { southamptonBudget } from "@/data/serviceGuidance";
 import { costGuides } from "@/data/costGuides";
 import { directoryProfileTotal, trades, getTrade, getTradeByProfileBase, getTrader, hasTradeAreaPage, tradeAreaCount, tradeAreaGroups, tradeTotal, type Trade, type Trader } from "@/data/trades";
 import { pageCount, parsePageParam } from "@/data/locality";
+import { getNeighbourhood, neighbourhoodBuilders, neighbourhoodPath } from "@/data/neighbourhoods";
 import { type BuilderProfile, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, getService, hasServiceAreaPage, serviceHeading, serviceTrade, services } from "@/data/catalog";
 
 export const SITE_ORIGIN = "https://southamptontraders.co.uk";
@@ -309,6 +310,20 @@ export function metaForPath(pathname: string): PageMeta {
   if (path === "/") return homePageMeta();
   const pagedMatch = path.match(/^(\/(?:locations|services)\/.+)\/page\/([^/]+)$/);
   if (pagedMatch) return pagedListMeta(pagedMatch[1], pagedMatch[2], canonicalPath);
+  const neighbourhoodMatch = path.match(/^\/locations\/southampton\/([^/]+)$/);
+  if (neighbourhoodMatch) {
+    const hood = getNeighbourhood(neighbourhoodMatch[1]);
+    if (!hood) return { title: "Page not found | Southampton Traders", description: informationPages["/404"].description, path: "/404", noindex: true };
+    const { inDistrict, nearby } = neighbourhoodBuilders(hood);
+    return {
+      title: fitTitle(`Builders & Plumbers in ${hood.name}, Southampton (${hood.outcode})`, `Builders & Plumbers in ${hood.name} (${hood.outcode})`),
+      description: fitDescription([
+        `Compare ${inDistrict.length + nearby.length} builders in and next to ${hood.name} (${hood.outcode}), plus local plumbers. Conservation areas and HMO rules for ${hood.name}.`,
+        `Builders and plumbers in ${hood.name} (${hood.outcode}), with conservation area and HMO planning rules for ${hood.name}.`,
+      ]),
+      path: neighbourhoodPath(hood),
+    };
+  }
   if (informationPages[path]) return { ...informationPages[path], path: canonicalPath };
 
   if (path === "/blog") return { title: "Blog | Southampton Traders", description: "Read practical articles about building work, choosing a builder and planning a home project in Southampton and nearby areas.", path: "/blog/" };

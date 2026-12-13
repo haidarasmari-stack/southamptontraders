@@ -13,6 +13,7 @@ import { CostFactors, FaqSection, HiringSummary, MaterialCalculators } from "@/c
 import { AreaCostSection, AreaCoverageSection, AreaDetailSection, ServiceCostSection, ServiceDetailSection } from "@/components/PageDetail";
 import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
 import { LISTINGS_PER_PAGE, pageCount, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
+import { neighbourhoodPath, neighbourhoods } from "@/data/neighbourhoods";
 
 const servicePhotos = {
   "loft-conversions": [ownerProjectPhotos.roofFrame, ownerProjectPhotos.rafterDetail],
@@ -74,6 +75,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
         <p className="eyebrow">{name} ({item.postcodeCoverage})</p><h2 id="area-guide-title">Building work in {name}</h2>
         <p>{item.areaGuide}</p>
         {localGuide && <p>Read our local guide: <Link href={localGuide.href}>{localGuide.label}</Link>.</p>}
+        {slug === "southampton" && <p>Looking closer to home? See builders and plumbers by neighbourhood: {neighbourhoods.map((hood, index) => <span key={hood.slug}>{index ? (index === neighbourhoods.length - 1 ? " and " : ", ") : ""}<Link href={neighbourhoodPath(hood)}>{hood.name} ({hood.outcode})</Link></span>)}.</p>}
         {slug === "southampton" && <p>For figures across the whole directory, such as how many firms are local and which registrations they hold, see the <Link href="/guides/southampton-trades-report-2026/">Southampton trades report 2026</Link>.</p>}
         <div className="inline-link-list">{services.filter((service) => hasServiceAreaPage(service.slug, slug)).map((service) => <Link key={service.slug} href={`/services/${service.slug}/${slug}/`}>{serviceHeading(service.slug)} in {name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>
       </section>}

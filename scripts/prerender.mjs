@@ -44,6 +44,7 @@ try {
     vite.ssrLoadModule("/src/lib/trpc.ts"),
     vite.ssrLoadModule("/src/data/costGuides.ts"),
   ]);
+  const { neighbourhoods, neighbourhoodPath } = await vite.ssrLoadModule("/src/data/neighbourhoods.ts");
   const queryClient = new QueryClient();
   const trpcClient = trpc.createClient({
     links: [httpBatchLink({ url: "http://localhost/api/trpc", transformer: superjson })],
@@ -54,6 +55,7 @@ try {
     ...services.map((service) => `/services/${service.slug}/`),
     ...getServiceAreaPages().map((page) => page.path),
     ...getPagedListPaths(),
+    ...neighbourhoods.map((item) => neighbourhoodPath(item)),
     ...builders.map((builder) => `/builder/${builder.slug}/`),
     ...trades.map((trade) => `/${trade.slug}/`),
     ...getTradeAreaPages().map((page) => page.path),
