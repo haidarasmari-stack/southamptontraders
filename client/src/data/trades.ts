@@ -61,7 +61,9 @@ export const TRADE_THIRD_RESEARCH_DATE = "11 December 2026";
 export const TRADE_FOURTH_RESEARCH_DATE = "12 December 2026";
 /** Research date for the fifth batch (daily run, 12 December 2026). */
 export const TRADE_FIFTH_RESEARCH_DATE = "12 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 12 December 2026";
+/** Research date for the sixth batch (daily run, 13 December 2026, see research/trades-2026-12-13.md). */
+export const TRADE_SIXTH_RESEARCH_DATE = "13 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 13 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -103,16 +105,19 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     eastleigh: { heading: "Knocking through in Eastleigh homes", body: "Many 1930s and post-war houses in Eastleigh, Bishopstoke and Chandler's Ford have a separate kitchen and dining room. Removing the wall between them usually means a steel beam, a structural engineer's calculations and approval from Eastleigh Borough Council's building control. Ask the fitter whether they organise the structural work or only fit the kitchen afterwards." },
   },
   "bathroom-fitters": {
+    eastleigh: { heading: "Showrooms, supply only and who fits in Eastleigh", body: "Eastleigh has trade parks where you can see bathrooms before you buy, and some showrooms sell supply only while others manage the whole fit. If you buy supply only, check who is responsible if a part arrives damaged or the wrong size, and whether your fitter will accept products they did not supply. Moving a toilet or adding a shower may need new waste runs or an electrical circuit, which is notifiable under Part P." },
     southampton: { heading: "Bathrooms in Southampton flats", body: "If you own a flat, your lease may need the freeholder's consent before you move a bathroom, change the floor or fit a wet room, and a leak can damage the flat below. Check the lease and ask the fitter how the floor and shower will be waterproofed. Many Southampton flats have small bathrooms with no window, so ask what extractor fan will be fitted." },
     fareham: { heading: "Accessible bathrooms in Fareham", body: "If someone in the home needs a level-access shower or other adaptations, Fareham Borough Council may be able to help through a Disabled Facilities Grant, after an assessment by an occupational therapist. Apply before work starts, because work already done may not be covered, and ask the fitter whether they have built accessible bathrooms before." },
   },
   "tree-surgeons": {
+    southampton: { heading: "Conservation areas and tree preservation orders in Southampton", body: "Southampton City Council protects many trees with tree preservation orders, and trees in its conservation areas, such as the Old Town, are protected too. You must apply to the council before pruning or felling a protected tree, or give six weeks' notice in a conservation area. Ask the tree surgeon to check and make the application, and check birds are not nesting before work in spring." },
     fareham: { heading: "Council tree contractors and protected trees in Fareham", body: "Fareham Borough Council publishes the tree contractors it uses under its Tree Maintenance Framework, and three of the four firms listed here are on it. Before pruning or felling, check whether the tree has a tree preservation order or stands in one of the borough's conservation areas, such as Titchfield village or Fareham High Street, because both need notice to or consent from Fareham Borough Council first. Ask the tree surgeon who will apply." },
   },
   "solar-installers": {
     eastleigh: { heading: "Grid connection and flats in Eastleigh", body: "Eastleigh is on the Scottish and Southern Electricity Networks (SSEN) grid. Most home solar systems are notified to SSEN after fitting, but larger systems, or solar with a big battery, may need approval before installation, so ask your installer which applies and who will apply. If you own a flat or a leasehold house, check your lease and ask the freeholder before panels go on a shared roof." },
   },
   "window-and-door-fitters": {
+    fareham: { heading: "Coastal homes and FENSA in Fareham", body: "Homes near the shore in Portchester, Stubbington, Hill Head and Warsash face salt air and strong winds, so ask which hardware and finishes are rated for coastal sites and what the guarantee covers. Replacement windows must meet building regulations: ask whether the installer is FENSA or Certass registered so they can self-certify, or the council's building control will need to inspect." },
     southampton: { heading: "Flats and conservation areas in Southampton", body: "Many Southampton homes are flats, where the window frames are often part of the building the freeholder owns, so check your lease and get written consent before ordering. In conservation areas, and especially where an Article 4 direction applies, new windows on the front of a house may need planning permission, so check with Southampton City Council first. Replacement windows must meet building regulations: ask for the FENSA or Certass certificate when the job is finished." },
   },
   "fencing-contractors": {
@@ -126,6 +131,9 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   },
   handymen: {
     southampton: { heading: "Flats, landlords and parking in Southampton", body: "Much of central Southampton is flats and shared houses. If you rent, ask your landlord before drilling or fixing to walls, and if you own a leasehold flat, check the lease before changing anything that affects the building. Many inner streets have residents' parking zones, so ask the handyman whether they need a visitor permit or a nearby car park." },
+  },
+  "appliance-repair": {
+    southampton: { heading: "Repair or replace, and who made the machine, in Southampton", body: "Before booking a repair, check whether the appliance is still under the maker's guarantee or an extended warranty, as an independent repair can void it. Ask for the call-out charge and whether it is deducted from the repair, and get the model and serial number ready so the engineer can bring the right part. Many Southampton flats have washing machines in small kitchens, so check access and parking for the visit." },
   },
   carpenters: {
     southampton: { heading: "Period doors and fire doors in Southampton homes", body: "Victorian and Edwardian houses in areas such as Portswood, Shirley and Freemantle often have original panelled doors, skirting and stairs that can be repaired or matched rather than replaced. In houses converted to flats or HMOs, doors onto escape routes usually need to be fire doors, so ask the carpenter to confirm the rating and fitting before work starts." },
@@ -4252,6 +4260,187 @@ export const traders: Trader[] = [
     sources: [
       { label: "Company website", href: "https://www.locksheathremovals.co.uk/" },
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/locks-heath-removals/" },
+    ],
+  },
+  {
+    slug: "fosters-tree-surgeons-ltd",
+    trade: "tree-surgeons",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "Fosters Tree Surgeons Ltd",
+    area: "southampton",
+    address: "West End, Southampton, SO18",
+    phone: "07770 873509",
+    website: "https://www.fosterstreesurgeonsltd.co.uk/",
+    services: ["Tree surgery and pruning", "Crown thinning, lifting and reduction", "Tree felling and removal", "Stump grinding", "Hedge trimming and removal", "Deadwood removal"],
+    credentials: [
+      { label: "Companies House", detail: "Fosters Tree Surgeons Ltd (company 05182322) was incorporated on 19 July 2004, according to Companies House." },
+      { label: "NPTC tree surgery (CS39)", detail: "Shown as verified on its Checkatrade profile." },
+    ],
+    summary: "Fosters Tree Surgeons Ltd is a tree surgery firm based in West End, Southampton, and is registered at Companies House as company 05182322. Its website lists tree surgery, crown thinning, lifting and reductions, felling and removal, stump grinding, hedge trimming and deadwood removal for homes and businesses, and names Southampton, Eastleigh, Fareham, the New Forest and Romsey among the areas it covers. Its Checkatrade profile says the business was established in 1996.",
+    sources: [
+      { label: "Company website", href: "https://www.fosterstreesurgeonsltd.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/FostersTreeSurgeons" },
+      { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=fosters+tree+surgeons" },
+    ],
+  },
+  {
+    slug: "advanced-appliance-care",
+    trade: "appliance-repair",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "Advanced Appliance Care",
+    area: "southampton",
+    address: "Southampton, SO19",
+    phone: "023 8098 2855",
+    website: "https://www.advancedappliancecare.co.uk/",
+    services: ["Washing machine and washer dryer repair", "Tumble dryer repair", "Dishwasher repair", "Fridge freezer repair", "Oven, cooker and extractor hood repair", "Miele commercial appliance repair"],
+    credentials: [
+      { label: "Sole trader", detail: "Its website says it trades as Matthew Roberts t/a Advanced Appliance Care; Checkatrade lists it as a sole trader." },
+      { label: "Over 25 years' experience", detail: "Stated by the business on its website." },
+    ],
+    summary: "Advanced Appliance Care is a Southampton domestic appliance repair business run by Matthew Roberts. Its website lists repairs to washing machines, washer dryers, tumble dryers, dishwashers, fridge freezers, ovens, cookers and extractor hoods from brands including Bosch, Hotpoint, Miele, Neff, Beko, Zanussi, AEG and Siemens, and covers SO and mainland PO postcodes. It also lists local numbers for Portsmouth (023 9298 4553), Winchester (01962 658750) and Romsey (01794 840005).",
+    sources: [
+      { label: "Company website", href: "https://www.advancedappliancecare.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/AdvancedApplianceCare" },
+      { label: "Whitegoods Help engineer list", href: "https://www.whitegoodshelp.co.uk/engineers/southampton" },
+    ],
+  },
+  {
+    slug: "wellness-bathrooms-by-pipescenes",
+    trade: "bathroom-fitters",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "Wellness Bathrooms by Pipescenes",
+    area: "eastleigh",
+    address: "Unit 3, M3 Trade Park, Manor Way, Eastleigh, SO50 9YA",
+    phone: "023 8055 7555",
+    website: "https://www.wellnessbathrooms.co.uk/",
+    services: ["Bathroom showroom", "Bathroom design", "Supply only, or design and supply", "Full bathroom installation, project managed", "Shower enclosures, steam rooms and towel rails", "Plumbing trade counter and spare parts"],
+    credentials: [
+      { label: "Companies House", detail: "Pipe Scenes Ltd (company 06549890) was incorporated on 31 March 2008 and is registered at Unit 3, Manor Way, Eastleigh, according to Companies House." },
+    ],
+    summary: "Wellness Bathrooms is the bathroom showroom of Pipe Scenes Ltd (company 06549890) at the M3 Trade Park on Manor Way, Eastleigh. Its website offers supply only, design and supply, or full bathroom installations project managed by the business, with baths, basins, tiles, shower enclosures, towel rails and steam rooms. It also runs a trade counter for plumbing fittings and spare parts, and says its staff have over 75 years' combined experience in plumbing and heating.",
+    sources: [
+      { label: "Company website", href: "https://www.wellnessbathrooms.co.uk/" },
+      { label: "Capietra stockist listing", href: "https://capietra.com/store-locator/capietra-stockist-pipescenes/" },
+      { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=pipescenes" },
+    ],
+  },
+  {
+    slug: "ideal-window-solutions-ltd",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "Ideal Window Solutions Ltd",
+    area: "fareham",
+    address: "The Unity Building, Fort Fareham Industrial Estate, Newgate Lane, Fareham, PO14 1AH",
+    phone: "0800 731 8761",
+    website: "https://www.idealwindowsolutions.co.uk/",
+    services: ["uPVC, timber and aluminium windows", "Front, French, sliding patio and bifold doors", "Composite doors", "Conservatories, orangeries and roof lanterns", "Porches and verandas", "Window, door and conservatory repairs"],
+    credentials: [
+      { label: "Companies House: active", detail: "Ideal Window Solutions Limited (company 03623785) was incorporated on 28 August 1998 and is registered at Fort Fareham, according to Companies House." },
+      { label: "DGCOS and Assure Certified", detail: "Logos shown on the company's website." },
+    ],
+    summary: "Ideal Window Solutions Ltd (company 03623785) has its head office at the Unity Building on the Fort Fareham Industrial Estate and a second showroom in Chichester. Its website lists double glazed windows in uPVC, timber and aluminium, front, French, sliding patio, bifold and composite doors, conservatories, orangeries, roof lanterns, porches and repairs, and says it has over 30 years' experience. It covers Hampshire and West Sussex, naming Southampton, Winchester, Portsmouth and Basingstoke.",
+    sources: [
+      { label: "Company website", href: "https://www.idealwindowsolutions.co.uk/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/03623785" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/idealwindowsolutionsfareham1074735" },
+    ],
+  },
+  {
+    slug: "hds-windows-and-doors",
+    trade: "window-and-door-fitters",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "HDS Windows & Doors",
+    area: "fareham",
+    address: "Fareham, Hampshire",
+    phone: "07938 133246",
+    website: "https://hdswindowsanddoors.co.uk/",
+    services: ["uPVC windows", "Composite front doors", "Patio and bifold doors", "Conservatories and roof lanterns", "Aluminium windows and doors", "Canopies, fascias, guttering and repairs"],
+    credentials: [
+      { label: "FENSA registered (43815)", detail: "Registration number given on the company's website; its TrustATrader profile also lists FENSA." },
+    ],
+    summary: "HDS Windows & Doors is a Fareham window and door installer run by Joe Shaw, according to its TrustATrader profile. Its website lists uPVC windows, composite front doors, patio and bifold doors, conservatories and roof lanterns, aluminium windows and doors, canopies, fascias, guttering and repairs, and covers Fareham, Portsmouth, Havant, Gosport, Southampton and Winchester. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://hdswindowsanddoors.co.uk/" },
+      { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/hds-windows-and-doors-upvc-windows-fareham" },
+    ],
+  },
+  {
+    slug: "oakwood-carpentry-and-maintenance",
+    trade: "carpenters",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "Oakwood Carpentry & Maintenance",
+    area: "eastleigh",
+    address: "Chandler's Ford, Eastleigh, SO53",
+    phone: "07985 617712",
+    website: "",
+    services: ["Carpentry and joinery", "Internal and external timber doors", "Staircases, handrails and spindles", "Built-in furniture and kitchen cabinets", "Laminate and wood flooring", "Furniture repair and general maintenance"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders when this profile was researched." },
+      { label: "Over 30 years' experience", detail: "Stated on its Which? Trusted Traders profile." },
+    ],
+    summary: "Oakwood Carpentry & Maintenance is a Chandler's Ford carpentry business listed on Which? Trusted Traders. Its profile lists carpentry and joinery, timber doors, staircases, handrails and spindles, skirting, built-in furniture, kitchen cabinets, laminate and wood flooring, furniture repair and loft conversions, and covers Chandler's Ford, Eastleigh, Romsey and Winchester. It also gives a landline, 023 8000 8008.",
+    sources: [
+      { label: "Which? Trusted Traders profile", href: "https://trustedtraders.which.co.uk/businesses/oakwood-carpentry-maintenance/" },
+    ],
+  },
+  {
+    slug: "shakespeare-carpentry",
+    trade: "carpenters",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "Shakespeare Carpentry",
+    area: "eastleigh",
+    address: "Eastleigh, SO50",
+    phone: "07979 407733",
+    website: "https://www.shakespearecarpentry.com/",
+    services: ["Internal and fire doors", "Timber front, French and bi-fold doors", "Loft ladders and loft boarding", "Stair spindles and handrails", "Fencing and gates", "General carpentry and joinery"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders when this profile was researched." },
+      { label: "Registered waste carrier", detail: "Stated on its Which? Trusted Traders profile." },
+    ],
+    summary: "Shakespeare Carpentry is an Eastleigh carpenter listed on Which? Trusted Traders, run by Alister, who has over 20 years' experience according to the profile. It lists internal, fire, French, bi-fold and timber front doors, loft ladders and boarding, stair spindle and handrail replacement, fencing and gates and general joinery, with labour-only or full service, and covers Eastleigh, Fareham and surrounding SO postcodes.",
+    sources: [
+      { label: "Which? Trusted Traders profile", href: "https://trustedtraders.which.co.uk/businesses/shakespeare-carpentry/" },
+      { label: "Company website", href: "https://www.shakespearecarpentry.com/" },
+    ],
+  },
+  {
+    slug: "carpentry-services-timsbury",
+    trade: "carpenters",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "Carpentry Services",
+    area: "romsey",
+    address: "Unit B1, Hunt's Farm, Rudd Lane, Timsbury, Romsey, SO51 0NU",
+    phone: "07770 757207",
+    website: "https://www.southamptoncarpentry.com/",
+    services: ["Carpentry and joinery", "Timber, French and front doors", "Timber windows and glazing", "Cabinet making", "Garage door repair and installation", "Period joinery and furniture repairs"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders when this profile was researched." },
+      { label: "Sole trader for about 15 years", detail: "Stated on its Which? Trusted Traders profile, with over 30 years' experience as a carpenter." },
+    ],
+    summary: "Carpentry Services is a carpentry and joinery business with a workshop at Hunt's Farm on Rudd Lane, Timsbury, near Romsey, listed on Which? Trusted Traders. It lists timber, French and front doors, timber windows and glazing, cabinet making, garage door repair and installation, furniture repairs and period joinery, and covers Southampton, Eastleigh, Romsey, Winchester, the New Forest, Totton, Hedge End and Salisbury.",
+    sources: [
+      { label: "Which? Trusted Traders profile", href: "https://trustedtraders.which.co.uk/businesses/carpentry-services/" },
+      { label: "Company website", href: "https://www.southamptoncarpentry.com/" },
+    ],
+  },
+  {
+    slug: "cp-carpentry-and-flooring",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_SIXTH_RESEARCH_DATE,
+    name: "CP Carpentry & Flooring",
+    area: "hedge-end",
+    address: "Southampton, SO30",
+    phone: "07476 972763",
+    website: "",
+    services: ["Carpet supply and fitting", "Luxury vinyl tiles (LVT)", "Laminate, wood and hardwood flooring", "Tile flooring", "Floor levelling"],
+    credentials: [
+      { label: "TrustATrader member (TT33700)", detail: "TrustATrader says it checked identity, address and customer references; insurance shown as verified in October 2026." },
+      { label: "20 years' experience", detail: "Stated on its TrustATrader profile." },
+    ],
+    summary: "CP Carpentry & Flooring is a sole trader flooring fitter in the SO30 area around Hedge End, listed on TrustATrader. Its profile lists carpet supply and fitting, luxury vinyl tiles, laminate, wood and hardwood flooring, tile flooring and floor levelling, and says the fitter has 20 years' experience. No website or street address was published in the sources we found.",
+    sources: [
+      { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/cp-carpentry-flooring-carpet-fitters-hedge-end-and-hamble" },
+      { label: "TrustATrader carpet fitters in Southampton", href: "https://www.trustatrader.com/carpet-fitters-in-southampton" },
     ],
   },
 ];
