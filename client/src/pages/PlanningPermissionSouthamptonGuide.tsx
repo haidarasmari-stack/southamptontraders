@@ -38,7 +38,7 @@ export default function PlanningPermissionSouthamptonGuide() {
           </tbody>
         </table>
       </div>
-      <p>The Planning Portal says most applications are decided within eight weeks, rising to 13 weeks for unusually large or complex ones. The council can ask you to agree a longer period. Fees are set nationally and are due to rise by 3.5% on 1 April 2027, so check the current fee on the Planning Portal before you apply.</p>
+      <p>The Planning Portal says most applications are decided within eight weeks, rising to 13 weeks for unusually large or complex ones. The council can ask you to agree a longer period. Our <Link href="/guides/southampton-planning-tracker/">Southampton planning tracker</Link> shows how often each local council approves householder applications and how many it decides on time. Fees are set nationally and are due to rise by 3.5% on 1 April 2027, so check the current fee on the Planning Portal before you apply.</p>
       <p>{external("https://www.planningportal.co.uk/faqs/faq/46/how_long_does_it_take_to_get_a_decision_on_an_application", "Planning Portal: how long a decision takes")} · {external("https://www.gov.uk/appeal-householder-planning-decision", "GOV.UK: appeal a householder planning decision")}</p>
     </section>
 

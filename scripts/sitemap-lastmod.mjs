@@ -22,6 +22,7 @@ export const GUIDE_PAGES = {
   "/guides/extension-costs-hampshire": "client/src/pages/ExtensionCostsHampshireGuide.tsx",
   "/guides/extensions-totton-new-forest": "client/src/pages/ExtensionsTottonNewForestGuide.tsx",
   "/guides/southampton-trades-report-2026": "client/src/pages/SouthamptonTradesReport.tsx",
+  "/guides/southampton-planning-tracker": "client/src/pages/SouthamptonPlanningTracker.tsx",
 };
 
 /** Data-driven cost guides (client/src/data/costGuides.ts). Keep in step with that file; a test checks it. */

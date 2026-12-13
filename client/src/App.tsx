@@ -32,6 +32,7 @@ import LoftConversionsSouthamptonGuide from "@/pages/LoftConversionsSouthamptonG
 import HouseExtensionsWinchesterGuide from "@/pages/HouseExtensionsWinchesterGuide";
 import ExtensionsTottonNewForestGuide from "@/pages/ExtensionsTottonNewForestGuide";
 import SouthamptonTradesReport from "@/pages/SouthamptonTradesReport";
+import SouthamptonPlanningTracker from "@/pages/SouthamptonPlanningTracker";
 import PlanningPermissionGuide from "@/pages/PlanningPermissionGuide";
 import ProjectBrief from "@/pages/ProjectBrief";
 import ServiceAreaLanding from "@/pages/ServiceAreaLanding";
@@ -93,6 +94,7 @@ function Router() {
     <Route path="/guides/extension-costs-hampshire/" component={ExtensionCostsHampshireGuide} />
     <Route path="/guides/extensions-totton-new-forest/" component={ExtensionsTottonNewForestGuide} />
     <Route path="/guides/southampton-trades-report-2026/" component={SouthamptonTradesReport} />
+    <Route path="/guides/southampton-planning-tracker/" component={SouthamptonPlanningTracker} />
     {costGuides.map((guide) => <Route key={guide.slug} path={guide.path}><CostGuidePage slug={guide.slug} /></Route>)}
     <Route path="/shortlist/" component={Shortlist} />
     <Route path="/builder-area/" component={BuilderArea} />

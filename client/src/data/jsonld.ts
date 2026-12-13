@@ -222,7 +222,7 @@ export function buildArticleJsonLd(
 export function buildDatasetJsonLd(
   siteOrigin: string,
   pageUrl: string,
-  dataset: { name: string; description: string; datePublished: string; variables: string[] },
+  dataset: { name: string; description: string; datePublished: string; variables: string[]; license?: string; isBasedOn?: string },
 ) {
   const origin = siteOrigin.replace(/\/$/, "");
   return {
@@ -236,7 +236,8 @@ export function buildDatasetJsonLd(
     dateModified: dataset.datePublished,
     inLanguage: "en-GB",
     isAccessibleForFree: true,
-    license: "https://creativecommons.org/licenses/by/4.0/",
+    license: dataset.license ?? "https://creativecommons.org/licenses/by/4.0/",
+    ...(dataset.isBasedOn ? { isBasedOn: dataset.isBasedOn } : {}),
     spatialCoverage: { "@type": "Place", name: "Southampton and south Hampshire, England" },
     variableMeasured: dataset.variables,
     creator: { "@type": "Organization", "@id": `${origin}/#organization`, name: "Southampton Traders", url: `${origin}/` },

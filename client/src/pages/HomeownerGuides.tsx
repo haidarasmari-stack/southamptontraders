@@ -32,6 +32,7 @@ export default function HomeownerGuides() {
         <Link className="button button-outline" href="/guides/house-extensions-winchester/">House extensions in Winchester <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/extensions-totton-new-forest/">Extensions in Totton and the New Forest <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/planning-permission-southampton/">Planning permission in Southampton <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link className="button button-outline" href="/guides/southampton-planning-tracker/">Planning approval rates by council <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/extension-costs-hampshire/">Extension costs in Hampshire <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/boiler-replacement-cost-southampton/">New boiler costs <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/rewiring-cost-southampton/">House rewiring costs <ArrowRight size={16} aria-hidden="true" /></Link>
