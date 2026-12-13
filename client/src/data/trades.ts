@@ -1,4 +1,4 @@
-import { builders, getLocation, locations, phoneHref, type BuilderProfile } from "./catalog";
+import { builders, getLocation, locations, MERGED_SERVICE_TRADES, phoneHref, type BuilderProfile } from "./catalog";
 
 /**
  * Plumbers, electricians and locksmiths. Kept apart from the builder catalog so builder counts,
@@ -4485,6 +4485,31 @@ export function getCatalogTradeProfiles(tradeSlug: TradeSlug, areaSlug?: string)
   const serviceSlug = getTrade(tradeSlug)?.relatedServiceSlug;
   if (!serviceSlug) return [];
   return builders.filter((builder) => builder.primaryServiceSlug === serviceSlug && (!areaSlug || builder.locationSlugs[0] === areaSlug));
+}
+
+/**
+ * Building firms that list a trade's related service as a secondary service (for example a
+ * general builder that also lists carpentry). Shown on the trade hub under their own heading,
+ * but not counted towards town pages, because the work is not their main trade.
+ */
+export function getCatalogSecondaryProfiles(tradeSlug: TradeSlug): BuilderProfile[] {
+  const serviceSlug = getTrade(tradeSlug)?.relatedServiceSlug;
+  if (!serviceSlug) return [];
+  return builders.filter((builder) => builder.primaryServiceSlug !== serviceSlug && builder.serviceSlugs.includes(serviceSlug));
+}
+
+/**
+ * Old builder-category URLs merged into trade pages: /services/plumbing/ → /plumbers/, and
+ * /services/plumbing/totton/ → /plumbers/totton/ where that town page exists (else the hub).
+ * Returns null for every other path.
+ */
+export function mergedServiceRedirect(pathname: string): string | null {
+  const match = pathname.match(/^\/services\/([^/]+)(?:\/([^/]+))?(?:\/page\/[^/]+)?\/?$/);
+  if (!match) return null;
+  const tradeSlug = MERGED_SERVICE_TRADES[match[1]];
+  if (!tradeSlug) return null;
+  const area = match[2] && match[2] !== "page" ? match[2] : "";
+  return area && hasTradeAreaPage(tradeSlug, area) ? `/${tradeSlug}/${area}/` : `/${tradeSlug}/`;
 }
 
 /** All listings for a trade in an area: researched trade profiles plus matching catalog profiles. */

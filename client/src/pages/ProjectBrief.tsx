@@ -1,4 +1,5 @@
 import { ArrowRight, Clipboard, Printer, ShieldCheck } from "lucide-react";
+import { FindBuildersPanel } from "@/components/MoneyPageLinks";
 import { type FormEvent, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
@@ -145,6 +146,7 @@ export default function ProjectBrief() {
         <Link className="text-link" href="/locations/southampton/">Browse Southampton builders <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="text-link" href="/shortlist/">Compare saved profiles <ArrowRight size={16} aria-hidden="true" /></Link>
       </nav>
+      <FindBuildersPanel focus={service === "loft-conversions" ? "loft-conversions" : "extensions"} showTrades />
     </div>
   );
 }

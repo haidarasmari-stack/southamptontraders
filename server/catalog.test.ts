@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getServiceAreaPages, getSponsoredServiceForSearch, hasServiceAreaPage, isBuilderSponsoredForSearch, locations, MIN_SERVICE_AREA_PROFILES, phoneHref, services, sortSponsoredBuilders } from "../client/src/data/catalog";
+import { allServices, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getServiceAreaPages, getSponsoredServiceForSearch, hasServiceAreaPage, isBuilderSponsoredForSearch, locations, MIN_SERVICE_AREA_PROFILES, phoneHref, services, sortSponsoredBuilders } from "../client/src/data/catalog";
 import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, buildCollectionPageJsonLd, buildSiteJsonLd, buildSouthamptonLandingJsonLd, serviceAreaBreadcrumbItems } from "../client/src/data/jsonld";
 import { metaForPath } from "../client/src/lib/seo";
 import { trackContactClick } from "../client/src/lib/analytics";
@@ -23,7 +23,9 @@ const expectedAreas = ["Southampton", "Eastleigh", "Fareham", "New Forest", "Win
 
 describe("researched builder catalog", () => {
   it("contains the exact twelve service categories and eight launch areas", () => {
-    expect(services.map((service) => service.name)).toEqual(expectedServices);
+    expect(allServices.map((service) => service.name)).toEqual(expectedServices);
+    // Electrical, carpentry and plumbing are merged into the Electricians, Carpenters and Plumbers trade pages.
+    expect(services.map((service) => service.name)).toEqual(expectedServices.filter((name) => !["Electrical services", "Carpentry & joinery", "Plumbing"].includes(name)));
     expect(locations.map((location) => location.name)).toEqual(expectedAreas);
   });
 
@@ -189,9 +191,10 @@ describe("researched builder catalog", () => {
     expect(getSponsoredServiceForSearch("bricklayers")).toBe("brickwork");
     expect(getSponsoredServiceForSearch("roof repair")).toBe("roofing");
     expect(getSponsoredServiceForSearch("plasterer")).toBe("plastering");
-    expect(getSponsoredServiceForSearch("electrician Southampton")).toBe("electrical-services");
-    expect(getSponsoredServiceForSearch("carpenter and joiner")).toBe("carpentry-and-joinery");
-    expect(getSponsoredServiceForSearch("plumber")).toBe("plumbing");
+    // Electrical, carpentry and plumbing builder categories were merged into the trade pages.
+    expect(getSponsoredServiceForSearch("electrician Southampton")).toBe("");
+    expect(getSponsoredServiceForSearch("carpenter and joiner")).toBe("");
+    expect(getSponsoredServiceForSearch("plumber")).toBe("");
     expect(getSponsoredServiceForSearch("home renovation")).toBe("renovations");
     expect(getSponsoredServiceForSearch("builders near me")).toBe("");
   });

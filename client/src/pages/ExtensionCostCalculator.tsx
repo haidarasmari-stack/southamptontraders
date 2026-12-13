@@ -1,4 +1,5 @@
 import { ArrowRight, Calculator, ClipboardList, Info, Mail, Printer } from "lucide-react";
+import { FindBuildersPanel } from "@/components/MoneyPageLinks";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
@@ -175,6 +176,7 @@ export default function ExtensionCostCalculator({ variant = "extension" }: { var
           <li>Run the <Link href="/guides/checking-a-builder/">checks on a builder</Link> before you sign anything.</li>
         </ul>
       </section>
+      <FindBuildersPanel focus={isLoft ? "loft-conversions" : "extensions"} showTrades />
     </div>
   );
 }

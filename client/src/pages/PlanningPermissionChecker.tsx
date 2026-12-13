@@ -1,4 +1,5 @@
 import { ArrowRight, ClipboardCheck, Info, Printer } from "lucide-react";
+import { FindBuildersPanel } from "@/components/MoneyPageLinks";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { FaqSection } from "@/components/HomeownerGuidance";
@@ -146,8 +147,8 @@ export default function PlanningPermissionChecker() {
         <h2 id="pp-more">How this checker works</h2>
         <p>It compares your answers with the headline householder permitted development limits in the national rules for England (Classes A, B and D). Those rights apply to houses only, are measured from the house as first built, and are reduced in conservation areas, national parks and Article 4 areas. Read the full <Link href="/guides/planning-permission/">planning permission guide</Link> for the details and which council covers your address.</p>
         <p>Planning permission is separate from building regulations and party wall notices. Most extensions and loft conversions need building regulations approval even when no planning application is needed.</p>
-        <p><Link className="button button-outline" href="/services/extensions/">Find extension builders <ArrowRight size={16} aria-hidden="true" /></Link> <Link className="button button-outline" href="/services/loft-conversions/">Find loft conversion firms <ArrowRight size={16} aria-hidden="true" /></Link></p>
       </section>
+      <div className="tool-no-print"><FindBuildersPanel focus="extensions" showTrades /><FindBuildersPanel focus="loft-conversions" /></div>
       <div className="tool-info tool-no-print"><FaqSection faqs={faqs} title="Planning permission questions" pageUrl={new URL(PATH, SITE_ORIGIN).toString()} /></div>
     </div>
   );

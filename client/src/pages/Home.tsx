@@ -113,7 +113,7 @@ export default function Home() {
             <Link className="service-tile" href={`/${trade.slug}/`} key={trade.slug}>
               <span className="service-number">{String(services.length + index + 1).padStart(2, "0")}</span>
               <span className="service-tile-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
-              <span className="service-tile-text"><strong>{trade.plural}</strong><small>{count} {count === 1 ? "business" : "businesses"} listed</small></span>
+              <span className="service-tile-text"><strong>{trade.plural}</strong><small>{trade.listingInvite ? "Listed on request" : `${count} ${count === 1 ? "business" : "businesses"} listed`}</small></span>
               <span className="service-tile-arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
             </Link>
             );

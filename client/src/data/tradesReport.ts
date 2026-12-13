@@ -1,5 +1,5 @@
 import facts from "./listing-facts.json";
-import { builders, contactScore, locations, serviceName, services, type BuilderProfile } from "./catalog";
+import { allServices, builders, contactScore, locations, MERGED_SERVICE_TRADES, serviceName, services, type BuilderProfile } from "./catalog";
 import { splitLocalRegional } from "./locality";
 import { getTrade, tradeFilterChips, traders, trades, type TradeSlug } from "./trades";
 
@@ -28,10 +28,11 @@ export function builderAreaRows(list: BuilderProfile[] = builders) {
 }
 
 export function builderServiceRows(list: BuilderProfile[] = builders): Row[] {
-  return services
+  return allServices
     .map((service) => {
       const count = list.filter((builder) => builder.serviceSlugs.includes(service.slug)).length;
-      return { label: serviceName(service.slug), href: `/services/${service.slug}/`, count, share: pct(count, list.length) };
+      const tradeSlug = MERGED_SERVICE_TRADES[service.slug];
+      return { label: serviceName(service.slug), href: tradeSlug ? `/${tradeSlug}/` : `/services/${service.slug}/`, count, share: pct(count, list.length) };
     })
     .filter((row) => row.count > 0)
     .sort((a, b) => b.count - a.count);

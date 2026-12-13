@@ -1,4 +1,4 @@
-import { serviceName, type BuilderProfile } from "@/data/catalog";
+import { MERGED_SERVICE_TRADES, serviceName, type BuilderProfile } from "@/data/catalog";
 import { builderProfileMeta, profileLocality } from "@/lib/seo";
 
 const text = (value: string | undefined) => (typeof value === "string" ? value.trim() : "");
@@ -41,13 +41,20 @@ export function buildBreadcrumbJsonLd(items: Array<{ name: string; url: string }
   };
 }
 
-export function builderProfileBreadcrumbItems(row: BuilderProfile, profileUrl: string, siteOrigin: string) {
+/** Breadcrumb for a builder's main service; merged categories point at their trade page, e.g. Plumbers. */
+function serviceCrumb(serviceSlug: string, origin: string) {
+  const tradeSlug = MERGED_SERVICE_TRADES[serviceSlug];
+  if (tradeSlug) return { name: tradeSlug.charAt(0).toUpperCase() + tradeSlug.slice(1), url: `${origin}/${tradeSlug}/`, href: `/${tradeSlug}/` };
+  return { name: serviceName(serviceSlug), url: `${origin}/services/${serviceSlug}/`, href: `/services/${serviceSlug}/` };
+}
+
+export function builderProfileBreadcrumbItems(row: BuilderProfile, profileUrl: string, siteOrigin: string): Array<{ name: string; url: string; href?: string }> {
   const origin = siteOrigin.replace(/\/$/, "");
   const serviceSlug = row.primaryServiceSlug || row.serviceSlugs[0] || "";
   const areaSlug = row.locationSlugs[0] || "";
   return [
     { name: "Home", url: `${origin}/`, href: "/" },
-    ...(serviceSlug ? [{ name: serviceName(serviceSlug), url: `${origin}/services/${serviceSlug}/`, href: `/services/${serviceSlug}/` }] : []),
+    ...(serviceSlug ? [serviceCrumb(serviceSlug, origin)] : []),
     { name: row.Primary_Location, url: `${origin}/locations/${areaSlug}/`, href: `/locations/${areaSlug}/` },
     { name: row.Business_Name, url: profileUrl },
   ];
