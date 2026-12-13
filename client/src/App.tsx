@@ -32,6 +32,7 @@ import LoftConversionsSouthamptonGuide from "@/pages/LoftConversionsSouthamptonG
 import HouseExtensionsWinchesterGuide from "@/pages/HouseExtensionsWinchesterGuide";
 import ExtensionsTottonNewForestGuide from "@/pages/ExtensionsTottonNewForestGuide";
 import SouthamptonTradesReport from "@/pages/SouthamptonTradesReport";
+import NeighbourhoodPage from "@/pages/NeighbourhoodPage";
 import PlanningPermissionGuide from "@/pages/PlanningPermissionGuide";
 import ProjectBrief from "@/pages/ProjectBrief";
 import ServiceAreaLanding from "@/pages/ServiceAreaLanding";
@@ -59,6 +60,7 @@ function Router() {
     <Route path="/builder/:slug/" component={BuilderProfile} />
     <Route path="/services/:slug/page/:page/" component={ServiceLanding} />
     <Route path="/locations/:slug/page/:page/" component={LocationLanding} />
+    <Route path="/locations/southampton/:hood/" component={NeighbourhoodPage} />
     <Route path="/services/:slug/:area/page/:page/" component={ServiceAreaLanding} />
     <Route path="/services/:slug/:area/" component={ServiceAreaLanding} />
     <Route path="/services/:slug/" component={ServiceLanding} />

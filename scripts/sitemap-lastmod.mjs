@@ -57,6 +57,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (path === "/builder/reds-builders-limited") return ["client/src/pages/BusinessListing.tsx"];
   if (path.startsWith("/builder/")) return ["client/src/pages/BuilderProfile.tsx", ...CATALOG];
   if (/^\/services\/[^/]+\/[^/]+(\/page\/\d+)?$/.test(path) && !/^\/services\/[^/]+\/page\/\d+$/.test(path)) return ["client/src/pages/ServiceAreaLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
+  if (/^\/locations\/southampton\/(?!page$)[^/]+$/.test(path)) return ["client/src/pages/NeighbourhoodPage.tsx", "client/src/data/neighbourhoods.ts", ...CATALOG];
   if (path.startsWith("/services/") || path.startsWith("/locations/")) return ["client/src/pages/BrowseLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
   if (GUIDE_PAGES[path]) return [GUIDE_PAGES[path], GUIDE_LAYOUT];
   if (COST_GUIDE_PATHS.includes(path)) return ["client/src/data/costGuides.ts", "client/src/pages/CostGuidePage.tsx", GUIDE_LAYOUT];
