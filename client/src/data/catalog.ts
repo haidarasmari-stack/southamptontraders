@@ -42,7 +42,8 @@ export type BuilderProfile = BuilderCsvRow & {
   primaryServiceSlug: string;
 };
 
-export const services: Service[] = [
+/** Every builder service category, including the three now merged into trade pages. Used to read builder data. */
+export const allServices: Service[] = [
   { slug: "extensions", name: "Extensions", description: "Browse local builder profiles that list extensions among their services.", icon: "addition" },
   { slug: "renovations", name: "Renovations", description: "Browse Hampshire businesses listing residential renovation services.", icon: "refresh" },
   { slug: "loft-conversions", name: "Loft conversions", description: "Find directory profiles that list loft conversions as a service.", icon: "roof" },
@@ -67,6 +68,20 @@ export const locations: Location[] = [
   { slug: "hedge-end", name: "Hedge End", description: "Builder profiles assigned to the Hedge End launch area.", postcodeCoverage: "SO30", areaGuide: "Hedge End (SO30) sits east of Southampton near junction 7 of the M27, and the postcode also covers West End and Botley. Eastleigh Borough Council handles planning and building control here. Check permitted development limits with the council before you design an extension or loft conversion." },
   { slug: "romsey", name: "Romsey", description: "Builder profiles assigned to the Romsey launch area.", postcodeCoverage: "SO51", areaGuide: "Romsey (SO51) covers the market town and nearby villages such as Ampfield, Braishfield, Timsbury, Awbridge, Lockerley and Wellow. Test Valley Borough Council handles planning and building control. Romsey town centre is a conservation area with many listed buildings, where permitted development rules are tighter, so check early whether your project needs planning permission or listed building consent." },
 ];
+
+/**
+ * Builder categories merged into the matching trade pages (13 Dec 2026), so electricians,
+ * plumbers and carpenters each have one list. Builders keep these services on their profiles;
+ * the old /services/ pages 301 to the trade pages (see mergedServiceRedirect in trades.ts).
+ */
+export const MERGED_SERVICE_TRADES: Record<string, string> = {
+  "electrical-services": "electricians",
+  plumbing: "plumbers",
+  "carpentry-and-joinery": "carpenters",
+};
+
+/** Builder service categories that still have their own pages and filters. */
+export const services: Service[] = allServices.filter((service) => !MERGED_SERVICE_TRADES[service.slug]);
 
 const serviceSlugByName: Record<string, string> = {
   Extensions: "extensions",
@@ -161,15 +176,12 @@ export function getSponsoredServiceForSearch(query: string) {
   if (/\b(renovation|renovations|refurbishment|refurbishments)\b/.test(text)) return "renovations";
   if (/\b(plaster|plastering|plasterer|plasterers)\b/.test(text)) return "plastering";
   if (/\b(groundwork|groundworks)\b/.test(text)) return "groundworks";
-  if (/\b(electrician|electricians|electrical|electrician services)\b/.test(text)) return "electrical-services";
-  if (/\b(carpenter|carpenters|carpentry|joiner|joiners|joinery)\b/.test(text)) return "carpentry-and-joinery";
-  if (/\b(plumber|plumbers|plumbing)\b/.test(text)) return "plumbing";
   if (/\b(new[ -]?build|new[ -]?builds|new[ -]?builder|new[ -]?builders)\b/.test(text)) return "new-builds";
   return "";
 }
 
 export function serviceName(slug: string) {
-  return getService(slug)?.name ?? slug.replaceAll("-", " ");
+  return allServices.find((service) => service.slug === slug)?.name ?? slug.replaceAll("-", " ");
 }
 
 export function locationName(slug: string) {

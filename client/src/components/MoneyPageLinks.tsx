@@ -2,15 +2,22 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, locations, serviceHeading } from "@/data/catalog";
 import { localGuides } from "@/data/serviceGuidance";
+import { getTrade, tradeTotal, type TradeSlug } from "@/data/trades";
 
 export type FindBuildersFocus = "extensions" | "loft-conversions";
+
+/** Specialist trades homeowners usually need alongside the main builder for each kind of project. */
+const projectTrades: Record<FindBuildersFocus, TradeSlug[]> = {
+  extensions: ["electricians", "plumbers", "roofers", "plasterers", "carpenters", "window-and-door-fitters", "kitchen-fitters", "skip-hire"],
+  "loft-conversions": ["electricians", "plumbers", "roofers", "carpenters", "plasterers", "heating-engineers", "scaffolders", "skip-hire"],
+};
 
 /**
  * "Find a builder" links at the end of a cost or planning guide. Homeowners usually read a price or
  * planning guide before they look for a builder, so these guides point straight at the two main
  * directory pages (builders in Southampton, and extension builders) with descriptive link text.
  */
-export function FindBuildersPanel({ focus = "extensions" }: { focus?: FindBuildersFocus }) {
+export function FindBuildersPanel({ focus = "extensions", showTrades = false }: { focus?: FindBuildersFocus; showTrades?: boolean }) {
   const southamptonCount = getBuildersForLocation("southampton").length;
   const focusHeading = serviceHeading(focus);
   const focusLabel = focusHeading.charAt(0).toLowerCase() + focusHeading.slice(1);
@@ -21,6 +28,11 @@ export function FindBuildersPanel({ focus = "extensions" }: { focus?: FindBuilde
     <h2 id="find-builders-title">Find a builder for your project</h2>
     <p>When you have a budget and know which approvals you need, compare local firms. We list <Link href="/locations/southampton/">{southamptonCount} builders in Southampton</Link>{hasServiceAreaPage(focus, "southampton") ? <>, including <Link href={`/services/${focus}/southampton/`}>{focusSouthampton} {focusLabel} in Southampton</Link></> : null}, and <Link href={`/services/${focus}/`}>{focusTotal} {focusLabel} across Hampshire</Link>. Each profile shows the company's contact details, services and areas from public sources. Being listed is not an endorsement.</p>
     {areaPages.length > 0 && <div className="inline-link-list">{areaPages.map((location) => <Link key={location.slug} href={`/services/${focus}/${location.slug}/`}>{focusHeading} in {location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>}
+    {showTrades && <>
+      <h3>Specialist trades for the same job</h3>
+      <p>Most {focus === "loft-conversions" ? "loft conversions" : "extensions"} also need some of these trades. Each list shows local firms with the registrations to check.</p>
+      <div className="inline-link-list">{projectTrades[focus].map((slug) => { const trade = getTrade(slug); return trade ? <Link key={slug} href={`/${slug}/`}>{trade.plural} ({tradeTotal(slug)})<ArrowRight size={14} aria-hidden="true" /></Link> : null; })}</div>
+    </>}
   </section>;
 }
 

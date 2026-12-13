@@ -9,6 +9,7 @@ import { TRPCError } from "@trpc/server";
 import { submitBuilderApplication } from "../server/builderApplications";
 import { submitSiteMessage } from "../server/siteMessages";
 import type { DeliveryEnv } from "../server/ownerDelivery";
+import { mergedServiceRedirect } from "../client/src/data/trades";
 
 type Env = DeliveryEnv & {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -47,6 +48,10 @@ export default {
 
     const redirectTo = canonicalRedirect(url);
     if (redirectTo) return Response.redirect(redirectTo, 301);
+
+    // Builder categories merged into trade pages keep their indexed URLs working.
+    const mergedTo = mergedServiceRedirect(url.pathname);
+    if (mergedTo) return Response.redirect(new URL(`${mergedTo}${url.search}`, url).toString(), 301);
 
     if (url.pathname === "/api/health") return json({ status: "ok" });
 

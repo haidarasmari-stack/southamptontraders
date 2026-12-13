@@ -10,7 +10,7 @@ import { glanceFacts } from "@/data/listingFacts";
 import { trackContactClick } from "@/lib/analytics";
 import { metaForPath, profileLocality, usePageMeta, SITE_ORIGIN } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
-import { getTrade, traderPath, traders } from "@/data/trades";
+import { getTrade, mergedServiceRedirect, traderPath, traders } from "@/data/trades";
 
 /** Homeowner guides that match the services a business lists, most relevant first. */
 function profileGuideLinks(serviceSlugs: string[]) {
@@ -44,7 +44,8 @@ export default function BuilderProfile() {
   const guideLinks = profileGuideLinks(builder.serviceSlugs);
   const facts = glanceFacts(builder);
   const areaSlug = builder.locationSlugs[0] ?? "";
-  const serviceHref = (item: string) => hasServiceAreaPage(item, areaSlug) ? `/services/${item}/${areaSlug}/` : `/services/${item}/`;
+  // Electrical, plumbing and carpentry link to the merged trade pages (e.g. /plumbers/totton/).
+  const serviceHref = (item: string) => mergedServiceRedirect(`/services/${item}/${areaSlug}/`) ?? (hasServiceAreaPage(item, areaSlug) ? `/services/${item}/${areaSlug}/` : `/services/${item}/`);
   const relatedService = builder.primaryServiceSlug || builder.serviceSlugs[0] || "";
   const relatedProfiles = relatedService && areaSlug
     ? getBuildersForServiceInLocation(relatedService, areaSlug).filter((item) => item.slug !== builder.slug).slice(0, 6)
@@ -73,7 +74,7 @@ export default function BuilderProfile() {
         <ReviewsElsewhere name={builder.Business_Name} place={builder.Full_Address_Or_Postcode.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? builder.Primary_Location} />
         {guideLinks.length > 0 && <section className="content-panel"><p className="eyebrow">Planning a project?</p><h2>Before you call</h2><p>Free guides for homeowners in {location?.name ?? builder.Primary_Location} and across South Hampshire:</p><ul className="related-profile-list">{guideLinks.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></section>}
         {tradeProfile && <section className="content-panel"><p className="eyebrow">Also in the directory</p><h2>{getTrade(tradeProfile.trade)?.singular} profile</h2><p>{builder.Business_Name} is also listed with our {getTrade(tradeProfile.trade)?.plural.toLowerCase()}: <Link href={traderPath(tradeProfile)}>see its {getTrade(tradeProfile.trade)?.singular.toLowerCase()} profile</Link>.</p></section>}
-        {relatedProfiles.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</h2><ul className="related-profile-list">{relatedProfiles.map((item) => <li key={item.slug}><Link href={`/builder/${item.slug}/`}>{item.Business_Name}</Link></li>)}</ul>{hasServiceAreaPage(relatedService, areaSlug) && <p><Link className="text-link" href={`/services/${relatedService}/${areaSlug}/`}>See all {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</Link></p>}</section>}
+        {relatedProfiles.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</h2><ul className="related-profile-list">{relatedProfiles.map((item) => <li key={item.slug}><Link href={`/builder/${item.slug}/`}>{item.Business_Name}</Link></li>)}</ul>{hasServiceAreaPage(relatedService, areaSlug) && <p><Link className="text-link" href={`/services/${relatedService}/${areaSlug}/`}>See all {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</Link></p>}{mergedServiceRedirect(`/services/${relatedService}/${areaSlug}/`) && <p><Link className="text-link" href={serviceHref(relatedService)}>See all {serviceName(relatedService).toLowerCase()} businesses listed</Link></p>}</section>}
       </section>
       <aside className="profile-sidebar">
         <div className="sidebar-card"><p className="eyebrow">Save for comparison</p><ShortlistToggle builderSlug={builder.slug} builderName={builder.Business_Name} /><p className="eyebrow contact-card-heading">Contact the business</p>

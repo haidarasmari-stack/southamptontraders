@@ -1,4 +1,5 @@
 import { ArrowRight, CalendarClock, FileText, Info, Printer } from "lucide-react";
+import { FindBuildersPanel } from "@/components/MoneyPageLinks";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import CopyButton from "@/components/CopyButton";
@@ -144,8 +145,8 @@ export default function PartyWallNoticeGenerator() {
           <li>Start work no earlier than the date on the notice, unless your neighbour agrees in writing to an earlier start.</li>
         </ol>
         <p>Read the full <Link href="/guides/party-wall-agreements/">party wall agreement guide</Link> for costs, timescales and what your neighbour can do, or the official <a href="https://www.gov.uk/guidance/party-wall-etc-act-1996-guidance" target="_blank" rel="noopener">GOV.UK party wall guidance</a>.</p>
-        <p><Link className="button button-outline" href="/services/extensions/">Find extension builders <ArrowRight size={16} aria-hidden="true" /></Link></p>
       </section>
+      <div className="tool-no-print"><FindBuildersPanel focus="extensions" showTrades /></div>
       <div className="tool-info tool-no-print"><FaqSection faqs={faqs} title="Party wall notice questions" pageUrl={new URL(PATH, SITE_ORIGIN).toString()} /></div>
     </div>
   );

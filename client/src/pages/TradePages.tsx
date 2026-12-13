@@ -6,9 +6,10 @@ import ReviewsElsewhere from "@/components/ReviewsElsewhere";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import TradeListingFilter from "@/components/TradeListingFilter";
 import { FaqSection } from "@/components/HomeownerGuidance";
-import { getLocation, getService, type BuilderProfile } from "@/data/catalog";
+import { getLocation, getService, locationName, serviceName, type BuilderProfile } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildTradeCollectionJsonLd, buildTraderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
 import {
+  getCatalogSecondaryProfiles,
   getCatalogTradeProfiles,
   getTrade,
   getTradeAreaPages,
@@ -101,6 +102,22 @@ function RelatedBuilderService({ trade }: { trade: Trade }) {
   </>;
 }
 
+/** Below this many listings a trade hub says the list is still growing and points to the official registers. */
+const THIN_TRADE_TOTAL = 8;
+
+/** General builders that also list this trade's work, so the trade page is the one full list. */
+function BuildersAlsoOffering({ trade }: { trade: Trade }) {
+  const firms = getCatalogSecondaryProfiles(trade.slug);
+  if (!firms.length || !trade.relatedServiceSlug) return null;
+  const work = serviceName(trade.relatedServiceSlug).toLowerCase();
+  return <section className="content-panel" aria-labelledby="builders-also-offering">
+    <p className="eyebrow">Building firms</p>
+    <h2 id="builders-also-offering">Builders that also list {work}</h2>
+    <p>These building firms list {work} alongside their main building work. It is not their main trade, so they are not counted above. Useful if the job is part of a wider project.</p>
+    <ul className="related-profile-list">{firms.map((firm) => <li key={firm.slug}><Link href={`/builder/${firm.slug}/`}>{firm.Business_Name}</Link> · {locationName(firm.locationSlugs[0] ?? "")}</li>)}</ul>
+  </section>;
+}
+
 export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
   const trade = getTrade(tradeSlug)!;
   const path = `/${trade.slug}/`;
@@ -123,6 +140,7 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
       <h1>{trade.plural} in Southampton and nearby Hampshire</h1>
       <p className="section-intro">{trade.intro} Southampton Traders currently lists {total} {trade.plural.toLowerCase()} across {groups.length} {groups.length === 1 ? "area" : "areas"}. Details were checked on {TRADE_LISTINGS_CHECKED}. We add more as each business is checked, and listing is not an endorsement.</p>
       {trade.listingInvite && <p className="results-disclaimer"><strong>{trade.listingInvite}</strong> <Link href="/builder-area/">Ask for your business to be listed</Link>.</p>}
+      {!trade.listingInvite && total < THIN_TRADE_TOTAL && <p className="results-disclaimer"><strong>This list is still growing.</strong> We only add {trade.plural.toLowerCase()} we can check in public records, so we add more each week. Until then you can also search {trade.registers.slice(0, 2).map((register, index) => <span key={register.href}>{index > 0 ? " or " : ""}<a href={register.href} target="_blank" rel="noopener noreferrer">{register.label}</a></span>)} directly. Run one of these businesses? <Link href="/builder-area/">Ask to be listed free</Link>.</p>}
       {areaPages.length > 0 && <div className="inline-link-list">{areaPages.map((page) => <Link key={page.path} href={page.path}><MapPin size={14} aria-hidden="true" />{trade.plural} in {page.location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div>}
     </div>
 
@@ -134,6 +152,7 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
       heading: <div className="section-heading"><div><p className="eyebrow">{group.location.postcodeCoverage}</p><h2 id={`area-${group.location.slug}`}>{trade.plural} in {group.location.name}</h2></div>{hasTradeAreaPage(trade.slug, group.location.slug) && <Link className="text-link" href={`/${trade.slug}/${group.location.slug}/`}>{trade.plural} in {group.location.name} <ArrowRight size={16} aria-hidden="true" /></Link>}</div>,
     }))} />
 
+    <BuildersAlsoOffering trade={trade} />
     <TradeChecks trade={trade} />
     <FaqSection faqs={trade.faqs} title={`${trade.plural}: common questions`} pageUrl={pageUrl} />
     <RelatedBuilderService trade={trade} />
