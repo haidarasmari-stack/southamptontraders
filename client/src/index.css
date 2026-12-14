@@ -915,3 +915,7 @@ p { margin-bottom: 1rem; }
 .find-builders-panel > h2 { margin-top: 0; }
 .profile-details-panel h3 { margin-top: 18px; font-size: 1rem; }
 .profile-source-note { margin-top: 14px; color: #65736a; font-size: .8rem; }
+
+/* Local contacts block on trade and service town pages */
+.local-contacts-list { display: grid; gap: 0.75rem; padding-left: 1.25rem; margin: 1rem 0; max-width: 60rem; }
+.local-contacts-list li { line-height: 1.6; }

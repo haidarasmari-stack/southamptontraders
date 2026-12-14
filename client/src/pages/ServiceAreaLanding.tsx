@@ -2,6 +2,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { AreaCostSection, ServiceCostSection } from "@/components/PageDetail";
 import { PlanYourProjectSection, type FindBuildersFocus } from "@/components/MoneyPageLinks";
 import { Link, useParams } from "wouter";
+import LocalContactsSection from "@/components/LocalContacts";
 import PagedBuilderList from "@/components/PagedBuilderList";
 import { LISTINGS_PER_PAGE, pageCount, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
 import { Breadcrumbs } from "@/components/SiteFrame";
@@ -97,6 +98,7 @@ export default function ServiceAreaLanding() {
       <CostFactors serviceSlug={service.slug} title={`What affects the price of ${service.name.toLowerCase()} in ${place.name}`} />
       <MaterialCalculators serviceSlug={service.slug} serviceName={service.name} />
       <HiringSummary title={`How to check ${trade.toLowerCase()} before you hire`} />
+      <LocalContactsSection locationSlug={place.slug} tradeLabel={trade.toLowerCase()} />
       <FaqSection faqs={faqsForServiceArea(service.slug, place.slug)} title={`${trade} in ${place.name}: common questions`} pageUrl={pageUrl} />
       </>}
 

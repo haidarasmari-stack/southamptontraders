@@ -11,6 +11,8 @@ import { costGuides } from "./data/costGuides";
 import BuilderProfile from "@/pages/BuilderProfile";
 import BusinessListing from "@/pages/BusinessListing";
 import PlanningPermissionSouthamptonGuide from "@/pages/PlanningPermissionSouthamptonGuide";
+import BuildingRegulationsGuide from "@/pages/BuildingRegulationsGuide";
+import BuildingProjectTimelineGuide from "@/pages/BuildingProjectTimelineGuide";
 import ExtensionCostsHampshireGuide from "@/pages/ExtensionCostsHampshireGuide";
 import ContentPages from "@/pages/ContentPages";
 import Directory from "@/pages/Directory";
@@ -94,6 +96,8 @@ function Router() {
     <Route path="/guides/planning-permission-southampton/" component={PlanningPermissionSouthamptonGuide} />
     <Route path="/guides/extension-costs-hampshire/" component={ExtensionCostsHampshireGuide} />
     <Route path="/guides/extensions-totton-new-forest/" component={ExtensionsTottonNewForestGuide} />
+    <Route path="/guides/building-regulations-southampton/" component={BuildingRegulationsGuide} />
+    <Route path="/guides/building-project-timeline/" component={BuildingProjectTimelineGuide} />
     <Route path="/guides/southampton-trades-report-2026/" component={SouthamptonTradesReport} />
     {costGuides.map((guide) => <Route key={guide.slug} path={guide.path}><CostGuidePage slug={guide.slug} /></Route>)}
     <Route path="/shortlist/" component={Shortlist} />
