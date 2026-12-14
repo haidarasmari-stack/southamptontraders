@@ -19,6 +19,8 @@ const articleGuides = [
   "/guides/loft-conversions-southampton/",
   "/guides/house-extensions-winchester/",
   "/guides/planning-permission-southampton/",
+  "/guides/building-regulations-southampton/",
+  "/guides/building-project-timeline/",
   "/guides/extension-costs-hampshire/",
   "/guides/extensions-totton-new-forest/",
   "/guides/boiler-replacement-cost-southampton/",

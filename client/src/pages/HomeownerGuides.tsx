@@ -26,6 +26,8 @@ export default function HomeownerGuides() {
         <Link className="button button-outline" href="/guides/checking-a-builder/">How to check a builder <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/planning-permission/">Do I need planning permission? <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/party-wall-agreements/">Party wall agreements <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link className="button button-outline" href="/guides/building-regulations-southampton/">Building regulations and building control <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link className="button button-outline" href="/guides/building-project-timeline/">How long does building work take? <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/southampton-trades-report-2026/">Southampton trades report 2026 <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/free-tools/">All free tools <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/loft-conversions-southampton/">Loft conversions in Southampton <ArrowRight size={16} aria-hidden="true" /></Link>

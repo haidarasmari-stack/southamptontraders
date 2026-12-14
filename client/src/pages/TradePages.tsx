@@ -5,6 +5,7 @@ import ReportProfileForm from "@/components/ReportProfileForm";
 import ReviewsElsewhere from "@/components/ReviewsElsewhere";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import TradeListingFilter from "@/components/TradeListingFilter";
+import LocalContactsSection from "@/components/LocalContacts";
 import { FaqSection } from "@/components/HomeownerGuidance";
 import { getLocation, getService, locationName, serviceName, type BuilderProfile } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildTradeCollectionJsonLd, buildTraderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
@@ -192,6 +193,7 @@ export function TradeArea({ tradeSlug }: { tradeSlug: TradeSlug }) {
     </section>
     {localNote && <section className="section-block"><div className="section-heading"><div><p className="eyebrow">Local know-how</p><h2>{localNote.heading}</h2></div></div><p>{localNote.body}</p></section>}
     <TradeChecks trade={trade} placeName={place.name} />
+    <LocalContactsSection locationSlug={place.slug} tradeSlug={trade.slug} tradeLabel={trade.plural.toLowerCase()} />
     <FaqSection faqs={trade.faqs} title={`${trade.plural} in ${place.name}: common questions`} pageUrl={pageUrl} />
     {nearby.length > 0 && <section className="browse-more"><h2>{trade.plural} in nearby areas</h2><div className="inline-link-list">{nearby.map((group) => <Link key={group.location.slug} href={hasTradeAreaPage(trade.slug, group.location.slug) ? `/${trade.slug}/${group.location.slug}/` : `/${trade.slug}/#area-${group.location.slug}`}><MapPin size={14} aria-hidden="true" />{group.location.name} ({group.traders.length + group.catalog.length})<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
     <OtherTrades current={trade.slug} placeSlug={place.slug} />
