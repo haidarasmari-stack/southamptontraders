@@ -70,14 +70,15 @@ export const locations: Location[] = [
 ];
 
 /**
- * Builder categories merged into the matching trade pages (13 Dec 2026), so electricians,
- * plumbers and carpenters each have one list. Builders keep these services on their profiles;
+ * Builder categories merged into the matching trade pages (electrical, plumbing and carpentry on
+ * 13 Dec 2026, plastering on 14 Dec), so each trade has one list. Builders keep these services on their profiles;
  * the old /services/ pages 301 to the trade pages (see mergedServiceRedirect in trades.ts).
  */
 export const MERGED_SERVICE_TRADES: Record<string, string> = {
   "electrical-services": "electricians",
   plumbing: "plumbers",
   "carpentry-and-joinery": "carpenters",
+  plastering: "plasterers",
 };
 
 /** Builder service categories that still have their own pages and filters. */

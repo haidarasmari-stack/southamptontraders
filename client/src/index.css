@@ -913,3 +913,5 @@ p { margin-bottom: 1rem; }
 /* "Find a builder" links at the end of cost and planning guides */
 .find-builders-panel { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line); border-left: 4px solid var(--green); background: #f7f8f4; }
 .find-builders-panel > h2 { margin-top: 0; }
+.profile-details-panel h3 { margin-top: 18px; font-size: 1rem; }
+.profile-source-note { margin-top: 14px; color: #65736a; font-size: .8rem; }

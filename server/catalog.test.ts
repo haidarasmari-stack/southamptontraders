@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { allServices, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getServiceAreaPages, getSponsoredServiceForSearch, hasServiceAreaPage, isBuilderSponsoredForSearch, locations, MIN_SERVICE_AREA_PROFILES, phoneHref, services, sortSponsoredBuilders } from "../client/src/data/catalog";
 import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, buildCollectionPageJsonLd, buildSiteJsonLd, buildSouthamptonLandingJsonLd, serviceAreaBreadcrumbItems } from "../client/src/data/jsonld";
 import { metaForPath } from "../client/src/lib/seo";
+import { getProfileDetails } from "../client/src/data/profileDetails";
 import { trackContactClick } from "../client/src/lib/analytics";
 
 const expectedServices = [
@@ -25,7 +26,7 @@ describe("researched builder catalog", () => {
   it("contains the exact twelve service categories and eight launch areas", () => {
     expect(allServices.map((service) => service.name)).toEqual(expectedServices);
     // Electrical, carpentry and plumbing are merged into the Electricians, Carpenters and Plumbers trade pages.
-    expect(services.map((service) => service.name)).toEqual(expectedServices.filter((name) => !["Electrical services", "Carpentry & joinery", "Plumbing"].includes(name)));
+    expect(services.map((service) => service.name)).toEqual(expectedServices.filter((name) => !["Electrical services", "Carpentry & joinery", "Plumbing", "Plastering"].includes(name)));
     expect(locations.map((location) => location.name)).toEqual(expectedAreas);
   });
 
@@ -68,7 +69,8 @@ describe("researched builder catalog", () => {
   });
 
   it("includes only available builder business facts in HomeAndConstructionBusiness schema", () => {
-    const builder = builders.find((item) => item.Phone_Number.trim() && item.Website_URL.trim());
+    // A builder without website-sourced areas, so areaServed falls back to its listed area.
+    const builder = builders.find((item) => item.Phone_Number.trim() && item.Website_URL.trim() && !getProfileDetails(item.slug));
     expect(builder).toBeDefined();
     const schema = buildBuilderProfileJsonLd(builder!, `https://southamptontraders.co.uk/builder/${builder!.slug}/`);
     const business = schema["@graph"].find((node) => node["@type"] === "HomeAndConstructionBusiness");
@@ -166,7 +168,7 @@ describe("researched builder catalog", () => {
   });
 
   it("puts Solent Pro Builders first for its sponsored services and broad town results", () => {
-    for (const service of ["renovations", "kitchens-and-bathrooms", "loft-conversions", "plastering"]) {
+    for (const service of ["renovations", "kitchens-and-bathrooms", "loft-conversions"]) {
       expect(getBuildersForService(service)[0]?.slug).toBe("solent-pro-builders");
     }
     for (const location of locations) {
@@ -239,8 +241,8 @@ describe("researched builder catalog", () => {
     }
     expect(hasServiceAreaPage("roofing", "southampton")).toBe(true);
     expect(metaForPath("/services/roofing/southampton/").title).toMatch(/^Roofers in Southampton – compare \d+ firms$/);
-    expect(hasServiceAreaPage("plastering", "new-forest")).toBe(false);
-    expect(metaForPath("/services/plastering/new-forest/").noindex).toBe(true);
+    expect(hasServiceAreaPage("groundworks", "new-forest")).toBe(false);
+    expect(metaForPath("/services/groundworks/new-forest/").noindex).toBe(true);
     expect(metaForPath("/services/roofing/nowhere/").noindex).toBe(true);
   });
 
