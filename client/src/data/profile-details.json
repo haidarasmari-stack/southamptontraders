@@ -1,0 +1,312 @@
+{
+  "dc-builders-southern-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "Hampshire"
+    ],
+    "source": "https://www.dcbuildersltd.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "dunham-services": {
+    "areasCovered": [
+      "Southampton",
+      "Hampshire"
+    ],
+    "source": "https://www.dunhamservices.co.uk/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "checkatrade"
+    ]
+  },
+  "limewood-builders-south-limited": {
+    "areasCovered": [
+      "Southampton",
+      "Portsmouth",
+      "Southsea",
+      "Hampshire"
+    ],
+    "source": "https://www.limewood-builders.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "lockswood-construction-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "Portsmouth",
+      "Hampshire"
+    ],
+    "source": "https://lockswoodconstruction.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "m-g-webber-building-and-construction-limited": {
+    "areasCovered": [
+      "Southampton",
+      "Romsey",
+      "South West Hampshire"
+    ],
+    "source": "https://www.mgwbuildingconstruction.co.uk/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "fmb",
+      "trustmark"
+    ],
+    "guarantee": "Insurance-backed warranty through TrustMark"
+  },
+  "south-hampshire-builders-limited": {
+    "areasCovered": [
+      "Southampton",
+      "Romsey",
+      "Chandler's Ford",
+      "Ashurst",
+      "Lymington",
+      "Totton"
+    ],
+    "source": "https://southhampshirebuilders.com/",
+    "checked": "2026-12-14"
+  },
+  "fraser-loft-conversions": {
+    "areasCovered": [
+      "Southampton",
+      "Hedge End",
+      "Chandler's Ford",
+      "New Forest",
+      "Totton",
+      "Romsey",
+      "Portsmouth"
+    ],
+    "source": "https://www.fraserloftconversions.co.uk/",
+    "checked": "2026-12-14",
+    "guarantee": "Workmanship guarantee on every project (terms not published on the home page)"
+  },
+  "oliphant-construction": {
+    "areasCovered": [
+      "Southampton"
+    ],
+    "source": "https://www.oliphant-construction.com/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "nhbc",
+      "fsb"
+    ]
+  },
+  "a-class-construction-southern-ltd": {
+    "areasCovered": [
+      "Chandler's Ford",
+      "Eastleigh",
+      "North Baddesley",
+      "Romsey",
+      "Southampton",
+      "Winchester"
+    ],
+    "source": "https://aclass-construction.com/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "trustmark",
+      "fmb",
+      "bwc"
+    ]
+  },
+  "apd-construction-and-improvements-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "Eastleigh",
+      "Winchester",
+      "Portsmouth",
+      "Hampshire"
+    ],
+    "source": "https://www.apdci.co.uk/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "fmb",
+      "trustmark"
+    ]
+  },
+  "mjh-builders": {
+    "areasCovered": [
+      "Eastleigh",
+      "Southampton",
+      "Hampshire"
+    ],
+    "source": "https://www.mjh-builders.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "stubbs-builders-ltd-t-a-stubbs-homes": {
+    "areasCovered": [
+      "Warsash",
+      "Locks Heath",
+      "Fareham",
+      "Southampton",
+      "Portsmouth"
+    ],
+    "source": "https://stubbshomes.co.uk/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "fmb"
+    ]
+  },
+  "maidanbuild-homes-limited": {
+    "areasCovered": [
+      "Southampton",
+      "Romsey",
+      "Eastleigh",
+      "Winchester",
+      "New Forest",
+      "Meon Valley"
+    ],
+    "source": "https://maidanbuild.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "ao-building-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "Eastleigh",
+      "Romsey",
+      "Brockenhurst"
+    ],
+    "source": "https://www.aobuildingltd.com/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "fbsc",
+      "guild",
+      "builduk",
+      "nhbc",
+      "chas",
+      "safecontractor"
+    ]
+  },
+  "ifit-homes-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "Bitterne",
+      "Woolston",
+      "Sholing",
+      "Portswood",
+      "Shirley",
+      "Bassett",
+      "Hedge End",
+      "West End",
+      "Botley",
+      "Bursledon",
+      "Netley Abbey",
+      "Eastleigh",
+      "Fareham",
+      "Chandler's Ford",
+      "Romsey",
+      "Totton",
+      "Winchester"
+    ],
+    "source": "https://buildingcompanysouthampton.co.uk/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "which",
+      "checkatrade"
+    ]
+  },
+  "top-notch-construction-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "Eastleigh",
+      "Winchester",
+      "Hampshire"
+    ],
+    "source": "https://www.topnotchconstruction.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "george-henry-builders": {
+    "areasCovered": [
+      "Southampton",
+      "Winchester",
+      "Eastleigh",
+      "Romsey",
+      "Hampshire"
+    ],
+    "source": "https://georgehenrybuilders.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "kingsdown-property-services": {
+    "areasCovered": [
+      "Southampton",
+      "St Denys",
+      "Shirley",
+      "Bitterne"
+    ],
+    "source": "https://kingsdownpropertyservices.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "aom-building-contractors-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "West End",
+      "Hedge End",
+      "Eastleigh",
+      "Chandler's Ford",
+      "Botley",
+      "Bitterne"
+    ],
+    "source": "https://aombuild.com/",
+    "checked": "2026-12-14"
+  },
+  "s-e-barrett-and-son-building-contractors": {
+    "areasCovered": [
+      "Southampton",
+      "New Milton",
+      "Lymington",
+      "Ringwood",
+      "Salisbury",
+      "Poole",
+      "Bournemouth",
+      "Christchurch"
+    ],
+    "source": "https://sebarrett-builders.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "dehari-construction": {
+    "areasCovered": [
+      "Southampton",
+      "Winchester",
+      "Romsey",
+      "Chandler's Ford"
+    ],
+    "source": "https://dehariconstruction.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "bitterne-building-contractors-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "Hedge End",
+      "Chandler's Ford",
+      "Winchester",
+      "Portsmouth"
+    ],
+    "source": "https://bitternebuilders.co.uk/",
+    "checked": "2026-12-14"
+  },
+  "aspire-building-and-construction-limited": {
+    "areasCovered": [
+      "Southampton"
+    ],
+    "source": "https://aspirebuilding.co.uk/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "checkatrade",
+      "bwc"
+    ]
+  },
+  "red-oak-builders-ltd": {
+    "areasCovered": [
+      "Southampton",
+      "Hampshire"
+    ],
+    "source": "https://redoakbuilders.co.uk/",
+    "checked": "2026-12-14",
+    "bodies": [
+      "fmb"
+    ]
+  },
+  "walstone-building-services": {
+    "areasCovered": [
+      "Southampton"
+    ],
+    "source": "https://walstone.co.uk/",
+    "checked": "2026-12-14"
+  }
+}

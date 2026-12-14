@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { allServices, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getServiceAreaPages, getSponsoredServiceForSearch, hasServiceAreaPage, isBuilderSponsoredForSearch, locations, MIN_SERVICE_AREA_PROFILES, phoneHref, services, sortSponsoredBuilders } from "../client/src/data/catalog";
 import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, buildCollectionPageJsonLd, buildSiteJsonLd, buildSouthamptonLandingJsonLd, serviceAreaBreadcrumbItems } from "../client/src/data/jsonld";
 import { metaForPath } from "../client/src/lib/seo";
+import { getProfileDetails } from "../client/src/data/profileDetails";
 import { trackContactClick } from "../client/src/lib/analytics";
 
 const expectedServices = [
@@ -68,7 +69,8 @@ describe("researched builder catalog", () => {
   });
 
   it("includes only available builder business facts in HomeAndConstructionBusiness schema", () => {
-    const builder = builders.find((item) => item.Phone_Number.trim() && item.Website_URL.trim());
+    // A builder without website-sourced areas, so areaServed falls back to its listed area.
+    const builder = builders.find((item) => item.Phone_Number.trim() && item.Website_URL.trim() && !getProfileDetails(item.slug));
     expect(builder).toBeDefined();
     const schema = buildBuilderProfileJsonLd(builder!, `https://southamptontraders.co.uk/builder/${builder!.slug}/`);
     const business = schema["@graph"].find((node) => node["@type"] === "HomeAndConstructionBusiness");

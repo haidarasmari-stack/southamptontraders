@@ -1,5 +1,6 @@
 import { MERGED_SERVICE_TRADES, serviceName, type BuilderProfile } from "@/data/catalog";
 import { builderProfileMeta, profileLocality } from "@/lib/seo";
+import { getProfileDetails } from "@/data/profileDetails";
 
 const text = (value: string | undefined) => (typeof value === "string" ? value.trim() : "");
 
@@ -139,6 +140,18 @@ function postalAddress(row: BuilderProfile) {
   };
 }
 
+/** Places the company says it covers on its own website, else its listed area. */
+function areaServed(row: BuilderProfile) {
+  const details = getProfileDetails(row.slug);
+  if (details?.areas.length) return details.areas.map((area) => ({ "@type": "Place", name: area.name }));
+  return text(row.Primary_Location) ? { "@type": "Place", name: text(row.Primary_Location) } : undefined;
+}
+
+/** Trade bodies the company names on its own website (see profileDetails.ts). */
+function memberOf(slug: string) {
+  return (getProfileDetails(slug)?.bodies ?? []).map((body) => ({ "@type": "Organization", name: body.name, ...(body.href ? { url: body.href } : {}) }));
+}
+
 export function buildBuilderProfileJsonLd(row: BuilderProfile, profileUrl: string) {
   const publicProfileUrl = text(profileUrl);
   const businessId = publicProfileUrl ? `${publicProfileUrl}#business` : undefined;
@@ -155,7 +168,8 @@ export function buildBuilderProfileJsonLd(row: BuilderProfile, profileUrl: strin
     ...(text(row.Website_URL) ? { url: text(row.Website_URL) } : {}),
     ...(text(row.Phone_Number) ? { telephone: text(row.Phone_Number) } : {}),
     ...(text(row.Full_Address_Or_Postcode) ? { address: postalAddress(row) } : {}),
-    ...(text(row.Primary_Location) ? { areaServed: { "@type": "Place", name: text(row.Primary_Location) } } : {}),
+    ...(areaServed(row) ? { areaServed: areaServed(row) } : {}),
+    ...(memberOf(row.slug).length ? { memberOf: memberOf(row.slug) } : {}),
     ...(services.length ? { knowsAbout: services } : {}),
     ...(text(row.Unique_Profile_Summary) ? { description: text(row.Unique_Profile_Summary) } : {}),
     ...(webPageId ? { mainEntityOfPage: { "@id": webPageId } } : {}),

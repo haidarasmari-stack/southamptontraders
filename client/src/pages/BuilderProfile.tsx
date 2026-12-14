@@ -11,6 +11,7 @@ import { trackContactClick } from "@/lib/analytics";
 import { metaForPath, profileLocality, usePageMeta, SITE_ORIGIN } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { getTrade, mergedServiceRedirect, traderPath, traders } from "@/data/trades";
+import { formatCheckedDate, getProfileDetails } from "@/data/profileDetails";
 
 /** Homeowner guides that match the services a business lists, most relevant first. */
 function profileGuideLinks(serviceSlugs: string[]) {
@@ -43,6 +44,7 @@ export default function BuilderProfile() {
   const placeLabel = locality !== builder.Primary_Location ? `${locality}, ${builder.Primary_Location}` : builder.Primary_Location;
   const guideLinks = profileGuideLinks(builder.serviceSlugs);
   const facts = glanceFacts(builder);
+  const details = getProfileDetails(builder.slug);
   const areaSlug = builder.locationSlugs[0] ?? "";
   // Electrical, plumbing and carpentry link to the merged trade pages (e.g. /plumbers/totton/).
   const serviceHref = (item: string) => mergedServiceRedirect(`/services/${item}/${areaSlug}/`) ?? (hasServiceAreaPage(item, areaSlug) ? `/services/${item}/${areaSlug}/` : `/services/${item}/`);
@@ -69,6 +71,20 @@ export default function BuilderProfile() {
     <div className="profile-grid">
       <section className="profile-main">
         <section className="content-panel"><p className="eyebrow">Service categories</p><h2>Services listed</h2><ul className="service-chip-list profile-service-list">{builder.serviceSlugs.map((item) => <li className="service-chip" key={item}><Link href={serviceHref(item)}>{serviceName(item)}</Link></li>)}</ul><p className="profile-primary-service"><strong>Primary service:</strong> {builder.Primary_Service}</p></section>
+        {details && <section className="content-panel profile-details-panel" aria-labelledby="profile-details-heading">
+          <p className="eyebrow">From the company's website</p>
+          <h2 id="profile-details-heading">Areas covered{details.bodies.length > 0 ? " and trade bodies" : ""}</h2>
+          <p>{builder.Business_Name} says on its website that it works in:</p>
+          <ul className="service-chip-list">{details.areas.map((area) => <li className="service-chip" key={area.name}>{area.locationSlug ? <Link href={`/locations/${area.locationSlug}/`}>{area.name}</Link> : area.name}</li>)}</ul>
+          {details.bodies.length > 0 && <>
+            <h3>Trade bodies and schemes it names</h3>
+            <p>The website says the business is a member of, or registered or accredited with:</p>
+            <ul className="related-profile-list">{details.bodies.map((body) => <li key={body.key}>{body.href ? <a href={body.href} target="_blank" rel="noopener noreferrer">{body.name}</a> : body.name}</li>)}</ul>
+            <p className="results-disclaimer">Memberships lapse. Search the body's own register for the business name before you rely on it.</p>
+          </>}
+          {details.guarantee && <p><strong>Guarantee mentioned:</strong> {details.guarantee}. Ask for the terms in writing.</p>}
+          <p className="profile-source-note">Source: <a href={details.source} target="_blank" rel="noreferrer">the company's website</a>, checked {formatCheckedDate(details.checked)}.</p>
+        </section>}
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Primary location</dt><dd>{location ? <Link href={`/locations/${location.slug}/`}>{builder.Primary_Location}</Link> : builder.Primary_Location}</dd></div><div><dt>Address or postcode in source</dt><dd>{builder.Full_Address_Or_Postcode || "Not listed"}</dd></div></dl></section>
         <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>Profile details are compiled from public company or trade-source information. Any "at a glance" facts above, such as Companies House status, come from the public records described in this profile. Being listed is not an endorsement: confirm current details with the company, and use our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> before you hire. <Link href="/reviews/">See what we check</Link>.</p></div></section>
         <ReviewsElsewhere name={builder.Business_Name} place={builder.Full_Address_Or_Postcode.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? builder.Primary_Location} />
