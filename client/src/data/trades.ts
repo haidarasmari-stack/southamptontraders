@@ -65,7 +65,9 @@ export const TRADE_FIFTH_RESEARCH_DATE = "12 December 2026";
 export const TRADE_SIXTH_RESEARCH_DATE = "13 December 2026";
 /** Research date for the seventh batch (thin-trade fill, 13 December 2026, see research/trades-2026-12-13b.md). */
 export const TRADE_SEVENTH_RESEARCH_DATE = "13 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 13 December 2026";
+/** Research date for the eighth batch (daily run, 14 December 2026, see research/trades-2026-12-14.md). */
+export const TRADE_EIGHTH_RESEARCH_DATE = "14 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 14 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -5369,6 +5371,184 @@ export const traders: Trader[] = [
     summary: "CJP Flooring is an Eastleigh flooring fitter that says it travels about an hour from Bishopstoke. Its website lists carpet supply and fitting, vinyl and LVT, stairs and landings, repairs, uplift and disposal and flooring for let properties, covering Southampton, Winchester, Eastleigh, Romsey, Chandler's Ford, Hedge End and Totton.",
     sources: [
       { label: "Company website", href: "https://www.cjpflooring.co.uk/" },
+    ],
+  },
+  // daily run, 14 December 2026 (see research/trades-2026-12-14.md)
+  {
+    slug: "pestkill-ltd",
+    trade: "pest-control",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "Pestkill Ltd",
+    area: "southampton",
+    address: "Southampton",
+    phone: "0800 389 9236",
+    website: "",
+    services: ["Rats and mice", "Wasp nest removal", "Insects and bed bugs", "Bird restriction and proofing", "Fumigation", "Emergency call-outs"],
+    credentials: [
+      { label: "NPTA (self-certified)", detail: "Its Checkatrade profile lists National Pest Technicians Association membership as self-certified." },
+      { label: "CHAS, SafeContractor, Buy With Confidence (self-certified)", detail: "Listed on its Checkatrade profile as self-certified accreditations." },
+    ],
+    summary: "Pestkill Ltd has its head office in Southampton, according to its Checkatrade profile. The profile lists rodent, insect and bed bug control, wasp nest removal, bird restriction, fumigation, wildlife management and emergency pest control, and gives the website pestkill.co.uk. The accreditations it shows are self-certified, so ask to see the technician's qualifications.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/PestkillLtd" },
+    ],
+  },
+  {
+    slug: "traditional-pest-control",
+    trade: "pest-control",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "Traditional Pest Control",
+    area: "winchester",
+    address: "Upton Park Farm, Old Alresford, SO24 9EB",
+    phone: "07778 141505",
+    website: "https://www.traditionalpestcontrol.co.uk/",
+    services: ["Wasps and hornets", "Rats and mice", "Squirrels, rabbits, moles and foxes", "Crawling and flying insects", "Honey bee relocation", "Drain surveys for rat entry"],
+    credentials: [
+      { label: "RSPH Level 2 in Pest Management", detail: "The owner's qualification, stated on the Checkatrade profile." },
+      { label: "Think Wildlife registered", detail: "Logo shown on the company's website." },
+    ],
+    summary: "Traditional Pest Control is run by Daren George from a farm unit in Old Alresford, near Winchester. Its website lists wasps and hornets, rats and mice, squirrel, rabbit, mole and fox control, insects, honey bee relocation and drain surveys, covering Alresford, Winchester, Eastleigh, Chandler's Ford, Bishops Waltham and the surrounding area.",
+    sources: [
+      { label: "Company website", href: "https://www.traditionalpestcontrol.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/traditionalpestcontrol" },
+    ],
+  },
+  {
+    slug: "all-clear-pest-control-southern",
+    trade: "pest-control",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "All Clear Pest Control (Southern) Ltd",
+    area: "new-forest",
+    address: "Fordingbridge, SP6",
+    phone: "07723 493925",
+    website: "",
+    services: ["Rats and mice", "Wasp nest removal", "Bird restriction", "Fumigation", "Proofing of entry points", "Agricultural and commercial pest control"],
+    credentials: [
+      { label: "NPTA", detail: "National Pest Technicians Association listed on its Checkatrade profile." },
+      { label: "City & Guilds and Lantra", detail: "Listed as accreditations on its Checkatrade profile." },
+    ],
+    summary: "All Clear Pest Control (Southern) Ltd is based in Fordingbridge, on the western edge of the New Forest. Its Checkatrade profile describes over 20 years of domestic, commercial and agricultural pest control across East Dorset, West Hampshire and South Wiltshire, including proofing entry points. The phone number comes from its TrustATrader listing.",
+    sources: [
+      { label: "TrustATrader listing", href: "https://www.trustatrader.com/pest-control-in-fordingbridge" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/allclearpestcontrolsouthernltd" },
+    ],
+  },
+  {
+    slug: "re-surfacing-contractors-ltd",
+    trade: "driveway-installers",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "Re Surfacing Contractors Ltd",
+    area: "hedge-end",
+    address: "Showroom at Hillier Garden Centre, Woodhouse Lane, Botley, SO30 2EZ",
+    phone: "023 8155 0207",
+    website: "https://www.resurfacingcontractors.co.uk/",
+    services: ["Tarmac driveways", "Resin driveways", "Block paving", "Gravel driveways", "Dropped kerbs", "Patios and landscaping"],
+    credentials: [
+      { label: "Tobermore approved paving contractor", detail: "Stated on the company's website." },
+      { label: "NRSWA accredited", detail: "Stated on the company's website, relevant for dropped kerb work." },
+      { label: "5-year guarantee", detail: "Stated on the company's website." },
+    ],
+    summary: "Re Surfacing Contractors Ltd is a family-run surfacing firm with a showroom at the Hillier garden centre in Botley, near Hedge End. Its website lists tarmac, resin, block paving and gravel driveways, dropped kerbs, patios and commercial surfacing, and says it gives a 5-year guarantee. Its TrustATrader profile names the owner as Richard Barney.",
+    sources: [
+      { label: "Company website", href: "https://www.resurfacingcontractors.co.uk/" },
+      { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/re-surfacing-contractors-ltd-resin-bound-driveways-eastleigh" },
+    ],
+  },
+  {
+    slug: "millscapes-ltd",
+    trade: "driveway-installers",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "Millscapes Ltd",
+    area: "romsey",
+    address: "North Baddesley, SO52",
+    phone: "07307 267903",
+    website: "https://hampshiremillscapeslandscaping.co.uk/",
+    services: ["Driveways", "Patios", "Retaining walls and steps", "Fencing", "Decking", "Artificial grass and turfing"],
+    credentials: [
+      { label: "TrustATrader vetted", detail: "Membership TT31758; TrustATrader says it checked identity, address and references." },
+    ],
+    summary: "Millscapes Ltd is a landscaping and driveway firm listed in the SO52 (North Baddesley) area. Its website lists driveways, patios, retaining walls, steps, fencing, decking, artificial grass and garden design, and says it is local to Romsey, Eastleigh, Winchester and the New Forest. The limited company was incorporated in 2022, according to its TrustATrader profile.",
+    sources: [
+      { label: "Company website", href: "https://hampshiremillscapeslandscaping.co.uk/" },
+      { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/millscapes-ltd-resin-bound-driveways-winchester-outskirts" },
+    ],
+  },
+  {
+    slug: "hedge-end-domestics",
+    trade: "appliance-repair",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "Hedge End Domestics",
+    area: "hedge-end",
+    address: "Stirling House, 7 St John's Road, Hedge End, SO30 4AA",
+    phone: "01489 250435",
+    website: "https://www.hedgeenddomestics.co.uk/",
+    services: ["Washing machine repairs", "Dishwasher repairs", "Tumble dryer repairs", "Oven, hob and cooker repairs", "Fridge and freezer repairs", "Spare parts and appliance sales"],
+    credentials: [
+      { label: "Trading over 40 years", detail: "Stated on the company's website." },
+      { label: "Checkatrade member since 2013", detail: "Stated on its Checkatrade profile." },
+    ],
+    summary: "Hedge End Domestics repairs and sells domestic appliances from a unit on St John's Road in Hedge End. Its website lists washing machine, dishwasher, tumble dryer, cooker and fridge repairs, spare parts, and appliance sales with delivery and fitting, covering Southampton, Eastleigh, Botley, Bursledon, Whiteley, Totton, Romsey and nearby areas.",
+    sources: [
+      { label: "Company website", href: "https://www.hedgeenddomestics.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/hedgeenddomestics" },
+    ],
+  },
+  {
+    slug: "jrc-services-hampshire",
+    trade: "appliance-repair",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "JRC Services (Hampshire) Ltd",
+    area: "fareham",
+    address: "Fareham",
+    phone: "07718 911399",
+    website: "https://www.jrcservices.co.uk/",
+    services: ["Washing machine repairs", "Dishwasher repairs", "Fridge freezer repairs", "American-style fridge freezers", "Electric cooker repairs"],
+    credentials: [
+      { label: "Checkatrade member since 2011", detail: "Stated on its Checkatrade profile." },
+      { label: "Over 30 years' experience", detail: "Stated on the company's website." },
+    ],
+    summary: "JRC Services is a Fareham kitchen appliance repair business run by Rob Carter. Its website lists repairs to washing machines, dishwashers, fridge freezers including American-style models, and electric cookers, covering an area from Southampton and Winchester to Portsmouth and Bognor Regis.",
+    sources: [
+      { label: "Company website", href: "https://www.jrcservices.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/jrcservices" },
+    ],
+  },
+  {
+    slug: "advance-shutters-ltd",
+    trade: "garage-door-specialists",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "Advance Shutters Ltd",
+    area: "new-forest",
+    address: "Hordle, Lymington, SO41",
+    phone: "01425 618636",
+    website: "https://www.advanceshutters.co.uk/",
+    services: ["Up and over, sectional and side-hinged garage doors", "Insulated and electric roller shutter doors", "Automating existing garage doors", "Garage door repairs", "Electric and manual awnings"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders." },
+      { label: "Established 1989", detail: "Stated on the company's website, which shows Garador, Hormann and Novoferm logos." },
+    ],
+    summary: "Advance Shutters Ltd is a family-run garage door firm based in Hordle, near Lymington, established in 1989. Its website lists garage doors, roller shutters, automation of existing doors, repairs and awnings, covering the New Forest, Lymington, Ringwood, Hythe, Southampton, Christchurch and Bournemouth.",
+    sources: [
+      { label: "Company website", href: "https://www.advanceshutters.co.uk/" },
+      { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/advance-shutters-ltd" },
+    ],
+  },
+  {
+    slug: "double-glazing-repair-uk",
+    trade: "glaziers",
+    researchedOn: TRADE_EIGHTH_RESEARCH_DATE,
+    name: "Double Glazing Repair UK",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07307 264657",
+    website: "https://www.doubleglazingrepairuk.com/",
+    services: ["Misted and broken sealed unit replacement", "Window and door lock replacement", "Hinges and handles", "Patio door rollers and tracks", "Realigning dropped doors", "Cat flaps and letterboxes"],
+    credentials: [
+      { label: "TrustATrader vetted", detail: "Membership TT26696; TrustATrader says it checked identity, address and references." },
+    ],
+    summary: "Double Glazing Repair UK is run by Iain Frampton, a sole trader in Southampton who says he has over 30 years' experience. His TrustATrader profile lists replacing misted or broken double glazed units, locks, hinges, handles, patio door rollers and realigning dropped doors, covering Southampton, Eastleigh, Totton, Romsey, the Waterside, the New Forest and Winchester.",
+    sources: [
+      { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/double-glazing-repair-uk-glass-suppliers-southampton-north" },
     ],
   },
 ];
