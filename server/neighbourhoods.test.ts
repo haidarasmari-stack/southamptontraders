@@ -5,8 +5,8 @@ import { metaForPath } from "../client/src/lib/seo";
 import { contentSourcesForPath } from "../scripts/sitemap-lastmod.mjs";
 
 describe("Southampton neighbourhood pages", () => {
-  it("covers Shirley, Portswood and Bitterne", () => {
-    expect(neighbourhoods.map((item) => item.slug)).toEqual(["shirley", "portswood", "bitterne"]);
+  it("covers Shirley, Portswood, Bitterne, Woolston and Bassett", () => {
+    expect(neighbourhoods.map((item) => item.slug)).toEqual(["shirley", "portswood", "bitterne", "woolston", "bassett"]);
   });
 
   for (const item of neighbourhoods) {

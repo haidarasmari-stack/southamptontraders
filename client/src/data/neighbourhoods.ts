@@ -96,6 +96,63 @@ export const neighbourhoods: Neighbourhood[] = [
     },
     extraFaqs: [],
   },
+  {
+    slug: "woolston",
+    name: "Woolston",
+    outcode: "SO19",
+    places: ["Woolston", "Sholing", "Peartree Green", "Weston", "Thornhill"],
+    nearby: ["SO18", "SO14", "SO31"],
+    housing: {
+      body: "Woolston sits on the east bank of the River Itchen, linked to the Chapel and Ocean Village side of the city by the Itchen Bridge, which opened in 1977. The riverside shipyard on Victoria Road was run by Vosper Thornycroft until the work moved to Portsmouth in 2004. Southampton City Council says the former shipyard is now Centenary Quay, a Crest Nicholson scheme of 1,620 new homes, so much of SO19 mixes older streets with new riverside flats. Southampton City Council handles planning and building control across SO19.",
+      sources: [
+        { label: "Southampton City Council: Centenary Quay development", href: "https://southampton.gov.uk/grow/invest/opportunities-and-developments/development-centenary-quay" },
+        { label: "Wikipedia: Woolston, Southampton", href: "https://en.wikipedia.org/wiki/Woolston,_Southampton" },
+      ],
+    },
+    conservation: {
+      body: "Woolston ward has five conservation areas. Their boundaries were last changed on 1 August 2010. The council says the Article 4 directions proposed for them were not approved, so they do not apply. Permitted development rules are still tighter in any conservation area than elsewhere, so check before you extend, add a dormer or change the outside of the house.",
+      areas: [
+        { name: "Old Woolston 1, 2, 3 and 4", detail: "Four small conservation areas in the older part of Woolston. The council's January 2010 appraisal describes each one." },
+        { name: "St Anne's Road", detail: "The fifth conservation area in Woolston ward, covered by the same 2010 appraisal." },
+      ],
+      sources: [
+        { label: "Southampton City Council: Old Woolston and St Anne's Road conservation areas", href: "https://southampton.gov.uk/planning/heritage/conservation-areas/woolston-st-annes-road" },
+        CONSERVATION_SOURCE,
+      ],
+    },
+    extraFaqs: [
+      { question: "Do Article 4 directions apply in the Woolston conservation areas?", answer: "No. Southampton City Council says the Article 4 directions proposed for the Old Woolston and St Anne's Road conservation areas were not approved, so they do not apply. The national limits on permitted development in conservation areas still apply, and the citywide HMO Article 4 direction still applies." },
+    ],
+  },
+  {
+    slug: "bassett",
+    name: "Bassett",
+    outcode: "SO16",
+    places: ["Bassett", "Bassett Green", "Lordshill", "Millbrook", "Redbridge", "Maybush"],
+    nearby: ["SO15", "SO17", "SO53", "SO40"],
+    housing: {
+      body: "Bassett ward has its own neighbourhood plan, which Southampton City Council made part of the city's development plan in July 2016 and uses to decide planning applications in the ward. Its policies cover character and design (BAS 4: new buildings should fit the street in scale, spacing, materials and height), housing density (BAS 5), houses in multiple occupation (BAS 6) and Bassett Green Village (BAS 8). If you live in Bassett, read the plan before you design an extension or build in a garden. The rest of SO16, including Lordshill, Millbrook and Redbridge, follows the citywide local plan.",
+      sources: [
+        { label: "Southampton City Council: Bassett Neighbourhood Plan", href: "https://southampton.gov.uk/planning/planning-policy/neighbourhood-planning/bassett-neighbourhood-plan" },
+        { label: "Bassett Neighbourhood Plan: examiner's report (June 2015)", href: "https://www.southampton.gov.uk/media/4fhd3zki/150626-bassett-np-examiner-report_tcm63-373831.pdf" },
+      ],
+    },
+    conservation: {
+      body: "Two conservation areas are in the Bassett part of SO16. Development in or next to Bassett Green Village must preserve or enhance its character under the neighbourhood plan (BAS 8).",
+      areas: [
+        { name: "Bassett Green Village", detail: "Designated on 8 September 1977." },
+        { name: "Ethelburt Avenue", detail: "Covers Ethelburt Avenue, Field Close and parts of Leaside Way, Bassett Green Road and Stoneham Lane. The council approved a revised appraisal and a revised Article 4 direction on 20 October 2015." },
+      ],
+      sources: [
+        { label: "planning.data.gov.uk: Bassett Green Village conservation area", href: "https://www.planning.data.gov.uk/entity/44004322" },
+        { label: "Southampton City Council: Ethelburt Avenue conservation area", href: "https://www.southampton.gov.uk/planning/heritage/conservation-areas/ethelburt-avenue" },
+        CONSERVATION_SOURCE,
+      ],
+    },
+    extraFaqs: [
+      { question: "Does the Bassett Neighbourhood Plan affect my extension?", answer: "It can. The plan is used to decide planning applications in Bassett ward, and its character and design policy (BAS 4) asks new building to fit the street in scale, spacing, materials and height. Permitted development that needs no application is not affected, but anything that needs planning permission will be judged against it." },
+    ],
+  },
 ];
 
 export function getNeighbourhood(slug: string | undefined) {
