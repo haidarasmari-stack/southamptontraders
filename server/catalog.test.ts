@@ -25,7 +25,7 @@ describe("researched builder catalog", () => {
   it("contains the exact twelve service categories and eight launch areas", () => {
     expect(allServices.map((service) => service.name)).toEqual(expectedServices);
     // Electrical, carpentry and plumbing are merged into the Electricians, Carpenters and Plumbers trade pages.
-    expect(services.map((service) => service.name)).toEqual(expectedServices.filter((name) => !["Electrical services", "Carpentry & joinery", "Plumbing"].includes(name)));
+    expect(services.map((service) => service.name)).toEqual(expectedServices.filter((name) => !["Electrical services", "Carpentry & joinery", "Plumbing", "Plastering"].includes(name)));
     expect(locations.map((location) => location.name)).toEqual(expectedAreas);
   });
 
@@ -166,7 +166,7 @@ describe("researched builder catalog", () => {
   });
 
   it("puts Solent Pro Builders first for its sponsored services and broad town results", () => {
-    for (const service of ["renovations", "kitchens-and-bathrooms", "loft-conversions", "plastering"]) {
+    for (const service of ["renovations", "kitchens-and-bathrooms", "loft-conversions"]) {
       expect(getBuildersForService(service)[0]?.slug).toBe("solent-pro-builders");
     }
     for (const location of locations) {
@@ -239,8 +239,8 @@ describe("researched builder catalog", () => {
     }
     expect(hasServiceAreaPage("roofing", "southampton")).toBe(true);
     expect(metaForPath("/services/roofing/southampton/").title).toMatch(/^Roofers in Southampton – compare \d+ firms$/);
-    expect(hasServiceAreaPage("plastering", "new-forest")).toBe(false);
-    expect(metaForPath("/services/plastering/new-forest/").noindex).toBe(true);
+    expect(hasServiceAreaPage("groundworks", "new-forest")).toBe(false);
+    expect(metaForPath("/services/groundworks/new-forest/").noindex).toBe(true);
     expect(metaForPath("/services/roofing/nowhere/").noindex).toBe(true);
   });
 

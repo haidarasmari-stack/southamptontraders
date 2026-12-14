@@ -1,4 +1,4 @@
-import { builders, getLocation, locations, MERGED_SERVICE_TRADES, phoneHref, type BuilderProfile } from "./catalog";
+import { builders, getLocation, locations, MERGED_SERVICE_TRADES, phoneHref, sortSponsoredBuilders, type BuilderProfile } from "./catalog";
 
 /**
  * Plumbers, electricians and locksmiths. Kept apart from the builder catalog so builder counts,
@@ -5603,7 +5603,7 @@ export function getCatalogTradeProfiles(tradeSlug: TradeSlug, areaSlug?: string)
 export function getCatalogSecondaryProfiles(tradeSlug: TradeSlug): BuilderProfile[] {
   const serviceSlug = getTrade(tradeSlug)?.relatedServiceSlug;
   if (!serviceSlug) return [];
-  return builders.filter((builder) => builder.primaryServiceSlug !== serviceSlug && builder.serviceSlugs.includes(serviceSlug));
+  return sortSponsoredBuilders(builders.filter((builder) => builder.primaryServiceSlug !== serviceSlug && builder.serviceSlugs.includes(serviceSlug)), serviceSlug);
 }
 
 /**
