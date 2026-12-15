@@ -1,0 +1,49 @@
+name: Listing check
+
+# Monthly data-hygiene sweep: websites, phone numbers and Companies House status for every listing.
+# It only reports. On the monthly run it opens an issue with the report; on a push to a claude/ branch
+# that changes the checker it commits the report to that branch so it can be reviewed in the PR.
+on:
+  schedule:
+    - cron: "0 5 1 * *" # 1st of each month, 05:00 UTC
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - ".github/workflows/listing-check.yml"
+      - "scripts/check-listings.ts"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: listing-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run listing check
+        run: npx -y tsx scripts/check-listings.ts > /dev/null
+      - name: Commit report to the branch
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "listing-check bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/listing-checks
+          git commit -m "Listing check report $(date -u +%F) [skip ci]" || exit 0
+          git push
+      - name: Open an issue with the report
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Listing check $(date -u +%F)" --label "listing-check" --body-file research/listing-checks/latest.md \
+            || gh issue create --title "Listing check $(date -u +%F)" --body-file research/listing-checks/latest.md
