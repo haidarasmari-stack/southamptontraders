@@ -67,7 +67,9 @@ export const TRADE_SIXTH_RESEARCH_DATE = "13 December 2026";
 export const TRADE_SEVENTH_RESEARCH_DATE = "13 December 2026";
 /** Research date for the eighth batch (daily run, 14 December 2026, see research/trades-2026-12-14.md). */
 export const TRADE_EIGHTH_RESEARCH_DATE = "14 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 14 December 2026";
+/** Research date for the ninth batch (daily run, 15 December 2026, see research/trades-2026-12-15.md). */
+export const TRADE_NINTH_RESEARCH_DATE = "15 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 15 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -163,6 +165,9 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   },
   plasterers: {
     southampton: { heading: "Victorian walls and lime plaster in Southampton", body: "Many terraced houses in Shirley, Portswood, Freemantle and Bevois Valley have solid brick walls and original lime plaster. Patching them with modern gypsum can trap moisture and cause blown plaster or damp patches. Ask the plasterer whether they work with lime, and whether a wall really needs hacking off or just a skim. Artex in older homes may contain asbestos, so have it tested before it is sanded." },
+  },
+  "skip-hire": {
+    "new-forest": { heading: "Skips on New Forest verges and roads", body: "A skip on a road, pavement or verge in the New Forest needs a skip licence from Hampshire County Council, and the council only issues them to skip companies on its approved list, so ask the firm to arrange it and to supply lights and cones. Inside the National Park, don't leave a skip on open forest or a grass verge where commoners' ponies and cattle graze: keep it on your own drive if you can, and ask whether the lorry can reach it down a narrow lane." },
   },
 };
 
@@ -5549,6 +5554,171 @@ export const traders: Trader[] = [
     summary: "Double Glazing Repair UK is run by Iain Frampton, a sole trader in Southampton who says he has over 30 years' experience. His TrustATrader profile lists replacing misted or broken double glazed units, locks, hinges, handles, patio door rollers and realigning dropped doors, covering Southampton, Eastleigh, Totton, Romsey, the Waterside, the New Forest and Winchester.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/double-glazing-repair-uk-glass-suppliers-southampton-north" },
+    ],
+  },
+  // daily run, 15 December 2026 (see research/trades-2026-12-15.md)
+  {
+    slug: "waltham-black",
+    trade: "chimney-sweeps",
+    researchedOn: TRADE_NINTH_RESEARCH_DATE,
+    name: "Waltham Black",
+    area: "winchester",
+    address: "Bishop's Waltham area, SO32",
+    phone: "01489 895450",
+    website: "https://ncornmell7.wix.com/waltham-black",
+    services: ["Chimney sweeping", "Smoke draw and pressure tests", "Bird nest removal and cowl fitting", "De-tarring", "CCTV chimney inspections", "Wood burning stove installation"],
+    credentials: [
+      { label: "NACS", detail: "The website says its technician is qualified with the National Association of Chimney Sweeps." },
+      { label: "HETAS", detail: "The website says stove installations and bird cowls are HETAS certified." },
+    ],
+    summary: "Waltham Black is a chimney sweep and stove installer working within 15 miles of the SO32 postcode around Bishop's Waltham. Its website lists rod and power sweeping, smoke draw and pressure tests, bird nest removal, cowl fitting, de-tarring and CCTV inspections, with a sweeping certificate after each visit, and wood burning stove installation. It also lists a mobile, 07809 727747.",
+    sources: [
+      { label: "Company website", href: "https://ncornmell7.wix.com/waltham-black" },
+    ],
+  },
+  {
+    slug: "pureheat-stoves-and-fireplaces",
+    trade: "chimney-sweeps",
+    researchedOn: TRADE_NINTH_RESEARCH_DATE,
+    name: "PureHeat Stoves & Fireplaces",
+    area: "romsey",
+    address: "Romsey, SO51",
+    phone: "01794 368155",
+    website: "https://www.pureheatwoodburners.co.uk/",
+    services: ["Chimney sweeping", "Wood burning and multi-fuel stove installation", "Stove servicing", "Fireplace installation and repair", "Gas and electric fires", "Boiler servicing and repair"],
+    credentials: [
+      { label: "HETAS", detail: "The website and its Houzz profile say the business is HETAS registered." },
+      { label: "Gas Safe", detail: "Its Houzz profile gives Gas Safe registration number 510329. Check it on the Gas Safe Register before gas work." },
+      { label: "APICS sweep", detail: "The website says chimney sweeping is done by an in-house sweep qualified with APICS." },
+    ],
+    summary: "PureHeat is an independent, family-run stove and fireplace business in Romsey. Its website lists supply and installation of wood burning, multi-fuel, gas and electric stoves and fireplaces, stove servicing, site surveys and chimney sweeping by an in-house sweep, as well as plumbing, heating and gas work. Its Houzz profile also lists a mobile, 07894 066445.",
+    sources: [
+      { label: "Company website", href: "https://www.pureheatwoodburners.co.uk/" },
+      { label: "Houzz profile", href: "https://www.houzz.co.uk/pro/webuser-862927936/pureheat-stoves-fireplaces" },
+    ],
+  },
+  {
+    slug: "new-milton-sand-and-ballast",
+    trade: "skip-hire",
+    researchedOn: TRADE_NINTH_RESEARCH_DATE,
+    name: "New Milton Sand and Ballast Ltd (NMSB)",
+    area: "new-forest",
+    address: "Caird Avenue, New Milton, BH25 5PX",
+    phone: "01425 610566",
+    website: "https://www.nmsb.co.uk/",
+    services: ["Mini skips (2 to 4 yards)", "Midi skips (6 to 8 yards)", "Builders skips (10 yards)", "Roll-on roll-off skips (15 to 40 yards)", "Fill-a-bag waste collection", "Aggregates and ready mix concrete"],
+    credentials: [
+      { label: "Hampshire approved skip company", detail: "Named on Hampshire County Council's list of approved skip hire companies when this profile was researched." },
+      { label: "Company 00581821", detail: "The website gives company number 00581821." },
+    ],
+    summary: "New Milton Sand and Ballast (NMSB) is based on Caird Avenue in New Milton. Its website lists fill-a-bag collections, mini, midi and 10 yard builders skips and roll-on roll-off skips, alongside aggregates, sand and ready mix concrete, covering the New Forest, Lymington, Brockenhurst, Lyndhurst, Ringwood and across Hampshire and Dorset. It says it can arrange the council permit for a skip on a public road.",
+    sources: [
+      { label: "Company website (skips)", href: "https://nmsb.co.uk/skips.html" },
+      { label: "Company website (contact)", href: "https://nmsb.co.uk/contact" },
+      { label: "Hampshire County Council approved skip companies", href: "https://www.hants.gov.uk/transport/licencesandpermits/skip/approvedskips" },
+    ],
+  },
+  {
+    slug: "ringwood-and-fordingbridge-skip-hire",
+    trade: "skip-hire",
+    researchedOn: TRADE_NINTH_RESEARCH_DATE,
+    name: "Ringwood & Fordingbridge Skip Hire Ltd",
+    area: "new-forest",
+    address: "Courtwood Farm, Sandleheath, Fordingbridge, SP6 1QD",
+    phone: "01425 652696",
+    website: "",
+    services: ["Skip hire", "Non-hazardous waste collection", "Skips on Hampshire roads (council-approved operator)"],
+    credentials: [
+      { label: "Hampshire approved skip company", detail: "Named on Hampshire County Council's list of approved skip hire companies when this profile was researched." },
+      { label: "Incorporated 2010", detail: "Ringwood & Fordingbridge Skip Hire Ltd (company 07171019) was incorporated on 26 February 2010 and is active, according to Companies House." },
+    ],
+    summary: "Ringwood & Fordingbridge Skip Hire Ltd is based at Courtwood Farm in Sandleheath, west of Fordingbridge, according to Companies House and Thomson Local, which gives its phone number. Companies House lists its business as collection of non-hazardous waste, and Hampshire County Council names it among its approved skip hire companies. No website was published in the sources we found, so ask about skip sizes and permits when you call.",
+    sources: [
+      { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/07171019" },
+      { label: "Thomson Local listing", href: "https://www.thomsonlocal.com/search/skip-hire/minstead-hampshire" },
+      { label: "Hampshire County Council approved skip companies", href: "https://www.hants.gov.uk/transport/licencesandpermits/skip/approvedskips" },
+    ],
+  },
+  {
+    slug: "ace-liftaway",
+    trade: "skip-hire",
+    researchedOn: TRADE_NINTH_RESEARCH_DATE,
+    name: "Ace Liftaway Ltd",
+    area: "romsey",
+    address: "The Waste Centre, Yokesford Hill, Romsey, SO51 0PF",
+    phone: "01794 367939",
+    website: "",
+    services: ["Skip hire", "Waste collection", "Trade and household waste"],
+    credentials: [
+      { label: "Hampshire approved skip company", detail: "Named on Hampshire County Council's list of approved skip hire companies when this profile was researched." },
+      { label: "Incorporated 2001", detail: "Ace Liftaway Limited (company 04297480) was incorporated on 2 October 2001 and is active, according to Companies House." },
+    ],
+    summary: "Ace Liftaway Ltd runs a waste centre at Yokesford Hill, north of Romsey near Timsbury. Its Dsposal listing covers skip hire, waste collection and waste management for trade and household customers across Romsey, Southampton, Chandler's Ford, Winchester, Andover, Salisbury and the Solent area, and Hampshire County Council names it among its approved skip hire companies. The phone number is from Thomson Local; no website was published in the sources we found.",
+    sources: [
+      { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/04297480" },
+      { label: "Dsposal listing", href: "https://dsposal.uk/companies/ace-liftaway" },
+      { label: "Thomson Local listing", href: "https://www.thomsonlocal.com/search/skip-hire/minstead-hampshire" },
+      { label: "Hampshire County Council approved skip companies", href: "https://www.hants.gov.uk/transport/licencesandpermits/skip/approvedskips" },
+    ],
+  },
+  {
+    slug: "tj-waste-and-recycling",
+    trade: "skip-hire",
+    researchedOn: TRADE_NINTH_RESEARCH_DATE,
+    name: "TJ Waste & Recycling Ltd",
+    area: "fareham",
+    address: "Charity Farm, 127 Wickham Road, Fareham, PO17 5BP",
+    phone: "0800 046 3964",
+    website: "https://www.tj-waste.co.uk/",
+    services: ["Skips from 2 to 12 yards", "Roll-on roll-off skips (17 and 35 yards)", "Grab hire and muckaway", "Commercial and hazardous waste", "Man and van clearances"],
+    credentials: [
+      { label: "Hampshire approved skip company", detail: "TJ Waste is named on Hampshire County Council's list of approved skip hire companies when this profile was researched." },
+    ],
+    summary: "TJ Waste & Recycling Ltd, part of the TJ Group, has its head office at Charity Farm on Wickham Road, north of Fareham. Its website lists 2, 4, 6, 8 and 12 yard skips, 17 and 35 yard roll-on roll-off skips, grab hire and muckaway, commercial and hazardous waste management and man and van clearances, with recycling facilities in Southampton and Portsmouth. Thomson Local also lists a Fareham number, 01329 226446.",
+    sources: [
+      { label: "Company website", href: "https://www.tj-waste.co.uk/" },
+      { label: "Construction.co.uk listing", href: "https://www.construction.co.uk/c/669602/tj-waste" },
+      { label: "Hampshire County Council approved skip companies", href: "https://www.hants.gov.uk/transport/licencesandpermits/skip/approvedskips" },
+    ],
+  },
+  {
+    slug: "clean-goode",
+    trade: "window-cleaners",
+    researchedOn: TRADE_NINTH_RESEARCH_DATE,
+    name: "Clean Goode",
+    area: "winchester",
+    address: "Winchester",
+    phone: "07769 226972",
+    website: "https://www.cleangoode.co.uk/",
+    services: ["Window cleaning (pure water reach and wash)", "Fascia and soffit cleaning", "Gutter and cladding cleaning", "Solar panel cleaning"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since March 2019 as a sole trader run by Josh Goode." },
+    ],
+    summary: "Clean Goode is a Winchester window cleaner run by Josh Goode as a sole trader. Its website lists window cleaning with a pure water reach and wash system, fascia, soffit, uPVC, cladding and gutter cleaning, and solar panel cleaning, covering Winchester, Eastleigh, Chandler's Ford, Romsey and Southampton.",
+    sources: [
+      { label: "Company website", href: "https://www.cleangoode.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/cleangoode" },
+    ],
+  },
+  {
+    slug: "friendly-bears-cleaning",
+    trade: "cleaners",
+    researchedOn: TRADE_NINTH_RESEARCH_DATE,
+    name: "Friendly Bears Ltd",
+    area: "hedge-end",
+    address: "Hedge End, SO30",
+    phone: "023 8184 5985",
+    website: "https://friendlybearscleaning.co.uk/",
+    services: ["Regular domestic cleaning", "End of tenancy cleaning", "Deep cleaning", "Office and commercial cleaning", "Holiday let cleaning", "Ironing"],
+    credentials: [
+      { label: "Incorporated 2016", detail: "Friendly Bears Ltd (company 10072922) was incorporated on 18 March 2016 with a Hedge End registered office, according to Companies House." },
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since March 2019." },
+    ],
+    summary: "Friendly Bears Ltd is a cleaning company based in Hedge End. Its website lists regular home cleaning, end of tenancy, deep and office cleaning, and its Checkatrade profile adds holiday let cleaning and ironing. It covers Southampton and Winchester, including Hedge End, Botley, Eastleigh, Chandler's Ford, Fair Oak, Colden Common, Twyford, Romsey and North Baddesley.",
+    sources: [
+      { label: "Company website", href: "https://friendlybearscleaning.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/friendlybears" },
+      { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=friendly+bears" },
     ],
   },
 ];
