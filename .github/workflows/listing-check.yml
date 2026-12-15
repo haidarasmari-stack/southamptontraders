@@ -45,5 +45,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "Listing check $(date -u +%F)" --label "listing-check" --body-file research/listing-checks/latest.md \
-            || gh issue create --title "Listing check $(date -u +%F)" --body-file research/listing-checks/latest.md
+          head -c 60000 research/listing-checks/latest.md > /tmp/issue.md
+          gh issue create --title "Listing check $(date -u +%F)" --label "listing-check" --body-file /tmp/issue.md \
+            || gh issue create --title "Listing check $(date -u +%F)" --body-file /tmp/issue.md

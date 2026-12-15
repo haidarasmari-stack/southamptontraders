@@ -32,7 +32,7 @@ const SUSPICIOUS = [
   /domain (?:is|may be) for sale/i, /buy this domain/i, /this domain is parked/i, /domain parking/i, /parked free/i,
   /hugedomains/i, /sedoparking/i, /dan\.com/i, /\bcasino\b/i, /\bslots?\b.*\bbonus/i, /\bbetting\b/i, /\bpoker\b/i,
   /account (?:has been )?suspended/i, /website (?:is )?(?:currently )?unavailable/i, /default web ?site page/i,
-  /<title>\s*index of \//i, /future home of something/i, /this site is under construction/i, /coming soon/i,
+  /<title>\s*index of \//i, /future home of something/i,
 ];
 
 const listings: Listing[] = [];
@@ -119,6 +119,7 @@ async function checkWebsite(r: Result) {
       const i = text.search(hit.re);
       r.website_status = "suspicious"; r.website_detail = `page says "${text.slice(Math.max(0, i - 60), i + 80).trim()}"`;
     } else if (moved) { r.website_status = "moved"; r.website_detail = `redirects to ${res.url}`; }
+    else if (/coming soon|under construction|untitled page/i.test(r.page_title ?? "")) { r.website_status = "suspicious"; r.website_detail = `page title "${r.page_title}"`; }
     else if (text.trim().length < 150 && !hasScript) { r.website_status = "suspicious"; r.website_detail = `almost empty page (title "${r.page_title ?? ""}")`; }
     else r.website_status = "ok";
   }
