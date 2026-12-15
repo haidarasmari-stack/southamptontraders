@@ -65,7 +65,7 @@ describe("trade town pages", () => {
       "/electricians/winchester/", "/fencing-contractors/new-forest/", "/gardeners/southampton/", "/glaziers/southampton/", "/handymen/southampton/", "/heating-engineers/southampton/", "/kitchen-fitters/eastleigh/",
       "/kitchen-fitters/southampton/", "/landscapers/southampton/", "/locksmiths/southampton/", "/painters-and-decorators/southampton/", "/plasterers/southampton/", "/plumbers/eastleigh/", "/plumbers/fareham/",
       "/plumbers/hedge-end/", "/plumbers/new-forest/", "/plumbers/romsey/", "/plumbers/southampton/", "/plumbers/totton/", "/plumbers/winchester/", "/roofers/eastleigh/",
-      "/roofers/fareham/", "/roofers/hedge-end/", "/roofers/southampton/", "/scaffolders/eastleigh/", "/scaffolders/southampton/", "/solar-installers/eastleigh/", "/tree-surgeons/fareham/",
+      "/roofers/fareham/", "/roofers/hedge-end/", "/roofers/southampton/", "/scaffolders/eastleigh/", "/scaffolders/southampton/", "/skip-hire/new-forest/", "/solar-installers/eastleigh/", "/tree-surgeons/fareham/",
       "/tree-surgeons/southampton/", "/window-and-door-fitters/fareham/", "/window-and-door-fitters/southampton/", "/window-cleaners/southampton/",
     ]);
   });
@@ -75,7 +75,7 @@ describe("trade town pages", () => {
     expect(new Set(notes).size).toBe(notes.length);
     for (const path of ["/plumbers/eastleigh/", "/plumbers/fareham/", "/plumbers/new-forest/", "/plumbers/winchester/", "/electricians/eastleigh/", "/electricians/winchester/",
       "/plumbers/romsey/", "/plumbers/totton/", "/plumbers/hedge-end/", "/electricians/romsey/", "/electricians/new-forest/", "/painters-and-decorators/southampton/", "/landscapers/southampton/",
-      "/damp-proofing-specialists/southampton/", "/drainage-engineers/southampton/", "/gardeners/southampton/", "/scaffolders/eastleigh/", "/scaffolders/southampton/", "/window-cleaners/southampton/"]) {
+      "/damp-proofing-specialists/southampton/", "/drainage-engineers/southampton/", "/gardeners/southampton/", "/scaffolders/eastleigh/", "/scaffolders/southampton/", "/window-cleaners/southampton/", "/skip-hire/new-forest/"]) {
       const [, trade, area] = path.split("/");
       expect(tradeAreaNotes[trade as "plumbers"]?.[area], path).toBeDefined();
     }
