@@ -16,11 +16,13 @@ import { traders, traderPath } from "../client/src/data/trades";
 type Listing = { kind: "builder" | "trade"; slug: string; path: string; name: string; phone: string; website: string; companyNumbers: string[] };
 
 type Result = Listing & {
-  website_status?: "ok" | "dead" | "blocked" | "moved" | "suspicious" | "none";
+  website_status?: "ok" | "gone" | "unreachable" | "blocked" | "moved" | "suspicious" | "none";
   website_detail?: string;
+  page_title?: string;
+  site_company_number?: string;
   final_url?: string;
   phone_status?: "ok" | "invalid" | "not_on_site" | "none" | "unchecked";
-  ch?: Array<{ number: string; name: string; status: string }>;
+  ch?: Array<{ number: string; name: string; status: string; address?: string; dissolved?: string; source: string }>;
   ch_status?: "active" | "dissolved" | "other" | "unmatched" | "not_ltd";
 };
 
@@ -50,20 +52,32 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const digits = (s: string) => s.replace(/\D/g, "");
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
 
-function validUkPhone(phone: string) {
+function validUkPhone(phone: string): boolean {
+  const parts = phone.split(/[\/;,]|\bor\b/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length > 1) return parts.every((p) => validUkPhone(p));
   let d = digits(phone);
   if (d.startsWith("44")) d = "0" + d.slice(2);
   if (/^0800\d{6,7}$/.test(d) || /^0808\d{7}$/.test(d)) return true;
   return /^0[1237]\d{9}$/.test(d) || /^0(?:1\d{3})\d{5,6}$/.test(d) || /^03\d{9}$/.test(d) || /^08\d{9}$/.test(d);
 }
 
-function phoneOnPage(phone: string, html: string) {
+function phoneOnPage(phone: string, html: string): boolean {
+  const parts = phone.split(/[\/;,]|\bor\b/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length > 1) return parts.some((p) => phoneOnPage(p, html));
   let d = digits(phone);
   if (d.startsWith("44")) d = "0" + d.slice(2);
   const local = d.slice(1);
   const text = html.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ");
   const flat = (html + " " + text).replace(/[\s\-.() /]|%20/g, "");
   return flat.includes(d) || flat.includes("+44" + local) || flat.includes("44" + local) || flat.includes("+440" + local);
+}
+
+function siteCompanyNumber(html: string) {
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/\s+/g, " ");
+  const m = text.match(/(?:company|registration|registered|reg\.?|crn)\s*(?:no\.?|number|num\.?|#)?\s*(?:is|:|-)?\s*((?:SC|OC|NI)?\d{6,8})\b/i);
+  if (!m) return undefined;
+  const n = m[1].toUpperCase();
+  return /^\d+$/.test(n) ? n.padStart(8, "0") : n;
 }
 
 async function get(url: string, timeoutMs = 25000) {
@@ -85,20 +99,31 @@ async function checkWebsite(r: Result) {
   for (let attempt = 0; attempt < 2 && !res; attempt++) {
     try { res = await get(r.website); } catch (e: any) { lastErr = String(e?.cause?.code ?? e?.cause?.message ?? e?.message ?? e); await sleep(3000); }
   }
-  if (!res) { r.website_status = "dead"; r.website_detail = lastErr; r.phone_status = r.phone ? "unchecked" : "none"; return; }
+  if (!res) {
+    // DNS gone or certificate expired = the site is really gone or neglected; timeouts may be a firewall.
+    const gone = /ENOTFOUND|CERT_HAS_EXPIRED|ERR_TLS_CERT_ALTNAME_INVALID|DEPTH_ZERO_SELF_SIGNED/.test(lastErr);
+    r.website_status = gone ? "gone" : "unreachable"; r.website_detail = lastErr; r.phone_status = r.phone ? "unchecked" : "none"; return;
+  }
   r.final_url = res.url;
+  r.page_title = res.body.match(/<title[^>]*>([^<]*)</i)?.[1]?.trim().slice(0, 120);
+  r.site_company_number = siteCompanyNumber(res.body);
   if ([401, 403, 429, 503].includes(res.status)) { r.website_status = "blocked"; r.website_detail = `HTTP ${res.status} (likely bot protection)`; }
-  else if (res.status >= 400) { r.website_status = "dead"; r.website_detail = `HTTP ${res.status}`; }
+  else if ([404, 410].includes(res.status)) { r.website_status = "gone"; r.website_detail = `HTTP ${res.status}`; }
+  else if (res.status >= 400) { r.website_status = "unreachable"; r.website_detail = `HTTP ${res.status}`; }
   else {
-    const hit = SUSPICIOUS.find((re) => re.test(res!.body));
+    const text = res.body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const hit = SUSPICIOUS.map((re) => ({ re, m: text.match(re) ?? res!.body.match(re) })).find((h) => h.m);
     const moved = host(res.url) && host(res.url) !== host(r.website);
-    if (hit) { r.website_status = "suspicious"; r.website_detail = `page matches ${hit}`; }
-    else if (moved) { r.website_status = "moved"; r.website_detail = `redirects to ${res.url}`; }
+    const hasScript = /<script/i.test(res.body) || /<frameset|<iframe/i.test(res.body);
+    if (hit) {
+      const i = text.search(hit.re);
+      r.website_status = "suspicious"; r.website_detail = `page says "${text.slice(Math.max(0, i - 60), i + 80).trim()}"`;
+    } else if (moved) { r.website_status = "moved"; r.website_detail = `redirects to ${res.url}`; }
+    else if (text.trim().length < 150 && !hasScript) { r.website_status = "suspicious"; r.website_detail = `almost empty page (title "${r.page_title ?? ""}")`; }
     else r.website_status = "ok";
-    if (res.body.trim().length < 200 && r.website_status === "ok") { r.website_status = "suspicious"; r.website_detail = "almost empty page"; }
   }
   if (!r.phone) { r.phone_status = "none"; return; }
-  if (r.website_status === "dead" || r.website_status === "blocked") { r.phone_status = "unchecked"; return; }
+  if (r.website_status !== "ok" && r.website_status !== "moved" && r.website_status !== "suspicious") { r.phone_status = "unchecked"; return; }
   if (phoneOnPage(r.phone, res.body)) { r.phone_status = "ok"; return; }
   // Try the usual contact pages before saying the number is missing.
   const base = res.url || r.website;
@@ -130,18 +155,22 @@ async function chGet(path: string) {
   return undefined;
 }
 
-async function companyStatus(number: string) {
+async function companyStatus(number: string, source: string) {
   const res = await chGet(`/company/${number}`);
   if (!res || res.status >= 400) return undefined;
   const status = res.body.match(/id="company-status"[^>]*>\s*([^<]+?)\s*</)?.[1] ?? "unknown";
+  const text = res.body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const address = text.match(/Registered office address\s+(.{5,160}?)\s+Company status/)?.[1]?.replace(/&amp;/g, "&");
+  const dissolved = text.match(/Dissolved on\s+(\d{1,2} \w+ \d{4})/)?.[1];
   const name = res.body.match(/class="heading-xlarge"[^>]*>\s*([^<]+?)\s*</)?.[1] ?? res.body.match(/<title>\s*([^<]+?)\s+overview/i)?.[1] ?? "";
-  return { number, name: name.replace(/&amp;/g, "&"), status };
+  return { number, name: name.replace(/&amp;/g, "&"), status, address, dissolved, source };
 }
 
 async function checkCompaniesHouse(r: Result) {
-  const isLtd = /\b(ltd|limited)\b/i.test(r.name);
+  const isLtd = /\b(ltd|limited)\b/i.test(r.name) || Boolean(r.site_company_number);
   const found: Array<{ number: string; name: string; status: string }> = [];
-  for (const n of r.companyNumbers) { const c = await companyStatus(n); if (c) found.push(c); }
+  for (const n of r.companyNumbers) { const c = await companyStatus(n, "number cited on profile"); if (c) found.push(c); }
+  if (!found.length && r.site_company_number) { const c = await companyStatus(r.site_company_number, "number on firm's website"); if (c) found.push(c); }
   if (!found.length && isLtd) {
     const legal = r.name.replace(/\s+(t\/a|trading as)\s.*$/i, "");
     const res = await chGet(`/search/companies?q=${encodeURIComponent(legal)}`);
@@ -150,7 +179,7 @@ async function checkCompaniesHouse(r: Result) {
       const hits = [...res.body.matchAll(/href="\/company\/([0-9A-Z]{8})"[^>]*>([\s\S]*?)<\/a>/g)]
         .map((m) => ({ number: m[1], name: m[2].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim() }))
         .filter((h) => normName(h.name) === want);
-      for (const h of hits.slice(0, 3)) { const c = await companyStatus(h.number); if (c) found.push(c); }
+      for (const h of hits.slice(0, 3)) { const c = await companyStatus(h.number, "exact name match"); if (c) found.push(c); }
     }
   }
   r.ch = found;
@@ -166,7 +195,7 @@ async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>)
 
 const limit = Number(process.env.LISTING_CHECK_LIMIT || 0);
 const results: Result[] = (limit ? listings.slice(0, limit) : listings).map((l) => ({ ...l }));
-await pool(results, 10, async (r) => { try { await checkWebsite(r); } catch (e) { r.website_status = "dead"; r.website_detail = String(e); } });
+await pool(results, 10, async (r) => { try { await checkWebsite(r); } catch (e) { r.website_status = "unreachable"; r.website_detail = String(e); } });
 await pool(results, 1, async (r) => { try { await checkCompaniesHouse(r); } catch { r.ch_status = "unmatched"; } });
 for (const r of results) if (r.phone && !validUkPhone(r.phone)) r.phone_status = "invalid";
 
@@ -176,14 +205,17 @@ const line = (r: Result, extra: string) => `- [${r.name}](${site}${r.path}) (${r
 const section = (title: string, rows: Result[], fmt: (r: Result) => string) =>
   `## ${title} (${rows.length})\n\n${rows.length ? rows.map((r) => line(r, fmt(r))).join("\n") : "None."}\n`;
 
+const chLine = (r: Result) => r.ch!.map((c) => `${c.name} ${c.number}: ${c.status}${c.dissolved ? ` ${c.dissolved}` : ""}${c.address ? `, ${c.address}` : ""} (${c.source})`).join("; ");
+
 const md = [
   `# Listing check ${date}`,
   "",
   `${results.length} profiles checked (${results.filter((r) => r.kind === "builder").length} builders, ${results.filter((r) => r.kind === "trade").length} trade profiles). This report only flags; review each one before editing a listing.`,
   "",
-  section("Companies House: dissolved", results.filter((r) => r.ch_status === "dissolved"), (r) => r.ch!.map((c) => `${c.name} ${c.number}: ${c.status}`).join("; ")),
-  section("Companies House: not active (liquidation, strike-off etc.)", results.filter((r) => r.ch_status === "other"), (r) => r.ch!.map((c) => `${c.name} ${c.number}: ${c.status}`).join("; ")),
-  section("Website dead", results.filter((r) => r.website_status === "dead"), (r) => `${r.website}: ${r.website_detail}`),
+  section("Companies House: dissolved", results.filter((r) => r.ch_status === "dissolved"), chLine),
+  section("Companies House: not active (liquidation, strike-off etc.)", results.filter((r) => r.ch_status === "other"), chLine),
+  section("Website gone (domain not found, expired certificate or 404)", results.filter((r) => r.website_status === "gone"), (r) => `${r.website}: ${r.website_detail}`),
+  section("Website did not answer the checker (timeout; may only block overseas servers)", results.filter((r) => r.website_status === "unreachable"), (r) => `${r.website}: ${r.website_detail}`),
   section("Website looks parked, empty or hijacked", results.filter((r) => r.website_status === "suspicious"), (r) => `${r.website}: ${r.website_detail}`),
   section("Website redirects to another domain", results.filter((r) => r.website_status === "moved"), (r) => `${r.website} -> ${r.final_url}`),
   section("Phone number not a valid UK number", results.filter((r) => r.phone_status === "invalid"), (r) => r.phone),
