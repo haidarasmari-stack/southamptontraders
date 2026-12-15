@@ -101,6 +101,7 @@ export default function Home() {
             );
           })}
         </div>
+        <p className="results-disclaimer">Roofing and Kitchens &amp; bathrooms list building firms that take on that work as part of a project. For a roof repair or a single fitter, see <Link href="/roofers/">specialist roofers</Link>, <Link href="/kitchen-fitters/">kitchen fitters</Link> and <Link href="/bathroom-fitters/">bathroom fitters</Link>.</p>
       </section>
 
       <section className="section wrap" id="other-trades" aria-labelledby="other-trades-title">
