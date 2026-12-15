@@ -37,3 +37,17 @@ export function buildProjectBrief(input: ProjectBriefInput) {
 
   return lines.join("\n");
 }
+
+/** Link to the project brief page with details from a free tool filled in (see ProjectBrief.tsx). */
+export function projectBriefHref(details: { service?: string; area?: string; scope: string }) {
+  const params = new URLSearchParams();
+  if (details.service) params.set("service", details.service);
+  if (details.area) params.set("area", details.area);
+  params.set("scope", details.scope.slice(0, 700));
+  return `/project-brief/?${params.toString()}`;
+}
+
+/** Service slug that best matches a planning checker project. */
+export function planningProjectService(project: string) {
+  return project === "loft" ? "loft-conversions" : "extensions";
+}

@@ -111,3 +111,4 @@
   .tool-document { border: 0; padding: 0; page-break-after: always; }
   .tool-invoice { border: 0; padding: 0; }
 }
+.tool-next-step { margin-top: 14px; }

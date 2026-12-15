@@ -32,3 +32,16 @@ describe("browser-only project brief", () => {
     expect(brief).not.toContain("undefined");
   });
 });
+
+describe("free tool links to the project brief", () => {
+  it("carries the service, area and scope, and trims long scopes", async () => {
+    const { projectBriefHref, planningProjectService } = await import("../client/src/lib/projectBrief");
+    const href = projectBriefHref({ service: planningProjectService("loft"), area: "eastleigh", scope: "x".repeat(900) });
+    const params = new URLSearchParams(href.split("?")[1]);
+    expect(href.startsWith("/project-brief/?")).toBe(true);
+    expect(params.get("service")).toBe("loft-conversions");
+    expect(params.get("area")).toBe("eastleigh");
+    expect(params.get("scope")).toHaveLength(700);
+    expect(planningProjectService("side")).toBe("extensions");
+  });
+});

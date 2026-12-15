@@ -69,6 +69,8 @@ export const TRADE_SEVENTH_RESEARCH_DATE = "13 December 2026";
 export const TRADE_EIGHTH_RESEARCH_DATE = "14 December 2026";
 /** Research date for the ninth batch (daily run, 15 December 2026, see research/trades-2026-12-15.md). */
 export const TRADE_NINTH_RESEARCH_DATE = "15 December 2026";
+/** Research date for the tenth batch (handymen fill, 15 December 2026, see research/trades-2026-12-15b.md). */
+export const TRADE_TENTH_RESEARCH_DATE = "15 December 2026";
 export const TRADE_LISTINGS_CHECKED = "9 to 15 December 2026";
 
 /**
@@ -4938,6 +4940,59 @@ export const traders: Trader[] = [
     summary: "The Handyman Hero is a handyman business run by Colin Lovelock that covers Southampton, Eastleigh, Romsey, Chandler's Ford and Winchester, according to its website. It lists property maintenance such as fitting wardrobes and blinds and laying decking, as well as kitchen and bathroom fitting. No street address was published in the source we found.",
     sources: [
       { label: "Company website", href: "https://www.thehandymanhero.co.uk/" },
+    ],
+  },
+  {
+    slug: "acb-property-maintenance-services",
+    trade: "handymen",
+    researchedOn: TRADE_TENTH_RESEARCH_DATE,
+    name: "ACB Property Maintenance Services Limited",
+    area: "eastleigh",
+    address: "River Bank House, 65a Bishopstoke Road, Bishopstoke, Eastleigh, SO50 6BF",
+    phone: "07823 744514",
+    website: "https://www.acbpropertymaintenance.co.uk/",
+    services: ["Handyman services", "Property maintenance", "Painting and decorating", "Garden maintenance", "Paving and driveways", "Property refurbishment"],
+    credentials: [
+      { label: "Companies House: active", detail: "Company 16453646, incorporated 15 May 2025, recorded as active on Companies House in December 2026." },
+    ],
+    summary: "ACB Property Maintenance Services Limited is a Bishopstoke, Eastleigh property maintenance company. Its website lists handyman work, painting and decorating, garden maintenance, building work, paving and driveways and refurbishment for homes, landlords and businesses, and names Southampton, Winchester, Portsmouth, Bournemouth and Petersfield among the areas it covers. The website says the team has 16 years of experience; the limited company was registered in 2025.",
+    sources: [
+      { label: "Company website", href: "https://www.acbpropertymaintenance.co.uk/" },
+      { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/16453646" },
+    ],
+  },
+  {
+    slug: "atm-home-solutions",
+    trade: "handymen",
+    researchedOn: TRADE_TENTH_RESEARCH_DATE,
+    name: "ATM Home Solutions",
+    area: "eastleigh",
+    address: "Eastleigh",
+    phone: "07957 193114",
+    website: "https://www.atmhomesolutions.co.uk/",
+    services: ["Flat-pack assembly", "Shelves, pictures and mirrors", "Curtain poles and blinds", "TV wall mounting", "Gutter clearing", "Fence repairs and painting", "Driveway and patio cleaning", "Bath and shower resealing"],
+    credentials: [],
+    summary: "ATM Home Solutions is a handyman business listed under Eastleigh on Yell. Its website lists small household jobs such as flat-pack assembly, hanging shelves, pictures and mirrors, fitting curtain poles and blinds, TV wall mounting and resealing baths, plus outdoor work such as gutter clearing, fence repairs, shed installation and driveway, patio and decking cleaning. It names Chandler's Ford, Eastleigh, Fair Oak, Colden Common, Southampton, Totton, Romsey, North Baddesley and Winchester as areas covered. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.atmhomesolutions.co.uk/" },
+      { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-winchester.html" },
+    ],
+  },
+  {
+    slug: "silver24fox-handyman-maintenance",
+    trade: "handymen",
+    researchedOn: TRADE_TENTH_RESEARCH_DATE,
+    name: "Silver24fox Handyman & Maintenance",
+    area: "winchester",
+    address: "Winchester",
+    phone: "07731 862610",
+    website: "https://www.silver24fox.co.uk/",
+    services: ["Household repairs", "Flat-pack assembly", "Hanging pictures", "Painting and decorating", "Kitchen and bathroom refits", "Like-for-like electrical and plumbing replacements"],
+    credentials: [],
+    summary: "Silver24fox Handyman & Maintenance is a Winchester handyman business listed on Yell. Its website lists household repairs, flat-pack assembly, hanging pictures, painting and decorating, property maintenance and full kitchen and bathroom refits, with electrical and plumbing work limited to like-for-like replacements. It says it covers Winchester and surrounding Hampshire areas, and its published opening hours are weekends only, so ask about weekday availability. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.silver24fox.co.uk/" },
+      { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-winchester.html" },
     ],
   },
   {

@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, FileText, Info, Printer } from "lucide-react";
+import { ArrowRight, CalendarClock, ClipboardList, FileText, Info, Printer } from "lucide-react";
 import { FindBuildersPanel } from "@/components/MoneyPageLinks";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -11,6 +11,7 @@ import {
   buildNotices,
   emptyNoticeInput,
   formatLongDate,
+  getNoticeType,
   noticeMonths,
   noticeProblems,
   noticeTimeline,
@@ -21,6 +22,7 @@ import {
   toDateInput,
 } from "@/lib/partyWall";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
+import { projectBriefHref } from "@/lib/projectBrief";
 import "./FreeTools.css";
 
 const PATH = "/party-wall-notice-generator/";
@@ -125,6 +127,11 @@ export default function PartyWallNoticeGenerator() {
             <button className="button button-full" type="button" onClick={() => window.print()} disabled={!notices.length}><Printer size={16} aria-hidden="true" /> Print or save as PDF</button>
             {notices.length > 0 && <CopyButton text={allText} label="Copy the notice text" />}
           </div>
+          {timeline && <div className="tool-actions tool-next-step">
+            <p className="eyebrow">Next step</p>
+            <Link className="button button-outline button-full" href={projectBriefHref({ service: "extensions", scope: `Work next to a shared wall or boundary that needs party wall notice (${input.types.map((id) => getNoticeType(id)?.label.toLowerCase()).filter(Boolean).join(", ")}). Notice served ${formatLongDate(timeline.serve)}; earliest start without written agreement ${formatLongDate(timeline.earliestStart)}.` })}><ClipboardList size={16} aria-hidden="true" /> Turn this into a project brief</Link>
+            <Link className="button button-outline button-full" href="/services/extensions/">See local extension builders <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>}
           <div className="form-warning" role="note"><Info size={18} aria-hidden="true" /><p><strong>Not legal advice.</strong> This follows the GOV.UK guidance on the Party Wall etc. Act 1996. For complex work, or if your neighbour dissents, use a party wall surveyor.</p></div>
         </section>
       </div>

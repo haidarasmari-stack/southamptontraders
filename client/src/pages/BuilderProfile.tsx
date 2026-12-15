@@ -11,7 +11,8 @@ import { trackContactClick } from "@/lib/analytics";
 import { metaForPath, profileLocality, usePageMeta, SITE_ORIGIN } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { getTrade, mergedServiceRedirect, traderPath, traders } from "@/data/trades";
-import { formatCheckedDate, getProfileDetails } from "@/data/profileDetails";
+import { builderListedDate, formatCheckedDate, getProfileDetails } from "@/data/profileDetails";
+import { contactSummary, fitQuestions, LastCheckedChip, listWithAnd, ProfileFitCheck } from "@/components/ProfileFitCheck";
 
 /** Homeowner guides that match the services a business lists, most relevant first. */
 function profileGuideLinks(serviceSlugs: string[]) {
@@ -45,6 +46,17 @@ export default function BuilderProfile() {
   const guideLinks = profileGuideLinks(builder.serviceSlugs);
   const facts = glanceFacts(builder);
   const details = getProfileDetails(builder.slug);
+  const listedOn = builderListedDate(builder.slug);
+  const checkedLabel = details ? `Website details checked ${formatCheckedDate(details.checked)}` : listedOn ? `Listed since ${formatCheckedDate(listedOn)}` : "";
+  const areaNames = details?.areas.length ? details.areas.map((area) => area.name) : builder.locationSlugs.map((slug) => getLocation(slug)?.name ?? slug);
+  const fitRows = [
+    { label: "Based in", value: placeLabel },
+    { label: details ? "Areas it names" : "Directory areas", value: listWithAnd(areaNames) },
+    { label: "Typical work", value: listWithAnd(builder.serviceSlugs.map((slug) => serviceName(slug).toLowerCase())) },
+    ...(facts.length ? [{ label: "Public records", value: listWithAnd(facts.map((fact) => fact.label)) }] : []),
+    { label: "Contact", value: contactSummary(builder.Phone_Number, builder.Website_URL) },
+    ...(checkedLabel ? [{ label: "Freshness", value: checkedLabel }] : []),
+  ];
   const areaSlug = builder.locationSlugs[0] ?? "";
   // Electrical, plumbing and carpentry link to the merged trade pages (e.g. /plumbers/totton/).
   const serviceHref = (item: string) => mergedServiceRedirect(`/services/${item}/${areaSlug}/`) ?? (hasServiceAreaPage(item, areaSlug) ? `/services/${item}/${areaSlug}/` : `/services/${item}/`);
@@ -67,9 +79,11 @@ export default function BuilderProfile() {
       {facts.length > 0 && <ul className="glance-chip-list profile-glance" aria-label="At a glance">{facts.map((fact) => <li className="glance-chip" key={fact.label} title={fact.detail}>{fact.label}</li>)}</ul>}
       <p className="profile-summary">{builder.Unique_Profile_Summary}</p>
       <div className="profile-location"><MapPin size={17} aria-hidden="true" /> Listed under {builder.Primary_Location}{location ? ` · ${location.postcodeCoverage} launch area` : ""}</div>
+      {checkedLabel && <LastCheckedChip label={checkedLabel} />}
     </div></div>
     <div className="profile-grid">
       <section className="profile-main">
+        <ProfileFitCheck name={builder.Business_Name} rows={fitRows} askAbout={fitQuestions("builders")} />
         <section className="content-panel"><p className="eyebrow">Service categories</p><h2>Services listed</h2><ul className="service-chip-list profile-service-list">{builder.serviceSlugs.map((item) => <li className="service-chip" key={item}><Link href={serviceHref(item)}>{serviceName(item)}</Link></li>)}</ul><p className="profile-primary-service"><strong>Primary service:</strong> {builder.Primary_Service}</p></section>
         {details && <section className="content-panel profile-details-panel" aria-labelledby="profile-details-heading">
           <p className="eyebrow">From the company's website</p>

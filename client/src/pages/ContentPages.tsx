@@ -3,7 +3,7 @@ import { FormEvent, useState } from "react";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import { builders, locations, services } from "@/data/catalog";
-import { traders } from "@/data/trades";
+import { directoryProfileTotal } from "@/data/trades";
 import { sendSiteMessage } from "@/lib/siteMessage";
 import { usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
@@ -64,7 +64,7 @@ export default function ContentPages() {
   const isContact = slug === "contact";
   const isHow = slug === "how-it-works";
   const isCookies = slug === "cookies";
-  const profileCount = builders.length + traders.length;
+  const profileCount = directoryProfileTotal();
   const sendFeedback = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
