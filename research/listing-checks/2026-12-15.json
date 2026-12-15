@@ -178,30 +178,6 @@
  },
  {
   "kind": "builder",
-  "slug": "southampton-builder-ltd",
-  "path": "/builder/southampton-builder-ltd/",
-  "name": "Southampton Builder Ltd",
-  "phone": "",
-  "website": "https://www.southampton-builder.com/",
-  "companyNumbers": [],
-  "final_url": "https://www.southampton-builder.com/",
-  "page_title": "Squarespace - Website Expired",
-  "website_status": "gone",
-  "website_detail": "HTTP 404",
-  "phone_status": "none",
-  "ch": [
-   {
-    "number": "14564541",
-    "name": "SOUTHAMPTON BUILDER LTD",
-    "status": "Active",
-    "address": "89 Rownhams Lane, North Baddesley, Southampton, Hampshire, England, SO52 9LX",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
- },
- {
-  "kind": "builder",
   "slug": "adam-hurst-construction-ltd",
   "path": "/builder/adam-hurst-construction-ltd/",
   "name": "Adam Hurst Construction Ltd",
@@ -289,38 +265,6 @@
    }
   ],
   "ch_status": "active"
- },
- {
-  "kind": "builder",
-  "slug": "infinity-building-projects-ltd",
-  "path": "/builder/infinity-building-projects-ltd/",
-  "name": "Infinity Building Projects Ltd",
-  "phone": "023 8027 4495",
-  "website": "https://www.infinitybuildingprojects.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://www.infinitybuildingprojects.co.uk/",
-  "page_title": "Kitchens, Flooring in Alton Hampshire - Infinity Building Projects",
-  "website_status": "ok",
-  "phone_status": "not_on_site",
-  "ch": [
-   {
-    "number": "13811149",
-    "name": "INFINITY BUILDING PROJECTS LTD",
-    "status": "Dissolved",
-    "address": "130 Bournemouth Road, Chandler&#39;s Ford, Eastleigh, England, SO53 3AL",
-    "dissolved": "28 May 2024",
-    "source": "exact name match"
-   },
-   {
-    "number": "10230964",
-    "name": "INFINITY BUILDING PROJECTS LTD",
-    "status": "Dissolved",
-    "address": "130 Bournemouth Road, Chandler&#39;s Ford, Eastleigh, Hampshire, England, SO53 3AL",
-    "dissolved": "27 April 2021",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "dissolved"
  },
  {
   "kind": "builder",
@@ -651,10 +595,9 @@
   "path": "/builder/phillips-building-contractors-ltd/",
   "name": "Phillips Building Contractors Ltd",
   "phone": "01489 332 101",
-  "website": "https://www.phillipsbuildingcontractors.co.uk/",
+  "website": "",
   "companyNumbers": [],
-  "website_status": "gone",
-  "website_detail": "ENOTFOUND",
+  "website_status": "none",
   "phone_status": "unchecked",
   "ch": [
    {
@@ -887,9 +830,10 @@
   "website": "https://www.winchesterbuildersanddecorators.co.uk/",
   "companyNumbers": [],
   "final_url": "https://www.winchesterbuildersanddecorators.co.uk/",
-  "page_title": "Winchester Builders &amp; Decorators Ltd. - Winchester Builders - Hampshire, Surrey and Wsst Sussex",
-  "website_status": "ok",
-  "phone_status": "ok",
+  "page_title": "503 Service Unavailable",
+  "website_status": "blocked",
+  "website_detail": "HTTP 503 (likely bot protection)",
+  "phone_status": "unchecked",
   "ch": [
    {
     "number": "05925474",
@@ -1041,29 +985,6 @@
   "phone_status": "ok",
   "ch": [],
   "ch_status": "not_ltd"
- },
- {
-  "kind": "builder",
-  "slug": "heathermount-construction-ltd",
-  "path": "/builder/heathermount-construction-ltd/",
-  "name": "Heathermount Construction Ltd",
-  "phone": "07921 719622",
-  "website": "https://heather-mount.com/",
-  "companyNumbers": [],
-  "website_status": "gone",
-  "website_detail": "ENOTFOUND",
-  "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "13596644",
-    "name": "HEATHERMOUNT CONSTRUCTION LTD",
-    "status": "Dissolved",
-    "address": "120 Testwood Lane, Totton, Southampton, England, SO40 3QS",
-    "dissolved": "3 February 2026",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "dissolved"
  },
  {
   "kind": "builder",
@@ -1236,30 +1157,6 @@
    }
   ],
   "ch_status": "active"
- },
- {
-  "kind": "builder",
-  "slug": "forestside-renovations-ltd",
-  "path": "/builder/forestside-renovations-ltd/",
-  "name": "Forestside Renovations Ltd",
-  "phone": "07827 568489",
-  "website": "https://forestsiderenovations.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://forestsiderenovations.co.uk/",
-  "page_title": "Conversions & extensions | Forestside Renovations",
-  "site_company_number": "13702748",
-  "website_status": "ok",
-  "phone_status": "ok",
-  "ch": [
-   {
-    "number": "13702748",
-    "name": "NEW FOREST BUILDING SERVICES LTD",
-    "status": "Liquidation",
-    "address": "1st Floor, Fairclough House, Church Street, Chorley, England, PR7 4EX",
-    "source": "number on firm's website"
-   }
-  ],
-  "ch_status": "other"
  },
  {
   "kind": "builder",
@@ -1611,12 +1508,9 @@
   "path": "/builder/shield-building-services-uk-limited/",
   "name": "SHIELD BUILDING SERVICES (UK) LIMITED",
   "phone": "07833 364097",
-  "website": "https://www.shieldbuilding.co.uk/",
+  "website": "",
   "companyNumbers": [],
-  "final_url": "https://www.shieldbuilding.co.uk/",
-  "page_title": "ConnectYourDomain Error | Wix.com",
-  "website_status": "gone",
-  "website_detail": "HTTP 404",
+  "website_status": "none",
   "phone_status": "unchecked",
   "ch": [
    {
@@ -1635,10 +1529,9 @@
   "path": "/builder/southampton-gas-and-plumbing-ltd/",
   "name": "SOUTHAMPTON GAS & PLUMBING LTD",
   "phone": "07834 363603",
-  "website": "https://www.southamptongas.com/",
+  "website": "",
   "companyNumbers": [],
-  "website_status": "gone",
-  "website_detail": "ENOTFOUND",
+  "website_status": "none",
   "phone_status": "unchecked",
   "ch": [
    {
@@ -1709,8 +1602,7 @@
   "final_url": "https://darcyconstruction.co.uk/",
   "page_title": "Main Contractors in Hampshire | Darcy Construction",
   "site_company_number": "03808940",
-  "website_status": "suspicious",
-  "website_detail": "page says \"Main Contractors in Hampshire | Darcy Construction Skip to main content Home A\"",
+  "website_status": "ok",
   "phone_status": "ok",
   "ch": [
    {
@@ -2004,46 +1896,6 @@
    }
   ],
   "ch_status": "active"
- },
- {
-  "kind": "builder",
-  "slug": "top-notch-construction-ltd",
-  "path": "/builder/top-notch-construction-ltd/",
-  "name": "Top Notch Construction Ltd",
-  "phone": "023 8098 0333",
-  "website": "https://www.topnotchconstruction.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://www.topnotchconstruction.co.uk/",
-  "page_title": "Top Notch Construction - Building &amp; Roofing Hampshire",
-  "website_status": "ok",
-  "phone_status": "ok",
-  "ch": [
-   {
-    "number": "12898018",
-    "name": "TOP NOTCH CONSTRUCTION LTD",
-    "status": "Dissolved",
-    "address": "23 Upper Brownhill Road, Southampton, England, SO16 5NG",
-    "dissolved": "25 February 2025",
-    "source": "exact name match"
-   },
-   {
-    "number": "10479488",
-    "name": "TOP NOTCH CONSTRUCTION LTD",
-    "status": "Dissolved",
-    "address": "142 Jerome Tower Osbourn Road, Acton, United Kingdom, W3 8SP",
-    "dissolved": "24 April 2018",
-    "source": "exact name match"
-   },
-   {
-    "number": "08888449",
-    "name": "TOP NOTCH CONSTRUCTION LTD",
-    "status": "Dissolved",
-    "address": "26 Kelmscott Gardens, Shepherds Bush, London, W12 9BD",
-    "dissolved": "29 March 2016",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "dissolved"
  },
  {
   "kind": "builder",
@@ -2945,13 +2797,10 @@
   "path": "/builder/simply-building/",
   "name": "Simply Building",
   "phone": "0800 772 0747",
-  "website": "https://www.simply-building.co.uk/",
+  "website": "",
   "companyNumbers": [],
-  "final_url": "https://www.simply-building.co.uk/",
-  "page_title": "",
-  "website_status": "suspicious",
-  "website_detail": "almost empty page (title \"\")",
-  "phone_status": "not_on_site",
+  "website_status": "none",
+  "phone_status": "unchecked",
   "ch": [],
   "ch_status": "not_ltd"
  },
@@ -3634,13 +3483,12 @@
   "path": "/builder/bms-building-master-specialist-ltd/",
   "name": "BMS Building Master Specialist Ltd",
   "phone": "",
-  "website": "https://bmsbuildingsouthampton.uk/",
+  "website": "https://bmsbuilding.co.uk/",
   "companyNumbers": [],
   "final_url": "https://bmsbuilding.co.uk/",
   "page_title": "Builders in Southampton | Extensions &amp; Renovations | BMS Building Master",
   "site_company_number": "14649479",
-  "website_status": "moved",
-  "website_detail": "redirects to https://bmsbuilding.co.uk/",
+  "website_status": "ok",
   "phone_status": "none",
   "ch": [
    {
@@ -4087,8 +3935,7 @@
   "companyNumbers": [],
   "final_url": "https://scabuild.co.uk/",
   "page_title": "SCA Building Contractors LTD - Domestic Building Company | Lee on The Solent",
-  "website_status": "suspicious",
-  "website_detail": "page says \"SCA Building Contractors LTD - Domestic Building Company | Lee on The Solent D\"",
+  "website_status": "ok",
   "phone_status": "ok",
   "ch": [
    {
@@ -4456,8 +4303,7 @@
   "companyNumbers": [],
   "final_url": "https://sbg-ltd.co.uk/",
   "page_title": "Home Extensions &amp; Building Services | Hampshire | SBG",
-  "website_status": "suspicious",
-  "website_detail": "page says \"/s/comicneue/v8/4UaHrEJDsxBrF37olUeD96zp4g.ttf\"},{\"family\":\"Coming Soon\",\"variants\":[\"regular\"],\"subsets\":[\"latin\"],\"version\":\"v19\",\"lastMod\"",
+  "website_status": "ok",
   "phone_status": "ok",
   "ch": [],
   "ch_status": "not_ltd"
@@ -5113,8 +4959,7 @@
   "companyNumbers": [],
   "final_url": "https://www.lacarpentry.org.uk/",
   "page_title": "LA Carpentry &amp; Construction Ltd",
-  "website_status": "suspicious",
-  "website_detail": "page says \"LA Carpentry &amp; Construction Ltd LA Carpentry &amp; Construction Ltd Home S\"",
+  "website_status": "ok",
   "phone_status": "ok",
   "ch": [
    {
@@ -5557,10 +5402,10 @@
   "phone": "01489 222059",
   "website": "https://www.prestige-plumbers.co.uk/",
   "companyNumbers": [],
-  "final_url": "https://prestige-plumbers.co.uk/",
-  "page_title": "Home - Prestige Plumbers",
-  "website_status": "ok",
-  "phone_status": "ok",
+  "final_url": "https://www.prestige-plumbers.co.uk/",
+  "website_status": "blocked",
+  "website_detail": "HTTP 403 (likely bot protection)",
+  "phone_status": "unchecked",
   "ch": [],
   "ch_status": "not_ltd"
  },
@@ -5587,31 +5432,6 @@
    }
   ],
   "ch_status": "active"
- },
- {
-  "kind": "trade",
-  "slug": "fareham-domestic-heating-ltd",
-  "path": "/plumber/fareham-domestic-heating-ltd/",
-  "name": "Fareham Domestic Heating Ltd",
-  "phone": "01329 231339",
-  "website": "https://www.fdh-ltd.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://www.fdh-ltd.co.uk/",
-  "page_title": "Untitled Page",
-  "website_status": "suspicious",
-  "website_detail": "almost empty page (title \"Untitled Page\")",
-  "phone_status": "not_on_site",
-  "ch": [
-   {
-    "number": "05877273",
-    "name": "FAREHAM DOMESTIC HEATING LIMITED",
-    "status": "Dissolved",
-    "address": "Mr K Walton, 31 Miller Drive, Fareham, Hampshire, PO16 7LY",
-    "dissolved": "25 August 2026",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "dissolved"
  },
  {
   "kind": "trade",
@@ -6092,10 +5912,9 @@
   "path": "/decorator/neil-bull-painters-and-decorators/",
   "name": "Neil Bull Painters and Decorators",
   "phone": "01489 891324",
-  "website": "https://www.neilbulldecorators.co.uk/",
+  "website": "",
   "companyNumbers": [],
-  "website_status": "gone",
-  "website_detail": "ENOTFOUND",
+  "website_status": "none",
   "phone_status": "unchecked",
   "ch": [],
   "ch_status": "not_ltd"
@@ -6191,30 +6010,6 @@
    }
   ],
   "ch_status": "active"
- },
- {
-  "kind": "trade",
-  "slug": "house-martin-heating-ltd",
-  "path": "/plumber/house-martin-heating-ltd/",
-  "name": "House Martin Heating Ltd",
-  "phone": "01489 580145",
-  "website": "https://www.housemartinheating.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://www.housemartinheating.co.uk/",
-  "page_title": "Gas Heating | Boiler Repairs &amp; Replacement | Plumbing | Plumber - House Martin - Southampton, Whiteley, Locks Heath,",
-  "website_status": "ok",
-  "phone_status": "ok",
-  "ch": [
-   {
-    "number": "06040727",
-    "name": "HOUSE MARTIN HEATING LIMITED",
-    "status": "Dissolved",
-    "address": "1580 Parkway Solent Business Park, Whiteley, Fareham, Hampshire, PO15 7AG",
-    "dissolved": "20 July 2026",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "dissolved"
  },
  {
   "kind": "trade",
@@ -6616,30 +6411,6 @@
    }
   ],
   "ch_status": "active"
- },
- {
-  "kind": "trade",
-  "slug": "southampton-homes-ltd",
-  "path": "/landscaper/southampton-homes-ltd/",
-  "name": "Southampton Homes Ltd",
-  "phone": "023 8155 0155",
-  "website": "https://southamptonhomes.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://southamptonhomes.co.uk/",
-  "page_title": "Home - Southampton Homes Ltd",
-  "website_status": "ok",
-  "phone_status": "ok",
-  "ch": [
-   {
-    "number": "11851197",
-    "name": "SOUTHAMPTON HOMES LTD",
-    "status": "Dissolved",
-    "address": "89 Sullivan Road, Sholing, Southampton, Hampshire, England, SO19 0JQ",
-    "dissolved": "5 January 2021",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "dissolved"
  },
  {
   "kind": "trade",
@@ -7392,29 +7163,6 @@
    }
   ],
   "ch_status": "active"
- },
- {
-  "kind": "trade",
-  "slug": "south-coast-window-solutions-ltd",
-  "path": "/window-fitter/south-coast-window-solutions-ltd/",
-  "name": "South Coast Window Solutions Ltd",
-  "phone": "01489 799964",
-  "website": "https://southcoastinstallations.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://southcoastinstallations.co.uk/",
-  "page_title": "Windows, Doors, Conservatories and Extensions",
-  "website_status": "ok",
-  "phone_status": "ok",
-  "ch": [
-   {
-    "number": "09553687",
-    "name": "SOUTH COAST WINDOW SOLUTIONS LTD",
-    "status": "Liquidation",
-    "address": "Trusolv Ltd, Grove House, Merdians Cross, Ocean Village, Southampton, Hampshire, SO14 3TJ",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "other"
  },
  {
   "kind": "trade",
@@ -8301,8 +8049,7 @@
   "companyNumbers": [],
   "final_url": "https://accessgaragedoors.com/",
   "page_title": "Access Garage Doors | Garage Door Repairs - Installation - Automation",
-  "website_status": "suspicious",
-  "website_detail": "page says \"arrange a free home survey for a new garage door. Showroom Coming Soon. View more Contact Contact Us Request a Free Survey Careers Showroom\"",
+  "website_status": "ok",
   "phone_status": "not_on_site",
   "ch": [],
   "ch_status": "not_ltd"
@@ -8662,17 +8409,17 @@
   "website": "https://www.forestedgehomeimprovements.com/",
   "companyNumbers": [],
   "final_url": "https://www.forestedgehomeimprovements.com/",
-  "page_title": "Database Error",
-  "website_status": "unreachable",
-  "website_detail": "HTTP 500",
-  "phone_status": "unchecked",
+  "page_title": "Double Glazing Lymington | Double Glazing Prices New Milton",
+  "site_company_number": "10450201",
+  "website_status": "ok",
+  "phone_status": "ok",
   "ch": [
    {
     "number": "10450201",
     "name": "FOREST EDGE HOME IMPROVEMENTS LTD",
     "status": "Active",
     "address": "864 Christchurch Road, Bournemouth, England, BH7 6DQ",
-    "source": "exact name match"
+    "source": "number on firm's website"
    }
   ],
   "ch_status": "active"
@@ -9924,19 +9671,11 @@
   "website": "https://elite-scaffolding.co.uk/",
   "companyNumbers": [],
   "final_url": "https://elite-scaffolding.co.uk/",
-  "website_status": "blocked",
-  "website_detail": "HTTP 403 (likely bot protection)",
-  "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "06361178",
-    "name": "ELITE SCAFFOLDING (SOUTHERN) LTD",
-    "status": "Active",
-    "address": "Tagus House, 9 Ocean Way, Southampton, Hampshire, United Kingdom, SO14 3TJ",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "page_title": "Scaffolding Contractors Southampton | Domestic &amp; Commercial Scaffold Services",
+  "website_status": "ok",
+  "phone_status": "ok",
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -9953,16 +9692,8 @@
   "site_company_number": "04486942",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "04486942",
-    "name": "R.O.M. SCAFFOLDING SERVICES LIMITED",
-    "status": "Active",
-    "address": "Unit 1 Muria Industrial Estate, William Street, Northam, Southampton, Hampshire, United Kingdom, SO14 5QH",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -9976,16 +9707,8 @@
   "page_title": "Scaffolding Southampton | Fast Quotes | Invictus",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "16846631",
-    "name": "INVICTUS SCAFFOLDING LTD",
-    "status": "Active",
-    "address": "C/O Xeinadin, First Floor, Secure House, Lulworth Close, Chandler&#39;s Ford, Hampshire, England, SO53 3TL",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -9999,16 +9722,8 @@
   "page_title": "Scaffolding Southampton &amp; Romsey | DC Scaffolding Services Ltd",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "16617735",
-    "name": "DC SCAFFOLDING SERVICES LTD",
-    "status": "Active",
-    "address": "40 Tadfield Road, Romsey, England, SO51 5AJ",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10025,16 +9740,8 @@
   "site_company_number": "07260475",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "07260475",
-    "name": "C & K SCAFFOLDING LIMITED",
-    "status": "Active",
-    "address": "Victor Stewart, Sarisbury Buildings 180 Bridge Road, Sarisbury Green, Southampton, Hampshire, United Kingdom, SO31 7EH",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10050,40 +9757,8 @@
   "page_title": "Catering Equipment Repairs Southampton | Eastleigh Services",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "04360158",
-    "name": "APPLIANCE TRADER LIMITED",
-    "status": "Active",
-    "address": "53 Twyford Road, Eastleigh, Hampshire, England, SO50 4HH",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
- },
- {
-  "kind": "trade",
-  "slug": "roo-doors-windows-and-conservatories",
-  "path": "/glazier/roo-doors-windows-and-conservatories/",
-  "name": "ROO Doors Windows and Conservatories Ltd",
-  "phone": "07763 878549",
-  "website": "https://www.roodwc.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://www.roodwc.co.uk/",
-  "page_title": "ROO Doors Windows and Conservatories ltd - Double glazing installer Southampton",
-  "website_status": "ok",
-  "phone_status": "ok",
-  "ch": [
-   {
-    "number": "13346914",
-    "name": "ROO DOORS WINDOWS AND CONSERVATORIES LTD",
-    "status": "Dissolved",
-    "address": "16 Wimpson Lane, Southampton, England, SO16 4QF",
-    "dissolved": "16 June 2026",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "dissolved"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10100,16 +9775,8 @@
   "site_company_number": "06847343",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "06847343",
-    "name": "PENNINGTON, JONES (H.I.) LIMITED",
-    "status": "Active",
-    "address": "36 Straight Mile, Ampfield, Romsey, Hampshire, SO51 9BB",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10123,16 +9790,8 @@
   "page_title": "Solent Skip Hire: Home",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "04176543",
-    "name": "SOLENT SKIP HIRE LTD",
-    "status": "Active",
-    "address": "Upper Hanger Farm, Totton Western Bypass, Totton Southampton, Hampshire, SO40 8AF",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10147,16 +9806,8 @@
   "website_status": "unreachable",
   "website_detail": "UND_ERR_SOCKET",
   "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "01014487",
-    "name": "G FARWELL LIMITED",
-    "status": "Active",
-    "address": "Tower View, Crabbswood Lane Sway, Lymington, Hants, SO41 6EQ",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10187,16 +9838,8 @@
   "site_company_number": "14511326",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "14511326",
-    "name": "SOLENT SOLAR LTD",
-    "status": "Active",
-    "address": "6 Fitzgerald Close, Whiteley, Fareham, England, PO15 7DZ",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10211,16 +9854,8 @@
   "website_status": "unreachable",
   "website_detail": "UND_ERR_SOCKET",
   "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "15355408",
-    "name": "SOLO GROUP (SOUTH) LIMITED",
-    "status": "Active",
-    "address": "32 Padwell Road, Southampton, Hampshire, England, SO14 6QZ",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "not_ltd"
  },
  {
   "kind": "trade",
@@ -10236,30 +9871,6 @@
   "phone_status": "ok",
   "ch": [],
   "ch_status": "not_ltd"
- },
- {
-  "kind": "trade",
-  "slug": "south-coast-gardeners",
-  "path": "/gardener/south-coast-gardeners/",
-  "name": "South Coast Gardeners Ltd",
-  "phone": "07958 358336",
-  "website": "https://www.southcoastgardeners.co.uk/",
-  "companyNumbers": [],
-  "final_url": "https://www.southcoastgardeners.co.uk/",
-  "page_title": "Garden Services in Romsey | South Coast Gardeners Ltd",
-  "website_status": "ok",
-  "phone_status": "ok",
-  "ch": [
-   {
-    "number": "13098905",
-    "name": "SOUTH COAST GARDENERS LIMITED",
-    "status": "Dissolved",
-    "address": "41 Southgate Street, Winchester, England, SO23 9EH",
-    "dissolved": "6 May 2025",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "dissolved"
  },
  {
   "kind": "trade",
@@ -10288,16 +9899,8 @@
   "website_status": "blocked",
   "website_detail": "HTTP 403 (likely bot protection)",
   "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "05381637",
-    "name": "COASTAL MAINTENANCE SERVICES LIMITED",
-    "status": "Active",
-    "address": "71 The Hundred, Romsey, Hampshire, SO51 8BZ",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10313,16 +9916,8 @@
   "page_title": "Your Window Cleaner | Window Cleaning in Southampton, Winchester, Eastleigh, Fareham & Portsmouth",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "11360611",
-    "name": "YOUR WINDOW CLEANER LTD",
-    "status": "Active",
-    "address": "1 Exbury Close, Bishopstoke, Eastleigh, United Kingdom, SO50 8PB",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10423,16 +10018,8 @@
   "companyNumbers": [],
   "website_status": "none",
   "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "05549498",
-    "name": "PESTKILL LIMITED",
-    "status": "Active",
-    "address": "Unit 4 Second Avenue Business Park, Millbrook Trading Estate, Southampton, Hampshire, SO15 0LP",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10459,16 +10046,8 @@
   "companyNumbers": [],
   "website_status": "none",
   "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "11890705",
-    "name": "ALL CLEAR PEST CONTROL (SOUTHERN) LIMITED",
-    "status": "Active",
-    "address": "The Gatehouse, Wick Drive, New Milton, Hampshire, United Kingdom, BH25 6SJ",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10482,16 +10061,8 @@
   "page_title": "Paving &amp; Surfacing Experts on the South Coast",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "14331762",
-    "name": "RE SURFACING CONTRACTORS LTD",
-    "status": "Active",
-    "address": "23a The Precinct, London Road, Waterlooville, Hampshire, England, PO7 7DT",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10505,16 +10076,8 @@
   "page_title": "Transform Your Outdoor Space with Expert Landscaping",
   "website_status": "ok",
   "phone_status": "not_on_site",
-  "ch": [
-   {
-    "number": "13979133",
-    "name": "MILLSCAPES LTD",
-    "status": "Active",
-    "address": "11 Bracken Close Bracken Close, North Baddesley, Southampton, England, SO52 9DL",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10543,16 +10106,8 @@
   "page_title": "About - JRC Services",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "10587655",
-    "name": "JRC SERVICES ( HAMPSHIRE ) LTD",
-    "status": "Active",
-    "address": "44 Somervell Drive, Fareham, England, PO16 7QN",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10566,16 +10121,8 @@
   "page_title": "Garage Doors Hampshire | Advance Shutters-Sales &amp; Install",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "06741886",
-    "name": "ADVANCE SHUTTERS LIMITED",
-    "status": "Active",
-    "address": "The Barn 98 Ashley Lane, Hordle, Lymington, England, SO41 0GA",
-    "source": "exact name match"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10598,12 +10145,9 @@
   "path": "/chimney-sweep/waltham-black/",
   "name": "Waltham Black",
   "phone": "01489 895450",
-  "website": "https://ncornmell7.wix.com/waltham-black",
+  "website": "",
   "companyNumbers": [],
-  "final_url": "https://ncornmell7.wix.com/waltham-black",
-  "page_title": "ConnectYourDomain Error | Wix.com",
-  "website_status": "gone",
-  "website_detail": "HTTP 404",
+  "website_status": "none",
   "phone_status": "unchecked",
   "ch": [],
   "ch_status": "not_ltd"
@@ -10614,10 +10158,9 @@
   "path": "/chimney-sweep/pureheat-stoves-and-fireplaces/",
   "name": "PureHeat Stoves & Fireplaces",
   "phone": "01794 368155",
-  "website": "https://www.pureheatwoodburners.co.uk/",
+  "website": "",
   "companyNumbers": [],
-  "website_status": "gone",
-  "website_detail": "ENOTFOUND",
+  "website_status": "none",
   "phone_status": "unchecked",
   "ch": [],
   "ch_status": "not_ltd"
@@ -10637,16 +10180,8 @@
   "site_company_number": "00581821",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "00581821",
-    "name": "NEW MILTON SAND AND BALLAST LIMITED",
-    "status": "Active",
-    "address": "Caird Avenue, New Milton, Hampshire, BH25 5PX",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10660,16 +10195,8 @@
   ],
   "website_status": "none",
   "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "07171019",
-    "name": "RINGWOOD & FORDINGBRIDGE SKIP HIRE LTD",
-    "status": "Active",
-    "address": "Courtwood Farm, Sandleheath, Fordingbridge, Hampshire, SP6 1QD",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10683,16 +10210,8 @@
   ],
   "website_status": "none",
   "phone_status": "unchecked",
-  "ch": [
-   {
-    "number": "04297480",
-    "name": "ACE LIFTAWAY LIMITED",
-    "status": "Active",
-    "address": "The Estate Office, Yokesford Hill Estate Belbins, Romsey, Hampshire, SO51 0PF",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  },
  {
   "kind": "trade",
@@ -10738,15 +10257,7 @@
   "page_title": "Home - Friendly Bears",
   "website_status": "ok",
   "phone_status": "ok",
-  "ch": [
-   {
-    "number": "10072922",
-    "name": "FRIENDLY BEARS LTD",
-    "status": "Active",
-    "address": "9 Drummond Road, Hedge End, Southampton, England, SO30 2AD",
-    "source": "number cited on profile"
-   }
-  ],
-  "ch_status": "active"
+  "ch": [],
+  "ch_status": "unmatched"
  }
 ]
