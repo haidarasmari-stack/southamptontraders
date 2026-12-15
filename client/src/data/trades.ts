@@ -1341,27 +1341,6 @@ export const traders: Trader[] = [
   },
 
   {
-    slug: "fareham-domestic-heating-ltd",
-    trade: "plumbers",
-    researchedOn: TRADE_SECOND_RESEARCH_DATE,
-    name: "Fareham Domestic Heating Ltd",
-    area: "fareham",
-    address: "Miller Drive, Fareham, PO16",
-    phone: "01329 231339",
-    website: "https://www.fdh-ltd.co.uk/",
-    services: ["Boiler installation and replacement", "Boiler servicing", "Boiler repairs", "Gas cooker installation", "Power flushing", "Unvented cylinders (G3)"],
-    credentials: [
-      { label: "Gas Safe registered (214502)", detail: "Gas Safe number given on the company's website. Check it on the Gas Safe Register before gas work starts." },
-      { label: "Established 2006", detail: "Year stated on the company's website, which gives company number 5877273." },
-      { label: "Which? Trusted Trader", detail: "Named as a Which? Trusted Trader on the company's website when this profile was researched." },
-    ],
-    summary: "Fareham Domestic Heating Ltd is a Fareham gas and heating business established in 2006, according to its website, which gives its company number as 5877273 and its address as Miller Drive, Fareham (PO16). The website lists boiler installation, replacement, servicing and repair, gas cooker installation and power flushing, and says it is Vaillant Advance approved and qualified under Building Regulations G3 for unvented cylinders. It gives its Gas Safe number as 214502 and covers Fareham, Gosport, Portsmouth and the surrounding area. It also publishes a mobile number, 07908 227708.",
-    sources: [
-      { label: "Company website", href: "https://fdh-ltd.co.uk/about/" },
-      { label: "Company website: business information", href: "https://www.fdh-ltd.co.uk/which_trusted_trader.html" },
-    ],
-  },
-  {
     slug: "town-gas-services-ltd",
     trade: "plumbers",
     researchedOn: TRADE_SECOND_RESEARCH_DATE,
@@ -1773,7 +1752,7 @@ export const traders: Trader[] = [
     area: "winchester",
     address: "Waltham Chase, SO32",
     phone: "01489 891324",
-    website: "https://www.neilbulldecorators.co.uk/",
+    website: "",
     services: ["Interior decorating", "Exterior decorating", "Artex and special finishes", "Domestic and commercial work"],
     credentials: [
       { label: "Dulux Select Decorator", detail: "The company's website says its work is covered by the Dulux Decorators Trade Select scheme." },
@@ -1882,24 +1861,6 @@ export const traders: Trader[] = [
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/c-s-plumbing-and-heating-services-ltd/" },
       { label: "Company website", href: "https://www.csheating-ltd.com/" },
-    ],
-  },
-  {
-    slug: "house-martin-heating-ltd",
-    trade: "plumbers",
-    researchedOn: TRADE_THIRD_RESEARCH_DATE,
-    name: "House Martin Heating Ltd",
-    area: "fareham",
-    address: "Locks Heath, Southampton, SO31",
-    phone: "01489 580145",
-    website: "https://www.housemartinheating.co.uk/",
-    services: ["Boiler repairs and replacement", "Gas central heating", "Landlord gas safety checks", "Gas fires, cookers and hobs", "Radiators", "Leaks, taps and burst pipes", "Bathrooms and showers"],
-    credentials: [
-      { label: "Gas Safe registered", detail: "Stated on the company's website, without a registration number. Ask for the engineer's Gas Safe ID before gas work starts." },
-    ],
-    summary: "House Martin Heating Ltd is a heating and plumbing business in Locks Heath, in Fareham borough. Its website lists boiler repairs, breakdowns and replacements, gas central heating installation, servicing and repair, gas pipework, gas fires, cookers and hobs, landlord gas safety checks, radiators, taps, burst pipes, sinks, showers, macerator toilets and bathrooms. It names Locks Heath, Fareham, Warsash, Hedge End, Hamble, Bursledon, Botley, Whiteley, Gosport and Southampton among the areas it covers, and publishes local numbers for Southampton and Fareham as well as Locks Heath.",
-    sources: [
-      { label: "Company website", href: "https://www.housemartinheating.co.uk/" },
     ],
   },
   {
@@ -2293,22 +2254,6 @@ export const traders: Trader[] = [
     summary: "Beaulieu Landscapes Design Ltd (company 12500455) gives its address as Mountbatten House on Grosvenor Square, Southampton. Its website lists garden design, hard landscaping such as patios, paths and structural features, soft landscaping including planting and turfing, decking, pergolas, ponds and garden maintenance plans, and says the team has 40 years of experience. It covers Southampton, Totton, Romsey, Hythe and the Waterside, Beaulieu, Lyndhurst, Brockenhurst, Lymington, New Milton and Ringwood.",
     sources: [
       { label: "Company website", href: "https://www.beaulieulandscapes.co.uk/" },
-    ],
-  },
-  {
-    slug: "southampton-homes-ltd",
-    trade: "landscapers",
-    researchedOn: TRADE_THIRD_RESEARCH_DATE,
-    name: "Southampton Homes Ltd",
-    area: "southampton",
-    address: "Wimpson Lane, Southampton, SO16",
-    phone: "023 8155 0155",
-    website: "https://southamptonhomes.co.uk/",
-    services: ["Garden design", "Patios", "Driveways", "Decking", "Fencing", "Landscape gardening"],
-    credentials: [],
-    summary: "Southampton Homes Ltd is a family-run landscaping business on Wimpson Lane in Southampton (SO16). Its website lists bespoke garden design, a virtual garden design service, patios, driveways, landscape gardening, decking and fencing, and covers Southampton and the New Forest areas of Hampshire. Its website shows 023 8155 0155, but its call link dials 023 8155 0183, so try the other if one does not connect.",
-    sources: [
-      { label: "Company website", href: "https://southamptonhomes.co.uk/" },
     ],
   },
   {
@@ -2954,26 +2899,6 @@ export const traders: Trader[] = [
     summary: "Aldridge Installations Ltd has a base on Totton High Street and says on its website that it was established in 2013. It lists double glazed windows, composite, uPVC, aluminium, French, patio, bi-fold and sliding doors, conservatories, roof lanterns, rooflights and outdoor living spaces, and covers Southampton, Totton, the New Forest, Winchester and the rest of Hampshire.",
     sources: [
       { label: "Company website", href: "https://aldridgeinstallations.co.uk/" },
-    ],
-  },
-  {
-    slug: "south-coast-window-solutions-ltd",
-    trade: "window-and-door-fitters",
-    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
-    name: "South Coast Window Solutions Ltd",
-    area: "fareham",
-    address: "Unit 1, Horseshoe Paddocks Business Centre, Laveys Lane, Titchfield, Fareham, PO15 6RT",
-    phone: "01489 799964",
-    website: "https://southcoastinstallations.co.uk/",
-    services: ["Windows", "Composite front and back doors", "French and stable doors", "Conservatories"],
-    credentials: [
-      { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
-      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
-    ],
-    summary: "South Coast Window Solutions Ltd is a family-owned window, door and conservatory firm with a showroom near Titchfield, Fareham. Solidor's installer listing says it has been established in the Southampton area since 1985 and uses its own workforce rather than subcontractors or commission-only sales staff. Its Which? Trusted Traders listing also mentions a showroom on West Street, Fareham.",
-    sources: [
-      { label: "Solidor installer listing", href: "https://www.solidor.co.uk/installers/south-coast-window-solutions-ltd" },
-      { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/south-coast-window-solutions-ltd" },
     ],
   },
   // solar-installers: researched 12 December 2026
@@ -5678,24 +5603,6 @@ export const traders: Trader[] = [
     ],
   },
   {
-    slug: "roo-doors-windows-and-conservatories",
-    trade: "glaziers",
-    researchedOn: TRADE_SEVENTH_RESEARCH_DATE,
-    name: "ROO Doors Windows and Conservatories Ltd",
-    area: "southampton",
-    address: "Wimpson Lane, Southampton, SO16",
-    phone: "07763 878549",
-    website: "https://www.roodwc.co.uk/",
-    services: ["Misted and broken double glazed units", "Window and door hardware repairs", "Replacement glass", "uPVC and aluminium windows and doors", "Roof lanterns"],
-    credentials: [
-      { label: "Assure Certified installer", detail: "Stated on the company's website." },
-    ],
-    summary: "ROO Doors Windows and Conservatories Ltd gives Wimpson Lane, Southampton as its address. Its glazing repairs page lists replacing misted or broken double glazed units, hinge, handle and lock repairs and replacement glass, alongside uPVC and aluminium windows and doors, conservatories and roof lanterns, covering Southampton, Eastleigh, Winchester, Romsey and Hedge End.",
-    sources: [
-      { label: "Company website", href: "https://www.roodwc.co.uk/glazing-repairs-southampton/" },
-    ],
-  },
-  {
     slug: "pennington-jones",
     trade: "glaziers",
     researchedOn: TRADE_SEVENTH_RESEARCH_DATE,
@@ -5822,24 +5729,6 @@ export const traders: Trader[] = [
     summary: "New Forest Burners covers the New Forest and surrounding areas, according to its website. It lists chimney sweeping, log burner servicing and repairs such as door ropes and seals, glass and cowl replacement, and also installs log burners. No street address or company number was published in the source we found.",
     sources: [
       { label: "Company website", href: "https://newforestburners.co.uk/sweep-and-service" },
-    ],
-  },
-  {
-    slug: "south-coast-gardeners",
-    trade: "gardeners",
-    researchedOn: TRADE_SEVENTH_RESEARCH_DATE,
-    name: "South Coast Gardeners Ltd",
-    area: "romsey",
-    address: "Romsey, Hampshire",
-    phone: "07958 358336",
-    website: "https://www.southcoastgardeners.co.uk/",
-    services: ["Garden maintenance", "Lawn mowing", "Hedge cutting", "Turf supply and laying", "Fencing", "Garden makeovers"],
-    credentials: [
-      { label: "Waste carrier licence", detail: "The website says it holds a full waste carrier's licence and is fully insured." },
-    ],
-    summary: "South Coast Gardeners Ltd is a Romsey garden services business. Its website lists general garden maintenance, lawn mowing, hedge cutting, turfing, fencing and garden makeovers, covering Romsey, Southampton, Eastleigh and Winchester, Monday to Friday. It says references are available on request.",
-    sources: [
-      { label: "Company website", href: "https://www.southcoastgardeners.co.uk/" },
     ],
   },
   {
@@ -6193,7 +6082,7 @@ export const traders: Trader[] = [
     area: "winchester",
     address: "Bishop's Waltham area, SO32",
     phone: "01489 895450",
-    website: "https://ncornmell7.wix.com/waltham-black",
+    website: "",
     services: ["Chimney sweeping", "Smoke draw and pressure tests", "Bird nest removal and cowl fitting", "De-tarring", "CCTV chimney inspections", "Wood burning stove installation"],
     credentials: [
       { label: "NACS", detail: "The website says its technician is qualified with the National Association of Chimney Sweeps." },
@@ -6212,7 +6101,7 @@ export const traders: Trader[] = [
     area: "romsey",
     address: "Romsey, SO51",
     phone: "01794 368155",
-    website: "https://www.pureheatwoodburners.co.uk/",
+    website: "",
     services: ["Chimney sweeping", "Wood burning and multi-fuel stove installation", "Stove servicing", "Fireplace installation and repair", "Gas and electric fires", "Boiler servicing and repair"],
     credentials: [
       { label: "HETAS", detail: "The website and its Houzz profile say the business is HETAS registered." },
