@@ -1,4 +1,4 @@
-import { ArrowRight, ClipboardCheck, Info, Printer } from "lucide-react";
+import { ArrowRight, ClipboardCheck, ClipboardList, Info, Printer } from "lucide-react";
 import { FindBuildersPanel } from "@/components/MoneyPageLinks";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -17,6 +17,7 @@ import {
   type YesNo,
 } from "@/lib/planningCheck";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
+import { planningProjectService, projectBriefHref } from "@/lib/projectBrief";
 import "./FreeTools.css";
 
 const PATH = "/planning-permission-checker/";
@@ -50,6 +51,10 @@ export default function PlanningPermissionChecker() {
   const toggleDesignation = (id: Designation) => set("designations", input.designations.includes(id) ? input.designations.filter((item) => item !== id) : [...input.designations, id]);
   const result = useMemo(() => checkPlanning(input), [input]);
   const isHouse = input.propertyType !== "flat";
+  const projectLabel = projects.find((item) => item.id === input.project)?.label ?? "Building project";
+  const service = planningProjectService(input.project);
+  const briefLink = projectBriefHref({ service, scope: `${projectLabel}. Planning checker result: ${verdictLabels[result.verdict]}. ${result.headline}` });
+  const builderLink = `/services/${service}/`;
 
   return (
     <div className="page wrap tool-page">
@@ -136,7 +141,9 @@ export default function PlanningPermissionChecker() {
           <ul>{result.nextSteps.map((step) => <li key={step}>{step}</li>)}</ul>
           <div className="form-warning" role="note"><Info size={18} aria-hidden="true" /><p><strong>A first check, not a decision.</strong> It uses the main national limits for houses in England. There are further conditions on materials, windows and roof shape. Check the <a href="https://www.planningportal.co.uk/" target="_blank" rel="noopener">Planning Portal</a> or ask the council before you build.</p></div>
           <div className="tool-actions">
-            <Link className="button button-full" href="/extension-cost-calculator/">Estimate what it will cost <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link className="button button-full" href={builderLink}>See local {service === "loft-conversions" ? "loft conversion" : "extension"} builders <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link className="button button-outline button-full" href={briefLink}><ClipboardList size={16} aria-hidden="true" /> Turn this into a project brief</Link>
+            <Link className="button button-outline button-full" href="/extension-cost-calculator/">Estimate what it will cost</Link>
             {input.propertyType !== "flat" && input.project !== "porch" && <Link className="button button-outline button-full" href="/party-wall-notice-generator/">Write a party wall notice</Link>}
             <button className="button button-outline button-full" type="button" onClick={() => window.print()}><Printer size={16} aria-hidden="true" /> Print or save as PDF</button>
           </div>

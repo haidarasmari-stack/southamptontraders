@@ -1,3 +1,4 @@
+import listedDates from "./builder-listed-dates.json";
 import details from "./profile-details.json";
 import { locations } from "./catalog";
 
@@ -60,4 +61,9 @@ export function profileDetailSlugs() {
 /** "14 December 2026" */
 export function formatCheckedDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/** Date each builder profile first appeared in the directory (from the repository history, see scripts/build-builder-listed-dates.py). */
+export function builderListedDate(slug: string): string | undefined {
+  return (listedDates as Record<string, string>)[slug];
 }

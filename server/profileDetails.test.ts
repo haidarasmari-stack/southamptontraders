@@ -31,3 +31,13 @@ describe("profile details from company websites", () => {
     expect(json).toContain("TrustMark");
   });
 });
+
+describe("builder listed dates", () => {
+  it("are ISO dates for builders that exist", async () => {
+    const { builders } = await import("../client/src/data/catalog");
+    const { builderListedDate } = await import("../client/src/data/profileDetails");
+    const dated = builders.filter((builder) => builderListedDate(builder.slug));
+    expect(dated.length).toBeGreaterThan(0);
+    for (const builder of dated) expect(builderListedDate(builder.slug)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});

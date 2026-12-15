@@ -79,7 +79,7 @@ export default function ProjectBrief() {
             <p><strong>Private draft, not an enquiry.</strong> Your entries stay in this open page only; they are not sent to Southampton Traders, analytics or builders, and are not saved to browser storage. Do not enter names, phone/email, exact addresses, access details or sensitive information.</p>
           </div>
 
-          {fromCalculator && <p className="project-brief-prefill" role="status">We have filled in the details from your cost estimate. Add anything else builders should know, then prepare your draft.</p>}
+          {fromCalculator && <p className="project-brief-prefill" role="status">We have filled in the details from the free tool you used. Add anything else builders should know, then prepare your draft.</p>}
 
           <div className="form-row">
             <label className="form-field"><span>What service is this for? <b aria-hidden="true">*</b></span>

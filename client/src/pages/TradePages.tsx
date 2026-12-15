@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeInfo, Globe2, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { contactSummary, fitQuestions, LastCheckedChip, listWithAnd, ProfileFitCheck } from "@/components/ProfileFitCheck";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import ReportProfileForm from "@/components/ReportProfileForm";
@@ -224,6 +225,15 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
     ...getCatalogTradeProfiles(trade.slug, trader.area).map((item) => ({ name: item.Business_Name, href: `/builder/${item.slug}/` })),
   ];
   const telLink = phoneHref(trader.phone);
+  const checkedOn = trader.researchedOn ?? TRADE_RESEARCH_DATE;
+  const postcode = trader.address.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0];
+  const fitRows = [
+    { label: "Based in", value: postcode ? `${postcode}, ${areaName}` : areaName },
+    { label: "Typical work", value: listWithAnd(trader.services.map((item) => /^[A-Z][a-z]/.test(item) ? item.charAt(0).toLowerCase() + item.slice(1) : item)) },
+    { label: "Registrations", value: trader.credentials.length ? listWithAnd(trader.credentials.map((fact) => fact.label)) : "None found in public records. Ask which schemes they belong to." },
+    { label: "Contact", value: contactSummary(trader.phone, trader.website) },
+    { label: "Freshness", value: `Details checked ${checkedOn}` },
+  ];
 
   return <div className="page wrap">
     <JsonLd data={buildTraderProfileJsonLd(trader, trade.schemaType, areaName, profileUrl, meta)} />
@@ -236,9 +246,11 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
       {trader.credentials.length > 0 && <ul className="glance-chip-list profile-glance" aria-label="At a glance">{trader.credentials.map((fact) => <li className="glance-chip" key={fact.label} title={fact.detail}>{fact.label}</li>)}</ul>}
       <p className="profile-summary">{trader.summary}</p>
       <div className="profile-location"><MapPin size={17} aria-hidden="true" /> Listed under {areaName}{place ? ` · ${place.postcodeCoverage}` : ""}</div>
+      <LastCheckedChip label={`Details checked ${checkedOn}`} />
     </div></div>
     <div className="profile-grid">
       <section className="profile-main">
+        <ProfileFitCheck name={trader.name} rows={fitRows} askAbout={fitQuestions(trade.plural.toLowerCase())} />
         <section className="content-panel"><p className="eyebrow">From public sources</p><h2>Services listed</h2><ul className="service-chip-list profile-service-list">{trader.services.map((item) => <li className="service-chip" key={item}>{item}</li>)}</ul></section>
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Listed under</dt><dd>{areaHref ? <Link href={areaHref}>{areaName}</Link> : areaName}</dd></div><div><dt>Address in source</dt><dd>{trader.address || "Not listed"}</dd></div></dl></section>
         {trader.credentials.length > 0 && <section className="content-panel"><p className="eyebrow">At a glance</p><h2>Registrations and records</h2><dl className="profile-fact-list">{trader.credentials.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.detail}</dd></div>)}</dl></section>}

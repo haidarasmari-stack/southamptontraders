@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, Globe2, MapPin, Phone, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { locationName } from "@/data/catalog";
-import { phoneHref, traderPath, traderShortlistKey, type Trader } from "@/data/trades";
+import { phoneHref, TRADE_RESEARCH_DATE, traderPath, traderShortlistKey, type Trader } from "@/data/trades";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import { trackContactClick } from "@/lib/analytics";
 
@@ -26,6 +26,7 @@ export default function TraderCard({ trader }: { trader: Trader }) {
       {trader.credentials.length > 0 && <ul className="glance-chip-list" aria-label={`At a glance: ${trader.name}`}>
         {trader.credentials.map((fact) => <li className="glance-chip" key={fact.label} title={fact.detail}><Check size={13} aria-hidden="true" />{fact.label}</li>)}
       </ul>}
+      <p className="card-checked">Details checked {trader.researchedOn ?? TRADE_RESEARCH_DATE}</p>
       <div className="builder-card-actions">
         <ShortlistToggle builderSlug={traderShortlistKey(trader)} builderName={trader.name} />
         <Link className="builder-card-action" href={profilePath}>View profile <ArrowUpRight size={15} aria-hidden="true" /></Link>

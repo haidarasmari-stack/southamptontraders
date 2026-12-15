@@ -919,3 +919,6 @@ p { margin-bottom: 1rem; }
 /* Local contacts block on trade and service town pages */
 .local-contacts-list { display: grid; gap: 0.75rem; padding-left: 1.25rem; margin: 1rem 0; max-width: 60rem; }
 .local-contacts-list li { line-height: 1.6; }
+.profile-checked { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; color: var(--muted); font-size: .82rem; font-weight: 600; }
+.profile-fit-panel h3 { margin-top: 18px; font-size: 1rem; }
+.card-checked { color: var(--muted); font-size: .72rem; margin: 6px 0 0; }
