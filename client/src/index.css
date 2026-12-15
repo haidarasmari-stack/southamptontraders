@@ -65,6 +65,8 @@ p { margin-bottom: 1rem; }
 .mobile-nav[open] nav { position: absolute; right: 0; top: 53px; width: min(290px, calc(100vw - 32px)); display: grid; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); box-shadow: var(--shadow); }
 .mobile-nav nav a { padding: 12px 10px; border-bottom: 1px solid #edf0ea; }
 .mobile-nav nav a:last-child { border-bottom: 0; }
+.mobile-nav-group { padding: 12px 10px 4px; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b7671; }
+.mobile-nav-group:first-child { padding-top: 4px; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 11px 18px; border: 1px solid var(--green); border-radius: 5px; background: var(--green); color: white; font-size: .94rem; font-weight: 650; text-decoration: none; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
 .button:hover { background: var(--green-deep); border-color: var(--green-deep); transform: translateY(-1px); }
