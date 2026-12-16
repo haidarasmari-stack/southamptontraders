@@ -3,6 +3,7 @@ import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import ReportProfileForm from "@/components/ReportProfileForm";
 import ReviewsElsewhere from "@/components/ReviewsElsewhere";
+import ClaimedJobs, { claimedFitRow, claimedReviewLinks } from "@/components/ClaimedUpdates";
 import ShortlistToggle from "@/components/ShortlistToggle";
 import { companiesHouseSearchUrl, getBuilder, getBuildersForServiceInLocation, getLocation, hasServiceAreaPage, phoneHref, serviceName, serviceTrade } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
@@ -56,6 +57,7 @@ export default function BuilderProfile() {
     ...(facts.length ? [{ label: "Public records", value: listWithAnd(facts.map((fact) => fact.label)) }] : []),
     { label: "Contact", value: contactSummary(builder.Phone_Number, builder.Website_URL) },
     ...(checkedLabel ? [{ label: "Freshness", value: checkedLabel }] : []),
+    ...claimedFitRow(profilePath),
   ];
   const areaSlug = builder.locationSlugs[0] ?? "";
   // Electrical, plumbing and carpentry link to the merged trade pages (e.g. /plumbers/totton/).
@@ -101,7 +103,8 @@ export default function BuilderProfile() {
         </section>}
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Primary location</dt><dd>{location ? <Link href={`/locations/${location.slug}/`}>{builder.Primary_Location}</Link> : builder.Primary_Location}</dd></div><div><dt>Address or postcode in source</dt><dd>{builder.Full_Address_Or_Postcode || "Not listed"}</dd></div></dl></section>
         <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>Profile details are compiled from public company or trade-source information. Any "at a glance" facts above, such as Companies House status, come from the public records described in this profile. Being listed is not an endorsement: confirm current details with the company, and use our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> before you hire. <Link href="/reviews/">See what we check</Link>.</p></div></section>
-        <ReviewsElsewhere name={builder.Business_Name} place={builder.Full_Address_Or_Postcode.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? builder.Primary_Location} />
+        <ClaimedJobs name={builder.Business_Name} profilePath={profilePath} />
+        <ReviewsElsewhere shared={claimedReviewLinks(profilePath)} name={builder.Business_Name} place={builder.Full_Address_Or_Postcode.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? builder.Primary_Location} />
         {guideLinks.length > 0 && <section className="content-panel"><p className="eyebrow">Planning a project?</p><h2>Before you call</h2><p>Free guides for homeowners in {location?.name ?? builder.Primary_Location} and across South Hampshire:</p><ul className="related-profile-list">{guideLinks.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></section>}
         {tradeProfile && <section className="content-panel"><p className="eyebrow">Also in the directory</p><h2>{getTrade(tradeProfile.trade)?.singular} profile</h2><p>{builder.Business_Name} is also listed with our {getTrade(tradeProfile.trade)?.plural.toLowerCase()}: <Link href={traderPath(tradeProfile)}>see its {getTrade(tradeProfile.trade)?.singular.toLowerCase()} profile</Link>.</p></section>}
         {relatedProfiles.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</h2><ul className="related-profile-list">{relatedProfiles.map((item) => <li key={item.slug}><Link href={`/builder/${item.slug}/`}>{item.Business_Name}</Link></li>)}</ul>{hasServiceAreaPage(relatedService, areaSlug) && <p><Link className="text-link" href={`/services/${relatedService}/${areaSlug}/`}>See all {serviceTrade(relatedService).toLowerCase()} in {location?.name ?? builder.Primary_Location}</Link></p>}{mergedServiceRedirect(`/services/${relatedService}/${areaSlug}/`) && <p><Link className="text-link" href={serviceHref(relatedService)}>See all {serviceName(relatedService).toLowerCase()} businesses listed</Link></p>}</section>}
@@ -124,7 +127,7 @@ export default function BuilderProfile() {
         </div>
         <div className="sidebar-card"><p className="eyebrow">Services</p><ul className="check-list">{builder.serviceSlugs.map((item) => <li key={item}><span className="check-dot" aria-hidden="true" />{serviceName(item)}</li>)}</ul></div>
         <div className="sidebar-card trust-card"><BadgeInfo size={19} aria-hidden="true" /><p><strong>Directory information, not endorsement</strong><span>Public details can change. Confirm them with the business before making a decision.</span></p></div>
-        <p className="contact-claim-note">Is this your business? <Link rel="nofollow" href={`/claim-your-listing/?profile=${encodeURIComponent(`/builder/${builder.slug}/`)}`}>Claim this listing</Link> to update it and get a free badge for your website.</p>
+        <p className="contact-claim-note">Is this your business? <Link rel="nofollow" href={`/claim-your-listing/?profile=${encodeURIComponent(`/builder/${builder.slug}/`)}`}>Claim this listing</Link> to update it, add your review links and recent jobs, and get a free badge for your website.</p>
         <ReportProfileForm profilePath={profilePath} />
       </aside>
     </div>

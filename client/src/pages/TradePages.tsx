@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeInfo, Globe2, MapPin, Phone, ShieldCheck } from "lucide-react";
+import ClaimedJobs, { claimedFitRow, claimedReviewLinks } from "@/components/ClaimedUpdates";
 import { contactSummary, fitQuestions, LastCheckedChip, listWithAnd, ProfileFitCheck } from "@/components/ProfileFitCheck";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
@@ -233,6 +234,7 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
     { label: "Registrations", value: trader.credentials.length ? listWithAnd(trader.credentials.map((fact) => fact.label)) : "None found in public records. Ask which schemes they belong to." },
     { label: "Contact", value: contactSummary(trader.phone, trader.website) },
     { label: "Freshness", value: `Details checked ${checkedOn}` },
+    ...claimedFitRow(path),
   ];
 
   return <div className="page wrap">
@@ -255,9 +257,10 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Listed under</dt><dd>{areaHref ? <Link href={areaHref}>{areaName}</Link> : areaName}</dd></div><div><dt>Address in source</dt><dd>{trader.address || "Not listed"}</dd></div></dl></section>
         {trader.credentials.length > 0 && <section className="content-panel"><p className="eyebrow">At a glance</p><h2>Registrations and records</h2><dl className="profile-fact-list">{trader.credentials.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.detail}</dd></div>)}</dl></section>}
         <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>This profile was compiled on {trader.researchedOn ?? TRADE_RESEARCH_DATE} from the sources below. Being listed is not an endorsement. Registrations can lapse, so check them on the official register before work starts:</p><ul className="related-profile-list">{trader.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul><p>Official registers: {trade.registers.map((register, index) => <span key={register.href}>{index > 0 ? ", " : ""}<a href={register.href} target="_blank" rel="noopener noreferrer">{register.label}</a></span>)}.</p></div></section>
-        <ReviewsElsewhere name={trader.name} place={trader.address.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? areaName} sources={trader.sources} />
+        <ClaimedJobs name={trader.name} profilePath={path} />
+        <ReviewsElsewhere shared={claimedReviewLinks(path)} name={trader.name} place={trader.address.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? areaName} sources={trader.sources} />
         <section className="content-panel"><p className="eyebrow">Before you call</p><h2>Checks for {trade.plural.toLowerCase()}</h2><ul className="guidance-list">{trade.checks.slice(0, 3).map((check) => <li key={check.heading}><strong>{check.heading}.</strong> {check.body}</li>)}</ul><p><Link className="text-link" href={`/${trade.slug}/`}>More on checking {trade.plural.toLowerCase()}</Link></p></section>
-        <section className="content-panel"><p className="eyebrow">For the business</p><h2>Is this your business?</h2><p><Link rel="nofollow" href={`/claim-your-listing/?profile=${encodeURIComponent(path)}`}>Claim this listing</Link> to correct or add to these details, and get a free "Listed on Southampton Traders" badge for your website.</p></section>
+        <section className="content-panel"><p className="eyebrow">For the business</p><h2>Is this your business?</h2><p><Link rel="nofollow" href={`/claim-your-listing/?profile=${encodeURIComponent(path)}`}>Claim this listing</Link> to correct these details, add links to your customer reviews and recent jobs, and get a free "Listed on Southampton Traders" badge for your website.</p></section>
         {trader.builderSlug && <section className="content-panel"><p className="eyebrow">Also in the directory</p><h2>Building work by {trader.name}</h2><p>{trader.name} also has a <Link href={`/builder/${trader.builderSlug}/`}>builder profile</Link> covering its building and renovation work.</p></section>}
         {others.length > 0 && <section className="content-panel"><p className="eyebrow">Compare before you choose</p><h2>Other {trade.plural.toLowerCase()} in {areaName}</h2><ul className="related-profile-list">{others.map((item) => <li key={item.href}><Link href={item.href}>{item.name}</Link></li>)}</ul><p><Link className="text-link" href={areaHref ?? `/${trade.slug}/`}>See all {trade.plural.toLowerCase()}{areaHref ? ` in ${areaName}` : ""}</Link></p></section>}
       </section>

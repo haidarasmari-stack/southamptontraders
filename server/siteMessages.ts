@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { deliverToOwner, type DeliveryEnv } from "./ownerDelivery";
+import { BANNED_JOB_WORDS, reviewSiteFor } from "../client/src/data/claimedUpdates";
 
 /**
  * Messages from the public site to the owner: the contact form and the
@@ -36,7 +37,32 @@ const profileReport = z.object({
   honeypot: z.string().max(300).optional(),
 });
 
-export const siteMessageInput = z.discriminatedUnion("kind", [contactMessage, profileReport]);
+const reviewLink = z.string().trim().url().max(300).refine((href) => Boolean(reviewSiteFor(href)), "Use a https link to your page on Google, Trustpilot, Checkatrade or another review site.");
+
+const jobUpdate = z.object({
+  month: z.string().regex(/^20\d\d-(0[1-9]|1[0-2])$/),
+  area: z.string().trim().min(2).max(60),
+  work: z.string().trim().min(10).max(200).refine((text) => !BANNED_JOB_WORDS.test(text), "Describe the job only: no ratings, prices or claims."),
+  link: z.preprocess(
+    (value) => typeof value === "string" && value.trim() === "" ? undefined : value,
+    z.string().trim().url().max(300).startsWith("https://").optional(),
+  ),
+});
+
+/** A claimed business sending review-site links and recent jobs for its profile (see claimedUpdates.ts). */
+const businessUpdate = z.object({
+  kind: z.literal("business-update"),
+  profilePath: z.string().trim().regex(/^\/[a-z0-9-]+\/[a-z0-9-]+\/$/).max(200),
+  name: z.string().trim().min(2).max(100),
+  role: z.string().trim().min(2).max(60),
+  email: z.string().trim().email().max(254),
+  reviewLinks: z.array(reviewLink).max(4).default([]),
+  jobs: z.array(jobUpdate).max(3).default([]),
+  consent: z.literal(true),
+  honeypot: z.string().max(300).optional(),
+}).refine((input) => input.reviewLinks.length + input.jobs.length > 0, "Add at least one review link or job.");
+
+export const siteMessageInput = z.union([contactMessage, profileReport, businessUpdate]);
 
 function allowSubmission(ip: string, now = Date.now()): boolean {
   for (const [key, value] of recentSubmissions) {
@@ -61,6 +87,29 @@ export function ownerMessageFor(input: z.infer<typeof siteMessageInput>) {
     return {
       title: `Contact form: ${input.subject}`,
       content: [`From: ${input.name} <${input.email}>`, `Subject: ${input.subject}`, "", input.message].join("\n"),
+      replyTo: input.email,
+    };
+  }
+  if (input.kind === "business-update") {
+    return {
+      title: `Business update: ${input.profilePath}`,
+      content: [
+        `Profile: https://southamptontraders.co.uk${input.profilePath}`,
+        `From: ${input.name} (${input.role}) <${input.email}>`,
+        "",
+        "Before publishing, confirm the sender speaks for the business: their email domain matches the",
+        "business website, or you reach them on the business's published phone or email. Open every link",
+        "and check it is this business. Publish links and job notes only (never star scores or review text)",
+        "in client/src/data/claimed-updates.json.",
+        "",
+        "Review pages:",
+        ...(input.reviewLinks.length ? input.reviewLinks.map((href) => `- ${reviewSiteFor(href)?.label}: ${href}`) : ["- None sent"]),
+        "",
+        "Recent jobs:",
+        ...(input.jobs.length ? input.jobs.map((job) => `- ${job.month}, ${job.area}: ${job.work}${job.link ? ` (${job.link})` : ""}`) : ["- None sent"]),
+        "",
+        "The sender confirmed they may speak for the business and that the jobs are real and shared with the customers' agreement.",
+      ].join("\n"),
       replyTo: input.email,
     };
   }

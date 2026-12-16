@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
+import BusinessUpdateForm from "@/components/BusinessUpdateForm";
 import CopyButton from "@/components/CopyButton";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import { builders } from "@/data/catalog";
@@ -75,6 +76,18 @@ export default function ClaimListing() {
       <h2>Correct or add to your details</h2>
       <p>Send us your current phone number, website, services and areas you cover using the <Link href="/builder-area/#listing-request">business details form</Link>. Put your profile address{profile ? ` (${new URL(profile, SITE_ORIGIN).toString()})` : ""} in the description so we can match it. Every change is checked by hand before it is published, and we never add ratings, reviews or badges we cannot verify.</p>
       <p><Link className="button button-outline" href="/builder-area/#listing-request">Send your details <ArrowRight size={16} aria-hidden="true" /></Link></p>
+    </section>
+
+    <section className="content-panel" id="reviews-and-jobs">
+      <p className="eyebrow">Step 4</p>
+      <h2>Show where customers review you and what you finished recently</h2>
+      <p>Homeowners trust a profile more when they can read real customer reviews and see that a business is busy now. Send us the links to your review pages and up to three recent jobs. Once we have checked them, your profile shows the review links in "Read customer reviews" and the jobs under "Recent jobs it reported", with the month each was finished.</p>
+      <ul className="guidance-list">
+        <li><strong>Links, not scores.</strong> We never copy star ratings or review text onto the site, because they change every day. Homeowners click through and read them on Google, Trustpilot or wherever you are reviewed.</li>
+        <li><strong>Checked by hand.</strong> We confirm you speak for the business before anything goes live, and we label jobs as reported by you.</li>
+        <li><strong>Keep it fresh.</strong> Send new jobs whenever you like. We show the four most recent.</li>
+      </ul>
+      {profile ? <BusinessUpdateForm profilePath={profile} /> : <p><small>Choose your business in step 1 to open this form.</small></p>}
     </section>
 
     <section className="content-panel">
