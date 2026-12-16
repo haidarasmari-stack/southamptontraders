@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalRedirect } from "../worker/index";
+import { canonicalRedirect, pagedListBase } from "../worker/index";
 
 const check = (href: string) => canonicalRedirect(new URL(href));
 
@@ -22,5 +22,14 @@ describe("canonical host redirect", () => {
 
   it("ignores local development hosts", () => {
     expect(check("http://localhost:8787/")).toBeNull();
+  });
+});
+
+describe("pagedListBase", () => {
+  it("maps a list page number back to the list's first page", () => {
+    expect(pagedListBase("/locations/totton/page/2/")).toBe("/locations/totton/");
+    expect(pagedListBase("/services/loft-conversions/fareham/page/2")).toBe("/services/loft-conversions/fareham/");
+    expect(pagedListBase("/locations/totton/")).toBeNull();
+    expect(pagedListBase("/page/2/")).toBeNull();
   });
 });

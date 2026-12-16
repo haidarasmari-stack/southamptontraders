@@ -12,7 +12,7 @@ import NotFound from "@/pages/NotFound";
 import { CostFactors, FaqSection, HiringSummary, MaterialCalculators } from "@/components/HomeownerGuidance";
 import { AreaCostSection, AreaCoverageSection, AreaDetailSection, ServiceCostSection, ServiceDetailSection } from "@/components/PageDetail";
 import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
-import { LISTINGS_PER_PAGE, pageCount, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
+import { pageCount, pageRange, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
 import { neighbourhoodPath, neighbourhoods } from "@/data/neighbourhoods";
 
 const servicePhotos = {
@@ -44,8 +44,8 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
 
   const { local, regional } = kind === "location" ? splitLocalRegional(relatedBuilders, slug) : { local: relatedBuilders, regional: [] };
   const ordered = [...local, ...regional];
-  const firstPosition = (page - 1) * LISTINGS_PER_PAGE;
-  const visibleBuilders = ordered.slice(firstPosition, firstPosition + LISTINGS_PER_PAGE);
+  const { start: firstPosition, end: lastPosition } = pageRange(page, ordered.length);
+  const visibleBuilders = ordered.slice(firstPosition, lastPosition);
   const pages = pageCount(ordered.length);
   const isFirstPage = page === 1;
   const crossLinks = kind === "service" ? locations.filter((location) => relatedBuilders.some((builder) => builder.locationSlugs.includes(location.slug))) : services.filter((service) => relatedBuilders.some((builder) => builder.serviceSlugs.includes(service.slug)));

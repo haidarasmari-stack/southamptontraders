@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { builders, getBuildersForLocation, getPagedListPaths } from "../client/src/data/catalog";
 import { cardSummary } from "../client/src/data/listingFacts";
-import { baseOutcode, isRegionalFor, LISTINGS_PER_PAGE, pageCount, pagePath, parsePageParam, splitLocalRegional } from "../client/src/data/locality";
+import { baseOutcode, isRegionalFor, LISTINGS_PER_PAGE, pageCount, pagePath, pageRange, parsePageParam, splitLocalRegional } from "../client/src/data/locality";
 import { reportTotals, tradeRows, builderAreaRows } from "../client/src/data/tradesReport";
 import { metaForPath } from "../client/src/lib/seo";
 
@@ -62,6 +62,17 @@ describe("crawlable pagination", () => {
 
   it("shows 20 cards a page", () => {
     expect(LISTINGS_PER_PAGE).toBe(20);
+  });
+
+  it("folds a short last page into the page before it, so no list page is near empty", () => {
+    expect(pageCount(20)).toBe(1);
+    expect(pageCount(21)).toBe(1);
+    expect(pageCount(29)).toBe(1);
+    expect(pageCount(30)).toBe(2);
+    expect(pageCount(81)).toBe(4);
+    expect(pageRange(1, 21)).toEqual({ start: 0, end: 21 });
+    expect(pageRange(1, 30)).toEqual({ start: 0, end: 20 });
+    expect(pageRange(4, 81)).toEqual({ start: 60, end: 81 });
   });
 });
 
