@@ -924,3 +924,10 @@ p { margin-bottom: 1rem; }
 .profile-checked { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; color: var(--muted); font-size: .82rem; font-weight: 600; }
 .profile-fit-panel h3 { margin-top: 18px; font-size: 1rem; }
 .card-checked { color: var(--muted); font-size: .72rem; margin: 6px 0 0; }
+.claimed-jobs-panel h2 { display: flex; align-items: center; gap: 8px; }
+.claimed-job-list { display: grid; gap: 12px; margin: 6px 0 12px; padding-left: 0; list-style: none; }
+.claimed-job-list li { display: grid; gap: 3px; padding: 10px 12px; border-left: 3px solid var(--green); background: #f6f8f5; }
+.claimed-job-when { color: var(--muted); font-size: .82rem; font-weight: 600; }
+.claimed-job-list a { display: inline-flex; align-items: center; gap: 4px; font-size: .88rem; font-weight: 600; }
+.claimed-job-fields { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid #e3e7e2; }
+.business-update-form .listing-choice-group > .form-field + .form-field { margin-top: 8px; }
