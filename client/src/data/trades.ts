@@ -73,7 +73,9 @@ export const TRADE_NINTH_RESEARCH_DATE = "15 December 2026";
 export const TRADE_TENTH_RESEARCH_DATE = "15 December 2026";
 /** Research date for the eleventh batch (handymen to 40, 15 December 2026, see research/trades-2026-12-15c.md). */
 export const TRADE_ELEVENTH_RESEARCH_DATE = "15 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 15 December 2026";
+/** Research date for the twelfth batch (daily run, 16 December 2026, see research/trades-2026-12-16.md). */
+export const TRADE_TWELFTH_RESEARCH_DATE = "16 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 16 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -1341,27 +1343,6 @@ export const traders: Trader[] = [
   },
 
   {
-    slug: "fareham-domestic-heating-ltd",
-    trade: "plumbers",
-    researchedOn: TRADE_SECOND_RESEARCH_DATE,
-    name: "Fareham Domestic Heating Ltd",
-    area: "fareham",
-    address: "Miller Drive, Fareham, PO16",
-    phone: "01329 231339",
-    website: "https://www.fdh-ltd.co.uk/",
-    services: ["Boiler installation and replacement", "Boiler servicing", "Boiler repairs", "Gas cooker installation", "Power flushing", "Unvented cylinders (G3)"],
-    credentials: [
-      { label: "Gas Safe registered (214502)", detail: "Gas Safe number given on the company's website. Check it on the Gas Safe Register before gas work starts." },
-      { label: "Established 2006", detail: "Year stated on the company's website, which gives company number 5877273." },
-      { label: "Which? Trusted Trader", detail: "Named as a Which? Trusted Trader on the company's website when this profile was researched." },
-    ],
-    summary: "Fareham Domestic Heating Ltd is a Fareham gas and heating business established in 2006, according to its website, which gives its company number as 5877273 and its address as Miller Drive, Fareham (PO16). The website lists boiler installation, replacement, servicing and repair, gas cooker installation and power flushing, and says it is Vaillant Advance approved and qualified under Building Regulations G3 for unvented cylinders. It gives its Gas Safe number as 214502 and covers Fareham, Gosport, Portsmouth and the surrounding area. It also publishes a mobile number, 07908 227708.",
-    sources: [
-      { label: "Company website", href: "https://fdh-ltd.co.uk/about/" },
-      { label: "Company website: business information", href: "https://www.fdh-ltd.co.uk/which_trusted_trader.html" },
-    ],
-  },
-  {
     slug: "town-gas-services-ltd",
     trade: "plumbers",
     researchedOn: TRADE_SECOND_RESEARCH_DATE,
@@ -1773,7 +1754,7 @@ export const traders: Trader[] = [
     area: "winchester",
     address: "Waltham Chase, SO32",
     phone: "01489 891324",
-    website: "https://www.neilbulldecorators.co.uk/",
+    website: "",
     services: ["Interior decorating", "Exterior decorating", "Artex and special finishes", "Domestic and commercial work"],
     credentials: [
       { label: "Dulux Select Decorator", detail: "The company's website says its work is covered by the Dulux Decorators Trade Select scheme." },
@@ -1882,24 +1863,6 @@ export const traders: Trader[] = [
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/c-s-plumbing-and-heating-services-ltd/" },
       { label: "Company website", href: "https://www.csheating-ltd.com/" },
-    ],
-  },
-  {
-    slug: "house-martin-heating-ltd",
-    trade: "plumbers",
-    researchedOn: TRADE_THIRD_RESEARCH_DATE,
-    name: "House Martin Heating Ltd",
-    area: "fareham",
-    address: "Locks Heath, Southampton, SO31",
-    phone: "01489 580145",
-    website: "https://www.housemartinheating.co.uk/",
-    services: ["Boiler repairs and replacement", "Gas central heating", "Landlord gas safety checks", "Gas fires, cookers and hobs", "Radiators", "Leaks, taps and burst pipes", "Bathrooms and showers"],
-    credentials: [
-      { label: "Gas Safe registered", detail: "Stated on the company's website, without a registration number. Ask for the engineer's Gas Safe ID before gas work starts." },
-    ],
-    summary: "House Martin Heating Ltd is a heating and plumbing business in Locks Heath, in Fareham borough. Its website lists boiler repairs, breakdowns and replacements, gas central heating installation, servicing and repair, gas pipework, gas fires, cookers and hobs, landlord gas safety checks, radiators, taps, burst pipes, sinks, showers, macerator toilets and bathrooms. It names Locks Heath, Fareham, Warsash, Hedge End, Hamble, Bursledon, Botley, Whiteley, Gosport and Southampton among the areas it covers, and publishes local numbers for Southampton and Fareham as well as Locks Heath.",
-    sources: [
-      { label: "Company website", href: "https://www.housemartinheating.co.uk/" },
     ],
   },
   {
@@ -2293,22 +2256,6 @@ export const traders: Trader[] = [
     summary: "Beaulieu Landscapes Design Ltd (company 12500455) gives its address as Mountbatten House on Grosvenor Square, Southampton. Its website lists garden design, hard landscaping such as patios, paths and structural features, soft landscaping including planting and turfing, decking, pergolas, ponds and garden maintenance plans, and says the team has 40 years of experience. It covers Southampton, Totton, Romsey, Hythe and the Waterside, Beaulieu, Lyndhurst, Brockenhurst, Lymington, New Milton and Ringwood.",
     sources: [
       { label: "Company website", href: "https://www.beaulieulandscapes.co.uk/" },
-    ],
-  },
-  {
-    slug: "southampton-homes-ltd",
-    trade: "landscapers",
-    researchedOn: TRADE_THIRD_RESEARCH_DATE,
-    name: "Southampton Homes Ltd",
-    area: "southampton",
-    address: "Wimpson Lane, Southampton, SO16",
-    phone: "023 8155 0155",
-    website: "https://southamptonhomes.co.uk/",
-    services: ["Garden design", "Patios", "Driveways", "Decking", "Fencing", "Landscape gardening"],
-    credentials: [],
-    summary: "Southampton Homes Ltd is a family-run landscaping business on Wimpson Lane in Southampton (SO16). Its website lists bespoke garden design, a virtual garden design service, patios, driveways, landscape gardening, decking and fencing, and covers Southampton and the New Forest areas of Hampshire. Its website shows 023 8155 0155, but its call link dials 023 8155 0183, so try the other if one does not connect.",
-    sources: [
-      { label: "Company website", href: "https://southamptonhomes.co.uk/" },
     ],
   },
   {
@@ -2954,26 +2901,6 @@ export const traders: Trader[] = [
     summary: "Aldridge Installations Ltd has a base on Totton High Street and says on its website that it was established in 2013. It lists double glazed windows, composite, uPVC, aluminium, French, patio, bi-fold and sliding doors, conservatories, roof lanterns, rooflights and outdoor living spaces, and covers Southampton, Totton, the New Forest, Winchester and the rest of Hampshire.",
     sources: [
       { label: "Company website", href: "https://aldridgeinstallations.co.uk/" },
-    ],
-  },
-  {
-    slug: "south-coast-window-solutions-ltd",
-    trade: "window-and-door-fitters",
-    researchedOn: TRADE_FOURTH_RESEARCH_DATE,
-    name: "South Coast Window Solutions Ltd",
-    area: "fareham",
-    address: "Unit 1, Horseshoe Paddocks Business Centre, Laveys Lane, Titchfield, Fareham, PO15 6RT",
-    phone: "01489 799964",
-    website: "https://southcoastinstallations.co.uk/",
-    services: ["Windows", "Composite front and back doors", "French and stable doors", "Conservatories"],
-    credentials: [
-      { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
-      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
-    ],
-    summary: "South Coast Window Solutions Ltd is a family-owned window, door and conservatory firm with a showroom near Titchfield, Fareham. Solidor's installer listing says it has been established in the Southampton area since 1985 and uses its own workforce rather than subcontractors or commission-only sales staff. Its Which? Trusted Traders listing also mentions a showroom on West Street, Fareham.",
-    sources: [
-      { label: "Solidor installer listing", href: "https://www.solidor.co.uk/installers/south-coast-window-solutions-ltd" },
-      { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/south-coast-window-solutions-ltd" },
     ],
   },
   // solar-installers: researched 12 December 2026
@@ -5678,24 +5605,6 @@ export const traders: Trader[] = [
     ],
   },
   {
-    slug: "roo-doors-windows-and-conservatories",
-    trade: "glaziers",
-    researchedOn: TRADE_SEVENTH_RESEARCH_DATE,
-    name: "ROO Doors Windows and Conservatories Ltd",
-    area: "southampton",
-    address: "Wimpson Lane, Southampton, SO16",
-    phone: "07763 878549",
-    website: "https://www.roodwc.co.uk/",
-    services: ["Misted and broken double glazed units", "Window and door hardware repairs", "Replacement glass", "uPVC and aluminium windows and doors", "Roof lanterns"],
-    credentials: [
-      { label: "Assure Certified installer", detail: "Stated on the company's website." },
-    ],
-    summary: "ROO Doors Windows and Conservatories Ltd gives Wimpson Lane, Southampton as its address. Its glazing repairs page lists replacing misted or broken double glazed units, hinge, handle and lock repairs and replacement glass, alongside uPVC and aluminium windows and doors, conservatories and roof lanterns, covering Southampton, Eastleigh, Winchester, Romsey and Hedge End.",
-    sources: [
-      { label: "Company website", href: "https://www.roodwc.co.uk/glazing-repairs-southampton/" },
-    ],
-  },
-  {
     slug: "pennington-jones",
     trade: "glaziers",
     researchedOn: TRADE_SEVENTH_RESEARCH_DATE,
@@ -5822,24 +5731,6 @@ export const traders: Trader[] = [
     summary: "New Forest Burners covers the New Forest and surrounding areas, according to its website. It lists chimney sweeping, log burner servicing and repairs such as door ropes and seals, glass and cowl replacement, and also installs log burners. No street address or company number was published in the source we found.",
     sources: [
       { label: "Company website", href: "https://newforestburners.co.uk/sweep-and-service" },
-    ],
-  },
-  {
-    slug: "south-coast-gardeners",
-    trade: "gardeners",
-    researchedOn: TRADE_SEVENTH_RESEARCH_DATE,
-    name: "South Coast Gardeners Ltd",
-    area: "romsey",
-    address: "Romsey, Hampshire",
-    phone: "07958 358336",
-    website: "https://www.southcoastgardeners.co.uk/",
-    services: ["Garden maintenance", "Lawn mowing", "Hedge cutting", "Turf supply and laying", "Fencing", "Garden makeovers"],
-    credentials: [
-      { label: "Waste carrier licence", detail: "The website says it holds a full waste carrier's licence and is fully insured." },
-    ],
-    summary: "South Coast Gardeners Ltd is a Romsey garden services business. Its website lists general garden maintenance, lawn mowing, hedge cutting, turfing, fencing and garden makeovers, covering Romsey, Southampton, Eastleigh and Winchester, Monday to Friday. It says references are available on request.",
-    sources: [
-      { label: "Company website", href: "https://www.southcoastgardeners.co.uk/" },
     ],
   },
   {
@@ -6193,7 +6084,7 @@ export const traders: Trader[] = [
     area: "winchester",
     address: "Bishop's Waltham area, SO32",
     phone: "01489 895450",
-    website: "https://ncornmell7.wix.com/waltham-black",
+    website: "",
     services: ["Chimney sweeping", "Smoke draw and pressure tests", "Bird nest removal and cowl fitting", "De-tarring", "CCTV chimney inspections", "Wood burning stove installation"],
     credentials: [
       { label: "NACS", detail: "The website says its technician is qualified with the National Association of Chimney Sweeps." },
@@ -6212,7 +6103,7 @@ export const traders: Trader[] = [
     area: "romsey",
     address: "Romsey, SO51",
     phone: "01794 368155",
-    website: "https://www.pureheatwoodburners.co.uk/",
+    website: "",
     services: ["Chimney sweeping", "Wood burning and multi-fuel stove installation", "Stove servicing", "Fireplace installation and repair", "Gas and electric fires", "Boiler servicing and repair"],
     credentials: [
       { label: "HETAS", detail: "The website and its Houzz profile say the business is HETAS registered." },
@@ -6347,6 +6238,216 @@ export const traders: Trader[] = [
       { label: "Company website", href: "https://friendlybearscleaning.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/friendlybears" },
       { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=friendly+bears" },
+    ],
+  },
+  {
+    slug: "hiltingbury-garden-services",
+    trade: "gardeners",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "Hiltingbury Garden Services Limited",
+    area: "eastleigh",
+    address: "Chandler's Ford, Eastleigh, SO53",
+    phone: "023 8030 8000",
+    website: "https://www.hiltingburygardenservices.com/",
+    services: ["Gardener visits", "Garden design and construction", "Patios and paving", "Composite decking", "Fencing and gates", "Turfing and lawns", "Pergolas and garden rooms"],
+    credentials: [
+      { label: "Incorporated 2019", detail: "Hiltingbury Garden Services Limited (company 12101392) was incorporated on 12 July 2019 and is active, according to Companies House." },
+    ],
+    summary: "Hiltingbury Garden Services Limited is a Chandler's Ford garden business. Its website lists regular gardener visits alongside garden design and construction, porcelain and natural stone patios, driveways, composite decking, retaining walls, pergolas, fencing and gates, turfing and garden rooms. It names Chandler's Ford, Eastleigh, Winchester and Romsey as its main areas, and also lists Otterbourne, Chilworth and the New Forest. Its website also shows a second number, 023 8168 4209. Office hours are Monday to Friday, 8:30am to 5pm.",
+    sources: [
+      { label: "Company website", href: "https://www.hiltingburygardenservices.com/" },
+      { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/12101392" },
+      { label: "Yell gardeners search", href: "https://www.yell.com/s/gardeners-southampton.html" },
+    ],
+  },
+  {
+    slug: "general-garden-services",
+    trade: "gardeners",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "General Garden Services",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07446 479711",
+    website: "",
+    services: ["Garden maintenance", "Garden clearance", "Hedge trimming", "Lawn care and weed control", "Pruning and mulching", "Commercial grass cutting", "Turfing and landscaping"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since September 2009 as a sole trader run by Martin Turner." },
+    ],
+    summary: "General Garden Services is a Southampton gardener run by Martin Turner as a sole trader, according to its Checkatrade profile, which shows membership since September 2009. The profile lists garden maintenance and clearance, hedge trimming, lawn care, weed control, pruning, mulching, pond maintenance and commercial grass cutting, as well as landscaping work such as turfing, decking and sheds. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/generalgardenservices" },
+      { label: "Checkatrade gardener search", href: "https://www.checkatrade.com/Search/Gardener/in/Southampton" },
+    ],
+  },
+  {
+    slug: "prestige-garden-service",
+    trade: "gardeners",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "Prestige Garden Service",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07446 495018",
+    website: "",
+    services: ["Garden maintenance", "Garden clearance", "Hedge trimming", "Lawn care and treatment", "Pruning and weed control", "Turf laying and planting", "Fence painting and repair"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since December 2024 as a sole trader run by Muhammad Afzal." },
+    ],
+    summary: "Prestige Garden Service is a Southampton gardener run by Muhammad Afzal as a sole trader, according to its Checkatrade profile, which shows membership since December 2024. The profile lists garden maintenance and clearance, hedge trimming, lawn care and treatment, scarification, pruning, mulching and weed control, and its description adds turf laying, planting, raised beds and fence painting and repair. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/prestigegardenservice" },
+      { label: "Checkatrade gardener search", href: "https://www.checkatrade.com/Search/Gardener/in/Southampton" },
+    ],
+  },
+  {
+    slug: "arb-glass-services",
+    trade: "glaziers",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "A.R.B. Glass Services Ltd",
+    area: "southampton",
+    address: "2-4 Quob Lane, West End, Southampton, SO30 3GL",
+    phone: "023 8047 1155",
+    website: "https://www.arbglass-southampton.co.uk/",
+    services: ["Glass repairs and replacement", "Domestic and commercial glazing", "Shower screens and balustrades", "Splashbacks", "Bespoke mirrors", "Leaded lights and stained glass", "Fire-rated glass"],
+    credentials: [
+      { label: "Incorporated 1995", detail: "A R B Glass Services Limited (company 03020977) was incorporated on 13 February 1995, according to Companies House." },
+    ],
+    summary: "A.R.B. Glass Services Ltd works from Quob Lane in West End, Southampton. Its website lists glass repairs and replacements for homes and businesses, shower screens, balustrades, splashbacks, bespoke mirrors, leaded lights and stained glass, and fireproof glass, across Southampton and beyond. Ask which scheme will certify any replacement windows before work starts.",
+    sources: [
+      { label: "Company website", href: "https://www.arbglass-southampton.co.uk/" },
+      { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=a.r.b.+glass+services" },
+      { label: "Yell glaziers search", href: "https://www.yell.com/s/glaziers-southampton.html" },
+    ],
+  },
+  {
+    slug: "southern-glass-services-hants",
+    trade: "glaziers",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "Southern Glass Services Hants Ltd",
+    area: "southampton",
+    address: "Southampton, SO18",
+    phone: "023 8022 5421",
+    website: "https://www.southernglassservices.co.uk/",
+    services: ["Emergency glazing", "Aluminium windows and doors", "Aluminium shopfronts", "Architectural and structural glazing", "Fire-rated glass", "Roof lanterns", "Entrance doors"],
+    credentials: [],
+    summary: "Southern Glass Services is a Southampton glazing firm (SO18) that describes itself as a commercial manufacturer and an office and domestic installer. Its website lists emergency glazing, aluminium windows, doors and shopfronts, architectural and structural glazing, fire-resistant glass, roof lanterns, antique mirrors and entrance doors, and says it works across the UK. It suits commercial and larger glazing jobs; ask which certification scheme covers any replacement windows.",
+    sources: [
+      { label: "Company website", href: "https://www.southernglassservices.co.uk/" },
+      { label: "Yell glaziers search", href: "https://www.yell.com/s/glaziers-southampton.html" },
+    ],
+  },
+  {
+    slug: "fair-oak-glass-and-windows",
+    trade: "glaziers",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "Fair Oak Glass and Windows",
+    area: "winchester",
+    address: "Warnford, Hampshire",
+    phone: "0800 096 4196",
+    website: "https://www.fairoakglass.co.uk/",
+    services: ["Emergency glazing and repairs", "Glass and mirror supply", "Toughened and laminated glass", "Onsite glass cutting", "PVCU windows and doors", "Conservatories"],
+    credentials: [
+      { label: "FENSA", detail: "The website says the business is a FENSA member. Check the FENSA installer search before window replacement." },
+      { label: "Certass", detail: "The website shows the Certass logo." },
+    ],
+    summary: "Fair Oak Glass and Windows manufactures, supplies and installs PVCU windows, doors and conservatories from a factory in Warnford, in the Meon Valley. Its website also lists emergency glazing, fitting and repairs, glass and mirror supply, toughened, laminated, tinted and patterned glass, and onsite glass cutting, and says it is a FENSA member. No street address was published on the website.",
+    sources: [
+      { label: "Company website", href: "https://www.fairoakglass.co.uk/" },
+      { label: "Yell glaziers search (Fareham)", href: "https://www.yell.com/s/glaziers-fareham.html" },
+    ],
+  },
+  {
+    slug: "gover-cleaning-services",
+    trade: "cleaners",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "Gover Cleaning Services",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07700 174729",
+    website: "",
+    services: ["Domestic cleaning", "Deep cleaning", "End of tenancy cleaning", "Office and commercial cleaning", "Holiday let cleaning", "Conservatory cleaning"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2026 as a sole trader run by Christopher Gover." },
+    ],
+    summary: "Gover Cleaning Services is a Southampton cleaner run by Christopher Gover as a sole trader, according to its Checkatrade profile, which shows membership since July 2026. The profile lists domestic, deep, end of tenancy, office, commercial, holiday let and conservatory cleaning, says he brings his own products and equipment, and names Southampton and the New Forest, especially SO40 and SO45, as the areas covered. The phone number is the one shown on Checkatrade.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/govercleaningservices" },
+      { label: "Checkatrade cleaner search", href: "https://www.checkatrade.com/Search/Cleaner/in/Southampton" },
+    ],
+  },
+  {
+    slug: "lets-shine-cleaning",
+    trade: "cleaners",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "Let's Shine",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07400 449951",
+    website: "",
+    services: ["Domestic cleaning", "Deep cleaning", "End of tenancy cleaning", "Office and commercial cleaning", "Ironing", "Steam and rug cleaning"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since November 2022 as a sole trader run by Irina Atanasova." },
+    ],
+    summary: "Let's Shine is a Southampton cleaning business run by Irina Atanasova as a sole trader, according to its Checkatrade profile, which shows membership since November 2022. The profile lists domestic, deep, end of tenancy, office and commercial cleaning, ironing, steam, rug, uPVC and conservatory cleaning, covering Southampton and Hampshire. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/letsshine" },
+      { label: "Checkatrade cleaner search", href: "https://www.checkatrade.com/Search/Cleaner/in/Southampton" },
+    ],
+  },
+  {
+    slug: "d-and-b-cleaning-services",
+    trade: "cleaners",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "D&B Cleaning Services",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07886 077010",
+    website: "",
+    services: ["Weekly and monthly domestic cleaning", "Deep cleaning", "End of tenancy cleaning", "Office and commercial cleaning", "Holiday let cleaning", "Decluttering"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2026 as a sole trader run by Donna Ross." },
+    ],
+    summary: "D&B Cleaning Services is a mother-and-daughter cleaning team listed under Southampton on Checkatrade, which names Donna Ross as the sole trader and shows membership since August 2026. The profile lists weekly and monthly home cleans, deep, end of tenancy, office, commercial and holiday let cleaning, conservatory and BBQ cleaning and decluttering, and says the team brings its own products and equipment. The phone number is the one shown on Checkatrade.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dbcleaningservices5946028" },
+      { label: "Checkatrade cleaner search", href: "https://www.checkatrade.com/Search/Cleaner/in/Southampton" },
+    ],
+  },
+  {
+    slug: "tidy-touch-cleaning-and-organising",
+    trade: "cleaners",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "TidyTouch Cleaning and Organising Company Limited",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07414 263587",
+    website: "",
+    services: ["Domestic cleaning", "Deep cleaning", "End of tenancy cleaning", "Office and commercial cleaning", "Carpet and rug cleaning", "Decluttering and organising"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2025 as a limited company run by Nosheen Qaddus." },
+    ],
+    summary: "TidyTouch Cleaning and Organising is a limited company listed under Southampton (and London) on Checkatrade, which names Nosheen Qaddus and shows membership since October 2025. The profile lists domestic, deep, end of tenancy, office and commercial cleaning, carpet and rug cleaning, decluttering and emergency fire or flood cleaning. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/tidytouchcleaningandorganisingcompanylimited" },
+      { label: "Checkatrade cleaner search", href: "https://www.checkatrade.com/Search/Cleaner/in/Southampton" },
+    ],
+  },
+  {
+    slug: "kp-services-winchester",
+    trade: "cleaners",
+    researchedOn: TRADE_TWELFTH_RESEARCH_DATE,
+    name: "KP Services",
+    area: "winchester",
+    address: "Winchester",
+    phone: "07307 273188",
+    website: "",
+    services: ["Domestic and commercial cleaning", "End of tenancy cleaning", "Pressure washing", "Gutter cleaning", "Garden maintenance and clearance", "Hedge trimming and lawn care"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2026 as a sole trader run by Karl Parry." },
+    ],
+    summary: "KP Services is a Winchester cleaning and gardening business run by Karl Parry as a sole trader, according to its Checkatrade profile, which shows membership since January 2026. The profile lists domestic and commercial cleaning, end of tenancy cleans, pressure washing and gutter cleaning, plus garden maintenance and clearance, hedge trimming, lawn care, pruning and weed control. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/kpservices" },
+      { label: "Checkatrade gardener search", href: "https://www.checkatrade.com/Search/Gardener/in/Southampton" },
     ],
   },
 ];

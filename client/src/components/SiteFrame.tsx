@@ -49,30 +49,25 @@ function SiteHeader() {
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/locations/southampton/">Find a builder</Link>
           <a href="/#other-trades">Trades</a>
-          <Link href="/extension-cost-calculator/">Cost calculator</Link>
           <Link href="/free-tools/">Free tools</Link>
-          <Link href="/how-it-works/">How it works</Link>
-          <Link href="/blog/">Blog</Link>
+          <Link href="/homeowner-guides/">Guides</Link>
           <Link href="/builder-area/">For businesses</Link>
         </nav>
         <Link className="button button-small header-cta" href="/shortlist/" aria-label={`Open shortlist with ${savedBuilderSlugs.length} saved ${savedBuilderSlugs.length === 1 ? "profile" : "profiles"}`}><BookmarkCheck size={16} aria-hidden="true" /> Shortlist <span className="shortlist-count">{savedBuilderSlugs.length}</span></Link>
         <details className="mobile-nav">
           <summary aria-label="Open navigation menu"><Menu size={22} aria-hidden="true" /><span className="sr-only">Menu</span></summary>
           <nav aria-label="Mobile navigation">
+            <span className="mobile-nav-group">Find</span>
             <Link href="/locations/southampton/">Find a builder</Link>
-            <Link href="/plumbers/">Plumbers</Link>
-            <Link href="/electricians/">Electricians</Link>
-            <Link href="/locksmiths/">Locksmiths</Link>
-            <Link href="/extension-cost-calculator/">Extension cost calculator</Link>
-            <Link href="/free-tools/">Free tools</Link>
-            <Link href="/project-brief/">Prepare a project brief</Link>
+            <a href="/#other-trades">All trades</a>
             <Link href="/shortlist/">Shortlist ({savedBuilderSlugs.length})</Link>
-            <Link href="/how-it-works/">How it works</Link>
-            <Link href="/blog/">Blog</Link>
-            <Link href="/homeowner-guides/">Homeowner guides</Link>
-            <Link href="/builder-area/">For businesses</Link>
-            <Link href="/reviews/">How we check listings</Link>
+            <span className="mobile-nav-group">Plan</span>
+            <Link href="/free-tools/">Free tools and calculators</Link>
+            <Link href="/homeowner-guides/">Guides and blog</Link>
             <Link href="/request-quote/">Get quotes</Link>
+            <span className="mobile-nav-group">About</span>
+            <Link href="/how-it-works/">How it works</Link>
+            <Link href="/builder-area/">For businesses</Link>
           </nav>
         </details>
       </div>

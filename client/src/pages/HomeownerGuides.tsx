@@ -18,7 +18,7 @@ export default function HomeownerGuides() {
       <span className="browse-icon"><BookOpenCheck size={21} aria-hidden="true" /></span>
       <p className="eyebrow">Plan with clearer questions</p>
       <h1>Homeowner guides to building work and builders</h1>
-      <p className="section-intro">Use these practical prompts to shape your project, speak with tradespeople and compare the information in their quotes. Every business we list is researched from public records; <Link href="/reviews/">see what we check</Link> and what to confirm yourself before you sign.</p>
+      <p className="section-intro">Use these practical prompts to shape your project, speak with tradespeople and compare the information in their quotes. Every business we list is researched from public records; <Link href="/reviews/">see what we check</Link> and what to confirm yourself before you sign. Local news and cost updates are on <Link href="/blog/">the blog</Link>.</p>
       <div className="content-page-cta" aria-label="Detailed project guides">
         <Link className="button button-outline" href="/extension-cost-calculator/">Extension cost calculator <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/home-extension-planning/">House extension planning guide <ArrowRight size={16} aria-hidden="true" /></Link>
