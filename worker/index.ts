@@ -30,6 +30,12 @@ export function canonicalRedirect(url: URL): string | null {
   return `https://${CANONICAL_HOST}${url.pathname}${url.search}`;
 }
 
+/** "/locations/totton/page/2/" -> "/locations/totton/", or null for any other path. */
+export function pagedListBase(pathname: string): string | null {
+  const match = pathname.match(/^(\/(?:[a-z0-9-]+\/)+)page\/\d+\/?$/);
+  return match ? match[1] : null;
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -73,6 +79,12 @@ export default {
     }
 
     const response = await env.ASSETS.fetch(request);
+    // A list page that no longer exists (fewer listings, or a short last page
+    // folded into the one before) sends visitors and Google to page 1.
+    if (response.status === 404) {
+      const listBase = pagedListBase(url.pathname);
+      if (listBase) return Response.redirect(new URL(listBase, url).toString(), 301);
+    }
     // Static assets add a missing trailing slash with a 307. Make it a 301 so
     // Google treats /plumbers and /plumbers/ as one permanent address.
     if (response.status === 307) {

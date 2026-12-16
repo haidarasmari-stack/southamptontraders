@@ -62,8 +62,24 @@ export function namedOutOfAreaTown(address: string) {
 
 export const LISTINGS_PER_PAGE = 20;
 
+/**
+ * A last page with fewer cards than this is folded into the page before it.
+ * A page 2 holding one or two firms is mostly header and footer, and Google
+ * reports such near-empty list pages as "Soft 404".
+ */
+export const MIN_LAST_PAGE_LISTINGS = 10;
+
 export function pageCount(total: number) {
-  return Math.max(1, Math.ceil(total / LISTINGS_PER_PAGE));
+  const full = Math.max(1, Math.ceil(total / LISTINGS_PER_PAGE));
+  const lastPageSize = total - (full - 1) * LISTINGS_PER_PAGE;
+  return full > 1 && lastPageSize < MIN_LAST_PAGE_LISTINGS ? full - 1 : full;
+}
+
+/** Index range of the listings on a page. The last page also takes any short remainder. */
+export function pageRange(page: number, total: number) {
+  const start = (page - 1) * LISTINGS_PER_PAGE;
+  const end = page >= pageCount(total) ? Math.max(total, start) : start + LISTINGS_PER_PAGE;
+  return { start, end };
 }
 
 /** Parses a /page/N/ segment. Page 1 lives at the base URL, so "1" is not a valid page segment. */

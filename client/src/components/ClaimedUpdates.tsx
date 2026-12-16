@@ -18,7 +18,7 @@ export default function ClaimedJobs({ name, profilePath }: { name: string; profi
       </li>)}</ul>
       <p className="results-disclaimer">These are {name}'s own descriptions of finished work. We have not seen the work: ask the business for references you can speak to.</p>
     </>}
-    <p className="profile-source-note">{name} confirmed it runs this listing on {formatCheckedDate(update.confirmedOn)}. <Link href={`/claim-your-listing/?profile=${encodeURIComponent(profilePath)}`}>Is this your business?</Link></p>
+    <p className="profile-source-note">{name} confirmed it runs this listing on {formatCheckedDate(update.confirmedOn)}. <Link rel="nofollow" href={`/claim-your-listing/?profile=${encodeURIComponent(profilePath)}`}>Is this your business?</Link></p>
   </section>;
 }
 

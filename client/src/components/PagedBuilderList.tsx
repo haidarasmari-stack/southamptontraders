@@ -2,12 +2,11 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import BuilderCard from "@/components/BuilderCard";
 import type { BuilderProfile } from "@/data/catalog";
-import { LISTINGS_PER_PAGE, pageCount, pagePath } from "@/data/locality";
+import { pageCount, pagePath, pageRange } from "@/data/locality";
 
-/** The profiles shown on one page: local firms first, then regional ones, 20 at a time. */
+/** The profiles shown on one page: local firms first, then regional ones, 20 at a time (a short remainder joins the last page). */
 export function pageSlice(local: BuilderProfile[], regional: BuilderProfile[], page: number) {
-  const start = (page - 1) * LISTINGS_PER_PAGE;
-  const end = start + LISTINGS_PER_PAGE;
+  const { start, end } = pageRange(page, local.length + regional.length);
   return {
     start,
     local: local.slice(start, end),

@@ -4,7 +4,7 @@ import { PlanYourProjectSection, type FindBuildersFocus } from "@/components/Mon
 import { Link, useParams } from "wouter";
 import LocalContactsSection from "@/components/LocalContacts";
 import PagedBuilderList from "@/components/PagedBuilderList";
-import { LISTINGS_PER_PAGE, pageCount, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
+import { pageCount, pageRange, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import {
   getBuildersForServiceInLocation,
@@ -42,8 +42,8 @@ export default function ServiceAreaLanding() {
   const planningContext = localPlanningContext(place.slug);
   const profiles = allProfiles;
   const { local, regional } = splitLocalRegional(profiles, place.slug);
-  const firstPosition = (page - 1) * LISTINGS_PER_PAGE;
-  const visibleProfiles = [...local, ...regional].slice(firstPosition, firstPosition + LISTINGS_PER_PAGE);
+  const { start: firstPosition, end: lastPosition } = pageRange(page, profiles.length);
+  const visibleProfiles = [...local, ...regional].slice(firstPosition, lastPosition);
   const isFirstPage = page === 1;
   const pageUrl = `${SITE_ORIGIN}${path}`;
   const checks = serviceSearchCopy[service.slug]?.checks ?? [];
