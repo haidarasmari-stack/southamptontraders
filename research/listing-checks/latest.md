@@ -1,6 +1,6 @@
-# Listing check 2026-12-15
+# Listing check 2026-12-16
 
-533 profiles checked (259 builders, 274 trade profiles). This report only flags; review each one before editing a listing.
+544 profiles checked (259 builders, 285 trade profiles). This report only flags; review each one before editing a listing.
 
 ## Companies House: dissolved (0)
 
@@ -16,7 +16,7 @@ None.
 - [We Are Locksmiths Ltd](https://southamptontraders.co.uk/locksmith/we-are-locksmiths-ltd/) (trade) https://www.wearelocksmiths.co.uk/: CERT_HAS_EXPIRED
 - [JMC Removals & Storage](https://southamptontraders.co.uk/removal-company/jmc-removals-and-storage/) (trade) https://jmcremovals.com/: CERT_HAS_EXPIRED
 
-## Website did not answer the checker (timeout; may only block overseas servers) (32)
+## Website did not answer the checker (timeout; may only block overseas servers) (33)
 
 - [Fareham Brickwork & Building Services](https://southamptontraders.co.uk/builder/fareham-brickwork-and-building-services/) (builder) https://www.farehambrickwork.co.uk/: HTTP 502
 - [Slate Building Services](https://southamptontraders.co.uk/builder/slate-building-services/) (builder) https://slatebuildingservices.co.uk/: EAI_AGAIN
@@ -50,6 +50,7 @@ None.
 - [G. Farwell Ltd](https://southamptontraders.co.uk/skip-hire-company/g-farwell-ltd/) (trade) https://farwells.co.uk/: UND_ERR_SOCKET
 - [Southampton Skip Hire](https://southamptontraders.co.uk/skip-hire-company/southampton-skip-hire-whitemoor-lane/) (trade) https://southamptonskiphire.co.uk/: UND_ERR_SOCKET
 - [Solo Energy Solutions](https://southamptontraders.co.uk/solar-installer/solo-energy-solutions/) (trade) https://soloenergysolutions.co.uk/: UND_ERR_SOCKET
+- [Southern Glass Services Hants Ltd](https://southamptontraders.co.uk/glazier/southern-glass-services-hants/) (trade) https://www.southernglassservices.co.uk/: UND_ERR_CONNECT_TIMEOUT
 
 ## Website looks parked, empty or hijacked (0)
 
@@ -88,7 +89,7 @@ None.
 - [Flow Force Ltd](https://southamptontraders.co.uk/drainage-engineer/flow-force-ltd/) (trade) 07782 223870 (https://www.flowforceltd.co.uk/)
 - [Millscapes Ltd](https://southamptontraders.co.uk/driveway-installer/millscapes-ltd/) (trade) 07307 267903 (https://hampshiremillscapeslandscaping.co.uk/)
 
-## Ltd name with no exact Companies House match (43)
+## Ltd name with no exact Companies House match (23)
 
 - [CM Hixon Builders Limited](https://southamptontraders.co.uk/builder/cm-hixon-builders-limited/) (builder) 
 - [PCD Business Services Ltd t/a PCD Building & Property Development](https://southamptontraders.co.uk/builder/pcd-business-services-ltd-t-a-pcd-building-and-property-development/) (builder) 
@@ -109,37 +110,16 @@ None.
 - [Better Call Wes](https://southamptontraders.co.uk/heating-engineer/better-call-wes/) (trade) 
 - [Timberwise (UK) Ltd, Warsash](https://southamptontraders.co.uk/damp-specialist/timberwise-warsash/) (trade) 
 - [Carpet Refresh South Ltd](https://southamptontraders.co.uk/cleaner/carpet-refresh-south-ltd/) (trade) 
-- [Elite Scaffolding (Southern) Ltd](https://southamptontraders.co.uk/scaffolder/elite-scaffolding-southern/) (trade) 
-- [R.O.M. Scaffolding Services Ltd](https://southamptontraders.co.uk/scaffolder/rom-scaffolding-services/) (trade) 
-- [Invictus Scaffolding Ltd](https://southamptontraders.co.uk/scaffolder/invictus-scaffolding/) (trade) 
-- [DC Scaffolding Services Ltd](https://southamptontraders.co.uk/scaffolder/dc-scaffolding-services/) (trade) 
-- [C&K Scaffolding Limited](https://southamptontraders.co.uk/scaffolder/c-and-k-scaffolding/) (trade) 
-- [Eastleigh Services (Appliance Trader Ltd)](https://southamptontraders.co.uk/appliance-repair-company/eastleigh-services/) (trade) 
-- [Pennington Jones (H.I.) Ltd](https://southamptontraders.co.uk/glazier/pennington-jones/) (trade) 
-- [Solent Skip Hire Ltd](https://southamptontraders.co.uk/skip-hire-company/solent-skip-hire/) (trade) 
-- [G. Farwell Ltd](https://southamptontraders.co.uk/skip-hire-company/g-farwell-ltd/) (trade) 
-- [Solent Solar Ltd](https://southamptontraders.co.uk/solar-installer/solent-solar/) (trade) 
-- [Coastal Maintenance Services Ltd](https://southamptontraders.co.uk/gardener/coastal-maintenance-services/) (trade) 
-- [Your Window Cleaner Ltd](https://southamptontraders.co.uk/window-cleaner/your-window-cleaner/) (trade) 
 - [Solent Removals Ltd](https://southamptontraders.co.uk/removal-company/solent-removals/) (trade) 
-- [Pestkill Ltd](https://southamptontraders.co.uk/pest-control-company/pestkill-ltd/) (trade) 
-- [All Clear Pest Control (Southern) Ltd](https://southamptontraders.co.uk/pest-control-company/all-clear-pest-control-southern/) (trade) 
-- [Re Surfacing Contractors Ltd](https://southamptontraders.co.uk/driveway-installer/re-surfacing-contractors-ltd/) (trade) 
-- [Millscapes Ltd](https://southamptontraders.co.uk/driveway-installer/millscapes-ltd/) (trade) 
-- [JRC Services (Hampshire) Ltd](https://southamptontraders.co.uk/appliance-repair-company/jrc-services-hampshire/) (trade) 
-- [Advance Shutters Ltd](https://southamptontraders.co.uk/garage-door-specialist/advance-shutters-ltd/) (trade) 
-- [New Milton Sand and Ballast Ltd (NMSB)](https://southamptontraders.co.uk/skip-hire-company/new-milton-sand-and-ballast/) (trade) 
-- [Ringwood & Fordingbridge Skip Hire Ltd](https://southamptontraders.co.uk/skip-hire-company/ringwood-and-fordingbridge-skip-hire/) (trade) 
-- [Ace Liftaway Ltd](https://southamptontraders.co.uk/skip-hire-company/ace-liftaway/) (trade) 
 - [TJ Waste & Recycling Ltd](https://southamptontraders.co.uk/skip-hire-company/tj-waste-and-recycling/) (trade) 
-- [Friendly Bears Ltd](https://southamptontraders.co.uk/cleaner/friendly-bears-cleaning/) (trade) 
+- [Southern Glass Services Hants Ltd](https://southamptontraders.co.uk/glazier/southern-glass-services-hants/) (trade) 
+- [TidyTouch Cleaning and Organising Company Limited](https://southamptontraders.co.uk/cleaner/tidy-touch-cleaning-and-organising/) (trade) 
 
-## Website blocks automated checks (not a fault) (57)
+## Website blocks automated checks (not a fault) (55)
 
 - [Muddiman Building Services Ltd](https://southamptontraders.co.uk/builder/muddiman-building-services-ltd/) (builder) https://muddimanbuilding-services.co.uk/domestic/: HTTP 403 (likely bot protection)
 - [Wolstenholme Contractors Ltd](https://southamptontraders.co.uk/builder/wolstenholme-contractors-ltd/) (builder) https://wolstenholmecontractorsltd.co.uk/: HTTP 403 (likely bot protection)
 - [Blue Finch Building Services](https://southamptontraders.co.uk/builder/blue-finch-building-services/) (builder) https://bluefinchbuildingservices.co.uk/: HTTP 503 (likely bot protection)
-- [Winchester Builders & Decorators Ltd.](https://southamptontraders.co.uk/builder/winchester-builders-and-decorators-ltd/) (builder) https://www.winchesterbuildersanddecorators.co.uk/: HTTP 503 (likely bot protection)
 - [CM Hixon Builders Limited](https://southamptontraders.co.uk/builder/cm-hixon-builders-limited/) (builder) https://cmhixonbuilderslimited.co.uk/: HTTP 403 (likely bot protection)
 - [D White Builders Ltd](https://southamptontraders.co.uk/builder/d-white-builders-ltd/) (builder) https://www.dwhitebuilders.co.uk/: HTTP 403 (likely bot protection)
 - [Romsey Builders Limited](https://southamptontraders.co.uk/builder/romsey-builders-limited/) (builder) https://romseybuilders.co.uk/: HTTP 403 (likely bot protection)
@@ -169,7 +149,6 @@ None.
 - [Martin Williams Building and Refurbishment Limited](https://southamptontraders.co.uk/builder/martin-williams-building-and-refurbishment-limited/) (builder) https://www.martinwilliamsbuildingandrefurbishment.co.uk/: HTTP 403 (likely bot protection)
 - [Bear Electrical](https://southamptontraders.co.uk/builder/bear-electrical/) (builder) https://bearelectrical.co.uk/: HTTP 403 (likely bot protection)
 - [JG Projects](https://southamptontraders.co.uk/builder/jg-projects/) (builder) https://www.jgprojects.uk/: HTTP 403 (likely bot protection)
-- [Prestige Plumbers](https://southamptontraders.co.uk/plumber/prestige-plumbers/) (trade) https://www.prestige-plumbers.co.uk/: HTTP 403 (likely bot protection)
 - [Town Gas Services Ltd](https://southamptontraders.co.uk/plumber/town-gas-services-ltd/) (trade) https://www.town-gas.co.uk/: HTTP 403 (likely bot protection)
 - [D&B Electrical Contractors Ltd](https://southamptontraders.co.uk/electrician/d-and-b-electrical-contractors-ltd/) (trade) https://www.winchesterelectricians.com/: HTTP 403 (likely bot protection)
 - [County Locksmiths (Bitterne)](https://southamptontraders.co.uk/locksmith/county-locksmiths-bitterne/) (trade) https://www.countylocks.com/: HTTP 403 (likely bot protection)
