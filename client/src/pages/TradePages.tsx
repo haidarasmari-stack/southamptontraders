@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeInfo, Globe2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import ClaimedJobs, { claimedFitRow, claimedReviewLinks } from "@/components/ClaimedUpdates";
-import { contactSummary, fitQuestions, LastCheckedChip, listWithAnd, ProfileFitCheck } from "@/components/ProfileFitCheck";
+import { contactSummary, fitQuestions, LAST_LISTING_SWEEP, LastCheckedChip, listWithAnd, ProfileFitCheck, WhatWeChecked } from "@/components/ProfileFitCheck";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import ReportProfileForm from "@/components/ReportProfileForm";
@@ -9,6 +9,7 @@ import ShortlistToggle from "@/components/ShortlistToggle";
 import TradeListingFilter from "@/components/TradeListingFilter";
 import LocalContactsSection from "@/components/LocalContacts";
 import { FaqSection } from "@/components/HomeownerGuidance";
+import { RelatedTradesForTrade } from "@/components/RelatedTrades";
 import { getLocation, getService, locationName, serviceName, type BuilderProfile } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildTradeCollectionJsonLd, buildTraderProfileJsonLd, serializeJsonLd } from "@/data/jsonld";
 import {
@@ -159,6 +160,7 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
     <TradeChecks trade={trade} />
     <FaqSection faqs={trade.faqs} title={`${trade.plural}: common questions`} pageUrl={pageUrl} />
     <RelatedBuilderService trade={trade} />
+    <RelatedTradesForTrade current={trade.slug} />
     <OtherTrades current={trade.slug} />
     <p className="results-disclaimer">Business details are compiled from public company, trade-scheme and directory sources. Being listed is not an endorsement; each profile links to the business's customer reviews. Details and availability can change. <Link href="/builder-area/">Ask for your business to be listed</Link>.</p>
   </div>;
@@ -198,6 +200,7 @@ export function TradeArea({ tradeSlug }: { tradeSlug: TradeSlug }) {
     <LocalContactsSection locationSlug={place.slug} tradeSlug={trade.slug} tradeLabel={trade.plural.toLowerCase()} />
     <FaqSection faqs={trade.faqs} title={`${trade.plural} in ${place.name}: common questions`} pageUrl={pageUrl} />
     {nearby.length > 0 && <section className="browse-more"><h2>{trade.plural} in nearby areas</h2><div className="inline-link-list">{nearby.map((group) => <Link key={group.location.slug} href={hasTradeAreaPage(trade.slug, group.location.slug) ? `/${trade.slug}/${group.location.slug}/` : `/${trade.slug}/#area-${group.location.slug}`}><MapPin size={14} aria-hidden="true" />{group.location.name} ({group.traders.length + group.catalog.length})<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
+    <RelatedTradesForTrade current={trade.slug} placeSlug={place.slug} />
     <OtherTrades current={trade.slug} placeSlug={place.slug} />
     <RelatedBuilderService trade={trade} />
   </div>;
@@ -227,6 +230,11 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
   ];
   const telLink = phoneHref(trader.phone);
   const checkedOn = trader.researchedOn ?? TRADE_RESEARCH_DATE;
+  const checkedItems = [
+    `Name, address, services and contact details taken from ${trader.sources.length === 1 ? "the source" : `the ${trader.sources.length} sources`} listed below on ${checkedOn}.`,
+    ...(trader.credentials.length ? [`Registrations and records found in those sources: ${listWithAnd(trader.credentials.map((fact) => fact.label))}.`] : []),
+    `Every listing is re-checked each month for dead websites, invalid phone numbers and dissolved companies (last run ${LAST_LISTING_SWEEP}).`,
+  ];
   const postcode = trader.address.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0];
   const fitRows = [
     { label: "Based in", value: postcode ? `${postcode}, ${areaName}` : areaName },
@@ -256,6 +264,7 @@ export function TraderProfile({ tradeSlug }: { tradeSlug: TradeSlug }) {
         <section className="content-panel"><p className="eyebrow">From public sources</p><h2>Services listed</h2><ul className="service-chip-list profile-service-list">{trader.services.map((item) => <li className="service-chip" key={item}>{item}</li>)}</ul></section>
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Listed under</dt><dd>{areaHref ? <Link href={areaHref}>{areaName}</Link> : areaName}</dd></div><div><dt>Address in source</dt><dd>{trader.address || "Not listed"}</dd></div></dl></section>
         {trader.credentials.length > 0 && <section className="content-panel"><p className="eyebrow">At a glance</p><h2>Registrations and records</h2><dl className="profile-fact-list">{trader.credentials.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.detail}</dd></div>)}</dl></section>}
+        <WhatWeChecked checked={checkedItems} />
         <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>This profile was compiled on {trader.researchedOn ?? TRADE_RESEARCH_DATE} from the sources below. Being listed is not an endorsement. Registrations can lapse, so check them on the official register before work starts:</p><ul className="related-profile-list">{trader.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul><p>Official registers: {trade.registers.map((register, index) => <span key={register.href}>{index > 0 ? ", " : ""}<a href={register.href} target="_blank" rel="noopener noreferrer">{register.label}</a></span>)}.</p></div></section>
         <ClaimedJobs name={trader.name} profilePath={path} />
         <ReviewsElsewhere shared={claimedReviewLinks(path)} name={trader.name} place={trader.address.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? areaName} sources={trader.sources} />

@@ -13,7 +13,7 @@ import { metaForPath, profileLocality, usePageMeta, SITE_ORIGIN } from "@/lib/se
 import NotFound from "@/pages/NotFound";
 import { getTrade, mergedServiceRedirect, traderPath, traders } from "@/data/trades";
 import { builderListedDate, formatCheckedDate, getProfileDetails } from "@/data/profileDetails";
-import { contactSummary, fitQuestions, LastCheckedChip, listWithAnd, ProfileFitCheck } from "@/components/ProfileFitCheck";
+import { contactSummary, fitQuestions, LAST_LISTING_SWEEP, LastCheckedChip, listWithAnd, ProfileFitCheck, WhatWeChecked } from "@/components/ProfileFitCheck";
 
 /** Homeowner guides that match the services a business lists, most relevant first. */
 function profileGuideLinks(serviceSlugs: string[]) {
@@ -59,6 +59,12 @@ export default function BuilderProfile() {
     ...(checkedLabel ? [{ label: "Freshness", value: checkedLabel }] : []),
     ...claimedFitRow(profilePath),
   ];
+  const checkedItems = [
+    `Name, services and contact details taken from public company or trade sources${listedOn ? `, listed since ${formatCheckedDate(listedOn)}` : ""}.`,
+    ...facts.map((fact) => `${fact.label}: ${fact.detail}`),
+    ...(details ? [`Areas covered${details.bodies.length ? " and trade bodies" : ""} as stated in words on the company's own website, checked ${formatCheckedDate(details.checked)}.`] : []),
+    `Every listing is re-checked each month for dead websites, invalid phone numbers and dissolved companies (last run ${LAST_LISTING_SWEEP}).`,
+  ];
   const areaSlug = builder.locationSlugs[0] ?? "";
   // Electrical, plumbing and carpentry link to the merged trade pages (e.g. /plumbers/totton/).
   const serviceHref = (item: string) => mergedServiceRedirect(`/services/${item}/${areaSlug}/`) ?? (hasServiceAreaPage(item, areaSlug) ? `/services/${item}/${areaSlug}/` : `/services/${item}/`);
@@ -102,6 +108,7 @@ export default function BuilderProfile() {
           <p className="profile-source-note">Source: <a href={details.source} target="_blank" rel="noreferrer">the company's website</a>, checked {formatCheckedDate(details.checked)}.</p>
         </section>}
         <section className="content-panel"><p className="eyebrow">Directory information</p><h2>Location and address</h2><dl className="profile-fact-list"><div><dt>Primary location</dt><dd>{location ? <Link href={`/locations/${location.slug}/`}>{builder.Primary_Location}</Link> : builder.Primary_Location}</dd></div><div><dt>Address or postcode in source</dt><dd>{builder.Full_Address_Or_Postcode || "Not listed"}</dd></div></dl></section>
+        <WhatWeChecked checked={checkedItems} />
         <section className="content-panel credentials-panel"><ShieldCheck size={20} aria-hidden="true" /><div><h2>About this directory entry</h2><p>Profile details are compiled from public company or trade-source information. Any "at a glance" facts above, such as Companies House status, come from the public records described in this profile. Being listed is not an endorsement: confirm current details with the company, and use our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> before you hire. <Link href="/reviews/">See what we check</Link>.</p></div></section>
         <ClaimedJobs name={builder.Business_Name} profilePath={profilePath} />
         <ReviewsElsewhere shared={claimedReviewLinks(profilePath)} name={builder.Business_Name} place={builder.Full_Address_Or_Postcode.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0] ?? builder.Primary_Location} />

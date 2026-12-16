@@ -22,6 +22,7 @@ import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import { hasTradeAreaPage } from "@/data/trades";
 import { CostFactors, FaqSection, HiringSummary, MaterialCalculators } from "@/components/HomeownerGuidance";
+import { RelatedTradesForService, ServiceDecisionChecklist } from "@/components/RelatedTrades";
 import { faqsForServiceArea, localPlanningContext } from "@/data/serviceGuidance";
 
 export default function ServiceAreaLanding() {
@@ -97,9 +98,11 @@ export default function ServiceAreaLanding() {
 
       <CostFactors serviceSlug={service.slug} title={`What affects the price of ${service.name.toLowerCase()} in ${place.name}`} />
       <MaterialCalculators serviceSlug={service.slug} serviceName={service.name} />
+      <ServiceDecisionChecklist serviceSlug={service.slug} placeName={place.name} />
       <HiringSummary title={`How to check ${trade.toLowerCase()} before you hire`} />
       <LocalContactsSection locationSlug={place.slug} tradeLabel={trade.toLowerCase()} />
       <FaqSection faqs={faqsForServiceArea(service.slug, place.slug)} title={`${trade} in ${place.name}: common questions`} pageUrl={pageUrl} />
+      <RelatedTradesForService serviceSlug={service.slug} placeSlug={place.slug} />
       </>}
 
       {otherAreas.length > 0 && <section className="browse-more"><h2>{trade} in nearby areas</h2><div className="inline-link-list">{otherAreas.map((location) => <Link key={location.slug} href={`/services/${service.slug}/${location.slug}/`}><MapPin size={14} aria-hidden="true" />{location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
