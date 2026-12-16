@@ -931,3 +931,4 @@ p { margin-bottom: 1rem; }
 .claimed-job-list a { display: inline-flex; align-items: center; gap: 4px; font-size: .88rem; font-weight: 600; }
 .claimed-job-fields { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid #e3e7e2; }
 .business-update-form .listing-choice-group > .form-field + .form-field { margin-top: 8px; }
+.what-we-checked h3 { margin: 14px 0 6px; font-size: 1.02rem; font-family: inherit; font-weight: 700; }

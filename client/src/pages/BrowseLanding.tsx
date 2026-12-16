@@ -14,6 +14,7 @@ import { AreaCostSection, AreaCoverageSection, AreaDetailSection, ServiceCostSec
 import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuidance";
 import { pageCount, pageRange, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
 import { neighbourhoodPath, neighbourhoods } from "@/data/neighbourhoods";
+import { RelatedTradesForService, ServiceDecisionChecklist } from "@/components/RelatedTrades";
 
 const servicePhotos = {
   "loft-conversions": [ownerProjectPhotos.roofFrame, ownerProjectPhotos.rafterDetail],
@@ -106,8 +107,10 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       {kind === "service" && <MaterialCalculators serviceSlug={slug} serviceName={name} />}
       {kind === "location" && <PlanYourProjectSection locationSlug={slug} />}
       {kind === "service" && (slug === "extensions" || slug === "loft-conversions") && <PlanYourProjectSection focus={slug as FindBuildersFocus} />}
+      {kind === "service" && <ServiceDecisionChecklist serviceSlug={slug} />}
       <HiringSummary />
       <FaqSection faqs={kind === "service" ? faqsForService(slug) : faqsForLocation(slug)} title={kind === "service" ? `${serviceTrade(slug)}: common questions` : `Builders in ${name}: common questions`} pageUrl={`${SITE_ORIGIN}${path}`} />
+      {kind === "service" && <RelatedTradesForService serviceSlug={slug} />}
       </>}
       <section className="browse-more"><h2>{kind === "service" ? `Find ${serviceTrade(slug).toLowerCase()} by area` : `Building services in ${name}`}</h2><div className="inline-link-list">{crossLinks.map((related) => <Link key={related.slug} href={crossLinkHref(related.slug)}>{crossLinkLabel(related.slug)}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>
       {kind === "location" && <section className="browse-more"><h2>Builders in nearby areas</h2><div className="inline-link-list">{locations.filter((location) => location.slug !== slug).map((location) => <Link key={location.slug} href={`/locations/${location.slug}/`}><MapPin size={14} aria-hidden="true" />{location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}

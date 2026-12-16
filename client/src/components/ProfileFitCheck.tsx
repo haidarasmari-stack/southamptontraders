@@ -42,3 +42,26 @@ export function fitQuestions(trade: string) {
     "How soon they could visit or start, and how they confirm a price in writing.",
   ];
 }
+
+/** Date of the last site-wide listing check (scripts/check-listings.ts; reports in research/listing-checks/). */
+export const LAST_LISTING_SWEEP = "15 December 2026";
+
+/**
+ * Plain list of what the directory did and did not check for this profile, so "researched" means
+ * something specific. `checked` items come from the profile's own data; the "not checked" list is fixed.
+ */
+export function WhatWeChecked({ checked, notChecked }: { checked: string[]; notChecked?: string[] }) {
+  const missing = notChecked ?? [
+    "Insurance. Ask for a current public liability certificate and check the expiry date.",
+    "Quality of work, prices or availability. We do not inspect jobs or collect reviews.",
+    "That memberships are still current. Search the scheme's own register before you rely on it.",
+  ];
+  return <section className="content-panel what-we-checked" aria-labelledby="what-we-checked-heading">
+    <p className="eyebrow">How this profile was checked</p>
+    <h2 id="what-we-checked-heading">What we checked, and what we didn't</h2>
+    <h3>Checked</h3>
+    <ul className="guidance-list">{checked.map((item) => <li key={item}>{item}</li>)}</ul>
+    <h3>Not checked</h3>
+    <ul className="guidance-list">{missing.map((item) => <li key={item}>{item}</li>)}</ul>
+  </section>;
+}
