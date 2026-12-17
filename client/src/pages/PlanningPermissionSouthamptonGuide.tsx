@@ -53,7 +53,7 @@ export default function PlanningPermissionSouthamptonGuide() {
       <h2 id="local">Southampton rules worth checking early</h2>
       <ul>
         <li><strong>Conservation areas:</strong> Southampton has 20, including the Old Town, Carlton Crescent, The Avenue and Old Woolston. Side extensions and roof enlargements are not permitted development in them, so a householder application is usually needed.</li>
-        <li><strong>Houses in multiple occupation:</strong> an Article 4 direction made in March 2012 removed permitted development rights to change a family home (C3) into a small HMO (C4). Adding a loft room for your own household is unaffected, but converting to let rooms needs planning permission.</li>
+        <li><strong>Houses in multiple occupation:</strong> an Article 4 direction made in March 2012 removed permitted development rights to change a family home (C3) into a small HMO (C4). Adding a loft room for your own household is unaffected, but converting to let rooms needs planning permission. See our <Link href="/guides/hmo-rules-southampton/">HMO rules guide</Link> for the 10% rule and licensing.</li>
         <li><strong>Earlier extensions:</strong> permitted development limits count from the original house, so a previous owner's extension may have used up the allowance.</li>
       </ul>
       <p>{external("https://southampton.gov.uk/planning/planning-policy/supplementary-planning/planning-hmo", "Southampton City Council: planning and HMOs")}</p>

@@ -21,6 +21,7 @@ export const GUIDE_PAGES = {
   "/guides/planning-permission-southampton": "client/src/pages/PlanningPermissionSouthamptonGuide.tsx",
   "/guides/building-regulations-southampton": "client/src/pages/BuildingRegulationsGuide.tsx",
   "/guides/building-project-timeline": "client/src/pages/BuildingProjectTimelineGuide.tsx",
+  "/guides/hmo-rules-southampton": "client/src/pages/HmoRulesSouthamptonGuide.tsx",
   "/guides/extension-costs-hampshire": "client/src/pages/ExtensionCostsHampshireGuide.tsx",
   "/guides/extensions-totton-new-forest": "client/src/pages/ExtensionsTottonNewForestGuide.tsx",
   "/guides/southampton-trades-report-2026": "client/src/pages/SouthamptonTradesReport.tsx",

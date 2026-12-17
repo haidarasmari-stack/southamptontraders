@@ -112,7 +112,7 @@ export default function NeighbourhoodPage() {
       <p>In a conservation area, the council has extra controls over demolition and work to trees. Permitted development rights are also narrower, so, for example, side extensions and roof extensions need planning permission.</p>
       <Sources items={item.conservation.sources} />
       <h3>Houses in multiple occupation</h3>
-      <p>{HMO_RULE} {HMO_THRESHOLD}</p>
+      <p>{HMO_RULE} {HMO_THRESHOLD} Our <Link href="/guides/hmo-rules-southampton/">HMO rules guide</Link> also covers licensing.</p>
       <Sources items={HMO_SOURCES} />
       <p>Read our <Link href="/guides/planning-permission-southampton/">guide to planning permission in Southampton</Link> before you design an extension or loft conversion.</p>
     </section>

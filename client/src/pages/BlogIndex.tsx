@@ -21,6 +21,7 @@ const articleGuides = [
   "/guides/planning-permission-southampton/",
   "/guides/building-regulations-southampton/",
   "/guides/building-project-timeline/",
+  "/guides/hmo-rules-southampton/",
   "/guides/extension-costs-hampshire/",
   "/guides/extensions-totton-new-forest/",
   "/guides/boiler-replacement-cost-southampton/",
