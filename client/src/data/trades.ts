@@ -2824,7 +2824,7 @@ export const traders: Trader[] = [
     area: "southampton",
     address: "Southampton, SO18",
     phone: "023 8210 9211",
-    website: "",
+    website: "https://executivesecurities.co.uk/",
     services: ["Static guarding", "Keyholding", "Mobile patrols", "Event security", "CCTV operatives", "Front of house security", "Ad-hoc and short-notice security"],
     credentials: [
       { label: "Companies House", detail: "Private limited company 09482807, incorporated 11 March 2015, status active, nature of business private security activities (SIC 80100)." },
@@ -2833,6 +2833,7 @@ export const traders: Trader[] = [
     sources: [
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/09482807" },
       { label: "Endole business listing", href: "https://open.endole.co.uk/insight/brand/85322-executive-securities-personnel-ltd" },
+      { label: "Company website", href: "https://executivesecurities.co.uk/" },
     ],
   },
   // heating-engineers: researched 12 December 2026
