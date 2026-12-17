@@ -75,7 +75,9 @@ export const TRADE_TENTH_RESEARCH_DATE = "15 December 2026";
 export const TRADE_ELEVENTH_RESEARCH_DATE = "15 December 2026";
 /** Research date for the twelfth batch (daily run, 16 December 2026, see research/trades-2026-12-16.md). */
 export const TRADE_TWELFTH_RESEARCH_DATE = "16 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 16 December 2026";
+/** Research date for the thirteenth batch (daily run, 17 December 2026, see research/trades-2026-12-17.md). */
+export const TRADE_THIRTEENTH_RESEARCH_DATE = "17 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 17 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -175,6 +177,10 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   },
   plasterers: {
     southampton: { heading: "Victorian walls and lime plaster in Southampton", body: "Many terraced houses in Shirley, Portswood, Freemantle and Bevois Valley have solid brick walls and original lime plaster. Patching them with modern gypsum can trap moisture and cause blown plaster or damp patches. Ask the plasterer whether they work with lime, and whether a wall really needs hacking off or just a skim. Artex in older homes may contain asbestos, so have it tested before it is sanded." },
+  },
+  "pest-control": {
+    southampton: { heading: "Council pest control and rented homes in Southampton", body: "Southampton City Council runs its own paid pest control service, so compare its price with a private firm's for rats, mice, wasps or bed bugs. If you rent, check your tenancy: landlords usually have to deal with infestations caused by the building, such as rats getting in through gaps or drains, while tenants may be asked to deal with fleas or wasps. Ask which products will be used and how long children and pets must stay out." },
+    eastleigh: { heading: "Rats, drains and gardens in Eastleigh", body: "Eastleigh Borough Council offers its own pest control for some pests, so it is worth comparing prices. Rats in gardens often come from broken drains or sewers, so ask the controller whether they will check for a drain defect and proof entry points, not only lay bait. Ask how bait boxes will be kept away from pets, children and wildlife, and how many return visits the price includes." },
   },
   "skip-hire": {
     "new-forest": { heading: "Skips on New Forest verges and roads", body: "A skip on a road, pavement or verge in the New Forest needs a skip licence from Hampshire County Council, and the council only issues them to skip companies on its approved list, so ask the firm to arrange it and to supply lights and cones. Inside the National Park, don't leave a skip on open forest or a grass verge where commoners' ponies and cattle graze: keep it on your own drive if you can, and ask whether the lorry can reach it down a narrow lane." },
@@ -6448,6 +6454,245 @@ export const traders: Trader[] = [
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/kpservices" },
       { label: "Checkatrade gardener search", href: "https://www.checkatrade.com/Search/Gardener/in/Southampton" },
+    ],
+  },
+  {
+    slug: "resin-works-south-ltd",
+    trade: "driveway-installers",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Resin Works (South) Ltd",
+    area: "fareham",
+    address: "Fareham",
+    phone: "07966 276849",
+    website: "https://www.resin-works.com/",
+    services: ["Resin bound driveways", "Resin bound patios and paths", "Dropped kerbs", "Block paving", "Permeable paving", "Tarmac driveways", "Soakaways"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2018 as a limited company run by Joseph Cusack, based in Fareham." },
+    ],
+    summary: "Resin Works (South) Limited describes itself on its website as a specialist installer of resin bound driveways, patios, paths and dropped kerbs. Its Checkatrade profile names Joseph Cusack, gives Fareham as the base and shows membership since August 2018, and also lists block paving, permeable paving, tarmac, gravel driveways, driveway repair and soakaways. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.resin-works.com/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/resinworkssouthltd" },
+    ],
+  },
+  {
+    slug: "winchester-paving",
+    trade: "driveway-installers",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Winchester Paving",
+    area: "winchester",
+    address: "Winchester SO22",
+    phone: "01962 657515",
+    website: "https://winchesterpaving.co.uk/",
+    services: ["Block paving", "Resin bound and resin bonded surfaces", "Tarmac driveways", "Natural stone and shingle", "Patios", "Brickwork and kerbing", "Soakaways"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since November 2022 as a sole trader run by James Russell, based in Winchester." },
+    ],
+    summary: "Winchester Paving is a Winchester driveway and patio business run by James Russell as a sole trader, according to its Checkatrade profile, which shows membership since November 2022. Its website lists block paving, resin bound and resin bonded surfaces, tarmac, natural stone and shingle, patios, fencing and brickwork across Winchester and nearby areas, and states £5 million public liability insurance. The website gives a Winchester SO22 postcode; no street address is shown here.",
+    sources: [
+      { label: "Company website", href: "https://winchesterpaving.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/winchesterpaving" },
+    ],
+  },
+  {
+    slug: "ash-driveways-patios-landscapes",
+    trade: "driveway-installers",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "ASH Driveways, Patios and Landscapes",
+    area: "eastleigh",
+    address: "Eastleigh",
+    phone: "07588 395926",
+    website: "",
+    services: ["Block paving", "Concrete driveways", "Gravel and shingle driveways", "Permeable paving", "Patios and paving", "Driveway repair, cleaning and sealing", "Soakaways"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since December 2021 as a sole trader run by Ashley Davis, based in Eastleigh." },
+    ],
+    summary: "ASH Driveways, Patios and Landscapes is an Eastleigh business run by Ashley Davis as a sole trader, according to its Checkatrade profile, which shows membership since December 2021. The profile lists block paving, concrete, gravel and permeable driveways, patios, driveway design, repair, cleaning and sealing, and soakaways. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/ashlandscapegardening1051675" },
+      { label: "Checkatrade driveway search", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Southampton?page=2" },
+    ],
+  },
+  {
+    slug: "humbee-pest-control",
+    trade: "pest-control",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Humbee Pest Control",
+    area: "southampton",
+    address: "Southampton",
+    phone: "023 8076 4590",
+    website: "https://www.humbeepestcontrol.co.uk/",
+    services: ["Wasp nest treatment", "Rats and mice", "Fleas and flies", "Bed bugs", "Cockroaches", "Woodworm", "Preventative treatments"],
+    credentials: [
+      { label: "Insurance", detail: "The company's website says it is fully insured." },
+    ],
+    summary: "Humbee Pest Control's website says it covers Southampton and Hampshire, treating wasps, flies, fleas, rats, mice, cockroaches, bed bugs, woodworm and spiders, with preventative treatments for homes and for garages, sheds, offices, warehouses, hotels and schools. It is listed in Yell's Southampton pest control results. No trade association membership was stated in the sources we found, and no street address is shown here.",
+    sources: [
+      { label: "Company website", href: "https://www.humbeepestcontrol.co.uk/" },
+      { label: "Yell listing (pest control, Southampton)", href: "https://www.yell.com/s/pest+control-southampton.html" },
+    ],
+  },
+  {
+    slug: "military-precision-pest-control-ltd",
+    trade: "pest-control",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Military Precision Pest Control Ltd",
+    area: "eastleigh",
+    address: "Brickfield Lane, Chandler's Ford, Eastleigh SO53",
+    phone: "07771 632998",
+    website: "https://milprecisionpestcontrol.co.uk/",
+    services: ["Rats and mice", "Wasp nest removal", "Bird proofing", "Fleas, flies and bed bugs", "Rodent proofing", "Live trapping", "DIY pest control kits"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since 2020 as a limited company run by Dan Dobson." },
+    ],
+    summary: "Military Precision Pest Control Ltd is run by Dan Dobson, a former Royal Marine Commando, according to its website, which sells do-it-yourself pest control kits and offers advice by phone. Its Checkatrade profile, a member since 2020, lists domestic and commercial pest control, a 24-hour call-out, wasp nest removal, bird restriction, rodent proofing, live trapping, fumigation sprays and thermal imaging. Yell gives a unit on the Brickfield Industrial Estate in Chandler's Ford, while Checkatrade gives Totton.",
+    sources: [
+      { label: "Company website", href: "https://milprecisionpestcontrol.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/militaryprecisionpestcontrol" },
+      { label: "Yell listing (pest control, Southampton)", href: "https://www.yell.com/s/pest+control-southampton.html" },
+    ],
+  },
+  {
+    slug: "wessex-pest-control-ltd",
+    trade: "pest-control",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Wessex Pest Control Ltd",
+    area: "new-forest",
+    address: "Morgans Yard, Shepherds Road, Bartley, Southampton SO40 2LH",
+    phone: "023 8066 0861",
+    website: "https://www.wessexpestcontrol.co.uk/",
+    services: ["Domestic pest control", "Commercial pest control contracts", "Rodent control", "Insect control", "Identification and prevention advice"],
+    credentials: [
+      { label: "BPCA member", detail: "The company's website says it is a full member of the British Pest Control Association." },
+      { label: "Buy With Confidence", detail: "The company's website shows the Trading Standards Buy With Confidence scheme and SafeContractor." },
+    ],
+    summary: "Wessex Pest Control Limited (company 05840929) has its address at Morgans Yard in Bartley, near Cadnam, and says on its website that it was founded in 2006 and is a full member of the British Pest Control Association. It offers domestic and commercial pest control, rodent and insect control and prevention advice, using unmarked vehicles, across Southampton, the New Forest, Romsey, Winchester, Fareham, Portsmouth, Bournemouth, Poole and Salisbury.",
+    sources: [
+      { label: "Company website", href: "https://www.wessexpestcontrol.co.uk/" },
+      { label: "Company website FAQs", href: "https://wpc.squarespace.com/pest-control-faqs" },
+      { label: "Yell listing (pest control, Southampton)", href: "https://www.yell.com/s/pest+control-southampton.html" },
+    ],
+  },
+  {
+    slug: "orange-solar-systems-ltd",
+    trade: "solar-installers",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Orange Solar Systems Ltd",
+    area: "southampton",
+    address: "Bitterne, Southampton SO19",
+    phone: "023 8044 8872",
+    website: "https://orangesolarsystems.co.uk/",
+    services: ["Solar panel design and installation", "Battery storage", "Commercial solar for halls, offices and warehouses", "Solar panel maintenance", "EV charging"],
+    credentials: [
+      { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
+      { label: "RECC and NAPIT", detail: "The company's website shows Renewable Energy Consumer Code membership and NAPIT approval." },
+    ],
+    summary: "Orange Solar Systems Ltd is based in Bitterne, Southampton, and designs and installs solar panels and battery storage for homes and for village halls, places of worship, offices and warehouses, according to its website. The site shows RECC membership, NAPIT approval and Tesla Powerwall certification, and says it works across Hampshire, Surrey, West Sussex, Dorset and Wiltshire. It is also endorsed by Which? Trusted Traders.",
+    sources: [
+      { label: "Company website", href: "https://orangesolarsystems.co.uk/" },
+      { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/orange-solar-systems-ltd/" },
+    ],
+  },
+  {
+    slug: "cinergi-energy-ltd",
+    trade: "solar-installers",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Cinergi Energy Ltd",
+    area: "romsey",
+    address: "Unit 26, Romsey Industrial Estate, Greatbridge Road, Romsey SO51 0HR",
+    phone: "0800 321 3142",
+    website: "https://cinergi.co.uk/",
+    services: ["Solar PV", "Battery storage", "Air and ground source heat pumps", "EV chargers", "Underfloor heating", "MVHR ventilation", "Air conditioning"],
+    credentials: [
+      { label: "MCS certified", detail: "The company's website shows MCS certification." },
+      { label: "TrustMark", detail: "The company's website gives TrustMark licence number 2007846." },
+      { label: "RECC and NAPIT", detail: "The company's website also shows RECC, NAPIT, Gas Safe, OFTEC and F-Gas registration." },
+    ],
+    summary: "Cinergi Energy Ltd (company 12778282) is based on the Romsey Industrial Estate and installs solar PV, battery storage, air and ground source heat pumps, EV chargers, underfloor heating and ventilation, according to its website. The site shows MCS certification, TrustMark licence 2007846, RECC, NAPIT and Gas Safe registration, and says it works across Hampshire, West Sussex, Wiltshire, Dorset and Somerset.",
+    sources: [
+      { label: "Company website", href: "https://cinergi.co.uk/" },
+      { label: "ENF Solar directory listing", href: "https://www.enfsolar.com/cinergi" },
+    ],
+  },
+  {
+    slug: "skandoor",
+    trade: "garage-door-specialists",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Skandoor",
+    area: "winchester",
+    address: "Winters Hill Farm, Bishop's Waltham SO32 2AH",
+    phone: "01962 600777",
+    website: "https://www.skandoor.co.uk/",
+    services: ["Sectional garage doors", "Roller garage doors", "Side hinged garage doors", "Electric garage door installation", "Composite front doors", "Industrial garage doors"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2015 as a limited company run by Graham Goodridge." },
+    ],
+    summary: "Skandoor supplies and fits sectional, roller, side hinged and oak garage doors, plus matching composite front doors, from Winters Hill Farm near Bishop's Waltham, according to its website. Its Checkatrade profile names Graham Goodridge, shows membership since June 2015 and lists the business under Winchester, with domestic and commercial work across Hampshire and the south. It is listed under Winchester here because that is the nearest area we cover.",
+    sources: [
+      { label: "Company website", href: "https://www.skandoor.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/skandoor" },
+    ],
+  },
+  {
+    slug: "a-and-p-garage-doors-limited",
+    trade: "garage-door-specialists",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "A & P Garage Doors Limited",
+    area: "winchester",
+    address: "Alresford",
+    phone: "07427 841112",
+    website: "",
+    services: ["Garage door supply and installation", "Electric garage doors", "Garage door servicing and repair", "Industrial garage doors", "Emergency garage door repairs"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since April 2012 as a limited company run by Rob Brownlee, based in Alresford." },
+      { label: "FSB member", detail: "The Checkatrade profile lists Federation of Small Businesses membership." },
+    ],
+    summary: "A & P Garage Doors Limited is based in Alresford, near Winchester, and its Checkatrade profile names Rob Brownlee and shows membership since April 2012. The profile lists garage door supply and installation, electric garage doors, servicing and repair, industrial doors and emergency call-outs anywhere in Hampshire. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/aandpgaragedoorslimited" },
+      { label: "Checkatrade garage door search", href: "https://www.checkatrade.com/Search/Garage-Doors/in/Southampton" },
+    ],
+  },
+  {
+    slug: "solent-locksmiths-ltd",
+    trade: "locksmiths",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "Solent Locksmiths Ltd",
+    area: "hedge-end",
+    address: "8 St Johns Centre, Hedge End, Southampton SO30 4QU",
+    phone: "01489 789276",
+    website: "https://www.solentlocksmiths.co.uk/",
+    services: ["Emergency lockouts", "Lock supply, fitting and upgrades", "Key cutting", "uPVC door and window repairs", "Safes supply, opening and servicing", "Engraving"],
+    credentials: [
+      { label: "MLA approved (licence 001524)", detail: "Listed in the Master Locksmiths Association directory as an MLA approved locksmith (licence 001524) when this profile was researched." },
+      { label: "Buy With Confidence", detail: "The company's website says it is Trading Standards approved through the Buy With Confidence scheme." },
+    ],
+    summary: "Solent Locksmiths Limited (company 03166895) has shops at the St Johns Centre in Hedge End and on Middle Road in Park Gate, according to its website, which lists emergency lockouts, lock fitting and upgrades, key cutting, uPVC door and window repairs, safes and engraving. It is listed in the Master Locksmiths Association directory as MLA approved (licence 001524). The Park Gate shop, 01489 886656, is also its 24-hour emergency line.",
+    sources: [
+      { label: "Company website", href: "https://www.solentlocksmiths.co.uk/" },
+      { label: "MLA directory listing", href: "https://www.locksmiths.co.uk/find-a-locksmith/solent-locksmiths-southampton/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/SolentLocksmiths/Checks.aspx" },
+    ],
+  },
+  {
+    slug: "a1-domestic-appliance-repair",
+    trade: "appliance-repair",
+    researchedOn: TRADE_THIRTEENTH_RESEARCH_DATE,
+    name: "A1 Domestic Appliance Repair",
+    area: "southampton",
+    address: "Netley Abbey, Southampton",
+    phone: "023 8201 1282",
+    website: "https://a1domestics.co.uk/",
+    services: ["Washing machine repair", "Tumble dryer repair", "Dishwasher repair", "Fridge and freezer repair", "Oven, cooker and hob repair", "Microwave repair"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2026 as a sole trader run by Liam Gradidge, based in Netley Abbey." },
+      { label: "TrustATrader member", detail: "Listed on TrustATrader when this profile was researched." },
+    ],
+    summary: "A1 Domestic Appliance Repair is a sole trader run by Liam Gradidge, based in Netley Abbey according to its Checkatrade profile, which shows membership since February 2026. Its website lists repairs to washing machines, tumble dryers, dishwashers, fridges and freezers, ovens, cookers and microwaves across Southampton, Eastleigh, Hedge End, Romsey, Fareham, Hamble and Winchester. TrustATrader also lists a mobile number, 07462 159907.",
+    sources: [
+      { label: "Company website", href: "https://a1domestics.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/a1domesticappliancerepair" },
+      { label: "TrustATrader listing", href: "https://www.trustatrader.com/traders/a1-domestic-appliance-repair-domestic-appliance-repairs-whitchurch-and-winchester-rural" },
     ],
   },
 ];
