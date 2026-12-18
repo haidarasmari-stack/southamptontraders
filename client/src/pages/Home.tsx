@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, AppWindow, Bath, Bug, Car, Flower2, Frame, Ruler, Sparkles, Trash2, Truck, WashingMachine, Wind, DoorOpen, Droplets, Flame, Layers, LayoutGrid, Sun, Waves, KeyRound, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, Fence, ShieldCheck, Sofa, TreeDeciduous, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bath, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import SearchPanel from "@/components/SearchPanel";
@@ -6,6 +6,8 @@ import { builders, getBuildersForLocation, getBuildersForService, locations, ser
 import { buildSiteJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { directoryProfileTotal, tradeTotal, trades } from "@/data/trades";
 import { homePageMeta, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
+import { popularTrades } from "@/data/tradeNav";
+import { tradeIcon } from "@/components/tradeIcons";
 
 const photo = "/images/projects/roof-tiling-in-progress.webp";
 const serviceIcons: Record<string, LucideIcon> = {
@@ -23,7 +25,6 @@ const serviceIcons: Record<string, LucideIcon> = {
   plumbing: Wrench,
 };
 
-const tradeIcons: Record<string, LucideIcon> = { plumbers: Wrench, electricians: Zap, locksmiths: KeyRound, "painters-and-decorators": PaintRoller, landscapers: Shovel, "tree-surgeons": TreeDeciduous, roofers: House, "kitchen-fitters": Sofa, "bathroom-fitters": Bath, "fencing-contractors": Fence, "security-companies": ShieldCheck, "heating-engineers": Flame, "window-and-door-fitters": DoorOpen, "solar-installers": Sun, "drainage-engineers": Waves, "damp-proofing-specialists": Droplets, "pest-control": Bug, plasterers: Layers, "flooring-fitters": LayoutGrid, "driveway-installers": Car, removals: Truck, cleaners: Sparkles, "window-cleaners": AppWindow, gardeners: Flower2, "skip-hire": Trash2, handymen: Hammer, carpenters: Ruler, glaziers: Frame, "garage-door-specialists": Warehouse, "appliance-repair": WashingMachine, "chimney-sweeps": Wind, scaffolders: Construction };
 
 const featuredGuides = [
   { href: "/guides/checking-a-builder/", tag: "Before you hire", title: "How to check a builder or tradesperson", summary: "Company records, insurance, written quotes and the questions worth asking first." },
@@ -58,6 +59,10 @@ export default function Home() {
           <p className="hero-focus">Builders for extensions, lofts and renovations, plus <Link href="/plumbers/">plumbers</Link>, <Link href="/electricians/">electricians</Link>, <Link href="/roofers/">roofers</Link>, <Link href="/locksmiths/">locksmiths</Link> and <a href="#other-trades">more local trades</a>, with the checks that matter for each one.</p>
           <p className="hero-lede">Search {profileTotal} researched profiles by trade and area. Profiles with a phone number and website are shown first, so you can get in touch straight away.</p>
           <SearchPanel />
+          <div className="quick-trades" aria-label="Popular trades">
+            <span className="quick-trades-label">Popular:</span>
+            {popularTrades().map((item) => { const Icon = tradeIcon(item.slug); return <Link className="quick-trade-chip" href={item.href} key={item.slug}><Icon size={15} strokeWidth={1.8} aria-hidden="true" />{item.label}</Link>; })}
+          </div>
           <div className="hero-proof"><span><Check size={15} aria-hidden="true" /> {profileTotal} local businesses</span><span><Check size={15} aria-hidden="true" /> {tradeCount} trades, {locations.length} areas</span><span><Check size={15} aria-hidden="true" /> No invented ratings</span></div>
         </div>
         <div className={photoFailed ? "hero-visual hero-visual-fallback" : "hero-visual"}>
@@ -71,20 +76,6 @@ export default function Home() {
         <div className="wrap intro-band-inner"><p><span className="intro-mark">ST</span> Every profile is researched from public company and trade sources, such as Companies House and each business's own website. No paid-for reviews, no invented ratings.</p><Link className="text-link" href="/how-it-works/">How the directory works <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
       </section>
 
-      <section className="section wrap homeowner-guides-promo">
-        <div className="section-heading"><div><p className="eyebrow">Plan before you call</p><h2>Choosing a tradesperson and planning your project</h2><p className="section-intro">Read practical guidance on checking a business, comparing quotes, what common jobs cost locally, and the questions to ask before work starts.</p></div><Link className="text-link" href="/homeowner-guides/">All homeowner guides <ArrowRight size={17} aria-hidden="true" /></Link></div>
-        <div className="guide-card-grid">
-          {featuredGuides.map((guide) => (
-            <Link className="guide-card" href={guide.href} key={guide.href}>
-              <span className="guide-card-tag"><BookOpen size={14} aria-hidden="true" />{guide.tag}</span>
-              <strong>{guide.title}</strong>
-              <span className="guide-card-summary">{guide.summary}</span>
-              <span className="guide-card-cta">Read guide <ArrowRight size={15} aria-hidden="true" /></span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       <section className="section wrap" id="services">
         <div className="section-heading"><div><p className="eyebrow">Start with the work</p><h2>What are you building?</h2></div><Link className="text-link" href="/locations/southampton/">Browse Southampton builders <ArrowRight size={17} aria-hidden="true" /></Link></div>
         <div className="service-grid">
@@ -93,7 +84,6 @@ export default function Home() {
             const count = getBuildersForService(service.slug).length;
             return (
             <Link className="service-tile" href={`/services/${service.slug}/`} key={service.slug}>
-              <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
               <span className="service-tile-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
               <span className="service-tile-text"><strong>{service.name}</strong><small>{count} {count === 1 ? "business" : "businesses"} listed</small></span>
               <span className="service-tile-arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
@@ -108,17 +98,30 @@ export default function Home() {
         <div className="section-heading"><div><p className="eyebrow">Local trades</p><h2 id="other-trades-title">Plumbers, electricians, roofers and more</h2><p className="section-intro">Researched local profiles for {trades.length} more trades, with the checks that matter for each one: Gas Safe for gas work, NICEIC or NAPIT for electricians, the Master Locksmiths Association for locksmiths and tree preservation orders before tree work.</p></div></div>
         <div className="service-grid">
           {trades.map((trade, index) => {
-            const Icon = tradeIcons[trade.slug] ?? Wrench;
+            const Icon = tradeIcon(trade.slug);
             const count = tradeTotal(trade.slug);
             return (
             <Link className="service-tile" href={`/${trade.slug}/`} key={trade.slug}>
-              <span className="service-number">{String(services.length + index + 1).padStart(2, "0")}</span>
               <span className="service-tile-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
               <span className="service-tile-text"><strong>{trade.plural}</strong><small>{trade.listingInvite ? "Listed on request" : `${count} ${count === 1 ? "business" : "businesses"} listed`}</small></span>
               <span className="service-tile-arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
             </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section className="section wrap homeowner-guides-promo">
+        <div className="section-heading"><div><p className="eyebrow">Plan before you call</p><h2>Choosing a tradesperson and planning your project</h2><p className="section-intro">Read practical guidance on checking a business, comparing quotes, what common jobs cost locally, and the questions to ask before work starts.</p></div><Link className="text-link" href="/homeowner-guides/">All homeowner guides <ArrowRight size={17} aria-hidden="true" /></Link></div>
+        <div className="guide-card-grid">
+          {featuredGuides.map((guide) => (
+            <Link className="guide-card" href={guide.href} key={guide.href}>
+              <span className="guide-card-tag"><BookOpen size={14} aria-hidden="true" />{guide.tag}</span>
+              <strong>{guide.title}</strong>
+              <span className="guide-card-summary">{guide.summary}</span>
+              <span className="guide-card-cta">Read guide <ArrowRight size={15} aria-hidden="true" /></span>
+            </Link>
+          ))}
         </div>
       </section>
 

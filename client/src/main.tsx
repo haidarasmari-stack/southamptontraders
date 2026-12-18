@@ -6,6 +6,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
+import "@fontsource-variable/inter";
 import "./index.css";
 
 const queryClient = new QueryClient();
