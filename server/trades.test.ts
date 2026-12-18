@@ -60,9 +60,9 @@ describe("plumbers, electricians and locksmiths", () => {
 describe("trade town pages", () => {
   it("are not built from firms based elsewhere", () => {
     expect(getTradeAreaPages().map((page) => page.path).sort()).toEqual([
-      "/appliance-repair/southampton/", "/bathroom-fitters/fareham/", "/bathroom-fitters/southampton/", "/carpenters/southampton/", "/cleaners/southampton/", "/damp-proofing-specialists/southampton/",
+      "/appliance-repair/southampton/", "/bathroom-fitters/fareham/", "/bathroom-fitters/southampton/", "/carpenters/southampton/", "/chimney-sweeps/southampton/", "/cleaners/southampton/", "/damp-proofing-specialists/southampton/",
       "/drainage-engineers/southampton/", "/electricians/eastleigh/", "/electricians/fareham/", "/electricians/hedge-end/", "/electricians/new-forest/", "/electricians/romsey/", "/electricians/southampton/",
-      "/electricians/winchester/", "/fencing-contractors/new-forest/", "/gardeners/southampton/", "/glaziers/southampton/", "/handymen/eastleigh/", "/handymen/fareham/", "/handymen/new-forest/", "/handymen/southampton/", "/handymen/winchester/", "/heating-engineers/southampton/",
+      "/electricians/winchester/", "/fencing-contractors/new-forest/", "/flooring-fitters/southampton/", "/gardeners/southampton/", "/glaziers/southampton/", "/handymen/eastleigh/", "/handymen/fareham/", "/handymen/new-forest/", "/handymen/southampton/", "/handymen/winchester/", "/heating-engineers/southampton/",
       "/kitchen-fitters/southampton/", "/landscapers/southampton/", "/locksmiths/southampton/", "/painters-and-decorators/southampton/", "/pest-control/eastleigh/", "/pest-control/southampton/", "/plasterers/southampton/", "/plumbers/eastleigh/", "/plumbers/fareham/",
       "/plumbers/hedge-end/", "/plumbers/new-forest/", "/plumbers/romsey/", "/plumbers/southampton/", "/plumbers/totton/", "/plumbers/winchester/", "/roofers/eastleigh/",
       "/roofers/fareham/", "/roofers/hedge-end/", "/roofers/southampton/", "/scaffolders/eastleigh/", "/scaffolders/southampton/", "/skip-hire/new-forest/", "/solar-installers/eastleigh/", "/tree-surgeons/fareham/",
@@ -75,7 +75,7 @@ describe("trade town pages", () => {
     expect(new Set(notes).size).toBe(notes.length);
     for (const path of ["/plumbers/eastleigh/", "/plumbers/fareham/", "/plumbers/new-forest/", "/plumbers/winchester/", "/electricians/eastleigh/", "/electricians/winchester/",
       "/plumbers/romsey/", "/plumbers/totton/", "/plumbers/hedge-end/", "/electricians/romsey/", "/electricians/new-forest/", "/painters-and-decorators/southampton/", "/landscapers/southampton/",
-      "/damp-proofing-specialists/southampton/", "/drainage-engineers/southampton/", "/gardeners/southampton/", "/scaffolders/eastleigh/", "/scaffolders/southampton/", "/window-cleaners/southampton/", "/skip-hire/new-forest/", "/handymen/eastleigh/", "/handymen/fareham/", "/handymen/new-forest/", "/handymen/winchester/", "/pest-control/eastleigh/", "/pest-control/southampton/"]) {
+      "/damp-proofing-specialists/southampton/", "/drainage-engineers/southampton/", "/gardeners/southampton/", "/scaffolders/eastleigh/", "/scaffolders/southampton/", "/window-cleaners/southampton/", "/skip-hire/new-forest/", "/handymen/eastleigh/", "/handymen/fareham/", "/handymen/new-forest/", "/handymen/winchester/", "/pest-control/eastleigh/", "/pest-control/southampton/", "/chimney-sweeps/southampton/", "/flooring-fitters/southampton/"]) {
       const [, trade, area] = path.split("/");
       expect(tradeAreaNotes[trade as "plumbers"]?.[area], path).toBeDefined();
     }
