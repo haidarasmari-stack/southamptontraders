@@ -652,6 +652,7 @@ export const trades: Trade[] = [
       { question: "How do I know if it is rising damp?", answer: "Rising damp usually shows as a tide mark up to about a metre above the floor on ground floor walls, with salts on the plaster. Many cases called rising damp are really condensation or penetrating damp. A qualified surveyor should check before any treatment." },
       { question: "What is the Property Care Association?", answer: "It is a trade body for damp, timber, waterproofing and structural repair firms. Members are assessed and must follow its code, and it runs the CSRT qualification for surveyors." },
       { question: "Do I need an independent damp survey?", answer: "If a mortgage lender or survey asks for a damp report, an independent surveyor who does not sell treatments can give an unbiased view. Treatment firms usually offer surveys too, and many deduct the fee from the work." },
+      { question: "How much does damp proofing cost?", answer: "A damp survey usually costs £100 to £600. An injected damp proof course costs roughly £800 to £1,200 for a terraced house, £1,500 to £2,500 for a semi and £2,000 to £5,000 for a detached house, according to Checkatrade's November 2026 guide, before replastering and redecorating. Condensation and penetrating damp are often cheaper to fix once the cause is found. Our damp proofing cost guide has the full price list and sources." },
     ],
   },
   {

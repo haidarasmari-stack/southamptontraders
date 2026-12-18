@@ -33,6 +33,7 @@ export const COST_GUIDE_PATHS = [
   "/guides/rewiring-cost-southampton",
   "/guides/new-roof-cost-southampton",
   "/guides/bathroom-cost-southampton",
+  "/guides/damp-proofing-cost-southampton",
 ];
 
 /** Free tool pages and the files that make up their main content. */

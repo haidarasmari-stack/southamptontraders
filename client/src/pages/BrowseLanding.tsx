@@ -15,6 +15,7 @@ import { faqsForLocation, faqsForService, localGuides } from "@/data/serviceGuid
 import { pageCount, pageRange, pagePath, parsePageParam, splitLocalRegional } from "@/data/locality";
 import { neighbourhoodPath, neighbourhoods } from "@/data/neighbourhoods";
 import { RelatedTradesForService, ServiceDecisionChecklist } from "@/components/RelatedTrades";
+import { hasTradeAreaPage, tradeAreaCount, trades } from "@/data/trades";
 
 const servicePhotos = {
   "loft-conversions": [ownerProjectPhotos.roofFrame, ownerProjectPhotos.rafterDetail],
@@ -113,8 +114,19 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       {kind === "service" && <RelatedTradesForService serviceSlug={slug} />}
       </>}
       <section className="browse-more"><h2>{kind === "service" ? `Find ${serviceTrade(slug).toLowerCase()} by area` : `Building services in ${name}`}</h2><div className="inline-link-list">{crossLinks.map((related) => <Link key={related.slug} href={crossLinkHref(related.slug)}>{crossLinkLabel(related.slug)}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>
+      {kind === "location" && <OtherTradesInArea locationSlug={slug} placeName={name} />}
       {kind === "location" && <section className="browse-more"><h2>Builders in nearby areas</h2><div className="inline-link-list">{locations.filter((location) => location.slug !== slug).map((location) => <Link key={location.slug} href={`/locations/${location.slug}/`}><MapPin size={14} aria-hidden="true" />{location.name}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>}
       <p className="results-disclaimer">Business details are compiled from public company or trade sources. Being listed is not an endorsement; details and availability can change.</p>
     </div>
   );
+}
+
+/** Every other trade with listings in this area, so a town page links to the whole local directory, not just builders. */
+function OtherTradesInArea({ locationSlug, placeName }: { locationSlug: string; placeName: string }) {
+  const local = trades.map((trade) => ({ trade, count: tradeAreaCount(trade.slug, locationSlug) })).filter((entry) => entry.count > 0);
+  if (!local.length) return null;
+  return <section className="browse-more"><h2>Other trades in {placeName}</h2><div className="inline-link-list">{local.map(({ trade, count }) => {
+    const href = hasTradeAreaPage(trade.slug, locationSlug) ? `/${trade.slug}/${locationSlug}/` : `/${trade.slug}/#area-${locationSlug}`;
+    return <Link key={trade.slug} href={href}>{trade.plural} in {placeName} ({count})<ArrowRight size={14} aria-hidden="true" /></Link>;
+  })}</div></section>;
 }

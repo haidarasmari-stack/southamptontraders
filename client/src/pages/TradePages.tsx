@@ -95,6 +95,7 @@ function OtherTrades({ current, placeSlug }: { current: TradeSlug; placeSlug?: s
 const tradeCostGuide: Partial<Record<TradeSlug, { href: string; label: string }>> = {
   plumbers: { href: "/guides/boiler-replacement-cost-southampton/", label: "How much does a new boiler cost in Southampton?" },
   electricians: { href: "/guides/rewiring-cost-southampton/", label: "How much does it cost to rewire a house in Southampton?" },
+  "damp-proofing-specialists": { href: "/guides/damp-proofing-cost-southampton/", label: "How much does damp proofing cost in Southampton?" },
 };
 
 function RelatedBuilderService({ trade }: { trade: Trade }) {
