@@ -2892,7 +2892,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
     ],
-    summary: "P & K Lacey (Southampton) Ltd is based at Park Road in Freemantle, Southampton. Solidor's installer listing says it makes and installs windows and doors and builds conservatories for homes and commercial projects, including new builds and renovations along the south coast, and gives opening hours of 8am to 4.30pm on weekdays. It is also in the builder catalogue for renovation work.",
+    summary: "P & K Lacey (Southampton) Ltd is based at Park Road in Freemantle, Southampton. Solidor's installer listing says it makes and installs windows and doors and builds conservatories for homes and commercial projects, including new builds and renovations along the south coast, and gives opening hours of 8am to 4.30pm on weekdays. Its main work is replacement windows and doors, and it also takes on some renovation work.",
     sources: [
       { label: "Solidor installer listing", href: "https://solidor.co.uk/installers/p-k-lacey-southampton-ltd" },
     ],
