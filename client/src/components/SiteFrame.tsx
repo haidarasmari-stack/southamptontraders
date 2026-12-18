@@ -1,9 +1,12 @@
-import { ArrowRight, ArrowUpRight, BookmarkCheck, Menu } from "lucide-react";
+import { ArrowRight, BookmarkCheck, ChevronDown, HardHat, Menu, MessageSquareText, X } from "lucide-react";
 import { useShortlist } from "@/contexts/ShortlistContext";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { buildBreadcrumbJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { SITE_ORIGIN } from "@/lib/seo";
+import { services } from "@/data/catalog";
+import { tradeNavGroups } from "@/data/tradeNav";
+import { tradeIcon } from "@/components/tradeIcons";
 
 export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
@@ -40,36 +43,137 @@ export function Breadcrumbs({ items, schema = true }: { items: Array<{ label: st
   </>);
 }
 
+const builderLinks = [
+  { href: "/locations/southampton/", label: "All Southampton builders" },
+  ...services.map((service) => ({ href: `/services/${service.slug}/`, label: service.name })),
+];
+
+function useCloseOnRouteChange(close: () => void) {
+  const [location] = useLocation();
+  useEffect(() => { close(); }, [location]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+function TradesMenu() {
+  const [open, setOpen] = useState(false);
+  const wrapper = useRef<HTMLDivElement>(null);
+  const groups = tradeNavGroups();
+  useCloseOnRouteChange(() => setOpen(false));
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => { if (wrapper.current && !wrapper.current.contains(event.target as Node)) setOpen(false); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onPointer); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+  return (
+    <div className="nav-menu" ref={wrapper}>
+      <button type="button" className={`nav-menu-trigger${open ? " is-open" : ""}`} aria-expanded={open} aria-controls="trades-menu-panel" onClick={() => setOpen((value) => !value)}>
+        Trades <ChevronDown size={15} aria-hidden="true" />
+      </button>
+      <div id="trades-menu-panel" className="mega-panel" hidden={!open}>
+        <div className="mega-grid">
+          <div className="mega-group mega-group-builders">
+            <p className="mega-title">Building work</p>
+            {builderLinks.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
+          </div>
+          {groups.map((group) => (
+            <div className="mega-group" key={group.title}>
+              <p className="mega-title">{group.title}</p>
+              {group.items.map((item) => {
+                const Icon = tradeIcon(item.slug);
+                return <Link key={item.slug} href={item.href} onClick={() => setOpen(false)}><Icon size={16} strokeWidth={1.8} aria-hidden="true" />{item.label}</Link>;
+              })}
+            </div>
+          ))}
+        </div>
+        <div className="mega-footer">
+          <span>Not sure who you need? Describe the job and we'll point you to the right trade.</span>
+          <Link className="text-link" href="/project-brief/" onClick={() => setOpen(false)}>Prepare a project brief <ArrowRight size={15} aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MobileMenu({ shortlistCount }: { shortlistCount: number }) {
+  const [open, setOpen] = useState(false);
+  const groups = tradeNavGroups();
+  const close = () => setOpen(false);
+  useCloseOnRouteChange(close);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.body.classList.add("menu-open");
+    return () => { document.removeEventListener("keydown", onKey); document.body.classList.remove("menu-open"); };
+  }, [open]);
+  return (
+    <div className="mobile-nav">
+      <button type="button" className="mobile-nav-toggle" aria-expanded={open} aria-controls="mobile-menu-drawer" onClick={() => setOpen(true)}>
+        <Menu size={22} aria-hidden="true" /><span className="sr-only">Open navigation menu</span>
+      </button>
+      <div className={`mobile-drawer-backdrop${open ? " is-open" : ""}`} onClick={close} aria-hidden="true" />
+      <div id="mobile-menu-drawer" className={`mobile-drawer${open ? " is-open" : ""}`} role="dialog" aria-modal="true" aria-label="Site menu" hidden={!open}>
+        <div className="mobile-drawer-head">
+          <BrandMark />
+          <button type="button" className="mobile-nav-toggle" onClick={close}><X size={22} aria-hidden="true" /><span className="sr-only">Close menu</span></button>
+        </div>
+        <nav aria-label="Mobile navigation" className="mobile-drawer-body">
+          <div className="mobile-quick">
+            <Link href="/locations/southampton/" onClick={close}><HardHat size={20} aria-hidden="true" />Find a builder</Link>
+            <Link href="/request-quote/" onClick={close}><MessageSquareText size={20} aria-hidden="true" />Get quotes</Link>
+            <Link href="/shortlist/" onClick={close}><BookmarkCheck size={20} aria-hidden="true" />Shortlist ({shortlistCount})</Link>
+          </div>
+          <span className="mobile-nav-group">Trades</span>
+          {groups.map((group) => (
+            <details className="mobile-trade-group" key={group.title}>
+              <summary>{group.title}<ChevronDown size={17} aria-hidden="true" /></summary>
+              <div className="mobile-trade-links">
+                {group.items.map((item) => {
+                  const Icon = tradeIcon(item.slug);
+                  return <Link key={item.slug} href={item.href} onClick={close}><Icon size={16} strokeWidth={1.8} aria-hidden="true" />{item.label}</Link>;
+                })}
+              </div>
+            </details>
+          ))}
+          <a href="/#other-trades" onClick={close}>See all trades</a>
+          <span className="mobile-nav-group">Plan</span>
+          <Link href="/free-tools/" onClick={close}>Free tools and calculators</Link>
+          <Link href="/homeowner-guides/" onClick={close}>Guides and blog</Link>
+          <Link href="/project-brief/" onClick={close}>Prepare a project brief</Link>
+          <span className="mobile-nav-group">About</span>
+          <Link href="/how-it-works/" onClick={close}>How it works</Link>
+          <Link href="/builder-area/" onClick={close}>For businesses</Link>
+          <Link href="/contact/" onClick={close}>Contact</Link>
+        </nav>
+      </div>
+    </div>
+  );
+}
+
 function SiteHeader() {
   const { savedBuilderSlugs } = useShortlist();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="header-inner wrap">
         <BrandMark />
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/locations/southampton/">Find a builder</Link>
-          <a href="/#other-trades">Trades</a>
+          <TradesMenu />
           <Link href="/free-tools/">Free tools</Link>
           <Link href="/homeowner-guides/">Guides</Link>
           <Link href="/builder-area/">For businesses</Link>
         </nav>
         <Link className="button button-small header-cta" href="/shortlist/" aria-label={`Open shortlist with ${savedBuilderSlugs.length} saved ${savedBuilderSlugs.length === 1 ? "profile" : "profiles"}`}><BookmarkCheck size={16} aria-hidden="true" /> Shortlist <span className="shortlist-count">{savedBuilderSlugs.length}</span></Link>
-        <details className="mobile-nav">
-          <summary aria-label="Open navigation menu"><Menu size={22} aria-hidden="true" /><span className="sr-only">Menu</span></summary>
-          <nav aria-label="Mobile navigation">
-            <span className="mobile-nav-group">Find</span>
-            <Link href="/locations/southampton/">Find a builder</Link>
-            <a href="/#other-trades">All trades</a>
-            <Link href="/shortlist/">Shortlist ({savedBuilderSlugs.length})</Link>
-            <span className="mobile-nav-group">Plan</span>
-            <Link href="/free-tools/">Free tools and calculators</Link>
-            <Link href="/homeowner-guides/">Guides and blog</Link>
-            <Link href="/request-quote/">Get quotes</Link>
-            <span className="mobile-nav-group">About</span>
-            <Link href="/how-it-works/">How it works</Link>
-            <Link href="/builder-area/">For businesses</Link>
-          </nav>
-        </details>
+        <MobileMenu shortlistCount={savedBuilderSlugs.length} />
       </div>
     </header>
   );

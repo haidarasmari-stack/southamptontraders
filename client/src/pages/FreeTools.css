@@ -5,7 +5,7 @@
 .tool-form legend { margin-bottom: 10px; padding: 0; color: #3d4d44; font-size: .85rem; font-weight: 700; }
 .tool-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tool-choice-list { display: grid; gap: 8px; }
-.tool-choice { position: relative; display: grid; gap: 3px; padding: 11px 13px 11px 40px; border: 1px solid #cbd3cc; border-radius: 5px; background: var(--white); cursor: pointer; }
+.tool-choice { position: relative; display: grid; gap: 3px; padding: 11px 13px 11px 40px; border: 1px solid #cbd3cc; border-radius: var(--radius-sm); background: var(--white); cursor: pointer; }
 .tool-choice:hover { border-color: var(--green); }
 .tool-choice input { position: absolute; top: 13px; left: 13px; width: 18px; height: 18px; accent-color: var(--green); }
 .tool-choice strong { color: var(--ink); font-size: .9rem; }
@@ -24,7 +24,7 @@
 .tool-copy-done { color: var(--green); font-size: .8rem; font-weight: 650; }
 
 .tool-verdict { padding: 14px 16px; border-left: 4px solid var(--green); background: var(--white); }
-.tool-verdict strong { display: block; margin-bottom: 4px; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 500; }
+.tool-verdict strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 1.35rem; font-weight: 680; }
 .tool-verdict.is-likely-pd { border-color: var(--green); }
 .tool-verdict.is-prior-approval { border-color: #c79a2b; }
 .tool-verdict.is-check-council { border-color: var(--clay); }
@@ -52,7 +52,7 @@
 .tool-items { display: grid; gap: 8px; }
 .tool-item-row { display: grid; grid-template-columns: minmax(0, 1fr) 70px 110px 40px; gap: 8px; align-items: end; }
 .tool-item-row .form-field span { font-size: .75rem; }
-.tool-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 42px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: #a64f34; cursor: pointer; }
+.tool-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 42px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); color: #a64f34; cursor: pointer; }
 .tool-icon-button:hover { border-color: #a64f34; }
 .tool-invoice { display: grid; gap: 18px; padding: clamp(18px, 4vw, 34px); border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: .88rem; }
 .tool-invoice header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
@@ -73,7 +73,7 @@
 .tool-serp-url { color: #4d5156; font-size: .78rem; overflow-wrap: anywhere; }
 .tool-serp-title { color: #1a0dab; font-size: 1.22rem; line-height: 1.3; }
 .tool-serp-desc { color: #4d5156; font-size: .87rem; line-height: 1.55; }
-.tool-score { font-family: Georgia, "Times New Roman", serif; font-size: 2.3rem; line-height: 1; color: var(--green-deep); }
+.tool-score { font-family: var(--font-display); font-size: 2.3rem; line-height: 1; color: var(--green-deep); }
 .tool-checks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .tool-checks li { display: flex; gap: 8px; align-items: flex-start; font-size: .86rem; }
 .tool-checks svg { flex: 0 0 auto; margin-top: 2px; }
