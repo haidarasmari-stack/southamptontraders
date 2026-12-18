@@ -77,7 +77,9 @@ export const TRADE_ELEVENTH_RESEARCH_DATE = "15 December 2026";
 export const TRADE_TWELFTH_RESEARCH_DATE = "16 December 2026";
 /** Research date for the thirteenth batch (daily run, 17 December 2026, see research/trades-2026-12-17.md). */
 export const TRADE_THIRTEENTH_RESEARCH_DATE = "17 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 17 December 2026";
+/** Fourteenth batch (chimney sweeps, flooring, painters, landscapers, appliance repair, gardeners). */
+export const TRADE_FOURTEENTH_RESEARCH_DATE = "18 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 18 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -181,6 +183,12 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   "pest-control": {
     southampton: { heading: "Council pest control and rented homes in Southampton", body: "Southampton City Council runs its own paid pest control service, so compare its price with a private firm's for rats, mice, wasps or bed bugs. If you rent, check your tenancy: landlords usually have to deal with infestations caused by the building, such as rats getting in through gaps or drains, while tenants may be asked to deal with fleas or wasps. Ask which products will be used and how long children and pets must stay out." },
     eastleigh: { heading: "Rats, drains and gardens in Eastleigh", body: "Eastleigh Borough Council offers its own pest control for some pests, so it is worth comparing prices. Rats in gardens often come from broken drains or sewers, so ask the controller whether they will check for a drain defect and proof entry points, not only lay bait. Ask how bait boxes will be kept away from pets, children and wildlife, and how many return visits the price includes." },
+  },
+  "chimney-sweeps": {
+    southampton: { heading: "Smoke control areas in Southampton", body: "Parts of Southampton are smoke control areas, so check the council's smoke control map for your address. Inside one, a wood burner or open fire must burn an authorised smokeless fuel, or be a Defra-exempt appliance burning dry wood, and smoke from a chimney can lead to a fine. Ask the sweep whether your stove is exempt, sweep at least once a year for wood, and keep the sweeping certificate, as many home insurers ask for one after a chimney fire." },
+  },
+  "flooring-fitters": {
+    southampton: { heading: "Flats and acoustic underlay in Southampton", body: "Many Southampton homes are flats, and leases often ban hard floors or require an acoustic underlay so neighbours below are not disturbed. Check your lease, and the managing agent's rules, before choosing laminate, wood or LVT, and ask the fitter which underlay meets the requirement. In older terraces, ask whether the price includes levelling or replacing worn floorboards first." },
   },
   "skip-hire": {
     "new-forest": { heading: "Skips on New Forest verges and roads", body: "A skip on a road, pavement or verge in the New Forest needs a skip licence from Hampshire County Council, and the council only issues them to skip companies on its approved list, so ask the firm to arrange it and to supply lights and cones. Inside the National Park, don't leave a skip on open forest or a grass verge where commoners' ponies and cattle graze: keep it on your own drive if you can, and ask whether the lorry can reach it down a narrow lane." },
@@ -6693,6 +6701,220 @@ export const traders: Trader[] = [
       { label: "Company website", href: "https://a1domestics.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/a1domesticappliancerepair" },
       { label: "TrustATrader listing", href: "https://www.trustatrader.com/traders/a1-domestic-appliance-repair-domestic-appliance-repairs-whitchurch-and-winchester-rural" },
+    ],
+  },
+  // 18 December 2026 run (research/trades-2026-12-18.md)
+  {
+    slug: "reeve-chimney-sweeping-services",
+    trade: "chimney-sweeps",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "Reeve Chimney Sweeping Services",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07394 894990",
+    website: "https://www.reevechimneys.co.uk/",
+    services: ["Chimney and flue sweeping", "Appliance and flue inspection", "Smoke draw test and sweeping certificate", "CCTV flue inspection", "Bird nest removal", "Stove parts, rope seals, glass and firebricks"],
+    credentials: [
+      { label: "Guild of Master Chimney Sweeps", detail: "The website says the business is an accredited member of the Guild of Master Chimney Sweeps. No membership number is published, so ask for it." },
+    ],
+    summary: "Reeve Chimney Sweeping Services is run by Jack Reeve and based in Southampton, according to its website. It lists chimney sweeping with an appliance and flue inspection, smoke draw test and certificate, CCTV flue inspections, bird nest removal and fitting replacement stove parts such as rope seals, baffle plates, glass and firebricks. It names Southampton, Eastleigh, Hedge End, Totton, Romsey, Fareham and Salisbury among the areas it covers. No street address was published.",
+    sources: [
+      { label: "Company website", href: "https://www.reevechimneys.co.uk/" },
+      { label: "Yell chimney sweep search", href: "https://www.yell.com/s/chimney+sweeps-woolston.html" },
+    ],
+  },
+  {
+    slug: "aa-chimney-service",
+    trade: "chimney-sweeps",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "A.A Chimney Service",
+    area: "southampton",
+    address: "Bitterne, Southampton SO18",
+    phone: "023 8022 3013",
+    website: "https://www.aachimney.co.uk/",
+    services: ["Chimney sweeping", "Flue installation and repairs", "Bird guard fitting and repair", "Solid fuel appliance installation and repairs", "Flue insulation", "Domestic and commercial work"],
+    credentials: [
+      { label: "Established 1978", detail: "The website says the family-run business started in 1978. It names no trade body membership, so ask whether the sweep is HETAS, NACS, Guild or APICS registered." },
+    ],
+    summary: "A.A Chimney Service is a family-run chimney business in Bitterne, Southampton, which its website says has been trading since 1978. The website lists chimney sweeping, flue installation and repairs, bird guards, solid fuel installation and repairs and flue insulation for homes and businesses across southern Hampshire. It does not name a trade body, so ask about registration and for a sweeping certificate after the visit.",
+    sources: [
+      { label: "Company website", href: "https://www.aachimney.co.uk/" },
+      { label: "Yell chimney sweep search", href: "https://www.yell.com/s/chimney+sweeps-woolston.html" },
+    ],
+  },
+  {
+    slug: "d-tyler-flooring-services",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "D Tyler Flooring Services",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07748 305556",
+    website: "https://dtylerflooring.com/",
+    services: ["Carpet fitting", "Luxury vinyl tiles (Karndean, Amtico, Camaro)", "Laminate flooring", "Resin flooring", "Safety flooring", "Latex floor levelling"],
+    credentials: [
+      { label: "Family business", detail: "The website says the business has been run by three generations of the same family. It names no trade body membership." },
+    ],
+    summary: "D Tyler Flooring Services is a family-run flooring business based in Southampton, according to its website, which says it has passed through three generations. It lists carpets, luxury vinyl tiles from brands including Karndean, Amtico and Camaro, laminate, resin and safety flooring, and latex floor levelling, for Southampton and across the south of England. The website also gives a freephone number, 0800 488 0925. No street address was published.",
+    sources: [
+      { label: "Company website", href: "https://dtylerflooring.com/" },
+      { label: "Yell flooring search", href: "https://www.yell.com/s/flooring+services-southampton.html" },
+    ],
+  },
+  {
+    slug: "flooring-solutions-southampton",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "Flooring Solutions",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07919 376669",
+    website: "https://www.flooringsolution.co.uk/",
+    services: ["Wood floor sanding", "Floor refinishing and sealing", "Wood floor restoration", "Worktop sanding and refinishing", "Residential and commercial work"],
+    credentials: [
+      { label: "Trading since 1997", detail: "The website says the business has worked on wooden floors since 1997. It names no trade body membership." },
+    ],
+    summary: "Flooring Solutions is a Southampton wood floor sanding and restoration business, according to its website, which says it has been trading since 1997. It lists sanding, refinishing and restoring solid wood floors and wooden worktops for homes and businesses, and names Eastleigh, Fareham, Winchester, Romsey, Lyndhurst and Ringwood among the areas it covers. No street address was published.",
+    sources: [
+      { label: "Company website", href: "https://www.flooringsolution.co.uk/" },
+      { label: "Yell flooring search", href: "https://www.yell.com/s/flooring+services-southampton.html" },
+    ],
+  },
+  {
+    slug: "d-and-r-decorators",
+    trade: "painters-and-decorators",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "D&R Decorators",
+    area: "eastleigh",
+    address: "Eastleigh",
+    phone: "07361 589728",
+    website: "",
+    services: ["Interior painting and decorating", "Exterior painting", "Wallpapering", "Wooden window and door stripping and painting", "Timber resin repairs", "Paint spraying"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2021 as a sole trader run by David Wall, based in Eastleigh." },
+    ],
+    summary: "D&R Decorators is a sole trader run by David Wall and based in Eastleigh, according to its Checkatrade profile, which shows membership since October 2021 and says he has more than 17 years' experience. It lists interior and exterior painting, wallpapering, stripping and painting wooden windows and doors, timber resin repairs, paint spraying and timber restoration for homes and businesses. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dandrdecorators" },
+      { label: "Checkatrade decorator search", href: "https://www.checkatrade.com/Search/Painting-Decorating/in/Eastleigh" },
+    ],
+  },
+  {
+    slug: "aspire-decorating-services",
+    trade: "painters-and-decorators",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "Aspire Decorating Services",
+    area: "fareham",
+    address: "Fareham",
+    phone: "07481 360647",
+    website: "",
+    services: ["Interior painting and decorating", "Exterior painting", "Wallpapering", "Paint spraying", "Specialist paint effects", "Timber resin repairs and window stripping"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since November 2012 as a sole trader run by Joe Mason, based in Fareham." },
+    ],
+    summary: "Aspire Decorating Services is a Fareham sole trader run by Joe Mason, according to its Checkatrade profile, which shows membership since November 2012 and says the business was set up in 2007. It lists interior and exterior painting, wallpapering, paint spraying, specialist paint effects, door and window stripping and timber resin repairs for homes and businesses. The phone number is the one shown on Checkatrade search, and no street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/aspiredecoratingservices" },
+      { label: "Checkatrade decorator search", href: "https://www.checkatrade.com/Search/Painting-Decorating/in/Eastleigh" },
+    ],
+  },
+  {
+    slug: "g-and-m-decorators",
+    trade: "painters-and-decorators",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "G&M Decorators",
+    area: "fareham",
+    address: "Locks Heath, Fareham",
+    phone: "07476 958940",
+    website: "",
+    services: ["Interior painting and decorating", "Exterior painting", "Wallpapering", "Door stripping", "Wooden window stripping and painting", "Anti-vandal coatings"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2025 as a sole trader run by Mark Barfoot, based in Locks Heath." },
+    ],
+    summary: "G&M Decorators is a sole trader run by Mark Barfoot and based in Locks Heath, according to its Checkatrade profile, which shows membership since January 2025 and says he has more than 25 years' experience. It lists interior and exterior painting, wallpapering, door and window stripping and anti-vandal coatings for homes and businesses. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/gmdecorators1129533" },
+      { label: "Checkatrade decorator search", href: "https://www.checkatrade.com/Search/Painting-Decorating/in/Eastleigh" },
+    ],
+  },
+  {
+    slug: "td-landscapes-eastleigh",
+    trade: "landscapers",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "TD Landscapes",
+    area: "eastleigh",
+    address: "Eastleigh",
+    phone: "023 8168 2736",
+    website: "https://www.td-landscapes.co.uk/",
+    services: ["Garden design and makeovers", "Patios, paving, steps and sleeper walls", "Decking and pergolas", "Ponds and water features", "Natural and artificial lawns", "Fencing and irrigation"],
+    credentials: [
+      { label: "Experienced landscaper", detail: "The website says the owner has nearly 30 years of landscaping experience. It names no trade body membership." },
+    ],
+    summary: "TD Landscapes is an Eastleigh landscaping business, according to its website, which lists garden design and makeovers, patios, paving, steps and sleeper walls, decking, pergolas, ponds and water features, natural and artificial lawns, fencing, irrigation and resin drives. It names Eastleigh, Southampton, Winchester, Hedge End, Chandler's Ford and Romsey among the areas it covers, and gives opening hours of 7am to 7pm every day. No street address was published.",
+    sources: [
+      { label: "Company website", href: "https://www.td-landscapes.co.uk/" },
+      { label: "Yell landscaper search", href: "https://www.yell.com/s/landscapers-eastleigh.html" },
+    ],
+  },
+  {
+    slug: "gemini-landscapes-ltd",
+    trade: "landscapers",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "Gemini Landscapes Ltd",
+    area: "winchester",
+    address: "Bishop's Waltham, SO32",
+    phone: "01962 771479",
+    website: "https://www.geminilandscapes.com/",
+    services: ["Garden design", "Patios, paths, steps and brickwork", "Decking, pergolas and timber structures", "Ponds and water features", "Turf and artificial grass", "Commercial landscaping and groundworks"],
+    credentials: [
+      { label: "Buy With Confidence", detail: "The website and Checkatrade profile show the Trading Standards Buy With Confidence scheme. Checkatrade marks it as self-certified." },
+      { label: "Registered waste carrier", detail: "The website shows a registered waste carrier logo." },
+    ],
+    summary: "Gemini Landscapes Ltd (company 06515788, registered in Bishop's Waltham) is run by Sam Blackwell, and its Checkatrade profile shows membership since July 2011 and trading since 2002. Its website lists garden design, patios, paths, steps and brickwork, decking, pergolas, ponds and water features, turf, artificial grass, lighting and commercial landscaping across Winchester, Alresford, Bishop's Waltham, Fareham and Petersfield. Checkatrade also shows a mobile, 07446 475109.",
+    sources: [
+      { label: "Company website", href: "https://www.geminilandscapes.com/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/geminilandscapes" },
+      { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=gemini+landscapes" },
+    ],
+  },
+  {
+    slug: "chimmz-repair-trading",
+    trade: "appliance-repair",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "Chimmz Repair Trading",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07782 228538",
+    website: "",
+    services: ["Washing machine repair", "Tumble dryer repair", "Dishwasher repair", "Electric oven and cooker repair", "Emergency appliance repairs", "Appliance sales"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since April 2026 as a sole trader run by Kevin Chimanga, based in Southampton." },
+    ],
+    summary: "Chimmz Repair Trading is a Southampton sole trader run by Kevin Chimanga, according to its Checkatrade profile, which shows membership since April 2026 and trading since 2020. It lists washing machine, tumble dryer, dishwasher and electric oven and cooker repairs, emergency appliance repairs and appliance sales. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/chimmzrepairtrading" },
+      { label: "Checkatrade washing machine repair search", href: "https://www.checkatrade.com/Search/Washing-Machine-Repair/in/Totton" },
+    ],
+  },
+  {
+    slug: "nightingale-groundcare-ltd",
+    trade: "gardeners",
+    researchedOn: TRADE_FOURTEENTH_RESEARCH_DATE,
+    name: "Nightingale Groundcare Ltd",
+    area: "new-forest",
+    address: "Bramshaw, Lyndhurst SO43",
+    phone: "01794 323606",
+    website: "https://www.nightingalegroundcare.co.uk/",
+    services: ["Garden and grounds maintenance", "Lawn care and treatment", "Hedge cutting", "Weed control", "Landscaping and turfing", "Tree work and site clearance"],
+    credentials: [
+      { label: "BALI member", detail: "The website and Checkatrade profile say the company is a member of the British Association of Landscape Industries." },
+      { label: "SafeContractor", detail: "The website shows SafeContractor approval; Checkatrade marks it as self-certified." },
+      { label: "NPTC CS39", detail: "Checkatrade shows a verified NPTC tree surgery qualification (CS39)." },
+    ],
+    summary: "Nightingale Groundcare Ltd is based at Bramshaw, near Lyndhurst, in the New Forest, according to its website. It lists garden and grounds maintenance, lawn care, hedge cutting, weed control, landscaping, tree surgery and site clearance for homes and businesses. Its Checkatrade profile names William Webb and shows membership since June 2009. It covers a wide area across Hampshire and neighbouring counties, so say where the job is when you call.",
+    sources: [
+      { label: "Company website", href: "https://www.nightingalegroundcare.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/nightingalegroundcare" },
     ],
   },
 ];
