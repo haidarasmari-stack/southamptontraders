@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { metaForPath } from "../client/src/lib/seo";
 
-const guides = ["/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/extensions-totton-new-forest/", "/guides/planning-permission-southampton/", "/guides/building-regulations-southampton/", "/guides/building-project-timeline/", "/guides/extension-costs-hampshire/", "/guides/boiler-replacement-cost-southampton/", "/guides/rewiring-cost-southampton/", "/guides/new-roof-cost-southampton/", "/guides/bathroom-cost-southampton/"];
+const guides = ["/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/extensions-totton-new-forest/", "/guides/planning-permission-southampton/", "/guides/building-regulations-southampton/", "/guides/building-project-timeline/", "/guides/hmo-rules-southampton/", "/guides/extension-costs-hampshire/", "/guides/boiler-replacement-cost-southampton/", "/guides/rewiring-cost-southampton/", "/guides/new-roof-cost-southampton/", "/guides/bathroom-cost-southampton/"];
 
 describe("planning and party wall guides", () => {
   it.each(guides)("%s is an indexable article with sized metadata", (route) => {

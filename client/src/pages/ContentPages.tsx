@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, ClipboardList, LockKeyhole, Mail, SearchCheck, Send, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Home, ClipboardList, LockKeyhole, Mail, SearchCheck, Send, ShieldCheck } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
@@ -9,6 +9,13 @@ import { usePageMeta } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 
 const pages = {
+  about: {
+    label: "About",
+    eyebrow: "Who runs Southampton Traders",
+    title: "A local directory, made in Southampton.",
+    description: "Southampton Traders is run by a Southampton local who grew up in the city and wanted one place where people can find a builder, plumber or other trade without wading through lead-generation sites.",
+    icon: "about",
+  },
   "how-it-works": {
     label: "How it works",
     eyebrow: "A clearer way to start",
@@ -47,7 +54,7 @@ const pages = {
 } as const;
 
 type PageKey = keyof typeof pages;
-const icons = { steps: ClipboardList, checks: SearchCheck, privacy: LockKeyhole, cookies: ShieldCheck, contact: Mail };
+const icons = { about: Home, steps: ClipboardList, checks: SearchCheck, privacy: LockKeyhole, cookies: ShieldCheck, contact: Mail };
 
 export default function ContentPages() {
   const { slug } = useParams<{ slug: string }>();
@@ -55,7 +62,7 @@ export default function ContentPages() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
-  usePageMeta({ title: `${page?.label ?? "Information"} | Southampton Traders`, description: page?.description ?? "Information about Southampton Traders and its directory.", path: `/${slug ?? "information"}/`, noindex: slug !== "how-it-works" && slug !== "reviews" });
+  usePageMeta({ title: `${page?.label ?? "Information"} | Southampton Traders`, description: page?.description ?? "Information about Southampton Traders and its directory.", path: `/${slug ?? "information"}/`, noindex: slug !== "how-it-works" && slug !== "reviews" && slug !== "about" });
   if (!page) return <NotFound />;
 
   const Icon = icons[page.icon];
@@ -64,6 +71,7 @@ export default function ContentPages() {
   const isContact = slug === "contact";
   const isHow = slug === "how-it-works";
   const isCookies = slug === "cookies";
+  const isAbout = slug === "about";
   const profileCount = directoryProfileTotal();
   const sendFeedback = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -103,6 +111,21 @@ export default function ContentPages() {
       <article><span>08</span><div><h2>Prepare a project brief</h2><p>Use the project brief tool to create a draft for your own use. It stays in page memory and is not submitted, sent or stored. Copy or print it only if you choose, then contact businesses yourself.</p></div></article>
       <div className="content-page-cta"><Link className="button" href="/locations/southampton/">Browse current profiles <ArrowRight size={16} /></Link><Link className="button button-outline" href="/project-brief/">Prepare a project brief <ArrowRight size={16} /></Link><Link className="text-link" href="/request-quote/">How to get quotes</Link></div>
     </div>}
+
+    {isAbout && <section className="policy-content">
+      <h2>Why this site exists</h2>
+      <p>I grew up in Southampton and still live here. Finding a trusted tradesperson in the city usually means sorting through national lead-generation sites, paid placements and star ratings you can't check. I wanted a directory that helps people here find things easily: local businesses, their own contact details, and the public records you can check for yourself.</p>
+      <h2>How it is run</h2>
+      <ul className="guidance-list">
+        <li><strong>Local, not national.</strong> The directory covers Southampton and nearby Hampshire towns only: Eastleigh, Hedge End, Winchester, Romsey, Totton, Fareham and the neighbourhoods in between.</li>
+        <li><strong>Public records, not ratings.</strong> Every profile of the {profileCount} listed is built from public sources such as Companies House and the Gas Safe, NICEIC and Master Locksmiths registers. See <Link href="/reviews/">how we check listings</Link>.</li>
+        <li><strong>No middleman.</strong> You contact businesses directly. We don't take a fee on jobs and never pass your details on.</li>
+        <li><strong>Free for businesses.</strong> Listings are free. Any sponsored placement is clearly labelled and is not a recommendation.</li>
+      </ul>
+      <h2>Corrections and suggestions</h2>
+      <p>Spotted something out of date, or know a good local business we've missed? <Link href="/contact/">Send a message</Link> and it comes straight to me. Businesses can <Link href="/claim-your-listing/">claim their listing</Link> to update details.</p>
+      <div className="content-page-cta"><Link className="button" href="/locations/southampton/">Browse the directory <ArrowRight size={16} /></Link><Link className="button button-outline" href="/how-it-works/">How it works <ArrowRight size={16} /></Link></div>
+    </section>}
 
     {isReviews && <section className="policy-content">
       <h2>What we check for every profile</h2>

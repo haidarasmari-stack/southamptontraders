@@ -21,6 +21,7 @@ export const GUIDE_PAGES = {
   "/guides/planning-permission-southampton": "client/src/pages/PlanningPermissionSouthamptonGuide.tsx",
   "/guides/building-regulations-southampton": "client/src/pages/BuildingRegulationsGuide.tsx",
   "/guides/building-project-timeline": "client/src/pages/BuildingProjectTimelineGuide.tsx",
+  "/guides/hmo-rules-southampton": "client/src/pages/HmoRulesSouthamptonGuide.tsx",
   "/guides/extension-costs-hampshire": "client/src/pages/ExtensionCostsHampshireGuide.tsx",
   "/guides/extensions-totton-new-forest": "client/src/pages/ExtensionsTottonNewForestGuide.tsx",
   "/guides/southampton-trades-report-2026": "client/src/pages/SouthamptonTradesReport.tsx",
@@ -55,7 +56,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (TOOL_PAGES[path]) return TOOL_PAGES[path];
   if (path === "/claim-your-listing") return ["client/src/pages/ClaimListing.tsx", "client/public/badge/listed-on-southampton-traders.svg"];
   if (path === "/how-it-works") return ["client/src/pages/ContentPages.tsx", ...CATALOG];
-  if (path === "/reviews") return ["client/src/pages/ContentPages.tsx"];
+  if (path === "/reviews" || path === "/about") return ["client/src/pages/ContentPages.tsx"];
   if (path === "/builder/reds-builders-limited") return ["client/src/pages/BusinessListing.tsx"];
   if (path.startsWith("/builder/")) return ["client/src/pages/BuilderProfile.tsx", ...CATALOG];
   if (/^\/services\/[^/]+\/[^/]+(\/page\/\d+)?$/.test(path) && !/^\/services\/[^/]+\/page\/\d+$/.test(path)) return ["client/src/pages/ServiceAreaLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
