@@ -40,6 +40,7 @@ export default function HomeownerGuides() {
         <Link className="button button-outline" href="/guides/rewiring-cost-southampton/">House rewiring costs <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/new-roof-cost-southampton/">New roof costs <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link className="button button-outline" href="/guides/bathroom-cost-southampton/">New bathroom costs <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link className="button button-outline" href="/guides/damp-proofing-cost-southampton/">Damp proofing costs <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
 

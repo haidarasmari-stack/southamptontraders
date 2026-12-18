@@ -242,6 +242,61 @@ export const costGuides: CostGuide[] = [
       { label: "Electricians in Southampton", href: "/electricians/southampton/" },
     ],
   },
+  {
+    slug: "damp-proofing-cost-southampton",
+    path: "/guides/damp-proofing-cost-southampton/",
+    title: "Damp Proofing Cost in Southampton (2026 Prices)",
+    description: "What damp proofing costs in Southampton in 2026: damp surveys, injected damp proof courses, penetrating damp, condensation fixes and tanking, with sources.",
+    headline: "How much does damp proofing cost in Southampton? 2026 prices",
+    shortAnswer: "A damp survey costs £100 to £600, and an injected damp proof course costs about £800 to £1,200 for a terraced house, £1,500 to £2,500 for a semi and £2,000 to £5,000 for a detached house, according to Checkatrade's November 2026 guide. Those prices are for the damp course only. Replastering, skirting boards and redecorating are extra, and many Southampton damp problems are condensation or penetrating damp that need a different, often cheaper, fix.",
+    tableHeading: "Typical 2026 prices",
+    tableNote: "Ranges from Checkatrade (November 2026 and June 2026) and MyJobQuote (October and November 2026). Checkatrade's damp course prices include VAT; check whether each quote does.",
+    rows: [
+      { item: "Damp survey", range: "£100 to £600", note: "Checkatrade's average is about £300. MyJobQuote gives £150 to £500." },
+      { item: "Injected damp proof course, terraced house", range: "£800 to £1,200", note: "The damp course only, including VAT." },
+      { item: "Injected damp proof course, semi-detached", range: "£1,500 to £2,500" },
+      { item: "Injected damp proof course, detached", range: "£2,000 to £5,000" },
+      { item: "Injection, one wall", range: "£560 to £2,200", note: "MyJobQuote; about £100 per metre on interior walls, according to Checkatrade." },
+      { item: "Damp proof membrane retrofit", range: "£2,000 to £6,000", note: "Terraced £2,000 to £4,000, semi £3,000 to £5,000, detached £4,000 to £6,000." },
+      { item: "Penetrating damp, small localised repair", range: "£300 to £1,500", note: "£1,000 to £5,000 or more where outside repairs are needed." },
+      { item: "Penetrating damp, internal wall treatment", range: "£120 to £200 per metre", note: "Or about £400 to £600 per wall." },
+      { item: "Extractor fan for condensation", range: "Around £300", note: "Supplied and fitted." },
+      { item: "Basement or cellar tanking", range: "£100 to £200 per m²", note: "Checkatrade's average is about £125 per m²." },
+    ],
+    sections: [
+      { heading: "Find out which kind of damp it is first", body: "Damp falls into three kinds, and each has a different fix. Rising damp comes up from the ground and leaves a tide mark up to about a metre high on ground floor walls. Penetrating damp gets in from outside through leaking gutters, failed pointing, cracked render or high ground levels. Condensation comes from moisture inside the home and shows as black mould on cold walls, window reveals and corners. Most damp in Southampton homes is condensation or penetrating damp, so a survey that names the cause can save you paying for a damp course you do not need." },
+      { heading: "What changes the price", points: [
+        "The cause: fixing a gutter or lowering a flower bed against the wall costs far less than injecting a damp course.",
+        "How much wall is affected, and whether it is one wall or the whole ground floor.",
+        "Making good: removing old plaster, replastering with a salt-resistant plaster, new skirting boards and redecorating are usually priced separately.",
+        "Access: furniture, kitchens and fitted units along the wall add time.",
+        "Solid brick walls in older terraces, which may need lime-based repairs rather than modern cement or gypsum.",
+      ] },
+      { heading: "Older homes in Southampton", body: "Victorian and Edwardian terraces in Shirley, Freemantle, Portswood, Polygon and Bevois Valley have solid brick walls with no cavity. Damp in these homes is often caused by cement render or pointing that traps moisture, raised paths and patios that bridge the original damp course, or blocked air bricks under suspended timber floors. Ask the surveyor to check these before recommending chemical treatment." },
+      { heading: "Rented homes", body: "If you rent and damp or mould is affecting your health, your landlord must deal with it. Report it to the landlord in writing first. If they do not act, Southampton City Council's private sector housing team, or the council for your area, can inspect the home." },
+      { heading: "Guarantees and independent surveys", points: [
+        "Ask what the guarantee covers, how long it lasts and whether it is insured if the firm stops trading.",
+        "A treatment firm's survey is often free or deducted from the work. An independent surveyor who does not sell treatments costs more but has no reason to oversell.",
+        "Property Care Association members are assessed and follow a code, and its CSRT qualification is held by many damp surveyors.",
+      ] },
+    ],
+    faqs: [
+      { question: "How long does damp proofing take?", answer: "MyJobQuote puts an injected damp course on one wall at about two and a half days and a whole house at about five days, plus time for the walls to dry before final decorating. A plastic damp course on one wall can take half a day." },
+      { question: "Is damp proofing worth it before selling a house?", answer: "If a buyer's survey flags damp, the lender may ask for a report or a guarantee. An independent damp survey first tells you whether treatment is needed at all, which is often cheaper than agreeing to a price cut." },
+      { question: "Can I fix condensation myself?", answer: "Often, yes. Heat rooms steadily, open trickle vents, use extractor fans when cooking and showering, dry clothes outside or in a vented dryer, and leave a gap between furniture and outside walls. If mould keeps coming back, ask about a positive input ventilation unit or better extraction." },
+    ],
+    sources: [
+      { label: "Checkatrade: damp proof course cost", href: "https://www.checkatrade.com/blog/cost-guides/damp-course-cost/", updated: "November 2026" },
+      { label: "Checkatrade: damp proofing cost", href: "https://www.checkatrade.com/blog/cost-guides/damp-proofing-cost/", updated: "June 2026" },
+      { label: "MyJobQuote: rising damp treatment cost", href: "https://www.myjobquote.co.uk/costs/treating-rising-damp", updated: "25 November 2026" },
+      { label: "MyJobQuote: penetrating damp treatment cost", href: "https://www.myjobquote.co.uk/costs/penetrating-damp-treatment", updated: "8 October 2026" },
+    ],
+    next: [
+      { label: "Compare damp proofing specialists", href: "/damp-proofing-specialists/" },
+      { label: "Damp proofing specialists in Southampton", href: "/damp-proofing-specialists/southampton/" },
+      { label: "Plasterers for making good", href: "/plasterers/" },
+    ],
+  },
 ];
 
 export function getCostGuide(path: string) {
