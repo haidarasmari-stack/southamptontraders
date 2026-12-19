@@ -56,7 +56,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-rule" />Southampton & nearby Hampshire</p>
           <h1>Find builders and local trades in Southampton.</h1>
-          <p className="hero-focus">Builders for extensions, lofts and renovations, plus <Link href="/plumbers/">plumbers</Link>, <Link href="/electricians/">electricians</Link>, <Link href="/roofers/">roofers</Link>, <Link href="/locksmiths/">locksmiths</Link> and <a href="#other-trades">more local trades</a>, with the checks that matter for each one.</p>
+          <p className="hero-focus"><Link href="/locations/southampton/">Builders in Southampton</Link> for extensions, lofts and renovations, plus <Link href="/plumbers/">plumbers</Link>, <Link href="/electricians/">electricians</Link>, <Link href="/roofers/">roofers</Link>, <Link href="/locksmiths/">locksmiths</Link> and <a href="#other-trades">more local trades</a>, with the checks that matter for each one.</p>
           <p className="hero-lede">Search {profileTotal} researched profiles by trade and area. Profiles with a phone number and website are shown first, so you can get in touch straight away.</p>
           <SearchPanel />
           <div className="quick-trades" aria-label="Popular trades">
@@ -77,7 +77,7 @@ export default function Home() {
       </section>
 
       <section className="section wrap" id="services">
-        <div className="section-heading"><div><p className="eyebrow">Start with the work</p><h2>What are you building?</h2></div><Link className="text-link" href="/locations/southampton/">Browse Southampton builders <ArrowRight size={17} aria-hidden="true" /></Link></div>
+        <div className="section-heading"><div><p className="eyebrow">Start with the work</p><h2>What are you building?</h2></div><Link className="text-link" href="/locations/southampton/">See all builders in Southampton <ArrowRight size={17} aria-hidden="true" /></Link></div>
         <div className="service-grid">
           {services.map((service, index) => {
             const Icon = serviceIcons[service.slug] ?? Hammer;

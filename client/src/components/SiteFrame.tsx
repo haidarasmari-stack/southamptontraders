@@ -44,7 +44,7 @@ export function Breadcrumbs({ items, schema = true }: { items: Array<{ label: st
 }
 
 const builderLinks = [
-  { href: "/locations/southampton/", label: "All Southampton builders" },
+  { href: "/locations/southampton/", label: "Builders in Southampton" },
   ...services.map((service) => ({ href: `/services/${service.slug}/`, label: service.name })),
 ];
 

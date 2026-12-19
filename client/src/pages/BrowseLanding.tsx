@@ -3,6 +3,8 @@ import { Link, useParams } from "wouter";
 import PagedBuilderList from "@/components/PagedBuilderList";
 import { Breadcrumbs } from "@/components/SiteFrame";
 import OwnerProjectGallery from "@/components/OwnerProjectGallery";
+import SouthamptonBuildersSnapshot from "@/components/SouthamptonBuildersSnapshot";
+import { southamptonBuilderSnapshot } from "@/data/southamptonSnapshot";
 import { PlanYourProjectSection, type FindBuildersFocus } from "@/components/MoneyPageLinks";
 import { getBuildersForLocation, getBuildersForService, getLocation, getService, hasServiceAreaPage, locations, serviceHeading, services, serviceTrade, sortSponsoredBuilders } from "@/data/catalog";
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildSouthamptonLandingJsonLd, serializeJsonLd } from "@/data/jsonld";
@@ -51,9 +53,6 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
   const pages = pageCount(ordered.length);
   const isFirstPage = page === 1;
   const crossLinks = kind === "service" ? locations.filter((location) => relatedBuilders.some((builder) => builder.locationSlugs.includes(location.slug))) : services.filter((service) => relatedBuilders.some((builder) => builder.serviceSlugs.includes(service.slug)));
-  const southamptonServices = kind === "location" && slug === "southampton"
-    ? services.filter((service) => relatedBuilders.some((builder) => builder.serviceSlugs.includes(service.slug)))
-    : [];
   const breadcrumbData = buildBreadcrumbJsonLd([
     { name: "Home", url: `${SITE_ORIGIN}/` },
     { name: pageLabel, url: `${SITE_ORIGIN}${basePath}` },
@@ -61,7 +60,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
   ]);
   // ItemList markup lists only the profiles visible on this page, numbered from their place in the full list.
   const collectionStructuredData = kind === "location" && slug === "southampton" && isFirstPage
-    ? buildSouthamptonLandingJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, visibleBuilders, relatedBuilders.length)
+    ? buildSouthamptonLandingJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, visibleBuilders, relatedBuilders.length, southamptonBuilderSnapshot().lastUpdated)
     : buildCollectionPageJsonLd(SITE_ORIGIN, `${SITE_ORIGIN}${path}`, { name: meta.title, description: meta.description }, visibleBuilders, kind === "location" && "postcodeCoverage" in item ? { name: item.name, postalCode: item.postcodeCoverage } : undefined, firstPosition);
   const localGuide = kind === "location" ? localGuides[slug] : undefined;
   const relevantPhotos = kind === "service" ? servicePhotos[slug as keyof typeof servicePhotos] ?? [] : [];
@@ -91,15 +90,7 @@ export default function BrowseLanding({ kind }: { kind: "service" | "location" }
       {isFirstPage && <>
       {kind === "location" && <AreaCoverageSection locationSlug={slug} />}
       {relevantPhotos.length > 0 && <OwnerProjectGallery title={`${name} work in progress`} photos={relevantPhotos} />}
-      {kind === "location" && slug === "southampton" && <section className="section-block southampton-answer-section" aria-labelledby="southampton-answers-title">
-        <p className="eyebrow">Southampton directory guide</p><h2 id="southampton-answers-title">Find builders in Southampton</h2>
-        <p>Southampton Traders currently lists {relatedBuilders.length} business profiles assigned to the Southampton launch area, covering postcodes SO14–SO19. Browse Southampton builders and building contractors by the work listed on each profile, including home extensions, loft conversions, renovations, new builds, brickwork, roofing, plastering, groundworks, and kitchen or bathroom projects. Confirm the exact service and location directly with each company. Being listed is not an endorsement.</p>
-        <div className="southampton-answer-grid">
-          <article><h3>What building services can I browse?</h3><p>The current Southampton profiles list these categories:</p><ul>{southamptonServices.map((service) => <li key={service.slug}><Link href={crossLinkHref(service.slug)}>{serviceTrade(service.slug)} in Southampton</Link></li>)}</ul><p>Check each profile to confirm that its listed services suit your project.</p></article>
-          <article><h3>Does the directory list every Southampton builder?</h3><p>No. These are the current profiles assigned to this launch area, not a complete register of all Southampton builders or trades. Details and business availability can change.</p></article>
-          <article><h3>Does Southampton Traders recommend or vet builders?</h3><p>No. Profiles are informational and are based on public company or trade-source information. Confirm a company’s services, credentials, availability and project suitability directly before proceeding.</p></article>
-        </div>
-      </section>}
+      {kind === "location" && slug === "southampton" && <SouthamptonBuildersSnapshot />}
       {kind === "location" && <AreaDetailSection locationSlug={slug} />}
       {kind === "location" && <AreaCostSection locationSlug={slug} />}
       {kind === "service" && <ServiceCostSection serviceSlug={slug} title={`How much do ${name.toLowerCase()} cost in Southampton?`} />}
