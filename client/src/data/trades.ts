@@ -79,7 +79,9 @@ export const TRADE_TWELFTH_RESEARCH_DATE = "16 December 2026";
 export const TRADE_THIRTEENTH_RESEARCH_DATE = "17 December 2026";
 /** Fourteenth batch (chimney sweeps, flooring, painters, landscapers, appliance repair, gardeners). */
 export const TRADE_FOURTEENTH_RESEARCH_DATE = "18 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 18 December 2026";
+/** Fifteenth batch: town pages for skip hire, removals, carpenters, gardeners, fencing, flooring and driveways. */
+export const TRADE_FIFTEENTH_RESEARCH_DATE = "19 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 19 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -137,6 +139,7 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     southampton: { heading: "Flats and conservation areas in Southampton", body: "Many Southampton homes are flats, where the window frames are often part of the building the freeholder owns, so check your lease and get written consent before ordering. In conservation areas, and especially where an Article 4 direction applies, new windows on the front of a house may need planning permission, so check with Southampton City Council first. Replacement windows must meet building regulations: ask for the FENSA or Certass certificate when the job is finished." },
   },
   "fencing-contractors": {
+    eastleigh: { heading: "Boundaries and open-plan fronts in Eastleigh", body: "Before replacing a fence in Eastleigh, check your title plan to see who owns the boundary, and talk to your neighbour. On many newer estates around Boyatt Wood, Hedge End and Fair Oak, front gardens were built open plan and the deeds or a planning condition may ban front fences. Fences over 1 metre next to a road, or over 2 metres elsewhere, normally need planning permission from Eastleigh Borough Council." },
     "new-forest": { heading: "Commoners' animals and fencing in the New Forest", body: "Ponies, cattle and donkeys graze freely across much of the New Forest, so gates must be kept shut and gardens next to open forest need fencing that keeps them out. If your boundary adjoins Forestry England land, check who owns the fence before replacing it. Inside the National Park, a new fence or wall over 1 metre next to a road needs planning permission from the National Park Authority." },
   },
   "heating-engineers": {
@@ -162,6 +165,7 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     southampton: { heading: "Shared sewers and Southern Water in Southampton", body: "Southern Water is responsible for the public sewers in Southampton, including most shared drains and the lateral drain outside your property boundary. If a blockage affects neighbours too, or sits beyond your boundary, call Southern Water first, as clearing it is free. A drainage engineer's CCTV survey can show where the blockage is before you pay for repairs." },
   },
   gardeners: {
+    eastleigh: { heading: "Garden waste and larger plots in Eastleigh", body: "Eastleigh Borough Council runs a paid garden waste collection, so ask whether a gardener's price includes taking cuttings away and whether they hold a waste carrier registration, which you can check on the Environment Agency's public register. Many homes in Chandler's Ford and Bishopstoke have mature hedges and trees: check for tree preservation orders on the council's map before any major cutting." },
     southampton: { heading: "Green waste and small gardens in Southampton", body: "Southampton City Council collects garden waste only if you pay for its subscription service, so ask whether the gardener's price includes taking clippings away. Anyone who removes waste for you should be a registered waste carrier, which you can check on the Environment Agency's public register. Many terraced gardens have no side access, so ask how cuttings will be carried through." },
   },
   scaffolders: {
@@ -172,6 +176,7 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     southampton: { heading: "Flats, rounds and water-fed poles in Southampton", body: "Many Southampton window cleaners use water-fed poles, which reach several storeys from the ground, but high-rise flats usually need specialist access arranged by the building's managing agent. For houses, ask how often the round visits, whether frames and sills are included, and whether you can pay per clean. Check the cleaner holds public liability insurance." },
   },
   carpenters: {
+    eastleigh: { heading: "Doors, stairs and loft rooms in Eastleigh", body: "Much of Chandler's Ford and Eastleigh is 1930s to 1980s housing, where common jobs are replacing internal doors, opening up stairs and boarding or converting lofts. If a loft becomes a room or a door off a new stairway is changed, building regulations on fire doors and escape routes can apply, so ask whether Eastleigh Borough Council building control or an approved inspector needs to sign the work off." },
     southampton: { heading: "Period doors and fire doors in Southampton homes", body: "Victorian and Edwardian houses in areas such as Portswood, Shirley and Freemantle often have original panelled doors, skirting and stairs that can be repaired or matched rather than replaced. In houses converted to flats or HMOs, doors onto escape routes usually need to be fire doors, so ask the carpenter to confirm the rating and fitting before work starts." },
   },
   glaziers: {
@@ -188,10 +193,19 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     southampton: { heading: "Smoke control areas in Southampton", body: "Parts of Southampton are smoke control areas, so check the council's smoke control map for your address. Inside one, a wood burner or open fire must burn an authorised smokeless fuel, or be a Defra-exempt appliance burning dry wood, and smoke from a chimney can lead to a fine. Ask the sweep whether your stove is exempt, sweep at least once a year for wood, and keep the sweeping certificate, as many home insurers ask for one after a chimney fire." },
   },
   "flooring-fitters": {
+    eastleigh: { heading: "Showrooms and subfloors in Eastleigh", body: "Eastleigh has carpet and flooring showrooms as well as fitters who visit with samples, so ask whether the price includes underlay, gripper, door bars and taking up and disposing of the old floor. Many houses in Eastleigh and Chandler's Ford have suspended timber ground floors, so ask the fitter to check the boards and air bricks before laying vinyl or laminate, which can trap damp if the floor cannot breathe." },
     southampton: { heading: "Flats and acoustic underlay in Southampton", body: "Many Southampton homes are flats, and leases often ban hard floors or require an acoustic underlay so neighbours below are not disturbed. Check your lease, and the managing agent's rules, before choosing laminate, wood or LVT, and ask the fitter which underlay meets the requirement. In older terraces, ask whether the price includes levelling or replacing worn floorboards first." },
   },
   "skip-hire": {
+    fareham: { heading: "Skip permits and yards in Fareham", body: "In Fareham, Portchester and Titchfield, a skip on a road or pavement needs a permit from Hampshire County Council, which the skip company normally applies for, so book a few working days ahead and ask whether the permit and lights are in the price. A skip on your own drive needs no permit. Ask which yard or transfer station the waste goes to and for a waste transfer note, because you can be fined if your rubbish is fly-tipped." },
     "new-forest": { heading: "Skips on New Forest verges and roads", body: "A skip on a road, pavement or verge in the New Forest needs a skip licence from Hampshire County Council, and the council only issues them to skip companies on its approved list, so ask the firm to arrange it and to supply lights and cones. Inside the National Park, don't leave a skip on open forest or a grass verge where commoners' ponies and cattle graze: keep it on your own drive if you can, and ask whether the lorry can reach it down a narrow lane." },
+  },
+  removals: {
+    totton: { heading: "Moving in Totton and the Waterside", body: "Totton and the Waterside villages sit between the A35, the A36 and the M27, and many streets have narrow roads or shared parking. Ask the removal firm to visit or do a video survey so it can quote for the right size of lorry, and ask whether it needs a parking suspension from Hampshire County Council. For a piano or other heavy item, check the firm's goods-in-transit insurance limit before you book." },
+  },
+  "driveway-installers": {
+    romsey: { heading: "Conservation areas and drainage in Romsey", body: "Much of central Romsey is a conservation area, where Test Valley Borough Council may need to approve changes to a front garden, so check before replacing a frontage. Anywhere, a new or replaced front driveway over 5 square metres needs planning permission unless it is permeable or drains to a lawn or border, and a new dropped kerb needs Hampshire County Council's approval." },
+    fareham: { heading: "Permeable drives and dropped kerbs in Fareham", body: "In Fareham, Titchfield and Portchester, a new or replaced front driveway over 5 square metres needs planning permission from Fareham Borough Council unless it uses permeable paving or drains onto a lawn or border. Widening a drive onto the road also needs a dropped kerb application to Hampshire County Council, so ask the installer whether they handle it and include it in the price." },
   },
 };
 
@@ -6916,6 +6930,240 @@ export const traders: Trader[] = [
     sources: [
       { label: "Company website", href: "https://www.nightingalegroundcare.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/nightingalegroundcare" },
+    ],
+  },
+  {
+    slug: "zebra-waste-disposal-services",
+    trade: "skip-hire",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Zebra Waste Disposal Services",
+    area: "fareham",
+    address: "Broadcut, Wallington, Fareham, PO16 8ST",
+    phone: "01329 288517",
+    website: "https://www.zebrawaste.com/",
+    services: ["Skip hire (4, 6, 8 and 12 yard)", "Roll on roll off containers", "Trade waste bins", "Trade tipping for licensed carriers", "Recycled aggregates", "Site waste reports"],
+    credentials: [
+      { label: "Waste carrier licence", detail: "The website gives waste carrier licence CBDU94161 and Environment Agency permit YP3995HB." },
+      { label: "Limited company", detail: "Trades as part of Taurus Waste Recycling Ltd (company 01506942, active, incorporated 1980), according to its website and Companies House." },
+    ],
+    summary: "Zebra Waste Disposal Services runs a skip hire and waste yard at Broadcut in Wallington, Fareham, according to its website, which says it is the Fareham arm of Taurus Waste Recycling Ltd and part of the Collard Group. It lists 4, 6, 8 and 12 yard skips, roll on roll off containers, trade waste bins, trade tipping and recycled aggregates such as crushed brick and screened soil. The yard is open weekdays from 7am and on Saturday mornings.",
+    sources: [
+      { label: "Company website", href: "https://www.zebrawaste.com/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/01506942" },
+      { label: "Yell skip hire search, Fareham", href: "https://www.yell.com/s/skip+hire-fareham.html" },
+    ],
+  },
+  {
+    slug: "transable-piano-removals",
+    trade: "removals",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "TransAble Piano Removals (TA Pianos)",
+    area: "totton",
+    address: "Ringwood Road, Totton SO40",
+    phone: "023 8039 8514",
+    website: "https://www.transableremovals.co.uk/",
+    services: ["Piano removals", "Moving a piano between rooms", "Piano storage", "Tail-lift van and driver help service"],
+    credentials: [
+      { label: "Insurance", detail: "The website says the business is insured and can accept liability up to \u00a350,000, with public liability cover." },
+    ],
+    summary: "TransAble Piano Removals, also trading as TA Pianos, moves pianos to another property or to another room, according to its website, which also offers piano storage and a tail-lift van with a driver for customers who want help with a smaller move. Its Yell listing places it on Ringwood Road in Totton, and the website gives an office number and a mobile for Derek. It says it has over 30 years of experience.",
+    sources: [
+      { label: "Company website", href: "https://www.transableremovals.co.uk/" },
+      { label: "Yell removals search, Totton", href: "https://www.yell.com/s/removals-totton.html" },
+    ],
+  },
+  {
+    slug: "chandlers-ford-carpentry",
+    trade: "carpenters",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Chandlers Ford Carpentry",
+    area: "eastleigh",
+    address: "Chandler's Ford, Eastleigh",
+    phone: "023 8025 5712",
+    website: "https://www.chandlersfordcarpentry.com/",
+    services: ["Internal and external doors", "Kitchens and bathrooms", "Staircases", "Fitted wardrobes", "Decking", "Flooring and windows", "Bespoke furniture"],
+    credentials: [
+      { label: "Insurance", detail: "The website says the business is fully qualified with public liability insurance." },
+    ],
+    summary: "Chandlers Ford Carpentry is a carpentry and joinery business covering Chandler's Ford and the surrounding area, according to its website, which names Chris Dodds as the contact. It lists internal and external doors, kitchens, bathrooms, staircases, fitted wardrobes, decking, flooring, windows and bespoke furniture for homes and businesses. The website also gives a mobile, 07734 408702. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.chandlersfordcarpentry.com/" },
+      { label: "Yell carpenters search, Eastleigh", href: "https://www.yell.com/s/carpenters+and+joiners-eastleigh.html" },
+    ],
+  },
+  {
+    slug: "newberry-carpentry",
+    trade: "carpenters",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Newberry Carpentry",
+    area: "eastleigh",
+    address: "Chandler's Ford, Eastleigh",
+    phone: "07813 740985",
+    website: "https://www.newberrycarpentry.co.uk/",
+    services: ["Doors supplied and fitted", "Skirting and architrave", "Staircase renovation", "Made-to-measure units", "Bespoke carpentry"],
+    credentials: [
+      { label: "Experience", detail: "The website says the business has been trading for more than 40 years." },
+    ],
+    summary: "Newberry Carpentry is based in Chandler's Ford, according to its website, which names Chris as the contact and covers Winchester, Southampton and Eastleigh. It lists supplying and fitting doors, skirting and architrave, staircase renovation, made-to-measure units and bespoke carpentry. The website says the business has traded for more than 40 years and can also be found on Checkatrade. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.newberrycarpentry.co.uk/" },
+      { label: "Yell carpenters search, Eastleigh", href: "https://www.yell.com/s/carpenters+and+joiners-eastleigh.html" },
+    ],
+  },
+  {
+    slug: "cj-garden-services-ltd",
+    trade: "gardeners",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "CJ Garden Services Ltd",
+    area: "eastleigh",
+    address: "Eastleigh, SO50",
+    phone: "023 8063 2600",
+    website: "https://www.cjgardenservices.com/",
+    services: ["Lawn mowing", "Hedge trimming", "Weed removal and leaf clearance", "Overgrown garden clearance", "Turfing and planting", "Fencing and shingle paths", "Bin store cleaning"],
+    credentials: [
+      { label: "Limited company", detail: "C J Garden Services Limited, company 08224685, active, incorporated September 2012 (Companies House)." },
+      { label: "SafeContractor and Buy With Confidence", detail: "The website shows SafeContractor and Buy With Confidence logos and says the company is a registered waste carrier." },
+    ],
+    summary: "CJ Garden Services Ltd is an Eastleigh garden maintenance company established in 2001, according to its website. It lists lawn mowing, hedge trimming, weed removal, leaf clearance, overgrown garden clearance, rotovating, turfing, planting, fencing, shingle drives and paths, and bin store cleaning, with weekly, fortnightly or monthly visits. Companies House shows the limited company was incorporated in 2012 with a registered office in Chandler's Ford.",
+    sources: [
+      { label: "Company website", href: "https://www.cjgardenservices.com/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/08224685" },
+      { label: "Yell gardeners search, Eastleigh", href: "https://www.yell.com/s/gardeners-eastleigh.html" },
+    ],
+  },
+  {
+    slug: "beeline-fencing-ltd",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Beeline Fencing Ltd",
+    area: "eastleigh",
+    address: "Horton Heath, Eastleigh SO50",
+    phone: "023 8168 4135",
+    website: "https://www.beelinefencing.co.uk/",
+    services: ["Domestic fencing", "Commercial fencing", "Security fencing", "Gates"],
+    credentials: [
+      { label: "Limited company", detail: "Beeline Fencing Limited, company 09591832, active, incorporated May 2015 (Companies House)." },
+      { label: "CHAS and CSCS", detail: "The website shows CHAS and CSCS accreditation." },
+    ],
+    summary: "Beeline Fencing Ltd is based at Horton Heath, near Fair Oak in Eastleigh borough, according to its website and Companies House. It lists domestic, commercial and security fencing and gates, and says it has over 30 years of experience. It names Eastleigh, Southampton, Romsey, Winchester, Fareham, Petersfield and Stockbridge among the areas it covers, and is open Monday to Saturday.",
+    sources: [
+      { label: "Company website", href: "https://www.beelinefencing.co.uk/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/09591832" },
+      { label: "Yell fencing search, Eastleigh", href: "https://www.yell.com/s/fencing+services-eastleigh.html" },
+    ],
+  },
+  {
+    slug: "level-fencing",
+    trade: "fencing-contractors",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Level Fencing",
+    area: "eastleigh",
+    address: "Chandler's Ford, SO53",
+    phone: "023 8026 9607",
+    website: "",
+    services: ["Garden and picket fencing", "Gates", "Fence repairs", "Garden buildings and carports", "Patios and block paving", "Railway sleepers"],
+    credentials: [
+      { label: "Waste carrier and insurance", detail: "The website says the business is a licensed waste carrier with public and employers' liability insurance." },
+    ],
+    summary: "Level Fencing is a Chandler's Ford fencing and landscaping firm run by Rick Matthews, according to its website, which says it was established in 1980 and that he has been in the fencing trade for over 30 years. It lists garden and picket fencing, gates, fence repairs, garden buildings, carports, pergolas, patios, block paving and railway sleepers, and covers Chandler's Ford, Eastleigh, Winchester and Romsey. The website also gives a mobile, 07771 577576.",
+    sources: [
+      { label: "Company website", href: "http://level-fencing-eastleigh.co.uk" },
+      { label: "Yell fencing search, Eastleigh", href: "https://www.yell.com/s/fencing+services-eastleigh.html" },
+    ],
+  },
+  {
+    slug: "shaws-floors",
+    trade: "flooring-fitters",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Shaw's Floors",
+    area: "eastleigh",
+    address: "Unit 4, Stanstead Road, Boyatt Wood, Eastleigh, SO50 4RZ",
+    phone: "023 8061 2122",
+    website: "https://www.shaws-floors.co.uk/",
+    services: ["Carpets", "Vinyl", "Wood flooring", "Laminate", "Fitting", "Free measuring and quotes"],
+    credentials: [
+      { label: "Family run", detail: "The website describes the business as a family-run carpet and flooring specialist." },
+    ],
+    summary: "Shaw's Floors is a family-run carpet and flooring specialist at Stanstead Road in Boyatt Wood, Eastleigh, according to its website. It sells and fits carpets, vinyl, wood flooring and laminate, and offers free measuring and quotes. No accreditations or trading history were published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.shaws-floors.co.uk/" },
+      { label: "Yell flooring search, Eastleigh", href: "https://www.yell.com/s/flooring+services-eastleigh.html" },
+    ],
+  },
+  {
+    slug: "powell-paving-ltd",
+    trade: "driveway-installers",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Powell Paving Ltd",
+    area: "romsey",
+    address: "Romsey",
+    phone: "07428 016704",
+    website: "",
+    services: ["Block paving", "Patios and paving", "Tarmac and concrete driveways", "Gravel and shingle driveways", "Resin bond surfacing", "Driveway cleaning and sealing"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since September 2016, run by Glyn Powell and based in Romsey." },
+    ],
+    summary: "Powell Paving Ltd is a Romsey driveway and paving firm run by Glyn Powell, according to its Checkatrade profile, which says it has over 25 years of experience and has been a member since 2016. It lists block paving, patios, tarmac, concrete and gravel driveways, bonded aggregate and resin bond surfacing and driveway cleaning, plus groundwork, landscaping and fencing. The phone number is the one shown on Checkatrade search, and no website was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/powellpaving" },
+      { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
+    ],
+  },
+  {
+    slug: "custom-groundworks",
+    trade: "driveway-installers",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Custom Groundworks",
+    area: "fareham",
+    address: "Titchfield, Fareham",
+    phone: "07414 200730",
+    website: "",
+    services: ["Block paving", "Concrete driveways", "Porcelain and sandstone patios", "Gravel driveways", "Garden fencing", "Turf and artificial lawns", "Sleeper retaining walls"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2011 as a sole trader run by Martin Wale, based in Titchfield." },
+    ],
+    summary: "Custom Groundworks is a Titchfield driveway and groundworks business run by Martin Wale, according to its Checkatrade profile, which says it has traded since 2010 and been a member since 2011. It lists block paving, concrete and gravel driveways, driveway repairs, porcelain, sandstone and limestone patios, fencing, turf and artificial lawns, and sleeper retaining walls. The phone number is the one shown on Checkatrade search.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/customgroundworks" },
+      { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
+    ],
+  },
+  {
+    slug: "country-style-driveways",
+    trade: "driveway-installers",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Country Style Driveways",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07878 744027",
+    website: "",
+    services: ["Block paving", "Tarmac and concrete driveways", "Resin bound surfacing", "Patterned imprinted concrete", "Patios and paths", "Soakaways", "Hard landscaping"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2024 as a sole trader run by Michael Newbury, based in Southampton." },
+    ],
+    summary: "Country Style Driveways is a Southampton sole trader run by Michael Newbury, according to its Checkatrade profile, which says the business has traded since 1984. It lists block paving, tarmac, concrete and gravel driveways, resin bound surfacing, patterned imprinted concrete, permeable paving, patios, paths, soakaways, road markings and hard landscaping. The phone number is the one shown on Checkatrade search, and no website or street address was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/countrystyledriveways" },
+      { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
+    ],
+  },
+  {
+    slug: "stay-sure-drives-and-patios-ltd",
+    trade: "driveway-installers",
+    researchedOn: TRADE_FIFTEENTH_RESEARCH_DATE,
+    name: "Stay Sure Drives & Patios Ltd",
+    area: "hedge-end",
+    address: "Botley",
+    phone: "07846 727479",
+    website: "",
+    services: ["Block paving", "Resin bound surfacing", "Tarmac driveways", "Patterned imprinted concrete", "Patios and paving", "Driveway repairs and sealing", "Fencing and turfing"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2026, run by Patrick Connors and based in Botley." },
+    ],
+    summary: "Stay Sure Drives & Patios Ltd is a Botley driveway firm run by Patrick Connors, according to its Checkatrade profile, which shows membership since August 2026. It lists block paving, resin bound and resin bond surfacing, tarmac and gravel driveways, patterned imprinted concrete, permeable paving, patios, driveway repairs and sealing, plus fencing, turfing and landscaping. The phone number is the one shown on Checkatrade search, and no website was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/staysuredrivespatiosltd" },
+      { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
     ],
   },
 ];
