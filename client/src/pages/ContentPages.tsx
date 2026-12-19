@@ -31,18 +31,25 @@ const pages = {
     icon: "checks",
   },
   privacy: {
-    label: "Privacy information",
-    eyebrow: "Privacy information",
-    title: "How directory requests are handled.",
-    description: "Listing requests, contact messages and profile reports are emailed to the site owner. Nothing you type into a form is published or passed to a listed business.",
+    label: "Privacy policy",
+    eyebrow: "Privacy policy",
+    title: "How we handle your information.",
+    description: "What Southampton Traders collects, how forms are handled, how Google AdSense uses cookies to show ads on this site, and the choices you have.",
     icon: "privacy",
   },
   cookies: {
     label: "Cookies",
-    eyebrow: "Analytics and storage",
-    title: "Page analytics may be active; forms stay private.",
-    description: "The hosting platform currently enables Umami and Plausible analytics, including a contact-click event that records only whether a phone or company-website link was clicked.",
+    eyebrow: "Cookies and advertising",
+    title: "Cookies used on this site.",
+    description: "Southampton Traders is free to use and is supported by advertising from Google AdSense. This page explains the cookies Google may set, the browser storage the site itself uses, and how to change your choices.",
     icon: "cookies",
+  },
+  terms: {
+    label: "Terms of use",
+    eyebrow: "Terms of use",
+    title: "Using Southampton Traders.",
+    description: "The rules for using this free directory of Southampton and Hampshire trades, what the listings are and are not, and how to report a problem.",
+    icon: "steps",
   },
   contact: {
     label: "Contact",
@@ -62,7 +69,7 @@ export default function ContentPages() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
-  usePageMeta({ title: `${page?.label ?? "Information"} | Southampton Traders`, description: page?.description ?? "Information about Southampton Traders and its directory.", path: `/${slug ?? "information"}/`, noindex: slug !== "how-it-works" && slug !== "reviews" && slug !== "about" });
+  usePageMeta({ title: `${page?.label ?? "Information"} | Southampton Traders`, description: page?.description ?? "Information about Southampton Traders and its directory.", path: `/${slug ?? "information"}/`, noindex: !page });
   if (!page) return <NotFound />;
 
   const Icon = icons[page.icon];
@@ -72,6 +79,7 @@ export default function ContentPages() {
   const isHow = slug === "how-it-works";
   const isCookies = slug === "cookies";
   const isAbout = slug === "about";
+  const isTerms = slug === "terms";
   const profileCount = directoryProfileTotal();
   const sendFeedback = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -155,15 +163,32 @@ export default function ContentPages() {
       <h2>Contact messages and profile reports</h2><p>The contact form sends your name, email, subject and message. A profile report sends the profile address, the reason you chose, any details you add and your email if you give one. The owner uses them only to reply and to correct the directory.</p>
       <h2>Saved shortlist</h2><p>If you save profiles for comparison, the site stores only their public business-profile IDs in local storage in your current browser. This shortlist is not sent to the server.</p>
       <h2>Project brief builder and free tools</h2><p>The project brief and the free calculators and generators work in page memory only; they are not saved or sent anywhere. Copying places text on your device clipboard only when you choose that button.</p>
-      <h2>Security and analytics</h2><p>To limit automated messages, the server temporarily uses the connecting IP address in an in-memory rate limit; it is not stored with what you send. Form values are not sent to the configured Umami or Plausible analytics. The site records a contact-click event when a listed phone or company-website link is clicked; it sends only the click type, not a business name, phone number or form value. Standard hosting or CDN request logs may also process technical request data, including network information. See the <Link href="/cookies/">cookie information page</Link> for analytics-provider details.</p>
+      <h2>Advertising and Google AdSense</h2><p>Southampton Traders is free to use and shows ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
+      <p>You may opt out of personalised advertising by visiting Google's <a href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer">Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer">www.aboutads.info</a> or <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noreferrer">www.youronlinechoices.eu</a>. Read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">policies.google.com/technologies/partner-sites</a>.</p>
+      <p>Visitors in the UK, the EEA and Switzerland are asked for consent through Google's consent message before personalised ads or advertising cookies are used. If you decline, Google may still show non-personalised or limited ads, which use cookies only for purposes such as frequency capping, aggregated reporting and fraud prevention. You can change your choice at any time from the privacy and cookie settings link that Google shows on the page. See the <Link href="/cookies/">cookies page</Link> for more detail.</p>
+      <h2>Security and server logs</h2><p>To limit automated messages, the server temporarily uses the connecting IP address in an in-memory rate limit; it is not stored with what you send. The site does not currently run its own analytics. Our hosting and content-delivery provider (Cloudflare) processes standard technical request data, such as IP address, browser type and the page requested, to deliver and protect the site.</p>
       <h2>Directory decisions</h2><p>Submitting a request does not guarantee that a business will be listed. The site owner reviews the information before making any directory change.</p>
+      <h2>Your rights and contact</h2><p>Under UK data protection law you can ask what personal information we hold about you, ask us to correct or delete it, or object to how it is used. Southampton Traders is run by an individual based in Southampton. To make a request or ask a question about this policy, use the <Link href="/contact/">contact page</Link>. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/" target="_blank" rel="noreferrer">ico.org.uk</a>.</p>
+      <p>This policy was last updated on 19 December 2026.</p>
     </section>}
 
     {isCookies && <section className="policy-content">
-      <h2>Platform analytics</h2><p>This project currently has platform site analytics enabled. The hosting platform injects Umami and Plausible scripts to report site usage. These services may process page paths, referrals, browser or device categories, approximate region and engagement. Their network requests carry IP addresses; provider privacy notices describe how those are handled. The site also sends a “Contact Click” event to Plausible with one property indicating whether a listed phone link or company-website link was clicked. It does not include a builder name, phone number, email address, project description, credentials or other form values in that event. Clicks indicate an attempted contact hand-off, not a completed call, visit or lead. The site has no custom search, profile-view or quote-submission analytics events.</p>
-      <p>Read the providers’ notices: <a href="https://umami.is/privacy" target="_blank" rel="noreferrer">Umami privacy notice</a> and <a href="https://plausible.io/data-policy" target="_blank" rel="noreferrer">Plausible data policy</a>. The owner can change the platform analytics setting. Hosting and CDN logs may still process standard technical request information.</p>
-      <h2>Cookies and advertising</h2><p>The directory does not configure advertising pixels. Sponsored listings are on-site promotional placements; this website does not currently process payment for them. The analytics providers describe cookieless analytics, but this notice does not claim that all platform or CDN technical storage or request processing is disabled. Review the provider notices and current platform setting before changing analytics or adding new tracking.</p>
-      <h2>Future changes</h2><p>If additional analytics, non-essential cookies or tracking are added later, the owner should review the purpose, provider, consent requirements, retention, privacy notice and cookie controls before launch.</p>
+      <h2>Advertising cookies (Google AdSense)</h2><p>This site uses Google AdSense to show ads, which pays for running the directory. Google and its partners may use cookies and similar technologies to show ads, limit how often you see the same ad, measure ad performance and detect fraud. Where you agree, they may also use them to show ads based on your visits to this and other websites.</p>
+      <p>Visitors in the UK, the EEA and Switzerland see Google's consent message on their first visit and can accept, decline or manage options. Personalised advertising cookies are only used if you consent. You can change your choice later from the privacy and cookie settings link that Google shows on the page.</p>
+      <p>To learn more or opt out of personalised ads, visit <a href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer">Google Ads Settings</a>, read <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noreferrer">how Google uses cookies in advertising</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">how Google uses information from sites that use its services</a>, or use <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noreferrer">www.youronlinechoices.eu</a>.</p>
+      <h2>Storage the site itself uses</h2><p>If you use "Save to shortlist", the site keeps the IDs of the public profiles you saved in your browser's local storage so the shortlist works when you come back. It is never sent to our server, and you can clear it by emptying the shortlist or your browser storage. The site sets no cookies of its own and does not currently run any analytics.</p>
+      <h2>Managing cookies in your browser</h2><p>Most browsers let you block or delete cookies in their settings. Blocking all cookies may stop some parts of websites working, but this directory, its search and its free tools work without them.</p>
+      <p>See the <Link href="/privacy/">privacy policy</Link> for how forms and personal information are handled. Last updated 19 December 2026.</p>
+    </section>}
+
+    {isTerms && <section className="policy-content">
+      <h2>What this site is</h2><p>Southampton Traders is a free directory of builders and other trades working in Southampton and South Hampshire. Profiles are compiled from public sources, such as each business's own website, Companies House and trade registers. A listing is not a recommendation, endorsement, guarantee or verification of insurance, quality or price.</p>
+      <h2>Your own checks</h2><p>You choose and contract with a business yourself. Before hiring anyone, confirm their details, insurance and memberships, get written quotes and agree a written contract. Our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> explains how. We are not a party to any agreement between you and a business and are not responsible for work they carry out.</p>
+      <h2>Accuracy</h2><p>We re-check listings each month, but public details change. If something is wrong, use "Report a profile detail" on the profile or the <Link href="/contact/">contact page</Link> and we will check and correct it. Businesses can <Link href="/claim-your-listing/">claim their listing</Link> or ask to be removed.</p>
+      <h2>Free tools and guides</h2><p>Cost calculators and guides give general information for planning only. Prices are estimates, not quotes, and guides are not legal, planning or financial advice.</p>
+      <h2>Advertising and sponsored listings</h2><p>The site shows ads from Google AdSense and may show clearly labelled sponsored listings. Ads and sponsored placements are not recommendations. See the <Link href="/privacy/">privacy policy</Link> and <Link href="/cookies/">cookies page</Link>.</p>
+      <h2>Acceptable use</h2><p>Do not copy the directory in bulk, submit false information, or use the forms to send spam. We may decline or remove any listing or submission.</p>
+      <h2>Changes</h2><p>We may update these terms. The current version is always on this page. Last updated 19 December 2026.</p>
     </section>}
 
     {isContact && <section className="policy-content">
