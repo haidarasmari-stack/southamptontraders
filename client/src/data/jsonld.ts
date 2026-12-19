@@ -1,4 +1,4 @@
-import { MERGED_SERVICE_TRADES, serviceName, type BuilderProfile } from "@/data/catalog";
+import { locations, MERGED_SERVICE_TRADES, serviceName, type BuilderProfile } from "@/data/catalog";
 import { builderProfileMeta, profileLocality } from "@/lib/seo";
 import { getProfileDetails } from "@/data/profileDetails";
 
@@ -56,7 +56,8 @@ export function builderProfileBreadcrumbItems(row: BuilderProfile, profileUrl: s
   return [
     { name: "Home", url: `${origin}/`, href: "/" },
     ...(serviceSlug ? [serviceCrumb(serviceSlug, origin)] : []),
-    { name: row.Primary_Location, url: `${origin}/locations/${areaSlug}/`, href: `/locations/${areaSlug}/` },
+    // "Builders in Southampton" rather than just "Southampton": the link text on every profile names the search the area page targets.
+    { name: `Builders in ${locations.find((location) => location.slug === areaSlug)?.name ?? row.Primary_Location}`, url: `${origin}/locations/${areaSlug}/`, href: `/locations/${areaSlug}/` },
     { name: row.Business_Name, url: profileUrl },
   ];
 }
@@ -81,6 +82,8 @@ export function buildSouthamptonLandingJsonLd(
   profiles: Array<Pick<BuilderProfile, "Business_Name" | "slug">>,
   /** All profiles in the area, when `profiles` is only the first page of them. */
   totalProfiles = profiles.length,
+  /** ISO date the listings last changed, shown as the page's dateModified. */
+  dateModified?: string,
 ) {
   const origin = siteOrigin.replace(/\/$/, "");
   const organizationId = `${origin}/#organization`;
@@ -101,6 +104,7 @@ export function buildSouthamptonLandingJsonLd(
         "@id": pageId,
         url: pageUrl,
         name: "Builders in Southampton | Southampton Traders",
+        ...(dateModified ? { dateModified } : {}),
         description: `A directory of ${totalProfiles} builder profiles assigned to the Southampton launch area. Each profile is researched from public records; confirm details directly with each company.`,
         isPartOf: { "@id": `${origin}/#website` },
         publisher: { "@id": organizationId },

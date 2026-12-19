@@ -1050,3 +1050,12 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mega-panel, .mobile-drawer { animation: none; }
 }
+
+/* Southampton builders at a glance */
+.snapshot-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.snapshot-stats > div { padding: 14px; border: 1px solid var(--line); background: #fff; }
+.snapshot-stats strong { display: block; font-family: var(--font-display); font-size: 1.8rem; line-height: 1.1; color: var(--green); }
+.snapshot-stats span { color: var(--muted); font-size: .8rem; }
+.southampton-answer-section > h3 { margin: 22px 0 6px; font-size: 1.1rem; }
+@media (max-width: 700px) { .snapshot-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.southampton-answer-section .data-table a, .southampton-answer-section > p a { color: var(--green); font-weight: 700; text-underline-offset: 3px; }

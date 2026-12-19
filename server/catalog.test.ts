@@ -91,7 +91,7 @@ describe("researched builder catalog", () => {
     expect(items.map((item) => item.name)).toEqual([
       "Home",
       services.find((service) => service.slug === builder.primaryServiceSlug)?.name,
-      builder.Primary_Location,
+      `Builders in ${locations.find((location) => location.slug === builder.locationSlugs[0])?.name}`,
       builder.Business_Name,
     ]);
     expect(items.map((item) => item.url)).toEqual([
