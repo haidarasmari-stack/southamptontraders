@@ -81,7 +81,9 @@ export const TRADE_THIRTEENTH_RESEARCH_DATE = "17 December 2026";
 export const TRADE_FOURTEENTH_RESEARCH_DATE = "18 December 2026";
 /** Fifteenth batch: town pages for skip hire, removals, carpenters, gardeners, fencing, flooring and driveways. */
 export const TRADE_FIFTEENTH_RESEARCH_DATE = "19 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 19 December 2026";
+/** Sixteenth batch: town pages for removals, heating, pest control, chimney sweeps, garage doors and drainage. */
+export const TRADE_SIXTEENTH_RESEARCH_DATE = "20 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 20 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -143,6 +145,7 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     "new-forest": { heading: "Commoners' animals and fencing in the New Forest", body: "Ponies, cattle and donkeys graze freely across much of the New Forest, so gates must be kept shut and gardens next to open forest need fencing that keeps them out. If your boundary adjoins Forestry England land, check who owns the fence before replacing it. Inside the National Park, a new fence or wall over 1 metre next to a road needs planning permission from the National Park Authority." },
   },
   "heating-engineers": {
+    winchester: { heading: "Oil, LPG and listed homes around Winchester", body: "Many villages around Winchester, such as Itchen Abbas, Sparsholt and Crawley, are off the gas grid and use oil or LPG, so check the engineer is OFTEC registered for oil or Gas Safe registered for LPG as well as natural gas. In the city's conservation area or a listed building, ask whether a new flue or heat pump needs consent from Winchester City Council before work starts." },
     southampton: { heading: "Flats, flues and older boilers in Southampton", body: "Many Southampton homes are flats or terraces where a new boiler's flue has to go through a wall near windows, doors or a neighbour's boundary, and the rules on flue position are strict. Ask the engineer to check the flue route at the survey. If you rent your home out, the landlord gas safety record must be renewed every 12 months, and Southampton City Council licenses many houses in multiple occupation, which also need it." },
   },
   cleaners: {
@@ -162,6 +165,7 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     southampton: { heading: "Solid walls, condensation and rented homes in Southampton", body: "Many Victorian and Edwardian terraces in Shirley, Freemantle and Portswood have solid brick walls with no cavity, where damp is often caused by condensation, leaking gutters or high ground levels rather than rising damp. Ask for a survey that names the cause before agreeing to an injected damp course. If you rent and the landlord does not act, Southampton City Council's private sector housing team can inspect." },
   },
   "drainage-engineers": {
+    "new-forest": { heading: "Septic tanks, soakaways and off-mains homes in the New Forest", body: "Many New Forest homes are not on mains sewers and use a septic tank, cesspit or small treatment plant. The general binding rules mean a septic tank may need replacing or upgrading when the home is sold or when it fails, so ask the drainage engineer about this, and ask for a written report from any CCTV survey. Wet ground and high water tables in parts of the Forest can also affect soakaways." },
     southampton: { heading: "Shared sewers and Southern Water in Southampton", body: "Southern Water is responsible for the public sewers in Southampton, including most shared drains and the lateral drain outside your property boundary. If a blockage affects neighbours too, or sits beyond your boundary, call Southern Water first, as clearing it is free. A drainage engineer's CCTV survey can show where the blockage is before you pay for repairs." },
   },
   gardeners: {
@@ -186,10 +190,12 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     southampton: { heading: "Victorian walls and lime plaster in Southampton", body: "Many terraced houses in Shirley, Portswood, Freemantle and Bevois Valley have solid brick walls and original lime plaster. Patching them with modern gypsum can trap moisture and cause blown plaster or damp patches. Ask the plasterer whether they work with lime, and whether a wall really needs hacking off or just a skim. Artex in older homes may contain asbestos, so have it tested before it is sanded." },
   },
   "pest-control": {
+    "new-forest": { heading: "Wildlife, bats and rural pests in the New Forest", body: "Homes in the New Forest often back onto woodland and fields, so rats, mice, squirrels and moles are common, and bats roost in many roofs and outbuildings. All bat species are protected, so ask the contractor how they check for bats before proofing a loft or treating a roof space. New Forest District Council does not run a full pest service for every pest, so compare a private firm's price and ask which treatments are safe around pets and livestock." },
     southampton: { heading: "Council pest control and rented homes in Southampton", body: "Southampton City Council runs its own paid pest control service, so compare its price with a private firm's for rats, mice, wasps or bed bugs. If you rent, check your tenancy: landlords usually have to deal with infestations caused by the building, such as rats getting in through gaps or drains, while tenants may be asked to deal with fleas or wasps. Ask which products will be used and how long children and pets must stay out." },
     eastleigh: { heading: "Rats, drains and gardens in Eastleigh", body: "Eastleigh Borough Council offers its own pest control for some pests, so it is worth comparing prices. Rats in gardens often come from broken drains or sewers, so ask the controller whether they will check for a drain defect and proof entry points, not only lay bait. Ask how bait boxes will be kept away from pets, children and wildlife, and how many return visits the price includes." },
   },
   "chimney-sweeps": {
+    "new-forest": { heading: "Wood burners, thatch and holiday lets in the New Forest", body: "Many New Forest homes heat with wood burners or open fires and some are thatched, where a chimney fire is a serious risk, so ask how often the sweep recommends sweeping for the fuel you burn and get a sweeping certificate each time. Insurers and holiday let agents often ask for that certificate. If you are fitting a new stove, use a HETAS registered installer so the work is notified to building control." },
     southampton: { heading: "Smoke control areas in Southampton", body: "Parts of Southampton are smoke control areas, so check the council's smoke control map for your address. Inside one, a wood burner or open fire must burn an authorised smokeless fuel, or be a Defra-exempt appliance burning dry wood, and smoke from a chimney can lead to a fine. Ask the sweep whether your stove is exempt, sweep at least once a year for wood, and keep the sweeping certificate, as many home insurers ask for one after a chimney fire." },
   },
   "flooring-fitters": {
@@ -201,11 +207,15 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     "new-forest": { heading: "Skips on New Forest verges and roads", body: "A skip on a road, pavement or verge in the New Forest needs a skip licence from Hampshire County Council, and the council only issues them to skip companies on its approved list, so ask the firm to arrange it and to supply lights and cones. Inside the National Park, don't leave a skip on open forest or a grass verge where commoners' ponies and cattle graze: keep it on your own drive if you can, and ask whether the lorry can reach it down a narrow lane." },
   },
   removals: {
+    southampton: { heading: "Flats, parking and student moves in Southampton", body: "Many Southampton homes are flats or terraces with permit parking, so ask whether the removal firm will arrange a parking suspension from Southampton City Council and how it handles stairs and lifts. The end of June and early September are busy with student moves around Portswood and Highfield, so book early then. Ask for the goods in transit and public liability cover in writing, and check whether storage is priced by the week or the month." },
     totton: { heading: "Moving in Totton and the Waterside", body: "Totton and the Waterside villages sit between the A35, the A36 and the M27, and many streets have narrow roads or shared parking. Ask the removal firm to visit or do a video survey so it can quote for the right size of lorry, and ask whether it needs a parking suspension from Hampshire County Council. For a piano or other heavy item, check the firm's goods-in-transit insurance limit before you book." },
   },
   "driveway-installers": {
     romsey: { heading: "Conservation areas and drainage in Romsey", body: "Much of central Romsey is a conservation area, where Test Valley Borough Council may need to approve changes to a front garden, so check before replacing a frontage. Anywhere, a new or replaced front driveway over 5 square metres needs planning permission unless it is permeable or drains to a lawn or border, and a new dropped kerb needs Hampshire County Council's approval." },
     fareham: { heading: "Permeable drives and dropped kerbs in Fareham", body: "In Fareham, Titchfield and Portchester, a new or replaced front driveway over 5 square metres needs planning permission from Fareham Borough Council unless it uses permeable paving or drains onto a lawn or border. Widening a drive onto the road also needs a dropped kerb application to Hampshire County Council, so ask the installer whether they handle it and include it in the price." },
+  },
+  "garage-door-specialists": {
+    southampton: { heading: "Measuring, parking and electric doors in Southampton", body: "Many Southampton garages are in rear courts or blocks, where the opening may be narrower than a modern car needs, so ask the installer to measure before you choose a door and to say whether a roller or sectional door would gain width or headroom. An electric door should have safety edges or photocells and a manual release for a power cut, and the fitter should show you how to use it." },
   },
 };
 
@@ -7164,6 +7174,184 @@ export const traders: Trader[] = [
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/staysuredrivespatiosltd" },
       { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
+    ],
+  },
+
+  {
+    slug: "home-run-removals",
+    trade: "removals",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "Home Run Removals",
+    area: "southampton",
+    address: "Woolston, Southampton SO19",
+    phone: "07742 585609",
+    website: "https://homerunremovals.com/",
+    services: ["House removals", "Commercial removals", "Long-distance moves in England, Wales and Scotland", "Storage", "Furniture dismantling and reassembly", "Video surveys"],
+    credentials: [
+      { label: "Insurance", detail: "The website says the business carries \u00a310,000 goods in transit cover and \u00a32 million public liability insurance." },
+    ],
+    summary: "Home Run Removals is a removals business based in Woolston, Southampton, according to its website, which names Matt Jullien as the person trading as Home Run Removals and says it has been moving people since 2013. It lists house and business moves, long-distance moves across England, Wales and Scotland, storage, furniture dismantling and reassembly, and self-service video surveys for quotes. Yell also lists the business in Southampton.",
+    sources: [
+      { label: "Company website", href: "https://homerunremovals.com/" },
+      { label: "Yell removals search, Southampton", href: "https://www.yell.com/s/removals-southampton.html" },
+    ],
+  },
+  {
+    slug: "wmw-plumbing-and-heating",
+    trade: "heating-engineers",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "WMW Plumbing and Heating Ltd",
+    area: "winchester",
+    address: "Itchen Abbas, Winchester SO21",
+    phone: "07846 526516",
+    website: "https://www.wmwheating.co.uk/",
+    services: ["Gas boilers", "Hot water cylinders", "Plumbing and heating systems", "Underfloor heating", "Breakdowns and emergencies", "Landlord gas safety certificates"],
+    credentials: [
+      { label: "Gas Safe registered", detail: "The website says the business is Gas Safe registered. Check the engineer's card or the Gas Safe Register before work starts." },
+      { label: "Limited company", detail: "WMW Plumbing & Heating Ltd, company 11993613, active, incorporated May 2019, registered at Itchen Abbas, Winchester (Companies House)." },
+    ],
+    summary: "WMW Plumbing and Heating Ltd is a heating and plumbing company at Itchen Abbas, just north-east of Winchester, according to its website and Companies House. It lists gas boilers and hot water cylinders, plumbing and heating systems, underfloor heating, breakdowns and emergencies, landlord gas safety certificates and bespoke installations. The website gives a mobile number and says the business is Gas Safe registered.",
+    sources: [
+      { label: "Company website", href: "https://www.wmwheating.co.uk/" },
+      { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/11993613" },
+      { label: "Yell heating engineers search, Winchester", href: "https://www.yell.com/s/heating+engineers-winchester.html" },
+    ],
+  },
+  {
+    slug: "winchester-gas",
+    trade: "heating-engineers",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "Winchester Gas",
+    area: "winchester",
+    address: "Sarum Road, Winchester SO22",
+    phone: "01962 453340",
+    website: "https://winchestergas.co.uk/",
+    services: ["Boiler servicing, repair and replacement", "Gas, oil, LPG and pellet heating", "Water heaters", "Warm air heating", "Gas fires", "Commercial and catering gas work"],
+    credentials: [
+      { label: "Gas Safe registered", detail: "The website shows the Gas Safe Register logo. Check the engineer's card or the Gas Safe Register before work starts." },
+      { label: "Trade memberships", detail: "The website shows CHAS, NCASS, HHIC and Federation of Small Businesses logos." },
+    ],
+    summary: "Winchester Gas, which Yell also lists as Brecon Boilers, is a heating business on Sarum Road in Winchester, according to its website. It lists boiler servicing, repairs and replacements, domestic and commercial heating, gas, oil, LPG and pellet systems, water heaters, warm air heating and gas fires, as well as gas work for catering businesses and events. The website says it has more than 25 years of experience.",
+    sources: [
+      { label: "Company website", href: "https://winchestergas.co.uk/" },
+      { label: "Yell heating engineers search, Winchester", href: "https://www.yell.com/s/heating+engineers-winchester.html" },
+    ],
+  },
+  {
+    slug: "pests-birds-and-bugs",
+    trade: "pest-control",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "Pests, Birds & Bugs Ltd",
+    area: "new-forest",
+    address: "Ringwood BH24",
+    phone: "01425 200370",
+    website: "https://www.pestsbirdsandbugs.co.uk/",
+    services: ["Rats and mice", "Wasp and bee nests", "Bird proofing, including solar panel pigeon proofing", "Moles, rabbits and squirrels", "Insects such as fleas, moths and cockroaches", "Fumigation"],
+    credentials: [
+      { label: "RSPH Level 2", detail: "Checkatrade says Peter and Elizabeth are qualified pest controllers at Royal Society for Public Health Level 2." },
+      { label: "BPCA (self-certified)", detail: "Checkatrade lists British Pest Control Association membership as self-certified, not verified by Checkatrade." },
+    ],
+    summary: "Pests, Birds & Bugs Ltd is a pest control company based in Ringwood that serves the New Forest and nearby areas, according to its website, which also gives local numbers for Lymington, Christchurch and Southampton. It deals with rats, mice, wasps, bees, moles, rabbits, squirrels, insects and birds, including pigeon proofing under solar panels. Its Checkatrade profile names Peter Cherry and shows membership since April 2018.",
+    sources: [
+      { label: "Company website", href: "https://www.pestsbirdsandbugs.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/pestsbirdsandbugs" },
+    ],
+  },
+  {
+    slug: "new-forest-woodburning-stoves-and-repairs",
+    trade: "chimney-sweeps",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "New Forest Woodburning Stoves & Repairs",
+    area: "new-forest",
+    address: "Pennington, Lymington SO41",
+    phone: "07450 310402",
+    website: "",
+    services: ["Chimney sweeping", "Wood burning stove installation", "Chimney relining", "Fireplaces and surrounds", "Rayburn and range cooker servicing"],
+    credentials: [
+      { label: "HETAS approved installer", detail: "Checkatrade shows a verified HETAS approved installer registration, plus self-certified HETAS chimney sweep and chimney installer entries." },
+    ],
+    summary: "New Forest Woodburning Stoves & Repairs is a stove and chimney business based in Pennington, near Lymington, according to its Checkatrade profile, which names Owen Chislett-Bruce and shows membership since February 2023. It lists chimney sweeping, wood burning stove installation, chimney relining, fireplaces and surrounds, and Rayburn and range cooker servicing. The phone number is the one shown on Checkatrade search, and no website was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/newforestwoodburningstovesandrepairs" },
+      { label: "Checkatrade chimney sweeps search, New Forest", href: "https://www.checkatrade.com/Search/Chimney-Sweep/in/New-Forest" },
+    ],
+  },
+  {
+    slug: "south-coast-property-services",
+    trade: "garage-door-specialists",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "South Coast Property Services Ltd",
+    area: "southampton",
+    address: "Southampton",
+    phone: "0800 078 6858",
+    website: "https://www.southcoastpropertyservicesltd.com/",
+    services: ["Up and over, sectional, roller and side-hinged garage doors", "Garage door servicing and repairs", "Electric door operators", "Commercial roller shutters", "Garage conversions", "Security shutters and grilles"],
+    credentials: [
+      { label: "Limited company", detail: "South Coast Property Services Ltd, company 05581387, incorporated October 2005, registered in Totton (Companies House)." },
+      { label: "Checkatrade member", detail: "Checkatrade shows membership since September 2009, run by Neil Coward and based in Southampton." },
+    ],
+    summary: "South Coast Property Services Ltd fits, services and repairs garage doors from offices in Southampton and Bournemouth, according to its website, and covers Hampshire, Dorset and Wiltshire. It lists up and over, sectional, roller and side-hinged doors, electric operators, commercial roller shutters, security shutters and garage conversions. Its Checkatrade profile names Neil Coward and shows membership since September 2009.",
+    sources: [
+      { label: "Company website", href: "https://www.southcoastpropertyservicesltd.com/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/southcoastproperty" },
+      { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=south+coast+property+services+ltd" },
+    ],
+  },
+  {
+    slug: "forest-garage-doors-and-windows",
+    trade: "garage-door-specialists",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "Forest Garage Doors & Windows",
+    area: "new-forest",
+    address: "Ringwood BH24",
+    phone: "01425 473446",
+    website: "https://www.forestwindowsanddoors.co.uk/",
+    services: ["Garage door supply and fitting", "Electric garage doors", "Garage door servicing and repairs", "Windows and doors", "Conservatories"],
+    credentials: [
+      { label: "Buy With Confidence", detail: "The website says the business is approved under the Buy With Confidence scheme run with Hampshire Trading Standards; Checkatrade also lists it, with CSCS and Certass." },
+    ],
+    summary: "Forest Garage Doors & Windows is based in Ringwood, according to its website, which says it has more than 30 years of experience fitting garage doors. It supplies, fits, services and repairs manual and electric garage doors, and also fits windows, doors and conservatories. Its Checkatrade profile names Stuart Witcomb and shows membership since June 2011. The website also gives a mobile, 07919 903307.",
+    sources: [
+      { label: "Company website", href: "https://www.forestwindowsanddoors.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/forestgaragedoorsandwindows" },
+    ],
+  },
+  {
+    slug: "d-hughes-plastering",
+    trade: "plasterers",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "D Hughes",
+    area: "southampton",
+    address: "Southampton",
+    phone: "07307 211837",
+    website: "",
+    services: ["Plastering and skimming", "Rendering and K Rend", "Lath and waterproof plastering", "Dry lining", "Artex and coving", "Plaster mouldings"],
+    credentials: [
+      { label: "City and Guilds", detail: "Checkatrade lists a City and Guilds qualification." },
+    ],
+    summary: "D Hughes is a Southampton plasterer run by David Hughes, according to his Checkatrade profile, which shows membership since September 2009. He lists plastering, skimming, rendering including K Rend, lath plastering, waterproof plastering, dry lining, artex, coving and plaster mouldings. The phone number is the one shown on Checkatrade search, and no website was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dhughes" },
+      { label: "Checkatrade plasterers search, Totton", href: "https://www.checkatrade.com/Search/Plasterer/in/Totton" },
+    ],
+  },
+  {
+    slug: "hassle-free-drainage",
+    trade: "drainage-engineers",
+    researchedOn: TRADE_SIXTEENTH_RESEARCH_DATE,
+    name: "Hassle Free Drainage",
+    area: "new-forest",
+    address: "Fordingbridge SP6",
+    phone: "07463 599428",
+    website: "",
+    services: ["Blocked drains and 24 hour clearance", "CCTV drain surveys", "Drain repair, relining and installation", "Soakaway clearance", "Septic tanks and treatment plants", "Sewage pumps"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Checkatrade shows a sole trader run by Nicholas Holloway, based in Fordingbridge, with membership since 2026." },
+    ],
+    summary: "Hassle Free Drainage is a drainage business based in Fordingbridge, on the western edge of the New Forest, according to its Checkatrade profile, which names Nicholas Holloway and shows that he joined in 2026. It lists blocked drain clearance, CCTV surveys, drain repair, relining and installation, soakaway clearance, septic tank and treatment plant work and sewage pumps. The phone number is the one shown on Checkatrade search, and no website was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/hasslefreedrainage" },
+      { label: "Checkatrade drain installation search, Lymington", href: "https://www.checkatrade.com/Search/Drain-Installation/in/Lymington?page=2" },
     ],
   },
 ];
