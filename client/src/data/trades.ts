@@ -83,7 +83,9 @@ export const TRADE_FOURTEENTH_RESEARCH_DATE = "18 December 2026";
 export const TRADE_FIFTEENTH_RESEARCH_DATE = "19 December 2026";
 /** Sixteenth batch: town pages for removals, heating, pest control, chimney sweeps, garage doors and drainage. */
 export const TRADE_SIXTEENTH_RESEARCH_DATE = "20 December 2026";
-export const TRADE_LISTINGS_CHECKED = "9 to 20 December 2026";
+/** Seventeenth batch (daily run, 21 December 2026, see research/trades-2026-12-21.md). */
+export const TRADE_SEVENTEENTH_RESEARCH_DATE = "21 December 2026";
+export const TRADE_LISTINGS_CHECKED = "9 to 21 December 2026";
 
 /**
  * Local notes for trade-in-town pages: facts specific to that town that change what a homeowner
@@ -109,6 +111,7 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     winchester: { heading: "Listed buildings and conservation areas in Winchester", body: "Much of central Winchester is a conservation area and the district has many listed buildings. Rewiring a listed building can need listed building consent if it affects historic fabric, such as chasing old plaster, lifting historic floors or fitting new external lights. Ask Winchester City Council before work starts, and ask the electrician whether they have rewired period homes before." },
   },
   "painters-and-decorators": {
+    fareham: { heading: "Salt air and exterior paint in Fareham", body: "Homes near the water in Titchfield, Hill Head, Stubbington and Portchester get salt air and wind, which wear exterior paint, timber windows and fascias faster than inland. Ask what preparation and paint system the decorator will use outdoors and how long they expect it to last. Exterior work is weather dependent, so agree what happens to the dates if it rains." },
     southampton: { heading: "Fire doors in Southampton flats and shared houses", body: "Many Southampton homes are flats or houses in multiple occupation with fire doors. Fire doors have intumescent strips and smoke seals in the edge or frame that must not be painted over, and the doors should still close fully on their own afterwards. If you are a landlord or live in a flat, tell the decorator which doors are fire doors before work starts." },
   },
   landscapers: {
@@ -162,6 +165,8 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     southampton: { heading: "Repair or replace, and who made the machine, in Southampton", body: "Before booking a repair, check whether the appliance is still under the maker's guarantee or an extended warranty, as an independent repair can void it. Ask for the call-out charge and whether it is deducted from the repair, and get the model and serial number ready so the engineer can bring the right part. Many Southampton flats have washing machines in small kitchens, so check access and parking for the visit." },
   },
   "damp-proofing-specialists": {
+    "new-forest": { heading: "Older cottages and breathable walls in the New Forest", body: "Many New Forest cottages have solid walls, lime mortar or cob, which need to breathe. Modern cement render, plastic paint or injected chemical damp courses can trap moisture in these walls and make damp worse, so ask whether the surveyor has worked on traditional buildings. Listed buildings need consent from the National Park Authority or the district council before most treatments." },
+    fareham: { heading: "Independent surveys and coastal damp in Fareham", body: "Homes near the coast in Fareham, Portchester and Hill Head can suffer from wind-driven rain and condensation as well as rising damp. A survey from a firm that also sells the treatment may not be independent, so ask what is causing the damp before agreeing to a chemical damp course, and whether a guarantee is insurance backed if the firm stops trading." },
     southampton: { heading: "Solid walls, condensation and rented homes in Southampton", body: "Many Victorian and Edwardian terraces in Shirley, Freemantle and Portswood have solid brick walls with no cavity, where damp is often caused by condensation, leaking gutters or high ground levels rather than rising damp. Ask for a survey that names the cause before agreeing to an injected damp course. If you rent and the landlord does not act, Southampton City Council's private sector housing team can inspect." },
   },
   "drainage-engineers": {
@@ -180,6 +185,7 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
     southampton: { heading: "Flats, rounds and water-fed poles in Southampton", body: "Many Southampton window cleaners use water-fed poles, which reach several storeys from the ground, but high-rise flats usually need specialist access arranged by the building's managing agent. For houses, ask how often the round visits, whether frames and sills are included, and whether you can pay per clean. Check the cleaner holds public liability insurance." },
   },
   carpenters: {
+    winchester: { heading: "Period joinery and listed buildings in Winchester", body: "Winchester has many period homes with original sash windows, panelled doors and staircases, and much of the city centre is a conservation area. Replacing original windows or doors on a listed building needs listed building consent from Winchester City Council, so ask whether the carpenter can repair rather than replace, and check with the council before work starts." },
     eastleigh: { heading: "Doors, stairs and loft rooms in Eastleigh", body: "Much of Chandler's Ford and Eastleigh is 1930s to 1980s housing, where common jobs are replacing internal doors, opening up stairs and boarding or converting lofts. If a loft becomes a room or a door off a new stairway is changed, building regulations on fire doors and escape routes can apply, so ask whether Eastleigh Borough Council building control or an approved inspector needs to sign the work off." },
     southampton: { heading: "Period doors and fire doors in Southampton homes", body: "Victorian and Edwardian houses in areas such as Portswood, Shirley and Freemantle often have original panelled doors, skirting and stairs that can be repaired or matched rather than replaced. In houses converted to flats or HMOs, doors onto escape routes usually need to be fire doors, so ask the carpenter to confirm the rating and fitting before work starts." },
   },
@@ -7352,6 +7358,184 @@ export const traders: Trader[] = [
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/hasslefreedrainage" },
       { label: "Checkatrade drain installation search, Lymington", href: "https://www.checkatrade.com/Search/Drain-Installation/in/Lymington?page=2" },
+    ],
+  },
+  {
+    slug: "la-decorators",
+    trade: "painters-and-decorators",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "L A Decorators",
+    area: "fareham",
+    address: "Titchfield, Fareham PO14",
+    phone: "01329 480824",
+    website: "https://ladecorators.org.uk/",
+    services: ["Interior painting and decorating", "Exterior painting", "Wallpapering and feature walls", "Wall lining and preparation", "Varnishing", "Soffits, fascias, doors and windows"],
+    credentials: [
+      { label: "Established 2002", detail: "The company website says the business was established in 2002 and is fully insured." },
+    ],
+    summary: "L A Decorators is a painting and decorating business based in Titchfield, Fareham, according to its website, which says it was established in 2002. It lists interior and exterior painting, wall preparation and lining, wallpapering and feature walls, varnishing, and exterior work on soffits, fascia boards, doors, garage doors, windows and sills. It covers Fareham, Gosport, Portsmouth, Winchester, Chandler's Ford, Eastleigh and Southampton.",
+    sources: [
+      { label: "Company website", href: "https://ladecorators.org.uk/" },
+      { label: "Yell painters and decorators, Fareham", href: "https://www.yell.com/s/painters+and+decorators-fareham.html" },
+    ],
+  },
+  {
+    slug: "john-k-furness-and-son",
+    trade: "carpenters",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "John K Furness and Son",
+    area: "winchester",
+    address: "Harestock, Winchester SO22",
+    phone: "01962 880301",
+    website: "https://www.johnkfurnessandson.co.uk/",
+    services: ["Fitted wardrobes, bookcases and cupboards", "Architraves and skirting", "Wooden windows and porches", "Shelving and radiator covers", "Garden sheds", "Burglary repairs"],
+    credentials: [
+      { label: "Buy With Confidence", detail: "The website says the business has been a member of Hampshire County Council Trading Standards' Buy With Confidence scheme since February 2012." },
+      { label: "DBS checked", detail: "The website says both partners hold DBS checks." },
+    ],
+    summary: "John K Furness and Son is a carpentry and building partnership of John and James Furness based in Harestock, Winchester, according to its website, which mentions a reputation built over 40 years. It lists fitted wardrobes, bookcases and cupboards, architraves and skirting, wooden windows and porches, shelving, radiator covers, garden sheds and burglary repairs, as well as general building, tiling, bathroom fitting, painting, patios and fencing.",
+    sources: [
+      { label: "Company website", href: "https://www.johnkfurnessandson.co.uk/" },
+      { label: "Yell carpenters and joiners, Winchester", href: "https://www.yell.com/s/carpenters+and+joiners-winchester.html" },
+    ],
+  },
+  {
+    slug: "nordic-damp-proofing",
+    trade: "damp-proofing-specialists",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "Nordic Damp Proofing",
+    area: "new-forest",
+    address: "Lymington SO41",
+    phone: "07863 760855",
+    website: "",
+    services: ["Damp investigation and surveys", "Rising and penetrating damp treatment", "Condensation and mould control", "Structural waterproofing", "Dry rot, woodworm and timber treatment", "Emergency damp proofing"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2025, which says it vets identity, address and trading history." },
+    ],
+    summary: "Nordic Damp Proofing is a damp proofing business based in Lymington and run by Cormac McNicholas, according to its Checkatrade profile, which shows membership since February 2025. It lists damp investigations and surveys, rising and penetrating damp treatment, condensation and mould control, structural waterproofing, dry rot, woodworm and timber treatment, and an emergency service. The phone number is the one shown on Checkatrade search, and no website was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/nordicdampproofing" },
+      { label: "Checkatrade damp proofers search, Lymington", href: "https://www.checkatrade.com/Search/Damp-Proofer/in/Lymington" },
+    ],
+  },
+  {
+    slug: "drivault",
+    trade: "damp-proofing-specialists",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "Drivault Ltd",
+    area: "new-forest",
+    address: "Ringwood",
+    phone: "07307 263814",
+    website: "",
+    services: ["Damp investigation and surveys", "Rising damp treatment", "Penetrating damp treatment", "Condensation and mould control", "Dry rot treatment", "Emergency damp proofing"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2024, which says it vets identity, address and trading history." },
+    ],
+    summary: "Drivault Ltd is a damp proofing company based in Ringwood and run by Emma Gorrell, according to its Checkatrade profile, which shows membership since August 2024. It lists damp investigations and surveys, rising and penetrating damp treatment, condensation and mould control, dry rot treatment and an emergency damp proofing service. The phone number is the one shown on Checkatrade search, and no website was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/drivault" },
+      { label: "Checkatrade damp proofers search, Lymington", href: "https://www.checkatrade.com/Search/Damp-Proofer/in/Lymington" },
+    ],
+  },
+  {
+    slug: "bwt-southern",
+    trade: "damp-proofing-specialists",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "BWT Southern Ltd",
+    area: "fareham",
+    address: "Unit 3, Delta Business Park, Salterns Lane, Fareham PO16 0QS",
+    phone: "023 9266 6212",
+    website: "https://www.bwtsouthern.co.uk/",
+    services: ["Rising damp treatment", "Woodworm treatment", "Dry and wet rot", "Basement waterproofing and tanking", "Cavity wall tie replacement"],
+    credentials: [
+      { label: "Limited company", detail: "The website gives BWT-Southern Limited, company 04125183, registered at Delta Business Park, Fareham." },
+      { label: "Over 25 years", detail: "The website says the company has been treating damp for over 25 years." },
+    ],
+    summary: "BWT Southern Ltd is a damp and timber treatment company with its head office at Delta Business Park in Fareham, according to its website, which says it has worked for over 25 years. It lists rising damp treatment, woodworm, dry and wet rot, basement waterproofing and tanking, and cavity wall tie replacement, and gives local numbers for Winchester, Southampton and Bishop's Waltham as well as Surrey, Sussex and Wiltshire.",
+    sources: [
+      { label: "Company website", href: "https://www.bwtsouthern.co.uk/" },
+      { label: "Yell plasterers, Totton (lists BWT Southern, Fareham)", href: "https://www.yell.com/s/plasterers-totton.html" },
+    ],
+  },
+  {
+    slug: "dynasty-roofing",
+    trade: "roofers",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "Dynasty Roofing",
+    area: "winchester",
+    address: "Compton, Winchester",
+    phone: "07441 359003",
+    website: "",
+    services: ["Pitched and flat roofing", "Slate and tiled roofs", "Felt, rubber and single-ply roofs", "Chimneys, dormers and roof windows", "Emergency roof repairs", "Roof replacement"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2025, which says it vets identity, address and trading history." },
+      { label: "Sika approved (self-certified)", detail: "Checkatrade lists Sika approval as self-certified, not verified by Checkatrade." },
+    ],
+    summary: "Dynasty Roofing is a roofer based in Compton, near Winchester, and run by Reece Meeghan, according to its Checkatrade profile, which shows membership since January 2025. It lists pitched, flat, felt, rubber and single-ply roofs, slate and tiled roofs, chimneys, dormers, roof windows and conservatory roofs, emergency repairs and roof replacement. The phone number is the one shown on Checkatrade search, and no website was published.",
+    sources: [
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dynastyroofing" },
+      { label: "Checkatrade roofers search, Totton", href: "https://www.checkatrade.com/Search/Roofer/in/Totton" },
+    ],
+  },
+  {
+    slug: "perfect-finish-roofing",
+    trade: "roofers",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "Perfect Finish Roofing",
+    area: "southampton",
+    address: "Bursledon, Southampton SO31",
+    phone: "023 8272 0758",
+    website: "https://www.perfectfinishexteriors.co.uk/",
+    services: ["Roof repairs and replacement", "Flat, rubber and pitched roofs", "Leadwork and chimneys", "Dry ridge and dry verge", "uPVC fascias, soffits and guttering", "Exterior painting and cladding"],
+    credentials: [
+      { label: "Checkatrade member", detail: "Checkatrade shows Perfect Finish Roofing run by Tracey Buckland and based in Southampton." },
+      { label: "Established 1993", detail: "The Perfect Finish Exteriors website says the family business was established in 1993 and is fully insured." },
+    ],
+    summary: "Perfect Finish Roofing is the roofing side of Perfect Finish Exteriors, a family business based in Bursledon, Southampton, according to its website and Checkatrade profile, which name Tracey Buckland. It lists roof repairs and replacement, flat, rubber and pitched roofs, leadwork, chimneys, dry ridge and verge, uPVC fascias, soffits and guttering, plus exterior painting and cladding. It covers the Southampton, Eastleigh and Fareham areas.",
+    sources: [
+      { label: "Company website", href: "https://www.perfectfinishexteriors.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/perfectfinishroofing" },
+    ],
+  },
+  {
+    slug: "steele-and-co-moving-services",
+    trade: "removals",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "Steele & Co Moving Services Ltd",
+    area: "winchester",
+    address: "Units 1 & 2, Moorside Road, Winchester SO23 7RX",
+    phone: "01962 878553",
+    website: "https://www.steeleandco.co.uk/",
+    services: ["House removals", "Office and business moves", "Man and van", "Packing and packing materials", "Containerised and self storage", "House clearance"],
+    credentials: [
+      { label: "30+ years' experience", detail: "The company website says it has over 30 years' experience." },
+      { label: "Checkatrade member", detail: "Checkatrade lists Steele and Co among removal firms covering Hedge End." },
+    ],
+    summary: "Steele & Co Moving Services Ltd is a removals and storage company in Winchester, with its address on Moorside Road according to Sirelo's removal company listing. Its website lists house removals, office and business moves, man and van hire, packing, containerised and self storage, and house clearance, and names Winchester, Alresford, Eastleigh, Chandler's Ford, Hedge End, Romsey, Southampton and Fareham among the areas it covers.",
+    sources: [
+      { label: "Company website", href: "https://www.steeleandco.co.uk/" },
+      { label: "Sirelo listing", href: "https://sirelo.co.uk/removal-company/eastleigh/steele-co-moving-services" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/steeleandco" },
+    ],
+  },
+  {
+    slug: "breeze-removals",
+    trade: "removals",
+    researchedOn: TRADE_SEVENTEENTH_RESEARCH_DATE,
+    name: "Breeze Removals",
+    area: "southampton",
+    address: "Southampton",
+    phone: "0800 448 0464",
+    website: "https://www.breezeremovals.co.uk/",
+    services: ["Home removals", "Office moves", "Man and van", "Packing service", "Storage", "Home surveys"],
+    credentials: [
+      { label: "Move Assured (self-stated)", detail: "The company website says it is Move Assured certified." },
+      { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2017, which says it vets identity, address and trading history." },
+    ],
+    summary: "Breeze Removals is a Southampton removal company trading since 2012, according to its website, which lists home removals, office moves, full relocations and bookable home surveys. Its Checkatrade profile shows membership since July 2017 and adds man and van, packing, storage and commercial deliveries. No street address was published in the sources we found.",
+    sources: [
+      { label: "Company website", href: "https://www.breezeremovals.co.uk/" },
+      { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/breezeremovals" },
     ],
   },
 ];
