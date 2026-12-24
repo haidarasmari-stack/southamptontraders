@@ -1136,7 +1136,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Combi-Nation is a plumbing and heating business at 390 Portsmouth Road in Sholing, Southampton. Its website lists gas boiler installation and repairs, boiler servicing, central heating and controls, power flushing, Vaillant installation, gas safety certificates, pressurised water cylinders and bathrooms. Its Which? Trusted Traders listing names Southampton, Winchester, Eastleigh, Fareham, Romsey, Totton and Hedge End among the areas it covers. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Vaillant boilers, gas safety certificates and pressurised water cylinders are handled by Combi-Nation in Portsmouth Road, Sholing. It services and repairs boilers, power flushes heating and fits bathrooms. Which? Trusted Traders shows it covering Winchester, Eastleigh, Fareham, Romsey, Totton and Hedge End. Ask for the engineer's Gas Safe number.",
     sources: [
       { label: "Company website", href: "https://centralheatingsouthampton.co.uk/" },
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/combi-nation-plumbing-and-heating/" },
@@ -1156,7 +1156,7 @@ export const traders: Trader[] = [
       { label: "Trading since 1982", detail: "Year stated by the business on its own website." },
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Harrison Heating Services is the trading name of GoSouth Gas Ltd, registered at Companies House (company 08812843) at 15 English Road, Shirley, Southampton. Its website says the business was established in 1982 and lists boiler servicing, repair and replacement, landlord gas safety checks, gas, LPG and oil central heating, power flushing, underfloor heating, unvented cylinders, plumbing and air source heat pumps. It also publishes local numbers for Romsey and Winchester. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Heating business dating from 1982 and run by GoSouth Gas Ltd (company 08812843) from English Road, Shirley. Harrison Heating Services covers gas, LPG and oil systems, landlord safety checks, power flushing, underfloor heating, unvented cylinders and air source heat pumps, with local numbers for Romsey and Winchester too.",
     sources: [
       { label: "Company website", href: "https://www.harrisonheating.co.uk/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/08812843" },
@@ -1176,7 +1176,7 @@ export const traders: Trader[] = [
       { label: "Incorporated 2007", detail: "Alford Plumbing & Heating Ltd (company 06133972) was incorporated on 1 March 2007, according to Companies House." },
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Alford Plumbing & Heating Ltd is registered at Companies House (company 06133972) at Rutland Gardens in Lowford, Bursledon, on the eastern edge of Southampton. Its website lists boiler installation, servicing and repairs, central heating, landlord gas safety certificates, power flushing, cylinders, underfloor heating, heat pumps, bathrooms and general plumbing, and names areas including Hedge End, Netley, Hamble, Fareham, Eastleigh, Winchester and the New Forest. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Lowford, on Southampton's eastern edge, is home to Alford Plumbing & Heating Ltd (company 06133972). Boilers, landlord certificates, cylinders, underfloor heating, heat pumps and bathrooms are all handled, in Hedge End, Netley, Hamble, Fareham, Eastleigh, Winchester and the New Forest.",
     sources: [
       { label: "Company website", href: "https://www.alfordgph.co.uk/" },
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/alford-plumbing-and-heating/" },
@@ -1194,7 +1194,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "N C Plumbing & Heating is an Eastleigh plumbing and heating business at George Wright Close, SO50. Its Which? Trusted Traders listing covers plumbing (unvented cylinders, water softeners and emergency plumbing), central heating installation and servicing, and boiler and gas work including boiler installation, repair and servicing, gas fires and cookers and gas safety testing. It names Eastleigh, Southampton, Romsey, Hedge End, Chandler's Ford, Winchester and Whiteley as areas covered. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Gas fires and cookers, water softeners and unvented cylinders are covered by N C Plumbing & Heating in George Wright Close, Eastleigh, on top of boiler and central heating work. The Which? Trusted Traders member goes out to Southampton, Romsey, Hedge End, Chandler's Ford, Winchester and Whiteley, including for emergencies.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/n-c-plumbing-heating/" },
     ],
@@ -1212,7 +1212,7 @@ export const traders: Trader[] = [
       { label: "Incorporated 2016", detail: "Newmans Heating & Plumbing Ltd (company 10471743) was incorporated on 9 November 2016, according to Companies House." },
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Newmans Heating & Plumbing Ltd is registered at Companies House (company 10471743) at Bishopstoke Road, Eastleigh, the address shown on its website. The website lists boiler installation, repair and servicing, bathroom installation, toilet and sink installation and repair, pipe repairs and emergency plumbing, and says the team has more than 20 years of experience. Its Which? Trusted Traders listing also names power flushing, gas safety testing, unvented cylinders and water softeners. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "More than 20 years of experience is claimed by the team at Newmans Heating & Plumbing Ltd (company 10471743), on Bishopstoke Road in Eastleigh. Boilers, bathrooms, sinks, toilets and pipe repairs are all covered; its Which? Trusted Traders page adds power flushing, gas safety tests and water softeners.",
     sources: [
       { label: "Company website", href: "https://www.newmansheating.co.uk/" },
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/newmans-heating-plumbing-ltd" },
@@ -1233,7 +1233,7 @@ export const traders: Trader[] = [
       { label: "Incorporated 2011", detail: "Incorporation year recorded on Companies House (27 January 2011)." },
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "THT Ltd is a Winchester plumbing, heating and home improvement company, registered at Companies House (company 07508807) at 8a St Cross Road. Its website lists emergency plumbing call-outs, leak detection and repair, boiler installation, servicing and repairs, central heating, immersion tanks and landlord gas safety certificates, alongside kitchen, bathroom, shower and wet room installations. Its Which? Trusted Traders listing gives a Gas Safe registration number of 631337, which you can check on the Gas Safe Register.",
+    summary: "THT Ltd (company 07508807) answers plumbing emergencies in Winchester from St Cross Road and tracks down leaks. It also looks after boilers, immersion tanks and landlord gas certificates, and installs kitchens, showers and wet rooms. Which? Trusted Traders gives its Gas Safe registration as 631337.",
     sources: [
       { label: "Company website", href: "https://www.thtltd.co.uk/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/07508807" },
@@ -1253,7 +1253,7 @@ export const traders: Trader[] = [
       { label: "Incorporated 2011", detail: "First Choice Plumbing (Southern) Limited (company 07788778) was incorporated on 27 September 2011, according to Companies House." },
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "First Choice Plumbing (Southern) Ltd is registered at Companies House (company 07788778) at 17a Station Road, New Milton, where its website shows a showroom. The website lists plumbing, bathrooms, central heating, replacement gas boilers, boiler servicing and breakdowns, power flushing, hot water cylinders, landlord gas safety, heat pumps and drainage, and says it works within about 25 miles of New Milton, including Lymington, Ringwood, Brockenhurst, Totton and Southampton. It also publishes a Lymington number, 01590 690155.",
+    summary: "You can see bathrooms in the showroom at 17a Station Road, New Milton. First Choice Plumbing (Southern) Ltd (company 07788778) stays within about 25 miles, taking in Lymington, Ringwood, Brockenhurst, Totton and Southampton, for heating, boilers, cylinders, heat pumps and drainage. Its Lymington number is 01590 690155.",
     sources: [
       { label: "Company website", href: "https://www.firstchoiceplumbing.co.uk/" },
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/first-choice-plumbing-southern-ltd" },
@@ -1274,7 +1274,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Gair Gas Limited, trading as Gair Home Services, was listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "Buy with Confidence member", detail: "Its Which? listing says it is a member of Hampshire's Buy with Confidence trading standards scheme." },
     ],
-    summary: "Gair Home Services is the trading name of Gair Gas Limited, based at Lakewood House on Hiltingbury Road, Chandler's Ford. Its Which? Trusted Traders listing covers boiler installation, servicing and repair, central heating, immersion heaters, oil-fired heating, gas cooker and gas fire repairs, gas safety testing, power flushing, underfloor heating and radiators, and says all of its engineers are Gas Safe registered. It names Eastleigh, Southampton, Winchester, Fareham, Totton, Portsmouth and Waterlooville among the areas it covers. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Oil-fired heating, immersion heaters and gas fire or cooker repairs are among the jobs Gair Home Services will do. Part of Gair Gas Limited on Hiltingbury Road, Chandler's Ford, it says all its engineers are Gas Safe registered and works from Winchester and Totton across to Portsmouth and Waterlooville.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/gair-gas-limited/" },
       { label: "Company website", href: "https://www.gairgas.co.uk/" },
@@ -1295,7 +1295,7 @@ export const traders: Trader[] = [
       { label: "Established 2003", detail: "Year given on its Which? Trusted Traders listing." },
       { label: "Buy with Confidence member", detail: "Its Which? listing names it as a partner of the Buy with Confidence trading standards scheme." },
     ],
-    summary: "L W Gas Ltd is a heating and plumbing business at Vicarage Farm Business Park on Winchester Road, Eastleigh, established in 2003 according to its Which? Trusted Traders listing. The listing covers boiler installation, servicing, repair and replacement, gas safety testing and landlord certificates, central heating, unvented cylinders, water softeners, power flushing, oil, LPG and warm air systems and emergency plumbing. It names Eastleigh, Winchester, Southampton, Hedge End, Fareham, Bishop's Waltham, Twyford and Wickham among the areas covered, and also publishes a Winchester number, 01962 671313. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Warm air systems, oil and LPG are handled as well as gas at L W Gas Ltd, set up in 2003 at Vicarage Farm Business Park, Eastleigh, according to Which? Trusted Traders. It serves Hedge End, Fareham, Bishop's Waltham, Twyford and Wickham, and Winchester customers have their own line, 01962 671313.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/lw-gas-ltd/" },
       { label: "Company website", href: "https://www.lwgas.co.uk/" },
@@ -1316,7 +1316,7 @@ export const traders: Trader[] = [
       { label: "Established 1991", detail: "Year stated by the business on its own website." },
       { label: "Worcester Bosch installer", detail: "Listed in Worcester Bosch's installer finder when this profile was researched." },
     ],
-    summary: "S J King Plumbing & Heating is based at Beeches Industrial Park on Littleton Road in Crawley, a village just north-west of Winchester, and says on its website that it has worked in the area since 1991. The website lists boiler installation, servicing, repair and replacement, central heating, gas safety inspections and landlord certificates, power flushing, underfloor heating, immersion tanks, bathroom and shower fitting, toilets, taps and leak repairs. It also publishes a mobile number, 07808 649454. Worcester Bosch's installer finder gives its Gas Safe number as 42691.",
+    summary: "S J King has worked around Winchester since 1991 from Beeches Industrial Park in Crawley village. Boilers, underfloor heating, immersion tanks, showers, taps and leaks are all covered. Worcester Bosch's installer finder shows Gas Safe number 42691, and there is a mobile, 07808 649454.",
     sources: [
       { label: "Company website", href: "https://www.sjkingplumbingandheating.co.uk/" },
       { label: "Worcester Bosch installer listing", href: "https://www.worcester-bosch.co.uk/installers/s-j-king" },
@@ -1337,7 +1337,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe and OFTEC registered", detail: "Stated on its Checkatrade profile, without registration numbers. Ask for the engineer's Gas Safe ID or OFTEC number before work starts." },
       { label: "Which? Trusted Trader", detail: "Shown as endorsed by Which? Trusted Traders on its Checkatrade profile, and listed in the Which? directory." },
     ],
-    summary: "Worthy Heating & Plumbing Services Ltd is registered at Companies House (company 05921270) with its registered office in Sparsholt, west of Winchester. Its Checkatrade profile describes a fourth-generation family business that has served the area for more than 40 years, and lists gas, oil and LPG boiler and central heating installation and servicing, gas safety checks, gas cookers, smart thermostats and bathroom fitting. It covers about 15 miles around Winchester, naming Stockbridge, Romsey, Chandler's Ford, Twyford, Colden Common, Alresford and Sutton Scotney. The phone number is the one shown on its Checkatrade profile.",
+    summary: "Fourth-generation family heating firm with a registered office in Sparsholt (company 05921270). Worthy Heating & Plumbing Services Ltd installs and services gas, oil and LPG systems, fits smart thermostats and bathrooms, and travels about 15 miles from Winchester, to places such as Stockbridge, Twyford, Alresford and Sutton Scotney. Checkatrade notes over 40 years in the area.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/worthyheatingservices" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/05921270" },
@@ -1358,7 +1358,7 @@ export const traders: Trader[] = [
       { label: "Established 2016", detail: "Year given on its Which? Trusted Traders listing." },
       { label: "CIPHE member", detail: "Its Which? listing says it is a member of the Chartered Institute of Plumbing and Heating Engineering." },
     ],
-    summary: "Hayes Plumbing & Heating Ltd is based at Hayes Close in Fareham (PO15) and was established in 2016, according to its Which? Trusted Traders listing. The listing covers boiler installation, repair and servicing, central heating and radiators, gas cookers and fires, gas safety testing, immersion heaters, power flushing, underfloor heating, unvented cylinders and emergency plumbing, and names Fareham, Locks Heath, Sarisbury Green, Park Gate, Warsash, Wickham, Gosport, Hedge End and Southampton among the areas covered. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Set up in 2016 in Hayes Close, Fareham, says Which? Trusted Traders. Hayes Plumbing & Heating Ltd fits and repairs boilers, radiators, gas cookers and unvented cylinders, and takes emergency plumbing calls in Locks Heath, Sarisbury Green, Park Gate, Warsash, Wickham, Gosport, Hedge End and Southampton.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/hayes-plumbing-heating-ltd/" },
       { label: "Company website", href: "https://www.hayesofhampshire.co.uk/" },
@@ -1377,7 +1377,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Shedfield Plumbers Ltd, trading as Prestige Plumbers, was listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Prestige Plumbers is the trading name of Shedfield Plumbers Ltd, at 52 High Street in Southwick, north of Fareham. Its Which? Trusted Traders listing covers boiler installation, repair and servicing, central heating and radiators, gas safety testing, power flushing, unvented and pressurised cylinders, and Saniflo and macerator work. It names Portsmouth, Gosport and Southampton and the PO14, PO17, SO31 and SO32 postcode areas among those it covers, and also publishes a freephone number, 0800 088 6417. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Saniflo and macerator toilets are a useful extra at Prestige Plumbers, the name used by Shedfield Plumbers Ltd on Southwick High Street. The Which? Trusted Traders member also does boilers, cylinders, power flushing and gas tests in Portsmouth, Gosport and Southampton, plus PO14, PO17, SO31 and SO32. Freephone 0800 088 6417.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/shedfield-plumbers-ltd-t-a-prestige-plumbers/" },
       { label: "Company website", href: "https://www.prestige-plumbers.co.uk/" },
@@ -1397,7 +1397,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "Gas Safe and OFTEC registered", detail: "Stated on its Which? Trusted Traders listing, without registration numbers. Ask for the engineer's Gas Safe ID or OFTEC number before work starts." },
     ],
-    summary: "Will Stone Gas, Plumbing & Heating Ltd works from Kings Farm Rural Workshops in Hordle, between Lymington and New Milton. Its Which? Trusted Traders listing covers boiler installation, repair and servicing, central heating, gas safety testing, gas cookers, LPG and oil boilers, unvented cylinders, underfloor heating, bathroom refurbishment and emergency plumbing, and says the business is Gas Safe, OFTEC and RefCom registered. It names Lymington, New Milton, Brockenhurst, Beaulieu and Christchurch among the areas it covers.",
+    summary: "Workshop-based heating firm at Kings Farm in Hordle, listed by Which? Trusted Traders as Gas Safe, OFTEC and RefCom registered. Will Stone Gas handles gas, LPG and oil boilers, underfloor heating and bathroom refurbishment in Lymington, New Milton, Brockenhurst, Beaulieu and Christchurch.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/will-stone-gas-plumbing-heating/" },
       { label: "Company website", href: "https://willstoneplumbing.co.uk/" },
@@ -1417,7 +1417,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Town Gas Services Ltd works from Queensway Industrial Estate in New Milton. Its Which? Trusted Traders listing covers boiler installation, repair and servicing, central heating, gas cookers, gas emergencies, gas safety testing, power flushing, underfloor heating, emergency plumbing, unvented cylinders and water softeners, plus air source and ground source heat pumps, solar panels and solar water heating. It names the New Forest, Southampton, Bournemouth and the BH25, BH23 and SO41 postcode areas among those it covers. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Renewables sit alongside gas at Town Gas Services Ltd in New Milton: air and ground source heat pumps, solar panels and solar water heating. The Which? Trusted Traders firm also repairs boilers, attends gas emergencies and fits water softeners across the New Forest, Southampton, Bournemouth, BH23, BH25 and SO41.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/town-gas-services-ltd/" },
       { label: "Company website", href: "https://www.town-gas.co.uk/" },
@@ -1437,7 +1437,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "NICEIC Approved Contractor", detail: "Shown on the company's website and its Checkatrade profile. Check it on the NICEIC or Electrical Competent Person register." },
     ],
-    summary: "M-Tech Electrical Services South Ltd gives its address as 33 Cardinal Place, Southampton SO16, and its company number as 14204611 on its website. It lists inspection and testing, full and part rewires, consumer unit upgrades, landlord EICRs, electric showers and heaters, lighting, smart home systems, EV charger installation and emergency call-outs, and names Southampton, Romsey, Eastleigh, Chandler's Ford and Hythe among the areas it covers. Its website and Checkatrade profile describe it as an NICEIC Approved Contractor.",
+    summary: "NICEIC Approved Contractor at Cardinal Place, SO16 (company 14204611). M-Tech Electrical Services South Ltd rewires homes in full or part, issues landlord EICRs, wires electric showers and heaters, sets up smart home systems and EV chargers, and answers emergencies in Romsey, Eastleigh, Chandler's Ford and Hythe as well as Southampton.",
     sources: [
       { label: "Company website", href: "https://www.m-techelectricalservices.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/mtechelectricalservices993521" },
@@ -1455,7 +1455,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "NAPIT registered", detail: "Shown on the company's TrustATrader profile. Check it on the NAPIT or Electrical Competent Person register." },
     ],
-    summary: "Phase One Mechanical & Electrical Ltd is a Southampton electrical business. Its TrustATrader profile lists full and part rewires, new-build electrics, lighting, consumer units, extractor fans, electric showers, extra sockets, electrical testing and EICR inspections, fire alarms, garage and garden electrics, and security and emergency lighting. It names Southampton, Portsmouth and Winchester as areas covered and describes the business as registered with the NAPIT competent person scheme. No website or street address was published in the sources we found.",
+    summary: "Fire alarms, security lighting and garage or garden electrics feature on Phase One's TrustATrader page, beside rewires, new-build wiring, extractor fans, showers, extra sockets and EICRs. It is a Southampton business described there as NAPIT registered, and it goes to Portsmouth and Winchester.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/phase-one-mechanical-electrical-ltd-electricians-southampton-east" },
     ],
@@ -1473,7 +1473,7 @@ export const traders: Trader[] = [
       { label: "NICEIC registered", detail: "Shown on the company's Which? Trusted Traders listing. Check it on the NICEIC or Electrical Competent Person register." },
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Brighter Electrical Ltd is a Hedge End electrician at Allen Road, SO30. Its Which? Trusted Traders listing covers electrical installations, testing, emergency repairs, fuse boards, landlord safety certificates, outdoor wiring and rewiring, plus EV charger installation, emergency and security lighting, smoke alarms, PAT testing and data cabling. It names Hedge End, Southampton, Eastleigh, Chandler's Ford, Romsey, Totton, Winchester, Bishop's Waltham and Fareham among the areas it covers, and lists NICEIC registration.",
+    summary: "Data cabling, PAT testing and smoke alarms are done by Brighter Electrical Ltd of Allen Road, Hedge End, as well as fuse boards, rewiring, outdoor wiring and EV chargers. NICEIC registration is shown on its Which? Trusted Traders page, with coverage from Totton and Romsey to Bishop's Waltham and Fareham.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/brighter-electrical/" },
     ],
@@ -1491,7 +1491,7 @@ export const traders: Trader[] = [
       { label: "NICEIC registered", detail: "The company's Which? Trusted Traders listing says its work is regularly vetted by NICEIC. Check it on the NICEIC or Electrical Competent Person register." },
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Moores Electrical Services Ltd is a Hedge End electrical contractor at Reservoir Lane, SO30. Its Which? Trusted Traders listing covers electrical installations, testing, rewiring, fuse boards, landlord safety certificates, outdoor wiring and electric showers, plus ventilation, LED, outdoor and emergency lighting, storage and immersion heaters, PAT testing and TV points. It names Hedge End, Whiteley, Hamble, Warsash, Netley Abbey, Bursledon, Sholing and Bitterne as areas covered and says its work is regularly vetted by NICEIC.",
+    summary: "Storage heaters, ventilation and TV points come under the same roof as rewiring and fuse boards at Moores Electrical Services Ltd, Reservoir Lane, Hedge End. Whiteley, Hamble, Warsash, Netley Abbey, Bursledon, Sholing and Bitterne are its patch, and Which? Trusted Traders says NICEIC regularly vets the work.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/moore-electrical-services" },
     ],
@@ -1511,7 +1511,7 @@ export const traders: Trader[] = [
       { label: "NICEIC approved, Part P registered", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
       { label: "Established 1986", detail: "Year stated on the company's website, which gives company number 01978524." },
     ],
-    summary: "Amberley Electrical Ltd is an electrical contractor in Chandler's Ford, Eastleigh, listed at Ford Avenue, SO53. Its website says it was established in 1986, gives company number 01978524 with a registered office in Fareham, and describes the business as Part P registered and NICEIC approved. It lists electrical condition reports, domestic and commercial installations, inspections, fault finding and repairs, smart home and EV charger installations, data cabling, fire alarm testing and fitting, and emergency lighting, and says it covers a 50-mile radius of Eastleigh. It also publishes a mobile number, 07980 772206.",
+    summary: "Trading since 1986 and willing to travel 50 miles from Eastleigh. Amberley Electrical Ltd (company 01978524), listed at Ford Avenue, Chandler's Ford, is Part P registered and NICEIC approved by its own account. Fire alarms, data cabling, smart homes, EV chargers and condition reports are all offered. Mobile 07980 772206.",
     sources: [
       { label: "Company website", href: "https://www.amberleyelectricalltd.com/" },
       { label: "Construction.co.uk listing", href: "https://www.construction.co.uk/c/594257/amberley-electrical-ltd" },
@@ -1531,7 +1531,7 @@ export const traders: Trader[] = [
       { label: "NICEIC approved contractor", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
       { label: "Registered company 07300786", detail: "Company number given on the company's website." },
     ],
-    summary: "Autumn Electrical Services Ltd gives its address as Boyatt Crescent, Eastleigh (SO50), and its company number as 07300786 on its website, where it describes itself as a fully approved NICEIC contractor and installer. It lists testing and inspection, electrical installations, fuse boards, outdoor electrics, fault finding, home automation and emergency call-outs, and its Checkatrade profile adds house rewiring, electric showers and cookers, smoke alarms and emergency lighting. It covers Eastleigh, Chandler's Ford, Bishopstoke, Fair Oak, Otterbourne, Hedge End, Botley, Romsey, North Baddesley and Winchester. It also publishes a mobile number, 07971 817903.",
+    summary: "Home automation and outdoor electrics are offered by Autumn Electrical Services Ltd (company 07300786), an NICEIC approved contractor in Boyatt Crescent, Eastleigh. Rewiring, cookers, showers and smoke alarms are on its Checkatrade page. Otterbourne, Bishopstoke, Fair Oak, Botley and North Baddesley are among its regular areas. Mobile 07971 817903.",
     sources: [
       { label: "Company website", href: "https://www.autumnelectrical.com/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/AutumnElectricalServices" },
@@ -1550,7 +1550,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "NICEIC approved contractor", detail: "Stated on the company's website and Checkatrade profile. Check it on the NICEIC or Electrical Competent Person register." },
     ],
-    summary: "D&B Electrical Contractors Ltd is a family-run Winchester electrical company based at Underdown Farm on Pitcot Lane, Owslebury, south-east of the city. Its website describes it as NICEIC and Part P approved and lists full rewires, consumer unit changes, domestic and commercial electrics, LED and commercial lighting, solar panels and batteries and EV charging points. Its Checkatrade profile adds EICRs and safety checks, electric underfloor heating, fault finding, extra sockets, smoke and heat alarms, smart lighting and CCTV. It also publishes mobile numbers, 07796 633911 and 07788 247292.",
+    summary: "A family electrical company at Underdown Farm, Owslebury, near Winchester. D&B is NICEIC and Part P approved, according to its website, and installs solar panels, batteries, EV points and commercial LED lighting as well as rewiring homes. CCTV, smart lighting and electric underfloor heating appear on Checkatrade. Mobiles 07796 633911 and 07788 247292.",
     sources: [
       { label: "Company website", href: "https://www.winchesterelectricians.com/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dandbelectricalcontractorsltd" },
@@ -1570,7 +1570,7 @@ export const traders: Trader[] = [
       { label: "NAPIT registered", detail: "The company's website says it is a member of the NAPIT competent person scheme. Check it on the NAPIT or Electrical Competent Person register." },
       { label: "Companies House: active", detail: "Tidal Current Electrical Limited (company 13333225) was recorded as active, with an electrical installation business code, incorporated on 14 April 2021." },
     ],
-    summary: "Tidal Current Electrical Ltd is registered at Companies House (company 13333225) with its registered office in South Wonston, north of Winchester. Its website covers domestic, commercial and industrial electrical work in Winchester and the surrounding Hampshire towns and villages, listing fault finding, fuse board replacements and upgrades, extra sockets, lights and circuits, EV home charger installation as an OZEV approved installer, and electrical installation condition reports for landlords and homeowners. The website says the business is a member of the NAPIT competent person scheme.",
+    summary: "OZEV approved for home EV chargers and a NAPIT scheme member, by its own account. Tidal Current Electrical Ltd (company 13333225) is registered in South Wonston and works around Winchester on faults, fuse boards, extra circuits and condition reports, for landlords, homeowners, commercial and industrial clients.",
     sources: [
       { label: "Company website", href: "https://www.tidalcurrentelectrical.co.uk/about" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/13333225" },
@@ -1590,7 +1590,7 @@ export const traders: Trader[] = [
       { label: "NICEIC approved", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
       { label: "Incorporated 2017", detail: "Chase Farm Electrical Limited (company 10809646) was incorporated on 8 June 2017, with its registered office in Corhampton." },
     ],
-    summary: "Chase Farm Electrical Ltd is an NICEIC approved electrical company, according to its website, with its registered office in Corhampton in the Meon Valley, part of the Winchester district (company 10809646). Its Winchester page lists rewires, fuse board upgrades, EICRs, fixed wiring and electrical testing, domestic and commercial lighting, EV chargers, smoke and heat alarms, PAT and emergency lighting testing, 3-phase power and 24-hour call-outs. It names Winchester city centre, Winnall, Shawford, Twyford, Hursley, Kings Worthy, Alresford, Owslebury, Cheriton and Eastleigh among the areas it covers.",
+    summary: "Three-phase power and 24-hour call-outs are part of the service at Chase Farm Electrical Ltd (company 10809646), an NICEIC approved firm registered in Corhampton. Around Winchester it rewires, tests and lights homes and businesses, with Winnall, Shawford, Hursley, Kings Worthy, Cheriton and Alresford on its list.",
     sources: [
       { label: "Company website: Winchester", href: "https://www.chasefarmelectrical.co.uk/areas/winchester" },
       { label: "Company record (companiesintheuk.co.uk)", href: "https://www.companiesintheuk.co.uk/ltd/chase-farm-electrical" },
@@ -1611,7 +1611,7 @@ export const traders: Trader[] = [
       { label: "NICEIC approved contractor", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
       { label: "Registered company 10300158", detail: "Company number given on the company's website." },
     ],
-    summary: "Danco Electrical Ltd, trading as Danco Electrical Contractors, is based at Lancaster House on Barnes Wallis Road, Segensworth, Fareham, and gives its company number as 10300158 on its website, where it describes itself as an NICEIC approved contractor. It lists domestic electrical testing and EICRs, rewires and consumer unit upgrades, commercial installations and maintenance, PAT, fire alarm and emergency lighting testing, CCTV, access control, electric gates and air conditioning. It names Fareham, Portchester, Locks Heath, Titchfield, Whiteley, Bishop's Waltham, Portsmouth and Southampton among the areas it covers, and publishes a 24-hour number, 07415 207477.",
+    summary: "Electric gates, access control, CCTV and even air conditioning are handled by Danco Electrical Contractors at Lancaster House, Segensworth. The NICEIC approved company (number 10300158) also tests and rewires homes and maintains commercial sites in Portchester, Locks Heath, Titchfield, Whiteley and Portsmouth. 24-hour number 07415 207477.",
     sources: [
       { label: "Company website", href: "https://www.dancoelectrical.co.uk/" },
     ],
@@ -1630,7 +1630,7 @@ export const traders: Trader[] = [
       { label: "NAPIT registered", detail: "The company's website says it is a NAPIT registered company. Check it on the NAPIT or Electrical Competent Person register." },
       { label: "TrustMark logo shown", detail: "The company's website shows a TrustMark membership logo. Check it on the TrustMark website." },
     ],
-    summary: "SOTA Electrical Ltd is based at Northern Galleries on the Fort Fareham Industrial Estate, Newgate Lane (PO14). Its website describes a fully insured NAPIT registered company founded by Adam Stears, with more than 20 years in the trade, doing domestic, commercial and industrial electrical work, high-voltage work and EV charger installation within about 40 miles of Portsmouth. It is also listed among Fareham electrical contractors on construction.co.uk.",
+    summary: "Adam Stears founded SOTA Electrical Ltd, which works from the Fort Fareham Industrial Estate and covers about 40 miles around Portsmouth. High-voltage work is offered; it also wires homes, shops and industrial units and installs EV chargers. NAPIT registered and fully insured, according to its site.",
     sources: [
       { label: "Company website", href: "https://www.sota-electrical.com/" },
       { label: "Construction.co.uk: Fareham electrical contractors", href: "https://www.construction.co.uk/d_t/2/14999/fareham/electrical-contractors" },
@@ -1650,7 +1650,7 @@ export const traders: Trader[] = [
       { label: "NAPIT member", detail: "The company's website says it is a NAPIT member and offers a NAPIT insurance-backed warranty. Check it on the NAPIT or Electrical Competent Person register." },
       { label: "Registered company 08165280", detail: "Company number given on the company's website, which gives a registered office in Southampton." },
     ],
-    summary: "Reset Electrical Ltd says on its website that it is based in Fareham, and construction.co.uk lists it at Segensworth Business Centre (PO15); its registered office is in Southampton (company 08165280). The website focuses on commercial work, listing lighting installations, commercial rewires, EV charger installation and smart home automation, and describes the company as a NAPIT member able to offer a NAPIT insurance-backed warranty. It covers Fareham, Portsmouth, Southampton, Winchester and Havant. Ask whether it takes on smaller domestic jobs. It also publishes a mobile number, 07540 249327.",
+    summary: "Commercial electrics come first at Reset Electrical Ltd (company 08165280) in Fareham: lighting installations, rewires, EV chargers and smart automation, with a NAPIT insurance-backed warranty available. Ask whether a small household job suits it. Portsmouth, Southampton, Winchester and Havant are covered. Mobile 07540 249327.",
     sources: [
       { label: "Company website", href: "https://www.resetelectrical.co.uk/" },
       { label: "Construction.co.uk: Fareham electrical contractors", href: "https://www.construction.co.uk/d_t/2/14999/fareham/electrical-contractors" },
@@ -1670,7 +1670,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "MLA approved (licence 002570)", detail: "Listed in the Master Locksmiths Association directory as an MLA approved locksmith when this profile was researched." },
     ],
-    summary: "County Locksmiths has a shop at 389B Bitterne Road, Southampton SO18, listed in the Master Locksmiths Association directory as an MLA approved locksmith (licence 002570). The listing covers key cutting, emergency locksmith work, door and window opening, car key cutting and lost car keys, lock fitting, changing and repair, safe opening, digital locks, CCTV, and security grilles and bars. The business also has a Chandler's Ford shop. The phone number above is the one on the company's website; the MLA listing gives 023 8042 2848.",
+    summary: "Walk-in locksmith shop at 389B Bitterne Road, with a sister branch in Chandler's Ford. County Locksmiths cuts house and car keys, replaces lost car keys, opens safes, and fits digital locks, CCTV, grilles and bars. Master Locksmiths Association licence 002570; the MLA also lists 023 8042 2848.",
     sources: [
       { label: "MLA directory listing", href: "https://www.locksmiths.co.uk/find-a-locksmith/county-locksmiths-bitterne/" },
       { label: "Company website", href: "https://www.countylocks.com/" },
@@ -1688,7 +1688,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "MLA approved (licence 003680)", detail: "Listed in the Master Locksmiths Association directory as an MLA approved locksmith when this profile was researched." },
     ],
-    summary: "We Are Locksmiths Ltd is at 6 London Road, Southampton SO15, and is listed in the Master Locksmiths Association directory as an MLA approved locksmith (licence 003680). The listing describes a 24-hour mobile service and a locksmith shop, covering lockouts, domestic and commercial lock replacement and upgrades, uPVC and window lock repairs, key cutting, safe opening, antique locks, access control, garage door locks and key safe installation, within about 25 miles of Southampton.",
+    summary: "Antique locks, garage door locks and key safes are all in a day's work at We Are Locksmiths Ltd, 6 London Road. The shop has a 24-hour mobile service reaching about 25 miles from Southampton for lockouts and uPVC or window lock repairs. MLA approved, licence 003680.",
     sources: [
       { label: "MLA directory listing", href: "https://www.locksmiths.co.uk/find-a-locksmith/we-are-locksmiths-ltd" },
     ],
@@ -1706,7 +1706,7 @@ export const traders: Trader[] = [
       { label: "MLA approved (licence 001697)", detail: "Listed in the Master Locksmiths Association directory as an MLA approved locksmith when this profile was researched." },
       { label: "Trading since 1982", detail: "Year stated by the business in its Master Locksmiths Association listing." },
     ],
-    summary: "Advanced Locking & Locksmithing Ltd, trading as Advanced Locksmiths, is based at Rostron Close, West End, Southampton SO18. It is listed in the Master Locksmiths Association directory as an MLA approved locksmith (licence 001697) and says it was established in 1982. The listing covers 24-hour call-outs, uPVC door lock repair and replacement, replacement locks for homes and businesses, window restrictors and handles, key cutting, safes, and mobile auto locksmith work including replacement car keys and vehicle lockouts.",
+    summary: "Locked out of a car as well as a house? Advanced Locksmiths, at Rostron Close in West End, does auto work including replacement car keys, alongside uPVC door locks, window restrictors and safes, 24 hours a day. Established in 1982 and approved by the Master Locksmiths Association under licence 001697.",
     sources: [
       { label: "MLA directory listing", href: "https://www.locksmiths.co.uk/find-a-locksmith/advanced-locksmiths/" },
     ],
@@ -1725,7 +1725,7 @@ export const traders: Trader[] = [
       { label: "Companies House: active", detail: "County Locksmiths (Chandlers Ford) Limited (company 03920398) was recorded as active at 11 The Mall, Chandler's Ford." },
       { label: "Incorporated 2000", detail: "Incorporation year recorded on Companies House (7 February 2000)." },
     ],
-    summary: "County Locksmiths (Chandlers Ford) Limited is registered at Companies House (company 03920398) at 11 The Mall, Winchester Road, Chandler's Ford, and is listed in the Master Locksmiths Association directory as an MLA approved locksmith (licence 002882). The listing covers 24-hour call-outs, door and window opening, lock fitting, changing and repair, key cutting, car keys, smart and digital locks, safes, access control, security grilles, garage door locks and key safes. Its sister shop is in Bitterne. The phone number above is the one on the company's website; the MLA listing gives 023 8027 4844.",
+    summary: "The Chandler's Ford branch of County Locksmiths is at 11 The Mall, Winchester Road (company 03920398). Smart locks, access control, garage door locks and security grilles are fitted, keys are cut in the shop, and call-outs run 24 hours. MLA licence 002882, with 023 8027 4844 as the association's listed number.",
     sources: [
       { label: "MLA directory listing", href: "https://www.locksmiths.co.uk/find-a-locksmith/county-locksmiths-chandlers-ford" },
       { label: "Company website", href: "https://www.countylocks.com/" },
@@ -1744,7 +1744,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "MLA approved (licence 001164)", detail: "Listed in the Master Locksmiths Association directory as an MLA approved locksmith when this profile was researched." },
     ],
-    summary: "Complete Security has a locksmith shop in Holbury, on the Waterside near Fawley, listed in the Master Locksmiths Association directory as an MLA approved locksmith (licence 001164). The listing covers key cutting, car key cutting, lock work, garage door locks, key safes, access control, burglar alarm installation and safe installation, removal and opening, and says the company holds NSI Gold approval. A separate MLA listing gives a Romsey shop on 01794 830259. No website was published in the sources we found.",
+    summary: "Waterside locksmith with a shop in Holbury that also installs burglar alarms and removes or opens safes. Complete Security is MLA approved (licence 001164), and the association's listing says it holds NSI Gold approval. A second shop in Romsey is on 01794 830259.",
     sources: [
       { label: "MLA directory listing (Holbury)", href: "https://locksmiths.co.uk/find-a-locksmith/complete-security-holbury" },
       { label: "MLA directory listing (Romsey)", href: "https://locksmiths.co.uk/find-a-locksmith/complete-security-romsey" },
@@ -1762,7 +1762,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "MLA approved (licence 003907)", detail: "Listed in the Master Locksmiths Association directory as an MLA approved company when this profile was researched." },
     ],
-    summary: "The New Forest Locksmith Ltd gives its address on its website as Millstream Trading Estate, Ringwood, and is listed in the Master Locksmiths Association directory as an MLA approved company (licence 003907). The listing names New Milton, Barton-on-Sea, Milford-on-Sea, Lymington, Ringwood, Beaulieu, Brockenhurst and Lyndhurst among the areas it covers. Services include lockouts, uPVC, composite and wooden door repairs, insurance-approved lock upgrades, digital and smart locks, master key systems, safes, alarms and mobile key cutting. The MLA listing gives an earlier Christchurch address, so confirm where the locksmith will come from when you call.",
+    summary: "From Millstream Trading Estate in Ringwood, this MLA approved company (licence 003907) covers Lymington, New Milton, Barton-on-Sea, Milford-on-Sea, Beaulieu, Brockenhurst and Lyndhurst. It repairs uPVC, composite and wooden doors, plans master key systems and upgrades locks to insurance standard. Its MLA entry still shows Christchurch, so check who is coming from where.",
     sources: [
       { label: "MLA directory listing", href: "https://www.locksmiths.co.uk/find-a-locksmith/the-new-forest-locksmith/" },
       { label: "Company website", href: "https://www.newforestlocksmith.com/" },
@@ -1784,7 +1784,7 @@ export const traders: Trader[] = [
       { label: "Trading since 2003", detail: "Year stated by the business on its own website." },
       { label: "Trading Standards approved", detail: "The company's website describes it as a Trading Standards approved business and a Checkatrade member." },
     ],
-    summary: "RDS Painting & Decorating Specialists is a Southampton decorating business that says on its website it has traded since 2003. It lists interior and exterior painting, wallpapering, hand-painted kitchens and furniture, restoration of banisters, doors, skirting boards and timber windows, and dust-free sanding with extraction, for homes, businesses and heritage properties. It covers Southampton, Winchester, Eastleigh, Chandler's Ford, Romsey, Bishop's Waltham, Lymington and the New Forest. No street address was published in the sources we found.",
+    summary: "Hand-painted kitchens and the restoration of old banisters, doors and timber windows are the finer side of RDS. In business since 2003, the Southampton decorators sand with dust extraction and also paint and paper homes, offices and heritage properties from Winchester to Bishop's Waltham and Lymington.",
     sources: [
       { label: "Company website", href: "https://www.paintinghampshire.co.uk/" },
     ],
@@ -1802,7 +1802,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "City and Guilds qualified", detail: "Stated on the company's website." },
     ],
-    summary: "Paul Hopkins Decorating Services is a decorating business in Hedge End (SO30), according to a local business directory, with the same landline shown on its website. The website describes more than 30 years in the trade and lists domestic and commercial decorating, interior and exterior painting, paper hanging, feature walls and paint effects, tiling, period feature restoration, listed building decorating and maintenance, and small property maintenance jobs across Southampton and Hampshire. It also publishes a mobile number, 07985 699499.",
+    summary: "Listed buildings and period features are a speciality of Paul Hopkins, a Hedge End decorator with more than 30 years in the trade. Paper hanging, paint effects, tiling and small maintenance jobs are also done across Southampton and Hampshire. Mobile 07985 699499.",
     sources: [
       { label: "Company website", href: "https://www.paulhopkinsdec.co.uk/" },
       { label: "Southampton.co.uk directory", href: "https://www.southampton.co.uk/painters-decorators/" },
@@ -1822,7 +1822,7 @@ export const traders: Trader[] = [
       { label: "Dulux Select Decorator", detail: "The company's website says its work is covered by the Dulux Decorators Trade Select scheme." },
       { label: "Established 1993", detail: "Year stated on the company's website." },
     ],
-    summary: "Neil Bull Painters and Decorators is based in Waltham Chase, near Bishop's Waltham in the Winchester district, according to a local business directory that lists Neil Bull Ltd with the same office number as its website. The website says the business was established in 1993, does internal and external decorating, Artex and other special finishes for domestic and commercial clients, and is a Dulux Select Decorator. It covers Hampshire, particularly Southampton, Winchester, Fareham and Portsmouth. It also publishes a mobile number, 07885 275114.",
+    summary: "A Dulux Select Decorator based in Waltham Chase and established in 1993. Neil Bull's company does Artex and other special finishes as well as ordinary interior and exterior painting, for homes and businesses in Southampton, Winchester, Fareham and Portsmouth. Mobile 07885 275114.",
     sources: [
       { label: "Company website", href: "https://www.neilbulldecorators.co.uk/" },
       { label: "Southampton.co.uk directory", href: "https://www.southampton.co.uk/painters-decorators/" },
@@ -1841,7 +1841,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Trading since 1974", detail: "The company's website says it has worked from its Lymington base since 1974." },
     ],
-    summary: "Alan Farrar & Son is a decorating business at Lymington Enterprise Centre on Ampress Lane, Lymington, which its website says has operated from Lymington since 1974. It lists painting and decorating, floor and kitchen tiling and property maintenance for homes and businesses across Hampshire, and gives opening hours of 7:30am to 5pm on weekdays and Saturday mornings.",
+    summary: "Decorating from Lymington since 1974, now at the Enterprise Centre in Ampress Lane. Alan Farrar & Son tiles floors and kitchens and maintains property too. Hours are 7:30am to 5pm on weekdays, plus Saturday mornings.",
     sources: [
       { label: "Company website", href: "https://www.alanfarrarandson.co.uk/" },
     ],
@@ -1863,7 +1863,7 @@ export const traders: Trader[] = [
       { label: "Marshalls approved installer", detail: "Stated on its Which? Trusted Traders listing." },
       { label: "Licensed for dropped kerbs", detail: "Its Which? listing says it is licensed to install dropped kerbs and vehicle crossings." },
     ],
-    summary: "The Driveway Division works from Longbridge Industrial Park in Southampton (SO14). Its Which? Trusted Traders listing covers resin bound and porous driveways, block paving, tarmac, pattern imprinted concrete, natural stone, patios and paths, drainage, groundwork, concrete bases, fencing, brickwork and dropped kerbs, and says it is a Marshalls approved installer licensed to fit dropped kerbs and vehicle crossings. It names Southampton, Eastleigh, Romsey, Hedge End, West End and the New Forest among the areas it covers. It also publishes a mobile number, 07720 709049.",
+    summary: "Licensed to fit dropped kerbs and vehicle crossings, and a Marshalls approved installer, says its Which? Trusted Traders page. The Driveway Division lays resin, block, tarmac, imprinted concrete and natural stone from Longbridge Industrial Park, and also does drainage, fencing and brickwork in Eastleigh, Romsey, West End and the New Forest. Mobile 07720 709049.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/the-driveway-division/" },
       { label: "Company website", href: "https://thedrivewaydivision.co.uk/" },
@@ -1883,7 +1883,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "SafeContractor accredited", detail: "Stated on its Which? Trusted Traders listing." },
     ],
-    summary: "Andamar Landscapes is based on Swanwick Shore Road in Lower Swanwick, on the Hamble in Fareham borough. Its Which? Trusted Traders listing covers garden design, hard landscaping, patios, driveways and resin bound surfacing, decking, ponds and water gardens, turfing and artificial lawns, drystone walling, sheds and garden rooms, plus garden maintenance such as mowing, hedge trimming and clearance. It names Southampton, Fareham, Eastleigh, Winchester, Botley, Bishop's Waltham, Wickham and Gosport among the areas covered, and says it is SafeContractor accredited.",
+    summary: "Ponds, water gardens and drystone walls are built by Andamar Landscapes of Swanwick Shore Road, Lower Swanwick. It designs gardens, lays patios and decking, puts up garden rooms, and then keeps things trimmed and mown. SafeContractor accreditation is noted by Which? Trusted Traders, with work from Winchester to Gosport.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/andamar-landscapes/" },
       { label: "Company website", href: "https://www.andamar.co.uk/" },
@@ -1902,7 +1902,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Prime Patios & Landscapes is based in Blackfield, near Fawley on the Waterside (SO45). Its Which? Trusted Traders listing covers patio and driveway installation and maintenance, hard landscaping, decking, turfing, artificial lawns, and sheds and shed bases, across Southampton and the SO14 to SO19, SO30 to SO32, SO40 to SO45 and SO50 to SO53 postcode areas. It also publishes a mobile number, 07562 562285.",
+    summary: "Patios and driveways are maintained as well as laid by this Blackfield landscaper, listed with Which? Trusted Traders. Prime Patios & Landscapes also does decking, turf, artificial lawns and shed bases on both sides of Southampton Water and inland to SO53. Mobile 07562 562285.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/prime-patios-landscapes/" },
     ],
@@ -1921,7 +1921,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Complete Solutions CS UK Ltd, which also trades as CS Plumbing & Heating, is listed by Which? Trusted Traders at Brook Lane in Warsash, in Fareham borough. Its listing covers boiler installation, repair and servicing, gas cooker and gas fire work, gas safety testing, immersion heaters, power flushing, radiators and central heating, underfloor heating, heating controls, unvented cylinders and emergency plumbing. It names Southampton, SO31, SO30, SO53 and PO14 among the areas covered. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Also known as CS Plumbing & Heating, and found at Brook Lane, Warsash. Heating controls, gas fires, cookers, immersion heaters and underfloor systems are covered as well as boilers and emergencies. Which? Trusted Traders shows it working in Southampton, SO30, SO31, SO53 and PO14.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/c-s-plumbing-and-heating-services-ltd/" },
       { label: "Company website", href: "https://www.csheating-ltd.com/" },
@@ -1941,7 +1941,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered (570306)", detail: "Gas Safe number given on the company's website. Check it on the Gas Safe Register before gas work starts." },
       { label: "OFTEC registered", detail: "Stated on the company's website for oil boiler work, without a registration number." },
     ],
-    summary: "Masons HPS Ltd (company 10401730) is a plumbing and heating business based near Romsey. Its website lists plumbing repairs, central heating repairs and maintenance, boiler servicing, repairs and installation, landlord gas safety checks, oil and LPG boiler work, unvented hot water cylinders and air source heat pumps. It gives Gas Safe number 570306, says it is OFTEC registered for oil work and that its founder Jaime Mason is G3 qualified for unvented cylinders, and covers Romsey, Southampton, Eastleigh, the New Forest, Totton and Winchester. It also publishes a mobile number, 07786 374624.",
+    summary: "Jaime Mason founded this Romsey heating company (number 10401730) and is G3 qualified for unvented cylinders. Masons HPS is Gas Safe registered (570306) and OFTEC registered, so gas, LPG and oil boilers can all be serviced, and it installs air source heat pumps. Eastleigh, Totton and the New Forest are covered. Mobile 07786 374624.",
     sources: [
       { label: "Company website", href: "https://www.masonshps.co.uk/plumbing-romsey/" },
     ],
@@ -1961,7 +1961,7 @@ export const traders: Trader[] = [
       { label: "OFTEC registered (C385)", detail: "OFTEC number given on the company's website. Check it on the OFTEC register before oil work starts." },
       { label: "MCS approved contractor", detail: "Stated on the company's website, without a certificate number." },
     ],
-    summary: "TS Plumbing and Heating Services Ltd (company 12279892) trades from Sandy Lane, Romsey, and gives a registered office at Poles Copse near Winchester. Its website lists oil, gas and LPG boilers, oil tanks, boiler servicing, central heating, plumbing, heat pumps and swimming pool services, plus building services such as home maintenance, guttering and extensions. It gives Gas Safe number 617075 and OFTEC number C385, and says it is an MCS approved contractor and a Grant accredited installer. It covers Romsey and the surrounding area.",
+    summary: "Oil tanks and swimming pools are among the things TS Plumbing and Heating Services Ltd (company 12279892) looks after from Sandy Lane, Romsey. It holds Gas Safe number 617075 and OFTEC number C385, and describes itself as MCS approved and Grant accredited. Guttering, home maintenance and extensions are also on offer.",
     sources: [
       { label: "Company website", href: "https://www.tsplumbingandheating.com/" },
     ],
@@ -1980,7 +1980,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe and OFTEC registered", detail: "Stated on the company's website, without registration numbers. Ask for the engineer's Gas Safe ID or OFTEC number before work starts." },
       { label: "Worcester Bosch accredited", detail: "Stated on the company's website." },
     ],
-    summary: "Pegasus Plumbers Ltd is a plumbing and heating business in West Wellow, near Romsey. Its website lists boiler installation, servicing and repair, central heating, heating controls, underfloor heating, air source heat pumps, bathroom installation and general plumbing such as leak repairs, taps, showers, drain unblocking and hot water cylinders. It says its engineers are Gas Safe and OFTEC registered and hold the G3 unvented cylinder qualification, and it names Romsey, Chilworth, Abbotswood, North Baddesley, Rownhams, Halterworth, West Wellow and Southampton among the areas covered.",
+    summary: "West Wellow plumbers whose engineers are Gas Safe and OFTEC registered with the G3 cylinder qualification, says their website. Pegasus fits heat pumps, underfloor heating and bathrooms, unblocks drains and mends leaks around Romsey, Chilworth, Abbotswood, North Baddesley, Rownhams and Halterworth.",
     sources: [
       { label: "Company website", href: "https://pegasusplumbers.co.uk/" },
     ],
@@ -1998,7 +1998,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Gas Safe registered", detail: "Stated on the company's website, without a registration number. Ask for the engineer's Gas Safe ID before gas work starts." },
     ],
-    summary: "Plumbright Southern is a plumbing and gas business based on Grange Road in Hedge End. Its website lists leak and burst pipe repairs, toilet repairs, bathroom installation, hot water cylinder replacement, emergency plumbing, boiler repair, servicing, replacement and installation, gas safety certificates, gas cooker installation, central heating, underfloor heating, radiators and power flushing, and says the business has 25 years of experience. It names Hedge End, Boorley Green, Botley, West End, Horton Heath, Curdridge, Fareham, Swanwick and Sarisbury Green among the areas covered.",
+    summary: "Burst pipes, broken toilets and failed cylinders are all dealt with by Plumbright Southern in Grange Road, Hedge End. With 25 years of experience by its own count, it also installs gas cookers, bathrooms and boilers in Boorley Green, Botley, West End, Horton Heath, Curdridge, Swanwick and Sarisbury Green.",
     sources: [
       { label: "Company website", href: "https://www.plumbrightsouthern.co.uk/" },
     ],
@@ -2018,7 +2018,7 @@ export const traders: Trader[] = [
       { label: "OFTEC registered", detail: "Stated on the company's website, without a registration number. Ask for the OFTEC number before oil work starts." },
       { label: "CIPHE member", detail: "The company's website says it is a member of the Chartered Institute of Plumbing and Heating Engineering." },
     ],
-    summary: "Mark Oliver Plumbing & Heating is a Botley plumbing and heating business that says on its website it was established in 2002. It lists emergency and general plumbing, oil boiler installation, servicing and repairs, hot water cylinders, central heating upgrades, air source heating, solar water heating and underfloor heating, and says it is OFTEC registered and a CIPHE member. It does not mention gas work, so it suits oil-heated homes in particular. It covers Southampton, Hedge End, Botley, Eastleigh, Winchester, Fareham, Wickham and villages such as Upham, Swanmore and Bishop's Waltham, and has a separate emergency line, 07743 386540.",
+    summary: "A good match for oil-heated homes: Mark Oliver of Botley is OFTEC registered and a CIPHE member, and does not mention gas work. Trading since 2002, the business also installs solar water heating, air source systems and underfloor heating in Upham, Swanmore, Wickham, Bishop's Waltham and nearby towns. Emergencies: 07743 386540.",
     sources: [
       { label: "Company website", href: "https://moliverplumbing.co.uk/" },
     ],
@@ -2037,7 +2037,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Gas Safe and OFTEC registered", detail: "Stated on the company's website, without registration numbers. Ask for the engineer's Gas Safe ID or OFTEC number before work starts." },
     ],
-    summary: "R Wilson Services Ltd is a plumbing and heating business at Herald Industrial Estate in Hedge End. Its website lists boiler servicing, condensing boiler installation with a five-year parts and labour warranty, power flushing and plumbing, and says the firm is Gas Safe registered and OFTEC registered for oil boilers. A related business, R Wilson Bathrooms, fits bathrooms. It covers Southampton, Fareham, Gosport and the surrounding areas, and also publishes a mobile number, 07711 551792.",
+    summary: "New condensing boilers come with a five-year parts and labour warranty from R Wilson Services Ltd at Herald Industrial Estate, Hedge End. The firm is registered with Gas Safe and OFTEC, and sister business R Wilson Bathrooms does the tiling and suites. Fareham and Gosport are covered too. Mobile 07711 551792.",
     sources: [
       { label: "Company website", href: "https://www.rwilsonservices.co.uk/" },
     ],
@@ -2056,7 +2056,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered (503986)", detail: "Gas Safe number given on the company's website. Check it on the Gas Safe Register before gas work starts." },
       { label: "Trading since 2009", detail: "Year stated by the business on its own website." },
     ],
-    summary: "RGW Heating & Plumbing is a Bishopstoke, Eastleigh business that says on its website it has traded since 2009. It lists boiler installation, servicing and repairs, central heating, power flushing, landlord gas safety certificates, radiators and general plumbing, and gives Gas Safe number 503986. It covers Eastleigh, Hedge End, Winchester, Southampton and Romsey, including Botley, Fair Oak, Bishop's Waltham, Bursledon, West End, Chandler's Ford, Horton Heath and Upham.",
+    summary: "Bishopstoke heating engineer trading since 2009 under Gas Safe number 503986. RGW services and replaces boilers, flushes systems and issues landlord certificates in Fair Oak, Horton Heath, Upham, Botley, Bursledon and West End, as well as Winchester and Romsey.",
     sources: [
       { label: "Company website", href: "https://www.rgwplumbing.co.uk/areas/hedge-end" },
     ],
@@ -2074,7 +2074,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Gas Safe registered (656855)", detail: "Gas Safe number given on the company's website. Check it on the Gas Safe Register before gas work starts." },
     ],
-    summary: "Raz Heating Ltd is a Totton gas and heating business. Its website lists boiler breakdowns and installation, radiator replacement, full heating system installation, annual servicing of boilers, unvented cylinders, gas fires and hobs, landlord gas safety certificates, repairs, power flushing and a 24-hour emergency call-out. It gives Gas Safe number 656855, says the owner worked for more than 15 years as a British Gas engineer, and covers Southampton, Totton, Ashurst, Lyndhurst, Brockenhurst, Lymington, New Milton and the wider New Forest.",
+    summary: "The owner spent more than 15 years as a British Gas engineer before running this Totton business. Raz Heating Ltd (Gas Safe 656855) mends and replaces boilers, services gas fires, hobs and unvented cylinders, and takes emergencies round the clock through Ashurst, Lyndhurst, Brockenhurst, Lymington and New Milton.",
     sources: [
       { label: "Company website", href: "https://razheating.co.uk/" },
     ],
@@ -2094,7 +2094,7 @@ export const traders: Trader[] = [
       { label: "Established 2018", detail: "Year stated by the business on its own website, which gives company number 11638750." },
       { label: "Buy with Confidence member", detail: "The company's website says it is approved under the Buy with Confidence trading standards scheme." },
     ],
-    summary: "Flexible Heating Services Ltd (company 11638750) is a Totton heating and plumbing business that says on its website it was set up in 2018 by two engineers who have worked in heating since 2006. It lists boiler installation, breakdowns, repairs and servicing, radiators, power flushing, hot water cylinders, water softeners and filter taps, general plumbing, underfloor heating, air conditioning and boiler care plans. It gives Gas Safe number 626696 and F-Gas number REF1025167, and covers Southampton, Totton, Marchwood, Eling, Ashurst, Hythe, Dibden Purlieu, Holbury, Chandler's Ford, Romsey, Winchester and the New Forest.",
+    summary: "Two engineers who have worked in heating since 2006 started this Totton company (11638750) in 2018. Flexible Heating offers boiler care plans, air conditioning, water softeners and filter taps in addition to repairs, with Gas Safe number 626696 and F-Gas number REF1025167. Marchwood, Eling, Hythe, Dibden Purlieu and Holbury are local to it.",
     sources: [
       { label: "Company website", href: "https://www.flexibleheating.co.uk/" },
     ],
@@ -2113,7 +2113,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered (218094)", detail: "Gas Safe number given on the company's website. Check it on the Gas Safe Register before gas work starts." },
       { label: "F-Gas qualified", detail: "The company's website says its engineer is Refcom F-Gas qualified for air conditioning work." },
     ],
-    summary: "MGL Heating & Plumbing is the trading name of Matt Gasnier Ltd, a heating, plumbing and air conditioning business based in Marchwood, near Totton. Its website lists boiler installation, servicing and repairs, central heating installation and repairs, power flushing, heating health checks, landlord gas safety checks, plumbing repairs and air conditioning installation and servicing. It gives Gas Safe number 218094 and says the engineer has more than 20 years of experience and is Refcom F-Gas qualified.",
+    summary: "Matt Gasnier's Marchwood business pairs heating with air conditioning. MGL holds Gas Safe number 218094 and Refcom F-Gas status, and has over 20 years of experience. A heating health check is available if you are unsure what is wrong, along with boilers, flushing and landlord checks.",
     sources: [
       { label: "Company website", href: "https://mglheating.co.uk/" },
       { label: "Company website: contact page", href: "https://mglheating.co.uk/contact-us" },
@@ -2134,7 +2134,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "MCS certified", detail: "Its Which? listing says the business has been MCS certified for more than 14 years." },
     ],
-    summary: "E V R, the trading name of Electrical Ventilation Renewables Ltd, is based at Shorts Farm on Scallows Lane, near Romsey. Its Which? Trusted Traders listing covers electrical installations, repairs, rewiring, fuse boards, electric showers, outdoor wiring, electrical testing and landlord safety certificates, plus EV charging points, solar panels, battery storage and ventilation systems. It says the team has more than 20 years of experience and has been MCS certified for over 14 years, and names Hampshire, Southampton and SO40 among the areas covered. Ask which competent person scheme covers its electrical work.",
+    summary: "Solar panels, battery storage and home ventilation, backed by over 14 years of MCS certification, according to Which? Trusted Traders. E V R works from Shorts Farm, Scallows Lane, near Romsey, and also rewires, tests, and fits fuse boards and EV points. Ask which competent person scheme covers its electrical work.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/electrical-ventilation-renewables-ltd-t-a-e-v-r/" },
     ],
@@ -2153,7 +2153,7 @@ export const traders: Trader[] = [
       { label: "NICEIC Approved Contractor", detail: "Stated on the company's website, which also says it is Part P registered. Check it on the NICEIC or Electrical Competent Person register." },
       { label: "Established 1989", detail: "Year stated by the business on its own website." },
     ],
-    summary: "Russell Services is a Romsey electrical contractor that says on its website it was established in 1989. It takes on domestic, commercial and industrial work, from replacing a socket to complete rewires, mains distribution changes and full electrical design and installation, and says it is an NICEIC Approved Contractor and Part P registered. It covers Hampshire, the New Forest, Winchester, Dorset and Wiltshire. No street address was published in the sources we found.",
+    summary: "From one replacement socket to a mains distribution change, Russell Services takes electrical jobs of any scale. The Romsey contractor was established in 1989, says it is an NICEIC Approved Contractor and Part P registered, and works through the New Forest, Winchester, Dorset and Wiltshire.",
     sources: [
       { label: "Company website", href: "https://russellservices.co.uk/" },
     ],
@@ -2171,7 +2171,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "NICEIC approved contractor", detail: "Stated on the company's website, which also names ECA membership, Constructionline and SafeContractor. Check it on the NICEIC or Electrical Competent Person register." },
     ],
-    summary: "BHM Electrical Services Ltd is an electrical contractor at Belbins Business Park on Cupernham Lane, Romsey. Its website lists electrical installation and planned maintenance, inspection and testing, EICR reports, fault finding, EV charger installation, emergency lighting, PAT testing, generators and UPS, energy-efficient lighting and controls, design and build projects and 24/7 call-outs. It says the company has operated for more than 35 years, is an NICEIC approved contractor and an ECA member, and covers Romsey, Southampton and Hampshire.",
+    summary: "Generators, UPS systems and planned maintenance point to the commercial side of BHM Electrical Services Ltd at Belbins Business Park, Romsey. It also tests homes, finds faults and fits EV chargers, with 24/7 call-outs. NICEIC approval, ECA membership and more than 35 years in business are stated on its site.",
     sources: [
       { label: "Company website", href: "https://www.bhmelectrical.co.uk/electrical-maintenance-romsey/" },
     ],
@@ -2190,7 +2190,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "NICEIC approved contractor", detail: "Stated on its Which? Trusted Traders listing, which also says it is TrustMark accredited. Check it on the NICEIC or Electrical Competent Person register." },
     ],
-    summary: "WTF Electrical Services Ltd is a family electrical business in Dibden Purlieu, on the New Forest Waterside, that its Which? Trusted Traders listing says was founded in 2021. The listing covers electrical installations, repairs, rewiring, fuse boards, electric showers, electrical testing and EICRs, landlord safety certificates, outdoor wiring and lighting, CCTV, PAT testing, emergency lighting and emergency call-outs, and says it is NICEIC approved and TrustMark accredited. It covers Southampton, the New Forest, Lymington and the SO16, SO30 to SO32, SO40, SO45 and SO50 to SO53 postcodes.",
+    summary: "Family electricians in Dibden Purlieu, founded in 2021. WTF Electrical Services Ltd wires showers, outdoor lighting and CCTV, replaces fuse boards and tests landlord properties on the Waterside, in Lymington and around Southampton. Which? Trusted Traders describes it as NICEIC approved and TrustMark accredited.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/wtf-electrical-services-ltd/" },
     ],
@@ -2208,7 +2208,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "NICEIC Domestic Installer (D609987)", detail: "Registration number given on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
     ],
-    summary: "Renew Electrical is an electrician based in Sway, near Lymington. Its website lists EV charger installation, consumer unit upgrades, house rewires, indoor and outdoor lighting, sockets, underfloor heating, solar and battery integration, EICR testing, door entry and access control, commercial fit-outs and a monthly care plan for holiday lets. It gives NICEIC Registered Domestic Installer number D609987 and covers Sway, Lymington, Brockenhurst, Lyndhurst, New Milton, Milford on Sea, Beaulieu, Southampton and nearby Dorset.",
+    summary: "Holiday-let owners can buy a monthly care plan from this Sway electrician. Renew Electrical (NICEIC Registered Domestic Installer D609987) also adds solar and batteries, EV chargers, underfloor heating and door entry systems, and fits out shops in Lymington, Brockenhurst, Milford on Sea, Beaulieu and nearby Dorset.",
     sources: [
       { label: "Company website", href: "https://renew-electrical.co.uk/" },
     ],
@@ -2226,7 +2226,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "NICEIC approved", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
     ],
-    summary: "Charlton Electrical Contractors Ltd is an electrical contractor based in Ringwood, on the western edge of the New Forest. Its website lists domestic, commercial, industrial and construction electrical work and electrical testing, says the company has more than 40 years of experience and is an NICEIC approved member, and names Hampshire, Dorset and Wiltshire as its main areas. No street address was published in the sources we found.",
+    summary: "Construction sites, factories and homes are all wired by Charlton Electrical Contractors Ltd of Ringwood. The company counts more than 40 years of experience, is an NICEIC approved member by its own account, and works in Hampshire, Dorset and Wiltshire.",
     sources: [
       { label: "Company website", href: "https://charlton-electrical.co.uk/" },
     ],
@@ -2245,7 +2245,7 @@ export const traders: Trader[] = [
       { label: "NICEIC Approved Contractor", detail: "Stated on the company's website. Check it on the NICEIC or Electrical Competent Person register." },
       { label: "Established 2012", detail: "Year stated by the business on its own website." },
     ],
-    summary: "R.J. Clarke Electrical is a Ringwood electrician that says on its website it was established in 2012. It lists EICR reports for homeowners and landlords, fault finding and diagnostics, consumer unit upgrades, electrical installations and commercial and industrial inspection and testing, and says it is an NICEIC Approved Contractor with City & Guilds 2391 inspection and testing qualifications. It covers Ringwood, Lymington, Lyndhurst, Brockenhurst, Fordingbridge, New Milton and the wider New Forest, plus Christchurch, Bournemouth and Ferndown.",
+    summary: "Testing is a strong point: R.J. Clarke holds City & Guilds 2391 for inspection and says it is an NICEIC Approved Contractor. The Ringwood electrician, established in 2012, writes EICRs for owners and landlords, traces faults and upgrades consumer units in Fordingbridge, Lyndhurst, Christchurch, Bournemouth and Ferndown.",
     sources: [
       { label: "Company website", href: "https://rjclarkeelectrical.com/" },
     ],
@@ -2264,7 +2264,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "City and Guilds qualified", detail: "The company's website says its team holds City and Guilds Level 1 and 2 painting and decorating qualifications." },
     ],
-    summary: "JDC Painting & Property Services is a decorating business on Clarendon Road in Southampton (SO16). Its website lists domestic painting and decorating, exterior painting, commercial painting and house renovations, says the team has more than 20 years of experience and holds City and Guilds painting and decorating qualifications, and names Southampton, Winchester, Lyndhurst, Lymington, Brockenhurst and the New Forest among the areas covered.",
+    summary: "House renovations as well as decorating, from Clarendon Road, SO16. JDC's painters hold City and Guilds qualifications and count over 20 years of experience, and they work outside the city in Winchester, Lyndhurst, Lymington and Brockenhurst, for homes and commercial premises.",
     sources: [
       { label: "Company website", href: "https://www.jdcpainters.co.uk/" },
     ],
@@ -2282,7 +2282,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "CHAS accredited", detail: "The company's website says it holds CHAS painting contractor certification and its staff hold CSCS cards." },
     ],
-    summary: "DecTech Decorating Ltd is a family-run decorating company based in Southampton. Its website lists interior and exterior painting, wallpapering, floor painting, feature walls, re-painting, airless spraying, commercial decorating and work for local authorities, and says it holds CHAS and CSCS certification. It covers Southampton, Portsmouth, Winchester and the rest of Hampshire, and also publishes a mobile number, 07973 849992. No street address was published in the sources we found.",
+    summary: "Airless spraying and floor painting suit DecTech to bigger spaces, and local authorities are among its clients. The family company in Southampton also papers feature walls and repaints homes inside and out. It says it holds CHAS and CSCS certification and works as far as Portsmouth and Winchester. Mobile 07973 849992.",
     sources: [
       { label: "Company website", href: "https://www.dectech-decorating.co.uk/" },
     ],
@@ -2298,7 +2298,7 @@ export const traders: Trader[] = [
     website: "https://www.perfectprepdecorating.co.uk/",
     services: ["Interior painting", "Exterior painting", "Wallpapering", "Spray painting", "Woodwork"],
     credentials: [],
-    summary: "PerfectPrep Decorating Service is a Southampton decorating business. Its website lists interior and exterior painting, decorating, spraying and wallpapering of walls, ceilings and woodwork, from full home or office makeovers to smaller jobs, for homes and businesses. It covers about 15 miles around Southampton, naming Shirley, Freemantle, Woolston, Sholing, Bitterne, Bassett, Eastleigh, Chandler's Ford, Fair Oak, West End, Hedge End, Romsey and Totton. No street address was published in the sources we found.",
+    summary: "Walls, ceilings and woodwork painted, sprayed or papered within about 15 miles of Southampton. PerfectPrep takes on complete home or office makeovers and single small jobs in Shirley, Freemantle, Woolston, Sholing, Bitterne, Bassett, West End and Fair Oak.",
     sources: [
       { label: "Company website", href: "https://www.perfectprepdecorating.co.uk/" },
     ],
@@ -2315,7 +2315,7 @@ export const traders: Trader[] = [
     website: "https://www.beaulieulandscapes.co.uk/",
     services: ["Garden design", "Patios and paths", "Planting and turfing", "Decking and pergolas", "Ponds", "Garden maintenance"],
     credentials: [],
-    summary: "Beaulieu Landscapes Design Ltd (company 12500455) gives its address as Mountbatten House on Grosvenor Square, Southampton. Its website lists garden design, hard landscaping such as patios, paths and structural features, soft landscaping including planting and turfing, decking, pergolas, ponds and garden maintenance plans, and says the team has 40 years of experience. It covers Southampton, Totton, Romsey, Hythe and the Waterside, Beaulieu, Lyndhurst, Brockenhurst, Lymington, New Milton and Ringwood.",
+    summary: "Planting and maintenance plans follow on from the building work at Beaulieu Landscapes Design Ltd (company 12500455). The team, with 40 years of experience by its count, designs gardens and builds patios, pergolas, decks and ponds from Hythe and the Waterside to Beaulieu, Lymington and Ringwood. Its address is Grosvenor Square, Southampton.",
     sources: [
       { label: "Company website", href: "https://www.beaulieulandscapes.co.uk/" },
     ],
@@ -2331,7 +2331,7 @@ export const traders: Trader[] = [
     website: "https://shapinglandscapesltd.co.uk/",
     services: ["Patios and paving", "Driveways", "Fencing", "Decking", "Garden and retaining walls", "Ponds"],
     credentials: [],
-    summary: "Shaping Landscapes Ltd describes itself on its website as a Southampton landscaper. It lists patios and paving, block paving, resin and shingle driveways, fencing, decking, garden and retaining walls, garden transformations and pond work, and gives opening hours of 7am to 6pm, Monday to Saturday. No street address was published in the sources we found, so confirm that it covers your address when you call.",
+    summary: "Resin and shingle driveways, retaining walls and pond work are offered by this Southampton landscaper, together with paving, fencing, decking and full garden makeovers. Shaping Landscapes works 7am to 6pm, Monday to Saturday. Check that it reaches your postcode.",
     sources: [
       { label: "Company website", href: "https://shapinglandscapesltd.co.uk/" },
     ],
@@ -2349,7 +2349,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "APL and BALI member", detail: "The company's website says it is a member of the Association of Professional Landscapers and the British Association of Landscape Industries. Check current membership with each body." },
     ],
-    summary: "TM Landscapes & Construction Ltd (company 13080991) is a landscaping company in Hedge End. Its website lists garden design, landscaping, paving, driveways, patios, decking, fencing, planting and garden lighting, says the team has more than 30 years of experience and that it is a member of the Association of Professional Landscapers and BALI, and has pages for Southampton, Winchester, Eastleigh, Fareham, Romsey and Chandler's Ford.",
+    summary: "Member of both the Association of Professional Landscapers and BALI, according to its website. TM Landscapes & Construction Ltd (company 13080991) of Hedge End designs, plants and lights gardens, and builds patios, decks and drives. It counts more than 30 years of experience and works from Fareham to Romsey.",
     sources: [
       { label: "Company website", href: "https://tmconstruct.co.uk/about/" },
     ],
@@ -2365,7 +2365,7 @@ export const traders: Trader[] = [
     website: "https://www.alexwebsterlandscapes.co.uk/",
     services: ["Landscaping", "Block paving", "Patios", "Fencing", "Resin driveways", "Garden design"],
     credentials: [],
-    summary: "Alex Webster Landscapes gives its address as Mainstone House, Romsey. Its website lists landscaping, block paving, patios, fencing, resin driveways and garden design, says the business has 25 years of experience, and covers Romsey, Southampton, Eastleigh, Chandler's Ford, Winchester and the rest of the local area.",
+    summary: "Twenty-five years of landscaping from Mainstone House, Romsey. Alex Webster designs gardens, lays block paving, patios and resin drives, and puts up fences in Eastleigh, Chandler's Ford, Winchester and Southampton.",
     sources: [
       { label: "Company website", href: "https://www.alexwebsterlandscapes.co.uk/" },
     ],
@@ -2386,7 +2386,7 @@ export const traders: Trader[] = [
       { label: "Established 2009", detail: "Year stated by the business on its own website." },
       { label: "TrustMark registered", detail: "Stated on the company's website." },
     ],
-    summary: "Langley Arboriculture Ltd, also known as Langley Arb, has an office at Shelley Farm in Ower, near Romsey, and says on its website it was founded in 2009. It lists tree surgery, emergency tree work, stump grinding and site clearance, tree health reports, consultancy and surveys, woodland management, utility arboriculture and training. It says it has been an ARB Approved Contractor since 2016 and names TrustMark, NPTC and ISO 9001 among its accreditations. It covers Southampton, the New Forest and the rest of Hampshire, and works across much of southern England.",
+    summary: "Tree health reports, woodland management and training are available from Langley Arb, founded in 2009 at Shelley Farm, Ower. An ARB Approved Contractor since 2016, by its own account, it also names TrustMark, NPTC and ISO 9001. Emergency work, stump grinding and site clearance reach well beyond Hampshire.",
     sources: [
       { label: "Company website", href: "https://langleyarb.com/about-us/" },
     ],
@@ -2405,7 +2405,7 @@ export const traders: Trader[] = [
       { label: "ARB Approved Contractor", detail: "Stated on the company's website. Check it in the Arboricultural Association directory." },
       { label: "Fareham council framework contractor", detail: "Named by Fareham Borough Council as one of the tree surgeons on its Tree Maintenance Framework." },
     ],
-    summary: "Climbers Way Tree Care Ltd (company 09154379) is a Southampton tree surgery company. Its website lists residential and commercial tree work, tree surveying and arboricultural consultancy, says it is an Arboricultural Association ARB Approved Contractor with ISO 9001 certification, and describes projects across Hampshire, including Winchester and Portsmouth. Fareham Borough Council names it among the tree surgeons it uses under its Tree Maintenance Framework. No street address was published in the sources we found.",
+    summary: "Fareham Borough Council names Climbers Way (company 09154379) on its Tree Maintenance Framework. The Southampton company surveys trees and advises on them as well as cutting them, and says it is an ARB Approved Contractor with ISO 9001 certification. Winchester and Portsmouth projects are described on its site.",
     sources: [
       { label: "Company website", href: "https://climberswaytreecare.co.uk/" },
       { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
@@ -2425,7 +2425,7 @@ export const traders: Trader[] = [
       { label: "ARB Approved Contractor", detail: "Stated on the company's website, which also says it is TrustMark registered. Check it in the Arboricultural Association directory." },
       { label: "Fareham council framework contractor", detail: "Named by Fareham Borough Council as one of the tree surgeons on its Tree Maintenance Framework." },
     ],
-    summary: "HRG Tree Surgeons Ltd gives its address as Mountbatten House on Grosvenor Square, Southampton, and says on its website it has worked in Eastleigh borough since 2008. It lists tree pruning, felling, BS 5837 tree surveys, woodland and vegetation clearance, tree planting and maintenance and stump removal, and says it is an ARB Approved Contractor, TrustMark registered and CHAS accredited, with NPTC-qualified arborists. It covers Eastleigh, Chandler's Ford, Hedge End, Southampton, Winchester, Romsey, Totton, Fareham, Hythe and the New Forest, and is on Fareham Borough Council's tree contractor framework.",
+    summary: "BS 5837 surveys, needed when building near trees, are done by HRG alongside pruning, felling, planting and stump removal. Active in Eastleigh borough since 2008, it describes itself as ARB approved, TrustMark registered and CHAS accredited, and is on Fareham Borough Council's contractor framework. Its address is Grosvenor Square, Southampton.",
     sources: [
       { label: "Company website", href: "https://www.hrgtreesurgeons.co.uk/tree-surgeon-eastleigh" },
       { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
@@ -2445,7 +2445,7 @@ export const traders: Trader[] = [
       { label: "Fareham council framework contractor", detail: "Named by Fareham Borough Council as one of the tree surgeons on its Tree Maintenance Framework." },
       { label: "Incorporated 2014", detail: "Titchfield Tree Services Limited (company 09011233) was incorporated on 25 April 2014 and recorded as active, according to Companies House." },
     ],
-    summary: "Titchfield Tree Services Ltd (company 09011233) has its registered office on Botley Road in Burridge, in Fareham borough, according to Companies House, which records it as active since 2014. Fareham Borough Council names it among the tree surgeons it uses under its Tree Maintenance Framework and gives the phone number 01489 571103. Its public trade listings describe tree surgery, crown reduction, pruning and felling. No website was found, so ask for a written quote and proof of insurance before work starts.",
+    summary: "Crown reduction, pruning and felling from a company in Burridge that Fareham Borough Council uses under its Tree Maintenance Framework. Companies House shows Titchfield Tree Services Ltd (09011233) as active since 2014. The council gives its number as 01489 571103. Ask for proof of insurance, since it has no website.",
     sources: [
       { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/09011233" },
@@ -2467,7 +2467,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "FMB listed", detail: "Has a profile in the Federation of Master Builders directory. Check current membership on the FMB website." },
     ],
-    summary: "The Roofing Division Ltd is a roofing contractor at Longbridge Industrial Park on Floating Bridge Road, near Ocean Village in Southampton. Its Which? Trusted Traders listing covers chimneys, cladding, conservatory roof conversions, emergency roofing, flat, GRP and EPDM rubber roofing, guttering, fascias and soffits, lead work, roof lights and repointing, alongside building work such as extensions, porches and garage conversions. It also has a Federation of Master Builders profile, and publishes a mobile number, 07720 709049.",
+    summary: "Turning a conservatory roof into a solid one is among the jobs listed for The Roofing Division on Which? Trusted Traders. From Floating Bridge Road, near Ocean Village, it also fits GRP and EPDM flat roofs, repoints chimneys and builds porches and extensions. The FMB has a profile for it. Mobile 07720 709049.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/the-roofing-division-ltd/" },
       { label: "FMB profile", href: "https://www.fmb.org.uk/builder/the-roofing-division-limited.html" },
@@ -2487,7 +2487,7 @@ export const traders: Trader[] = [
       { label: "Established 2001", detail: "Year given on its Which? Trusted Traders listing." },
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "J Wood's Guttering & Property Repairs is a Hedge End business that its Which? Trusted Traders listing says was formed in 2001. The listing covers guttering, fascias and soffits including cast iron guttering, emergency roof repairs, EPDM rubber roofing, chimneys, chimney repointing, lead work, masonry painting and general property maintenance, across SO30, Southampton and the SO21, SO31, SO32, SO40 and SO50 to SO53 postcodes. It also publishes a mobile number, 07890 389858.",
+    summary: "Cast iron guttering is a speciality worth noting for older houses. J Wood's of Hedge End, formed in 2001 according to Which? Trusted Traders, also replaces fascias, repoints chimneys, does lead work and rubber roofs, and paints masonry from SO21 across to SO53. Mobile 07890 389858.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/j-wood-s-guttering-property-repairs/" },
     ],
@@ -2505,7 +2505,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Pristine Property Maintenance Ltd is based in Bursledon, in Eastleigh borough, according to its Which? Trusted Traders listing. The listing covers chimneys, cladding, flat roofing, guttering, fascias and soffits, roof lights and skylights, tiled conservatory roofs and emergency roofing, plus exterior decorating and general property maintenance, across Hampshire. No website was found, so ask for a written quote and proof of insurance before work starts.",
+    summary: "Skylights, cladding, tiled conservatory roofs and exterior decorating from a Bursledon firm listed by Which? Trusted Traders. Pristine Property Maintenance takes emergency roofing calls across Hampshire. It has no website, so ask for insurance details and a written price.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/pristine-property-maintenance-ltd/" },
     ],
@@ -2524,7 +2524,7 @@ export const traders: Trader[] = [
       { label: "NFRC member", detail: "The company's website says it has been a member of the National Federation of Roofing Contractors since 2012. Check it on the NFRC website." },
       { label: "Established 1986", detail: "Year stated by the business on its own website." },
     ],
-    summary: "Harris Roofing Limited, formerly Harris Whitehorn Roofing, is based in Bartley, near Totton (SO40), and says on its website it was established in 1986. It lists new build roofing, re-roofing and repairs, work on conservation, heritage, listed and period buildings, hand-made and machine-made clay tiles, natural slate, lead work, felt and single-ply flat roofing, chimney rebuilds and emergency and insurance work, and says it has been an NFRC member since 2012. It works throughout the New Forest, including Ashurst, Lyndhurst, Brockenhurst, Lymington and Cadnam, and has an on-site number, 07801 930610.",
+    summary: "Conservation and listed roofs are what Harris Roofing, once called Harris Whitehorn, has done since 1986 from Bartley. It lays hand-made clay tiles and natural slate, rebuilds chimneys and handles insurance claims through Ashurst, Lyndhurst, Brockenhurst and Cadnam. NFRC member since 2012, it says. Site phone 07801 930610.",
     sources: [
       { label: "Company website", href: "https://www.harrisroofinglimited.co.uk/" },
     ],
@@ -2542,7 +2542,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Evermore Kitchens Ltd is a Southampton kitchen company in the SO16 postcode, according to its Which? Trusted Traders listing. The listing covers kitchen design, installation and refurbishment, granite and other worktops and kitchen tiling, and names Southampton, Totton, Marchwood, Hythe, Romsey, North Baddesley, Eastleigh, Hedge End, Winchester, Bishop's Waltham, Whiteley, Fareham and the New Forest among the areas covered.",
+    summary: "Granite worktops and kitchen tiling are part of the package at Evermore Kitchens Ltd in SO16. It designs, installs or refurbishes, so keeping your units is an option. Which? Trusted Traders shows it covering Marchwood, Hythe, North Baddesley, Bishop's Waltham and Whiteley as well as the bigger towns.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/evermore-kitchens-ltd/" },
     ],
@@ -2560,7 +2560,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House number 01312165", detail: "Company number given on the company's website." },
     ],
-    summary: "Solent Kitchen Design Ltd (company 01312165) has a kitchen and bathroom showroom on Macnaghten Road in Bitterne, Southampton. Its website says it has fitted kitchens for about 50 years, and lists kitchen design and installation, bathroom and wet room design, full bathroom installation by an in-house fitting team, bespoke furniture, tiling and splashbacks and accessible bathrooms. It covers Southampton, Hedge End, Chandler's Ford, Winchester, Locks Heath, Fareham, Lymington and the New Forest.",
+    summary: "About 50 years of fitting kitchens, with a showroom in Macnaghten Road, Bitterne, to visit. Solent Kitchen Design Ltd (company 01312165) uses in-house fitters, makes bespoke furniture and designs accessible bathrooms and wet rooms. Locks Heath, Lymington and Chandler's Ford are within its area.",
     sources: [
       { label: "Company website", href: "https://solent-kitchen-design.co.uk/bathrooms-southampton-fitted-bedrooms-southampton/bathrooms-southampton/" },
     ],
@@ -2576,7 +2576,7 @@ export const traders: Trader[] = [
     website: "https://www.marklloydcarpentry.co.uk/",
     services: ["Kitchen fitting", "Worktop replacement", "Staircases", "Internal doors", "Carpentry", "Disabled adaptations"],
     credentials: [],
-    summary: "Mark Lloyd Carpentry & Associated Works is a Southampton carpenter in SO18. Its website lists kitchen fitting and worktop replacement alongside staircase repairs and oak cladding, fitted internal doors, general carpentry and disabled adaptations, says the business has operated for more than 30 years, and covers Southampton, Winchester, Romsey and Eastleigh. It also publishes a landline, 023 8055 2763.",
+    summary: "Only need new worktops? Mark Lloyd, an SO18 carpenter for over 30 years, replaces them on their own as well as fitting whole kitchens. Oak-clad staircases, internal doors and disabled adaptations are also done, in Winchester, Romsey and Eastleigh too. Landline 023 8055 2763.",
     sources: [
       { label: "Company website", href: "https://www.marklloydcarpentry.co.uk/services/kitchen-fitting-southampton/" },
     ],
@@ -2592,7 +2592,7 @@ export const traders: Trader[] = [
     website: "https://mintkitchensandbathrooms.co.uk/",
     services: ["Kitchen fitting", "Bathroom fitting", "Carpentry"],
     credentials: [],
-    summary: "Mint Kitchens and Bathrooms Ltd is based in Chandler's Ford, in Eastleigh borough. Its website lists kitchen fitting, bathroom fitting and carpentry, says the team has more than 25 years of qualified carpentry experience, and covers Eastleigh, Southampton, Winchester, Bishop's Waltham, Fareham and Portsmouth. No full street address was published in the sources we found.",
+    summary: "Qualified carpenters fit the kitchens and bathrooms at Mint, a Chandler's Ford company claiming over 25 years of experience. It goes to Winchester, Bishop's Waltham, Fareham and Portsmouth.",
     sources: [
       { label: "Company website", href: "https://mintkitchensandbathrooms.co.uk/kitchen-fitters/" },
     ],
@@ -2610,7 +2610,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Simon Frampton Ltd is a Fareham building and kitchen business in the PO15 postcode, according to its Which? Trusted Traders listing. The listing covers kitchen design, installation and refurbishment, bathrooms, extensions, loft and garage conversions, conservatories, double glazing, bi-fold and composite doors, rubber roofs and landscaping, and names Fareham, Warsash, Sarisbury Green, Wickham, Bishop's Waltham, Gosport, Southampton and Portsmouth among the areas covered.",
+    summary: "A new kitchen can be combined with the extension around it at Simon Frampton Ltd in PO15. Which? Trusted Traders also lists loft and garage conversions, bi-fold doors, conservatories, rubber roofs and landscaping, in Warsash, Sarisbury Green, Wickham, Gosport and Portsmouth.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/simon-frampton-ltd/" },
     ],
@@ -2628,7 +2628,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Imagine Home Improvements Ltd is based in the SO19 area of Southampton, according to its Which? Trusted Traders listing, which says it was founded by two cousins with more than 40 years of combined experience. The listing covers bathroom design, installation, refurbishment and tiling, electric showers, plumbing, doors and windows, guttering, fascias and soffits, conservatory roof conversions and decking, and names Southampton, Hedge End, Eastleigh, Romsey, Fareham, Totton and Winchester among the areas covered.",
+    summary: "Two cousins with over 40 years of combined experience founded Imagine Home Improvements in SO19. Bathrooms, tiling and electric showers are the core, but Which? Trusted Traders also shows doors, windows, guttering, decking and conservatory roofs, in Hedge End, Romsey, Fareham and Totton.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/imagine-home-improvements-ltd/" },
     ],
@@ -2646,7 +2646,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Gas Safe registered", detail: "Stated on the company's website, without a registration number. Ask for the engineer's Gas Safe ID before gas work starts." },
     ],
-    summary: "SM Systems Plumbing & Heating Ltd is a plumbing and heating business in Lordshill, Southampton. Its website describes full bathroom installations from start to finish, alongside general plumbing, central heating, boiler servicing and power flushing, says it is Gas Safe registered, and covers Southampton, Eastleigh, Winchester and Romsey.",
+    summary: "Start-to-finish bathrooms from a Lordshill heating engineer. Because SM Systems is Gas Safe registered, by its own account, boiler servicing, power flushing and central heating are handled by the same firm. Eastleigh, Winchester and Romsey are covered.",
     sources: [
       { label: "Company website", href: "https://smsystemsplumbing.co.uk/bathroom-installations-southampton/" },
     ],
@@ -2664,7 +2664,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Buy with Confidence member", detail: "The company's website says it is approved under the Buy with Confidence trading standards scheme." },
     ],
-    summary: "Southern Bathroom Installations Ltd (company 15289324) is registered in Warsash, in Fareham borough. Its website lists the design, supply and installation of bathrooms, cloakrooms and wet rooms, including disabled-access bathrooms, says it is Buy with Confidence approved, and names Warsash, Locks Heath, Whiteley, Fareham, Gosport, Eastleigh and Winchester among the areas covered.",
+    summary: "Bathrooms for disabled access, cloakrooms and wet rooms, supplied and fitted from Warsash. Southern Bathroom Installations Ltd (company 15289324) is Buy with Confidence approved, according to its website, and works in Locks Heath, Whiteley, Gosport, Eastleigh and Winchester.",
     sources: [
       { label: "Company website", href: "https://www.southernbathroominstallations.co.uk/" },
     ],
@@ -2682,7 +2682,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House number 4490857", detail: "Company number given on the company's website, with a registered office in Chandler's Ford." },
     ],
-    summary: "Aqua Bathrooms Installations Ltd (company 4490857) says on its website that it is based in Locks Heath, with a registered office in Chandler's Ford. It lists bathroom, shower room, WC and wet room design and installation, special needs rooms and disabled adaptations, plumbing, tiling, carpentry, electrical work certified to NICEIC standards, water softeners, and building, plastering and decorating. It usually works within about 20 miles, naming Locks Heath, Warsash, Hamble, Bursledon, Hedge End, Whiteley, Fareham, Stubbington and Chandler's Ford.",
+    summary: "Plumber, tiler, carpenter, electrician and plasterer all come from one company at Aqua Bathrooms (4490857) in Locks Heath. Special needs rooms and adaptations are offered, and electrical work is certified to NICEIC standards. It stays within about 20 miles, covering Hamble, Bursledon, Stubbington and Chandler's Ford.",
     sources: [
       { label: "Company website", href: "https://aquabathrooms.com/" },
     ],
@@ -2701,7 +2701,7 @@ export const traders: Trader[] = [
       { label: "Gate Safe accredited installer (13368)", detail: "Accreditation number given on the company's website." },
       { label: "Established 2015", detail: "Year stated by the business on its own website." },
     ],
-    summary: "Perimeter Fencing and Gates Ltd (company 16323525) has its registered office at the Solent Business Centre on Millbrook Road West, Southampton, and says it is based near Romsey and Totton. Its website lists garden, boundary and security fencing, bespoke and aluminium driveway gates, electric gates and automation, gate servicing and repairs, intercoms, barriers and CCTV, gives Gate Safe accredited installer number 13368, and says the business started in 2015. It covers Southampton, Totton, Romsey, Eastleigh, Chandler's Ford, Winchester, Fareham, Lymington and Ringwood.",
+    summary: "Electric gates, intercoms and barriers are the technical end of Perimeter Fencing and Gates Ltd (company 16323525), a Gate Safe accredited installer (13368). In business since 2015, it also builds garden and security fencing and services existing gates from Millbrook Road West out to Lymington and Ringwood.",
     sources: [
       { label: "Company website", href: "https://perimeterfencingandgates.co.uk/" },
     ],
@@ -2719,7 +2719,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Trading since 2010", detail: "Year stated by the business on its own website." },
     ],
-    summary: "Eastleigh Fencing trades from Withy Park on Dutton Lane, Eastleigh, and says on its website it has been a fencing specialist since 2010. It supplies and installs fencing, gates, security fencing, decking and trellis, and sells timber, concrete products, aggregates and ironmongery. It covers Eastleigh, Southampton and the rest of Hampshire.",
+    summary: "Buy the materials or have them installed: Eastleigh Fencing sells timber, concrete, aggregates and ironmongery from its Dutton Lane yard. The fencing specialist has been there since 2010 and also fits gates, security fencing, decking and trellis across Hampshire.",
     sources: [
       { label: "Company website", href: "https://eastleighfencing.co.uk/about-us/" },
     ],
@@ -2735,7 +2735,7 @@ export const traders: Trader[] = [
     website: "https://www.clarke1fencing.com/",
     services: ["Garden fence installation", "Fence repairs", "Gates", "Pergolas"],
     credentials: [],
-    summary: "Clarke Fencing is a family-run fencing business based in Eastleigh. Its website lists garden fence installation, fence repairs, gates and pergolas, and covers Eastleigh, Southampton and Winchester. No street address was published in the sources we found.",
+    summary: "Family fencers from Eastleigh who repair damaged panels as well as putting up new garden fences. Clarke Fencing also builds gates and pergolas, and works in Southampton and Winchester.",
     sources: [
       { label: "Company website", href: "https://www.clarke1fencing.com/" },
     ],
@@ -2754,7 +2754,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "City and Guilds qualified", detail: "Stated on the company's website." },
     ],
-    summary: "Aline Construction is a Totton building firm that also installs garden fencing. Its fencing page lists close-board, feather-edge and bespoke timber fencing, gates and fence repairs, alongside its building work such as extensions, groundworks, patios and resin driveways. It covers Totton, Calmore, Eling, Hounsdown, Marchwood, Ashurst, Netley Marsh, Southampton and the New Forest, and gives a correspondence address on Severn Road, Southampton.",
+    summary: "Close-board, feather-edge and bespoke timber fences are put up by this builder, handy if the job also needs a patio, resin drive or groundworks. Aline Construction covers Calmore, Eling, Hounsdown, Netley Marsh, Marchwood and Ashurst, with a correspondence address in Severn Road, Southampton.",
     sources: [
       { label: "Company website", href: "https://alineconstruction.co.uk/garden-fencing-installation" },
     ],
@@ -2770,7 +2770,7 @@ export const traders: Trader[] = [
     website: "https://rtsfencing.co.uk/",
     services: ["Domestic fencing", "Security fencing", "Deer and stock fencing", "Equestrian fencing", "Gates"],
     credentials: [],
-    summary: "RTS Fencing is based at Emery Down, near Lyndhurst, in the New Forest. Its website lists domestic, security, deer and stock, and equestrian fencing and gates, says the team has more than 20 years of experience and carries £5 million public liability insurance, and covers the New Forest, Southampton, Romsey and Bournemouth.",
+    summary: "Deer, livestock and horses need different fences, and RTS builds them all from Emery Down, near Lyndhurst. Domestic and security fencing are done too, as far as Romsey and Bournemouth. The team states over 20 years of experience and £5 million of public liability cover.",
     sources: [
       { label: "Company website", href: "https://rtsfencing.co.uk/sitefiles/" },
     ],
@@ -2786,7 +2786,7 @@ export const traders: Trader[] = [
     website: "https://outpostfencing.com/",
     services: ["Fencing and fence repairs", "Gates", "Pergolas and shelters", "Patios and decking", "Timber cladding and bin stores", "Hedge work and stump grinding"],
     credentials: [],
-    summary: "Outpost Fencing is a New Forest fencing business. Its website lists fencing, including repairs to fences damaged by wind, gates, pergolas and shelters, patios and decking, timber cladding, wood and bin stores, tree and hedge work and stump grinding, and names Lyndhurst, Brockenhurst, Lymington, New Milton, Hythe, Holbury, Marchwood, Totton, Cadnam, Romsey and parts of Southampton among the areas covered. No street address was published in the sources we found.",
+    summary: "Wind-damaged fences are repaired by Outpost, a New Forest business that also makes shelters, wood stores, bin stores and timber cladding. Hedge work and stump grinding can clear the line first. Its area takes in Hythe, Holbury, Cadnam, New Milton and parts of Southampton.",
     sources: [
       { label: "Company website", href: "https://outpostfencing.com/" },
     ],
@@ -2805,7 +2805,7 @@ export const traders: Trader[] = [
       { label: "Family run since 2001", detail: "Year stated by the business on its own website." },
       { label: "Registered waste carrier", detail: "The company's website gives Environment Agency waste carrier registration CBDU592434." },
     ],
-    summary: "Turners Fencing & Landscaping is a family business based in Lymington that says on its website it has worked in the New Forest since 2001. It lists close-boarded, panel, post and rail and stock fencing, slatted screens and gates, plus landscaping, block, gravel and resin driveways, patios and brickwork, and gives an Environment Agency waste carrier registration. It covers Lymington, Brockenhurst, Sway, Lyndhurst, Boldre, Burley, Milford on Sea, Hordle, New Milton, Ringwood and Fordingbridge, and also lists a landline, 01590 466567.",
+    summary: "Lymington family business at work in the Forest since 2001. Turners puts up post and rail, stock and close-boarded fencing and slatted screens, then handles the brickwork, patio or gravel drive as well. Sway, Boldre, Burley, Hordle and Fordingbridge are covered. A waste carrier registration is given. Landline 01590 466567.",
     sources: [
       { label: "Company website", href: "https://turnersfencingandlandscaping.co.uk/fencing-and-gates/" },
     ],
@@ -2824,7 +2824,7 @@ export const traders: Trader[] = [
       { label: "Jacksons Fencing approved installer", detail: "Stated on the company's website." },
       { label: "Registered waste carrier", detail: "The company's website gives Environment Agency waste carrier registration CBDU603337." },
     ],
-    summary: "Swift Fencing and Landscaping Ltd (company 15817690) is based in Lymington and New Milton. Its website lists domestic fencing and gates, commercial fencing such as chain link, steel security fencing and site hoarding, agricultural fencing, patios, paths, decking, raised beds, garden buildings and sheds, and waste removal, and says it is an approved installer for Jacksons Fencing. It covers Lymington, New Milton, Brockenhurst, Sway, Lyndhurst, Beaulieu, Milford on Sea, Burley, Ringwood and nearby Dorset.",
+    summary: "Site hoarding, chain link and steel security fencing for businesses; panels, gates and sheds for homes. Swift Fencing and Landscaping Ltd (company 15817690) says it is an approved Jacksons Fencing installer. It works from Lymington and New Milton to Beaulieu, Ringwood and nearby Dorset.",
     sources: [
       { label: "Company website", href: "https://www.swiftfnl.co.uk/" },
     ],
@@ -2843,7 +2843,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House", detail: "Private limited company 09482807, incorporated 11 March 2015, status active, nature of business private security activities (SIC 80100)." },
     ],
-    summary: "Executive Securities Personnel Ltd is a private security company registered at Companies House (company 09482807) with a registered office in the SO18 area of Southampton. It was incorporated in March 2015 and its filings were up to date when this profile was researched. Public business listings describe keyholding, event security, static guarding, CCTV operatives, patrolling, specialised guarding, front of house and ad-hoc security. Ask for the SIA licence numbers of the officers who will attend and check them on the SIA register.",
+    summary: "Event security, keyholding, static guards, patrols, CCTV operatives and front-of-house staff from a company registered in SO18. Executive Securities Personnel Ltd (09482807) was incorporated in March 2015 and its filings were up to date when we looked. Ask for each officer's SIA licence number and check it on the SIA register.",
     sources: [
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/09482807" },
       { label: "Endole business listing", href: "https://open.endole.co.uk/insight/brand/85322-executive-securities-personnel-ltd" },
@@ -2864,7 +2864,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Gas Safe registered", detail: "Stated on the company's website. Ask for the engineer's Gas Safe number and check it on the register." },
     ],
-    summary: "Gasworks Limited (company 04808939) gives its address as 299 Shirley Road, Southampton, and says it has served Hampshire since 1969. Its website lists boiler installation, servicing and repair, central heating, radiators, controls, cylinders and water heaters, warm air heating, gas fires, plumbing and renewables, and publishes separate numbers for Winchester (01962 877735), the New Forest (023 8084 0257), Salisbury and Portsmouth.",
+    summary: "Hampshire heating company since 1969, now at 299 Shirley Road. Gasworks Limited (04808939) still looks after warm air heating and gas fires as well as modern boilers, cylinders and renewables. There are separate lines for Winchester (01962 877735) and the New Forest (023 8084 0257).",
     sources: [
       { label: "Company website", href: "https://gasworks.co.uk/boiler-installation-southampton/" },
     ],
@@ -2885,7 +2885,7 @@ export const traders: Trader[] = [
       { label: "Worcester Bosch accredited installer", detail: "Stated on the company's website." },
       { label: "Viessmann approved installer", detail: "Stated on the company's website." },
     ],
-    summary: "RLPH Heating & Plumbing is the trading name of RLPH Ltd (company 12855475), which says on its website that it is based in Southampton. It lists boiler installation and servicing, central heating, hot and cold water systems including unvented cylinders, bathroom plumbing and general plumbing, and covers Eastleigh, Chandler's Ford, Hedge End, Totton, Romsey, Winchester, Fareham, Gosport and Portsmouth. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Hot and cold water systems, unvented cylinders and bathroom plumbing, as well as boilers. RLPH Ltd (company 12855475) is based in Southampton and goes to Totton, Romsey, Winchester, Fareham, Gosport and Portsmouth.",
     sources: [
       { label: "Company website", href: "https://rlphplumbing.co.uk/" },
     ],
@@ -2903,7 +2903,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Gas Safe registered", detail: "The website gives Gas Safe registration number 558654." },
     ],
-    summary: "Better Call Wes is a Southampton gas engineer whose website gives Gas Safe registration number 558654. It lists boiler installation, repairs, emergency breakdowns and servicing, central heating, power flushing and plumbing and toilet repairs, covering the SO14 to SO53 postcodes including Eastleigh, Chandler's Ford and Hedge End, Monday to Friday. It offers a 12-month workmanship guarantee.",
+    summary: "Wes's website gives a 12-month workmanship guarantee and Gas Safe number 558654. Boiler breakdowns, power flushing and plumbing or toilet repairs are done Monday to Friday, from central Southampton to Hedge End and Chandler's Ford.",
     sources: [
       { label: "Company website", href: "https://bettercallwes.co.uk/" },
     ],
@@ -2922,7 +2922,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
     ],
-    summary: "Ridon Glass Limited (company 02242342) was incorporated in April 1988 and trades from Bridge House on Macnaghten Road in Bitterne, Southampton. Solidor's installer listing describes double glazed window and door replacement, a full glazing service of supply, installation and repair, and mirrors, and says it has worked for Hampshire and Southampton councils, main contractors and property management companies. Ask which competent person scheme will certify your windows.",
+    summary: "Councils in Hampshire and Southampton have used Ridon Glass, a company (02242342) formed in April 1988 at Bridge House, Bitterne. It supplies, fits and repairs windows, doors, glass and mirrors, according to Solidor's installer listing. Ask which competent person scheme will certify your windows.",
     sources: [
       { label: "Solidor installer listing", href: "https://www.solidor.co.uk/installers/ridon-glass" },
       { label: "Endole company record", href: "https://open.endole.co.uk/insight/company/02242342-ridon-glass-limited" },
@@ -2941,7 +2941,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
     ],
-    summary: "P & K Lacey (Southampton) Ltd is based at Park Road in Freemantle, Southampton. Solidor's installer listing says it makes and installs windows and doors and builds conservatories for homes and commercial projects, including new builds and renovations along the south coast, and gives opening hours of 8am to 4.30pm on weekdays. Its main work is replacement windows and doors, and it also takes on some renovation work.",
+    summary: "Windows and doors made in Freemantle by the company that installs them. Solidor's listing shows P & K Lacey working on homes, new builds and commercial projects along the south coast, with conservatories too. The Park Road premises open 8am to 4.30pm on weekdays.",
     sources: [
       { label: "Solidor installer listing", href: "https://solidor.co.uk/installers/p-k-lacey-southampton-ltd" },
     ],
@@ -2961,7 +2961,7 @@ export const traders: Trader[] = [
       { label: "FENSA", detail: "The company's website shows FENSA registration." },
       { label: "REHAU Authorised Partner", detail: "Stated on the company's website." },
     ],
-    summary: "Aldridge Installations Ltd has a base on Totton High Street and says on its website that it was established in 2013. It lists double glazed windows, composite, uPVC, aluminium, French, patio, bi-fold and sliding doors, conservatories, roof lanterns, rooflights and outdoor living spaces, and covers Southampton, Totton, the New Forest, Winchester and the rest of Hampshire.",
+    summary: "Roof lanterns, rooflights and outdoor living spaces are fitted as well as windows by Aldridge, on Totton High Street since 2013. Doors come in composite, uPVC and aluminium, in French, patio, bi-fold and sliding styles.",
     sources: [
       { label: "Company website", href: "https://aldridgeinstallations.co.uk/" },
     ],
@@ -2982,7 +2982,7 @@ export const traders: Trader[] = [
       { label: "NICEIC", detail: "The company's website says it is NICEIC approved." },
       { label: "RECC", detail: "The company's website says it is a Renewable Energy Consumer Code member." },
     ],
-    summary: "Powerforce Renewables is based at East Horton Business Park near Fair Oak, Eastleigh. Its website lists solar panels, home battery storage, EV charger installation, heat pumps and air conditioning, commercial solar, solar for flats and maintenance, and covers Southampton, Eastleigh, Winchester, Romsey, Totton, Fareham, Portsmouth and the rest of Hampshire. Ask for its MCS certificate number before you sign.",
+    summary: "Solar for flats is one of the services at Powerforce, at East Horton Business Park near Fair Oak. It also installs batteries, EV chargers, heat pumps and air conditioning, runs commercial schemes and maintains existing systems. Ask for its MCS certificate number before you sign.",
     sources: [
       { label: "Company website", href: "https://pfrenewables.co.uk/home-solar-installer-southampton/" },
     ],
@@ -3002,7 +3002,7 @@ export const traders: Trader[] = [
       { label: "RECC", detail: "The company's website says it is a Renewable Energy Consumer Code member." },
       { label: "Tesla Certified installer", detail: "Stated on the company's website." },
     ],
-    summary: "Energize (UK) Limited (company 08256452) says on its website that it was founded in 2012 and works from East Horton Business Park near Eastleigh. It lists solar panels, battery storage, heat pumps and underfloor heating, says it is an Octopus Energy trusted partner and Tesla certified, offers IWA insurance-backed warranties, and covers Hampshire, Dorset, Wiltshire, Surrey, Sussex, Berkshire, Oxfordshire and Somerset.",
+    summary: "Tesla certified and an Octopus Energy trusted partner, by its own account. Energize (UK) Limited (08256452) was founded in 2012, works from East Horton Business Park, and travels to eight southern counties for solar, batteries, heat pumps and underfloor heating. IWA insurance-backed warranties are available.",
     sources: [
       { label: "Company website", href: "https://energize.uk.com/" },
     ],
@@ -3021,7 +3021,7 @@ export const traders: Trader[] = [
       { label: "MCS certified", detail: "Stated on the company's website." },
       { label: "RECC", detail: "The company's website says it is a Renewable Energy Consumer Code member." },
     ],
-    summary: "Infinity Energy Services Ltd (company 07776432) says on its website that it is based at Swanwick, between Southampton and Fareham, and has installed solar since 2011. It lists solar panels, battery storage, EV charging points, air source heat pumps, air conditioning and commercial LED lighting, covering Southampton, Totton, Chandler's Ford, Hedge End, Netley, Hamble, Warsash, Eastleigh, Fareham, Winchester and Portsmouth.",
+    summary: "Installing solar since 2011 from Swanwick. Infinity Energy Services Ltd (company 07776432) adds batteries, EV points, air source heat pumps, air conditioning and commercial LED lighting, and works in Netley, Hamble, Warsash and Totton as well as the cities.",
     sources: [
       { label: "Company website", href: "https://www.infinity-energy.co.uk/solar-panels-southampton/" },
     ],
@@ -3041,7 +3041,7 @@ export const traders: Trader[] = [
       { label: "Buy With Confidence", detail: "The company's website says it is a member of the Trading Standards Buy With Confidence scheme." },
       { label: "DBS-checked engineers", detail: "Stated on the company's website." },
     ],
-    summary: "1st Porter Call Ltd (company 09447759) was founded in 2008 by Alan Porter and gives a trading address in Chandler's Ford, with engineers based around Eastleigh. Its website lists drain unblocking, CCTV drain surveys, 24-hour emergency drain clearance, drain repairs, rat-proofing and water supply pipe replacement across Southampton, Eastleigh, Chandler's Ford, Hedge End, Romsey, Winchester, Fareham and Portsmouth. It also lists a mobile, 07920 752572.",
+    summary: "Alan Porter started 1st Porter Call in 2008. Rat-proofing drains and replacing water supply pipes are done along with unblocking, CCTV surveys and 24-hour emergencies. The company (09447759) trades from Chandler's Ford with engineers around Eastleigh. Mobile 07920 752572.",
     sources: [
       { label: "Company website", href: "https://1stportercall.co.uk/" },
     ],
@@ -3059,7 +3059,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House", detail: "Private limited company 17027788 registered in England and Wales." },
     ],
-    summary: "Clear Drainage Ltd (company 17027788) has a registered office in the SO18 area of Southampton. Its website lists 24-hour drain unblocking, jetting and cleaning, CCTV surveys, drain repairs and maintenance, commercial drainage and blocked toilets, sinks and showers, and says it covers Southampton and towns within about 60 miles. It is a recently incorporated company, so ask how long the engineers have worked in drainage.",
+    summary: "A newly formed company (17027788) registered in SO18, so ask how long its engineers have been in drainage. Clear Drainage jets, cleans, surveys and repairs drains day and night, clears toilets, sinks and showers, and travels up to about 60 miles.",
     sources: [
       { label: "Company website", href: "https://clear-drainage.co.uk/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/17027788" },
@@ -3078,7 +3078,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "Smart Drainz Ltd is based at Sandleheath, near Fordingbridge on the western edge of the New Forest. Its Which? Trusted Traders listing covers blocked drains, CCTV drain surveys, emergency drain clearance, drain installation, high-pressure jetting, drain relining, septic tank emptying and installation, treatment plant servicing, pump stations and soakaways, across Hampshire, Dorset and Wiltshire including Winchester and Salisbury.",
+    summary: "Septic tanks, treatment plants, pump stations and soakaways make Smart Drainz useful for rural homes off mains drainage. Based at Sandleheath, near Fordingbridge, it also relines, jets and surveys drains across Hampshire, Dorset and Wiltshire, says Which? Trusted Traders.",
     sources: [
       { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/smart-drainz-ltd" },
     ],
@@ -3099,7 +3099,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "TrustMark", detail: "Listed on TrustMark at the Warsash address." },
     ],
-    summary: "Timberwise (UK) Ltd is a national damp and timber firm with a branch at Shore Road in Warsash, between Southampton and Fareham. Its website lists damp surveys, rising and penetrating damp, condensation and mould, dry rot, wet rot and woodworm, structural repairs, basement waterproofing and wall tie replacement. Its Which? Trusted Traders listing covers Southampton, Eastleigh, Fareham and Portsmouth, and the PCA member list also shows a Winchester office on 01962 706120.",
+    summary: "National damp and timber company with a branch at Shore Road, Warsash. Timberwise treats rot and woodworm, waterproofs basements, replaces wall ties and investigates condensation. The PCA also lists a Winchester office on 01962 706120.",
     sources: [
       { label: "Company website", href: "https://www.timberwise.co.uk/locations/south-west/southampton/" },
       { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/timberwise-fareham" },
@@ -3119,7 +3119,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Property Care Association", detail: "Listed as a PCA member contractor when this profile was researched." },
     ],
-    summary: "New Forest Property Care Ltd is a damp and timber contractor based in Lymington, listed as a Property Care Association member. The PCA member listing covers damp proofing, timber preservation, condensation and ventilation, and structural repairs. Ask for a written survey that names the cause of the damp before agreeing to treatment.",
+    summary: "Property Care Association member in Lymington dealing with damp, timber decay, condensation, ventilation and structural repairs. Before agreeing to treatment by New Forest Property Care, or any contractor, get a written survey that names the cause.",
     sources: [
       { label: "Damp register (PCA members)", href: "https://thedampregister.co.uk/city/southampton/" },
     ],
@@ -3137,7 +3137,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Property Care Association", detail: "Listed as a PCA member independent surveyor when this profile was researched." },
     ],
-    summary: "IDDIS (Independent Damp & Decay Inspection Services) is an independent damp and timber surveyor in the SO31 area of Southampton, listed as a Property Care Association member. An independent surveyor reports on the cause of damp or decay without selling the treatment, which can help when a mortgage lender asks for a damp report or you want a second opinion.",
+    summary: "IDDIS only surveys; it does not sell the treatment. That makes this SO31 Property Care Association member useful for a mortgage lender's damp report, or for a second opinion on somebody else's quote.",
     sources: [
       { label: "Damp register (PCA members)", href: "https://thedampregister.co.uk/city/southampton/" },
     ],
@@ -3157,7 +3157,7 @@ export const traders: Trader[] = [
       { label: "BPCA member", detail: "The company's website shows British Pest Control Association membership." },
       { label: "SafeContractor approved", detail: "Stated on the company's website." },
     ],
-    summary: "Hampshire Pest Control 247 (HPC247) says on its website that it has worked for nearly 30 years and covers Southampton, Portsmouth, Eastleigh, Winchester and Basingstoke. It lists rodent, wasp, bird, flying and crawling insect control, bed bug heat treatment, solar panel bird proofing and commercial pest control, washroom and hygiene services. It is a member of the Hampshire Chamber of Commerce and has a Portsmouth number, 023 9309 2974.",
+    summary: "Bed bugs are treated with heat, and solar panels proofed against birds, by HPC247. Nearly 30 years of work is claimed by the company, a Hampshire Chamber of Commerce member that also provides washroom and hygiene services. It covers Basingstoke down to Portsmouth, where its number is 023 9309 2974.",
     sources: [
       { label: "Company website", href: "https://hpc247.co.uk/" },
     ],
@@ -3177,7 +3177,7 @@ export const traders: Trader[] = [
       { label: "BASIS PROMPT", detail: "The website shows BASIS PROMPT registration." },
       { label: "British Mole Catchers Register", detail: "Stated on the website." },
     ],
-    summary: "Mike's Pest Solutions is based in Eastleigh. Its website lists rat and mouse control, wasps, ants, cockroaches, fleas and bed bugs, sanitation and remedial proofing work, pest surveys and inspections and drainage surveys, and covers Eastleigh, Southampton, the New Forest and the rest of Hampshire.",
+    summary: "Finding how pests get in matters as much as removing them: Mike's of Eastleigh offers surveys, drainage inspections, proofing and sanitation. Rats, mice, wasps, ants, cockroaches, fleas and bed bugs are all treated, in the New Forest and Southampton too.",
     sources: [
       { label: "Company website", href: "https://www.mikes-pest-solutions.co.uk/" },
     ],
@@ -3195,7 +3195,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Local business", detail: "Gives a Chandler's Ford address and a landline on its website." },
     ],
-    summary: "Latham Pest Control is based in Chandler's Ford. Its website lists rodent prevention and removal, wasps, ants, bed bugs, commercial pest control contracts and loft clearance, covering Eastleigh, Southampton, Hampshire and Wiltshire, Monday to Saturday from 8am to 8pm. The website does not name a trade body, so ask about the technician's qualifications.",
+    summary: "Open 8am to 8pm, Monday to Saturday, and able to clear out the loft as well. Latham of Chandler's Ford deals with rodents, wasps, ants and bed bugs and holds commercial contracts in Hampshire and Wiltshire. No trade body is named on its site, so ask about qualifications.",
     sources: [
       { label: "Company website", href: "https://www.lathampestcontrol.co.uk/" },
     ],
@@ -3215,7 +3215,7 @@ export const traders: Trader[] = [
       { label: "Companies House", detail: "Private limited company 08348362 registered in England and Wales." },
       { label: "K-Rend installer", detail: "The website says the company is a certified K-Rend installer." },
     ],
-    summary: "GJ Lovell Plastering Ltd (company 08348362) is based in the SO16 area of Southampton. Its website lists general plastering, rendering including K-Rend silicone render, dry lining, floor screeding and coving, and covers Southampton, Eastleigh, Romsey, Winchester and the rest of Hampshire, with office hours of 8am to 6pm on weekdays.",
+    summary: "K-Rend silicone render, floor screeding and coving are offered with everyday plastering by GJ Lovell (company 08348362) in SO16. The office is open 8am to 6pm on weekdays, and jobs are taken in Eastleigh, Romsey and Winchester.",
     sources: [
       { label: "Company website", href: "https://www.gjlovellplastering.co.uk/" },
     ],
@@ -3233,7 +3233,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Trades as The Proper Plaster Company LTD, according to its website." },
     ],
-    summary: "The Proper Plaster Company says on its website that it is based in Southampton and has more than 15 years of experience. It lists plastering, skimming, dry lining, rendering, decorative work and repairs, and covers Southampton, Chandler's Ford, Romsey, Winchester and the rest of Hampshire.",
+    summary: "Decorative plasterwork and repairs, plus skimming, dry lining and rendering. The Proper Plaster Company has over 15 years of experience, it says, and works from Southampton to Chandler's Ford, Romsey and Winchester.",
     sources: [
       { label: "Company website", href: "https://properplastercompany.co.uk/plastering" },
     ],
@@ -3252,7 +3252,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Carpet Foundation", detail: "The Carpet Foundation logo is shown on the company's website." },
     ],
-    summary: "Mr H Carpets & Flooring has a showroom at Bevois Hill, Southampton, and describes itself as a family business with more than 45 years of experience. Its website lists carpets, stair runners, LVT, vinyl, hardwood flooring and rugs, with fitting and free quotes. The showroom opens 9.30am to 5pm on weekdays and 9.30am to 2pm on Saturdays.",
+    summary: "Browse carpets, stair runners, hardwood, LVT and rugs at Bevois Hill. Mr H is a family business of more than 45 years that supplies and fits. Open 9.30am to 5pm on weekdays and until 2pm on Saturdays.",
     sources: [
       { label: "Company website", href: "https://www.mrhcarpets.com/" },
     ],
@@ -3270,7 +3270,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Mobile showroom", detail: "Brings flooring samples to the customer's home, according to its website." },
     ],
-    summary: "Feature Floors & Carpets is based on Hann Road, Southampton, and says it has traded for more than 20 years. Its website lists carpets, laminate and hardwood flooring, carpet fitting, uplift and disposal of old carpet, door trimming and home measuring with a visiting showroom, and covers Southampton, Eastleigh, Winchester, Fareham, Romsey and as far as Bournemouth and Poole.",
+    summary: "The showroom comes to you: Feature Floors measures at home, brings samples, takes away the old carpet and trims doors to clear the new one. Based in Hann Road and trading for over 20 years, it goes as far as Bournemouth and Poole.",
     sources: [
       { label: "Company website", href: "https://www.featurefloorsandcarpets.co.uk/carpets-southampton/" },
     ],
@@ -3288,7 +3288,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Own fitters", detail: "The website says fitting is done by its own fitters." },
     ],
-    summary: "Waterside Carpets has a showroom on Long Lane in Holbury, near Hythe on the Waterside. Its website lists carpets, sheet and cushioned vinyl, LVT and laminate, fitted by its own fitters, with free estimates and samples and uplift of old flooring. It covers Southampton, Hythe, Totton, Romsey, Eastleigh, the New Forest, Lyndhurst, Ringwood, Fordingbridge, Winchester and Fareham.",
+    summary: "Holbury showroom in Long Lane with its own fitters. Waterside Carpets stocks carpet, sheet and cushioned vinyl, LVT and laminate, lends samples and lifts old flooring, serving Hythe and Totton and out to Ringwood and Fordingbridge.",
     sources: [
       { label: "Company website", href: "https://www.watersidecarpets.co.uk/" },
     ],
@@ -3306,7 +3306,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House", detail: "Private limited company 07988208 registered in England and Wales." },
     ],
-    summary: "G E Nichols Flooring Ltd (company 07988208) trades from Chandler's Ford and says it has worked in flooring since 1980. Its website lists carpets and rugs, vinyl, LVT including Amtico and Karndean, contract and safety flooring, wet room flooring, stair carpets and floor preparation with damp-proof membranes, with a mobile showroom. It covers Eastleigh, Southampton, Romsey and Hampshire and also lists a mobile, 07860 348245.",
+    summary: "In flooring since 1980. G E Nichols (company 07988208) of Chandler's Ford lays Amtico and Karndean, wet room and safety floors, and prepares damp subfloors with membranes. Its showroom is mobile, so samples come to the house. Mobile phone 07860 348245.",
     sources: [
       { label: "Company website", href: "https://www.gnicholsflooring.co.uk/" },
     ],
@@ -3326,7 +3326,7 @@ export const traders: Trader[] = [
       { label: "Brett approved installer", detail: "Stated on its TrustATrader listing." },
       { label: "NRSWA registered", detail: "Its TrustATrader listing says it is registered under the New Roads and Street Works Act, needed for work on the highway." },
     ],
-    summary: "Southern Surfacing Solutions Limited was incorporated in May 2013 and is based in Southampton. Its TrustATrader listing covers block paving and driveways, tarmac, paths, drop kerbs, groundworks, hard landscaping, road and line marking, tarmac delivery and plant hire, across Southampton, Winchester and Hampshire.",
+    summary: "Road and line marking, plant hire and tarmac delivery sit beside domestic drives at Southern Surfacing Solutions, incorporated in May 2013. The Southampton company's TrustATrader page also shows drop kerbs, block paving, paths and groundworks, up to Winchester.",
     sources: [
       { label: "TrustATrader listing", href: "https://www.trustatrader.com/traders/southern-surfacing-solutions-limited-blockpaving-driveways-portswood-and-bitterne" },
     ],
@@ -3345,7 +3345,7 @@ export const traders: Trader[] = [
       { label: "Marshalls and Brett approved", detail: "The company's website lists Marshalls, Brett, Bradstone, Stonemarket and Tobermore." },
       { label: "Guild of Master Craftsmen", detail: "Stated on the company's website." },
     ],
-    summary: "County Block Paving & Surfacing is based at Landford, just over the Wiltshire border west of Romsey, and says on its website that it was established in 1990. It lists resin, tarmac and block paved driveways and patios, and covers Southampton, Romsey, Totton, Eastleigh, Winchester, the rest of Hampshire, Salisbury and parts of Dorset.",
+    summary: "Resin, tarmac and block paving from Landford, just inside Wiltshire. County Block Paving was established in 1990 and covers Romsey, Totton and Southampton as well as Salisbury and parts of Dorset.",
     sources: [
       { label: "Company website", href: "https://countyblockpaving.co.uk/" },
     ],
@@ -3364,7 +3364,7 @@ export const traders: Trader[] = [
       { label: "Buy With Confidence", detail: "The website says it is a member of Hampshire Trading Standards' Buy With Confidence scheme." },
       { label: "Marshalls and Brett approved", detail: "The website says it is on the Marshalls approved register and a Brett approved installer." },
     ],
-    summary: "Newdrives is a Fareham driveway firm that says it has more than 40 years of experience. Its website lists driveways, roads, paths and patios in block paving, macadam, tarmac and concrete, resurfacing, landscaping and restoration, across Fareham, Gosport, Stubbington, Lee-on-the-Solent, Warsash, Locks Heath, Park Gate, Portchester, Portsmouth, Southampton and Romsey.",
+    summary: "Tired driveways can be resurfaced or restored instead of replaced. Newdrives of Fareham, with a stated 40 years and more behind it, works in block, macadam, tarmac and concrete around Stubbington, Lee-on-the-Solent, Portchester, Park Gate and Gosport, and lays roads too.",
     sources: [
       { label: "Company website", href: "https://newdrives.co.uk/" },
     ],
@@ -3384,7 +3384,7 @@ export const traders: Trader[] = [
       { label: "British Association of Removers", detail: "The company's website shows BAR membership and the BAR advance payment guarantee." },
       { label: "Furniture & Home Improvement Ombudsman", detail: "Logo shown on the company's website." },
     ],
-    summary: "Bradbeers Removals & Storage is the removals arm of Smith Bradbeers & Co Ltd (company 00036724), with a depot on Budds Lane in Romsey. Its website lists local, national and international house moves, overseas shipping, packing and storage, and covers Southampton, Winchester, the New Forest, Andover, Salisbury and Bournemouth. It says the family business name goes back more than 180 years.",
+    summary: "The family name behind Bradbeers goes back more than 180 years. Its removals arm (Smith Bradbeers & Co Ltd, 00036724) runs from Budds Lane, Romsey, and moves households locally or abroad, with packing, overseas shipping and storage. Andover, Salisbury and Bournemouth are covered.",
     sources: [
       { label: "Company website", href: "https://bradbeersremovals.co.uk/" },
     ],
@@ -3403,7 +3403,7 @@ export const traders: Trader[] = [
       { label: "British Association of Removers", detail: "Stated on the company's website." },
       { label: "BS EN 12522", detail: "The company's website says it works to the European removals standard." },
     ],
-    summary: "White & Company is a removals and storage firm founded in 1871 with a Southampton branch on Hillsons Road in Botley. Its website lists local and national house removals, packing, self storage, overseas shipping, corporate relocation and vehicle shipping, and names Chandler's Ford, Eastleigh, Fareham, Hedge End, Hythe, Lymington, Romsey, Totton, West End and Whiteley among the areas it covers.",
+    summary: "Founded in 1871, with a Southampton branch at Hillsons Road, Botley. White & Company ships cars and household goods overseas, relocates staff for employers, and offers self storage next to its local moves in Hythe, Lymington, West End and Whiteley.",
     sources: [
       { label: "Company website", href: "https://www.whiteandcompany.co.uk/removals-southampton/" },
     ],
@@ -3422,7 +3422,7 @@ export const traders: Trader[] = [
       { label: "British Association of Removers", detail: "Stated on the company's website." },
       { label: "Self Storage Association", detail: "Stated on the company's website." },
     ],
-    summary: "Fox Moving & Storage, part of Fox Group (Moving & Storage) Ltd (company 10954428), has a Southampton depot on the Calmore Industrial Estate in Totton. Its website lists home, worldwide and commercial moves and domestic, business and self storage, and says the business was founded in 1971 by Roy Fox in South Wales.",
+    summary: "Roy Fox began this business in South Wales in 1971, and its Southampton depot is on Calmore Industrial Estate in Totton. Fox Group (10954428) moves homes and offices in the UK and worldwide and rents domestic, business and self storage.",
     sources: [
       { label: "Company website", href: "https://www.fox-moving.com/locations/southampton/" },
     ],
@@ -3440,7 +3440,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Local business", detail: "Gives a Cadnam address and a Southampton landline on its website." },
     ],
-    summary: "MAC Removals gives its address at Old Pollards Moor near Cadnam, west of Totton, and says it has more than 40 years of experience. Its website lists house and office removals, a man with a van service for small moves, packing, packing materials and storage, covering Southampton, Hampshire and moves across the UK.",
+    summary: "A man with a van service covers small moves, next to full house and office removals. MAC is at Old Pollards Moor, near Cadnam, with over 40 years of experience by its own reckoning, and sells packing materials and stores furniture. Moves can be anywhere in the UK.",
     sources: [
       { label: "Company website", href: "https://mac-removals.co.uk/man-with-a-van" },
     ],
@@ -3459,7 +3459,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Local business", detail: "Gives a Netley Abbey address on its website." },
     ],
-    summary: "South Coast Cleaning Services is based in Netley Abbey, on the eastern side of Southampton Water. Its website lists weekly, fortnightly and monthly house cleaning, office cleaning, carpet and oven cleaning, end of tenancy cleans, communal area maintenance and Airbnb changeovers across Southampton and nearby areas.",
+    summary: "Airbnb changeovers and shared hallways are cleaned as well as homes and offices by this Netley Abbey company. Choose weekly, fortnightly or monthly visits, or book South Coast Cleaning Services for a single oven, carpet or end of tenancy clean.",
     sources: [
       { label: "Company website", href: "https://www.southcoastcleaningservices.com/" },
     ],
@@ -3477,7 +3477,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Trades as Clean Club Services LTD, according to its website." },
     ],
-    summary: "Clean Club Services LTD is a Southampton cleaning company that says it has worked since 2021. Its website lists domestic, commercial, end of tenancy, oven, carpet and after-builders cleaning, disinfection, and laundry and ironing, across Southampton and Hampshire.",
+    summary: "Laundry and ironing can be added to a clean. Clean Club has worked in Southampton since 2021 on homes, workplaces, ovens, carpets, tenancy changes and the mess builders leave behind, and offers disinfection.",
     sources: [
       { label: "Company website", href: "https://www.clean-club.co.uk/services" },
     ],
@@ -3495,7 +3495,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Listed address", detail: "Address and landline taken from a public cleaning directory." },
     ],
-    summary: "The Oven Cleaners is listed at Charlotte Place in central Southampton, with oven cleaning, end of tenancy cleans and carpet cleaning. No website was published in the source we found, so ask for a written quote and what is included before booking.",
+    summary: "Ovens first, then carpets and end of tenancy cleans, from a city-centre listing at Charlotte Place. We found no website for The Oven Cleaners, so ask what the price includes before booking.",
     sources: [
       { label: "UK Cleaning Company directory", href: "https://www.ukcleaningcompany.co.uk/1515/the-oven-cleaners" },
     ],
@@ -3513,7 +3513,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insured", detail: "The website says the business is fully insured and its technicians are checked and qualified." },
     ],
-    summary: "Carpet Refresh South Ltd is a carpet and upholstery cleaning business based in Locks Heath. Its website lists domestic, commercial and end of tenancy carpet cleaning, rugs, mattresses, curtains, upholstery and stain removal, across Southampton, Fareham, Warsash, Titchfield, Park Gate, Gosport and Portsmouth.",
+    summary: "Mattresses, curtains and rugs can be cleaned along with carpets and sofas. Carpet Refresh South, of Locks Heath, tackles stains and tenancy cleans in Warsash, Titchfield, Park Gate, Gosport and Portsmouth.",
     sources: [
       { label: "Company website", href: "https://carpetrefreshsouth.co.uk/" },
     ],
@@ -3532,7 +3532,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Federation of Small Businesses", detail: "Membership shown on the company's website." },
     ],
-    summary: "Perfect Window Cleaning Limited cleans windows, frames, sills and doors, conservatory roofs, gutters, fascias and soffits. Its website lists rounds across Southampton, Bitterne, Sholing, Woolston, Hedge End, Botley, Eastleigh, Chandler's Ford, Romsey, Totton, Marchwood, Hythe and Holbury, and into the New Forest and Christchurch, where it has a separate number, 01202 805400.",
+    summary: "Rounds stretch from Bitterne, Sholing and Woolston to Marchwood, Hythe and Holbury, and west into Christchurch, which has its own number, 01202 805400. Frames, sills and doors are included in what Perfect Window Cleaning washes, and conservatory roofs, gutters and fascias can be added.",
     sources: [
       { label: "Company website", href: "https://www.perfect-windows.co.uk/" },
     ],
@@ -3551,7 +3551,7 @@ export const traders: Trader[] = [
       { label: "IPAF and PASMA", detail: "The company's website shows IPAF and PASMA training for access equipment." },
       { label: "SafeContractor", detail: "Stated on the company's website." },
     ],
-    summary: "Neptune Window Cleaning Ltd is based in Botley. Its website lists window, gutter, conservatory roof and solar panel cleaning, roof, render, patio and stone cleaning, and atrium and cladding cleaning for commercial clients, across Southampton and Hampshire.",
+    summary: "Solar panels, render, patios and stonework are cleaned as well as glass by Neptune, based in Botley. For commercial buildings it also does atriums and cladding.",
     sources: [
       { label: "Company website", href: "https://www.neptunewindowcleaning.co.uk/" },
     ],
@@ -3569,7 +3569,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Local business", detail: "Says on its website it is based in Southampton with more than 25 years of experience." },
     ],
-    summary: "Aqua Cleaning Services is a Southampton window and gutter cleaning business that says it has more than 25 years of experience. Its website lists residential window cleaning, gutter vacuum cleaning, uPVC frame and sill cleaning, commercial contract cleaning, boat cleaning and cherry picker hire along the south coast.",
+    summary: "Boats get cleaned too. Aqua, a Southampton business with over 25 years of experience by its account, vacuums gutters, washes uPVC frames, holds commercial contracts and hires out a cherry picker.",
     sources: [
       { label: "Company website", href: "https://www.aquacleaningservice.co.uk/" },
     ],
@@ -3589,7 +3589,7 @@ export const traders: Trader[] = [
       { label: "Trading Standards approved", detail: "Stated on the company's website." },
       { label: "SafeContractor", detail: "Stated on the company's website." },
     ],
-    summary: "Wessex Gardeners Ltd (company 04910789) has a registered address in Bursledon and says it has looked after Southampton gardens since 1980. Its website lists domestic and commercial gardening, grounds maintenance including winter gritting, lawn care and turfing, hedges and tree work, landscaping, paving and fencing, across Southampton, Hampshire, West Sussex and Wiltshire.",
+    summary: "Caring for Southampton gardens since 1980. Wessex Gardeners (company 04910789, registered in Bursledon) also keeps commercial grounds, grits them in winter, lays turf and paving, and cuts hedges and trees as far as West Sussex and Wiltshire.",
     sources: [
       { label: "Company website", href: "https://www.wessexgardeners.co.uk/gardening-services" },
     ],
@@ -3607,7 +3607,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "PA1/PA6 pesticide certificates", detail: "The website says its staff hold PA1 and PA6 certificates for applying weedkillers." },
     ],
-    summary: "1st Garden Maintenance Ltd (company 07840763) has a registered office in the SO50 area of Eastleigh. Its website lists fortnightly garden maintenance, lawn mowing from February to November, hedge trimming, weed control and border care, covering Winchester, Chandler's Ford, Romsey, North Baddesley, Hursley, Chilworth, Eastleigh, Southampton and Hedge End.",
+    summary: "Fortnightly visits, with the lawn mown from February to November. 1st Garden Maintenance Ltd (07840763), registered in SO50, also trims hedges, controls weeds and tends borders in Hursley, Chilworth, North Baddesley, Winchester and Romsey.",
     sources: [
       { label: "Company website", href: "https://www.1stgardenmaintenance.co.uk/" },
     ],
@@ -3625,7 +3625,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Local business", detail: "Says on its website it covers Southampton and nearby areas." },
     ],
-    summary: "TryMar Garden Maintenance works in Southampton and the surrounding area. Its website lists mowing, hedge cutting, pruning, planting, weeding, gravelling, fence erecting, painting and repairs, patio and drive pressure washing, conservatory cleaning, and garden and house clearance.",
+    summary: "Fences painted, patios pressure washed, conservatories cleaned and sheds or houses cleared, on top of mowing, pruning and planting. TryMar suits a garden that needs several odd jobs done at once in and around Southampton.",
     sources: [
       { label: "Company website", href: "https://www.trymar.co.uk/" },
     ],
@@ -3644,7 +3644,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House", detail: "Collard Group Ltd, company 3002310, according to its website." },
     ],
-    summary: "Collard Skip Hire is run by Collard Group Ltd (company 3002310) from the Nursling Recycling Facility on Lee Lane, on the north-west edge of Southampton. Its website lists 4, 6, 8 and 12 yard skips with published prices, mini skips, skip bags, roll-on roll-off containers, man and van rubbish removal and commercial waste, and says it has offered skip hire in Southampton since 1994.",
+    summary: "Prices for 4, 6, 8 and 12 yard skips are published online. Collard Group (3002310) runs them from its own recycling plant in Lee Lane, Nursling, and also hires mini skips, bags and roll-on roll-off containers, or sends a man and van. In Southampton since 1994.",
     sources: [
       { label: "Company website", href: "https://rcollard.com/skip-hire-southampton/" },
     ],
@@ -3662,7 +3662,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Licensed waste transfer station", detail: "Stated on the company's website." },
     ],
-    summary: "Adams Waste is a family-run skip hire business with a yard at Pegham Coppice, Fareham, that says it started in the mid-1980s. Its website lists domestic and commercial skip hire from midi to maxi sizes and waste disposal through its own licensed transfer station, covering Southampton, Eastleigh, Winchester, Fareham, Gosport and Portsmouth. It also lists 01489 581736.",
+    summary: "Waste goes to the firm's own licensed transfer station. Adams is a family business that started in the mid-1980s at Pegham Coppice, Fareham, and hires midi to maxi skips to homes and trades from Winchester to Gosport. Also on 01489 581736.",
     sources: [
       { label: "Company website", href: "https://www.farehamskips.co.uk/" },
     ],
@@ -3680,7 +3680,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Waste carrier licence", detail: "The website gives waste carrier licence 133805 and says it is registered with the Environment Agency." },
     ],
-    summary: "Romsey Skip & Bag Hire is a family-run business that says it has more than 25 years of experience. Its website lists mini, midi and builders skips, skip bags, garden, household, office and shop clearances, shed dismantling and man and van hire, with delivery within 48 hours, seven days a week. It also lists a Southampton number, 023 8073 7898.",
+    summary: "Skips and skip bags within 48 hours, any day of the week. This Romsey family business, with more than 25 years behind it, will also take a shed down, clear a house, garden or shop, or send a man and van. Southampton customers can ring 023 8073 7898.",
     sources: [
       { label: "Company website", href: "https://www.romseyskipbaghire.co.uk/" },
     ],
@@ -3699,7 +3699,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Quality Business Awards 2024", detail: "The website says it won Best Handyman in Southampton in the 2024 Quality Business Awards." },
     ],
-    summary: "Oddjob Handyman Services is a Southampton handyman business run by a sole operator named Jim. Its website lists general odd jobs, flat-pack assembly, painting and decorating, carpentry, flooring, masonry and small plumbing and bathroom jobs across Southampton, Portsmouth, Fareham, Winchester and Ringwood. Ask before booking any electrical work beyond like-for-like replacements.",
+    summary: "Jim works alone and covers a wide area, from Ringwood to Portsmouth. Flat-pack, painting, carpentry, flooring, masonry and small plumbing jobs are listed. Check before asking for electrical work beyond a like-for-like swap.",
     sources: [
       { label: "Company website", href: "https://oddjobhandymanservices.co.uk/" },
     ],
@@ -3717,7 +3717,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insured", detail: "The website says the work is fully insured and guaranteed." },
     ],
-    summary: "Timbafix is a handyman and carpentry business covering Southampton, Whiteley, Fareham, Gosport, Eastleigh, Winchester and Romsey. Its website lists skirting, architraves and panelling, internal and external doors, lock fitting, flooring, fencing, decking, flat-pack, wall hanging, blinds, dry lining, painting, jet washing and waste removal, charged by the hour with a one-hour minimum.",
+    summary: "Charged by the hour with a one-hour minimum. Timbafix leans towards carpentry: skirting, architraves, panelling, doors and locks, plus decking, blinds, dry lining, jet washing and waste removal, in Whiteley, Gosport, Winchester and Romsey as well as Southampton.",
     sources: [
       { label: "Company website", href: "https://timbafix.com/handyman/" },
     ],
@@ -3735,7 +3735,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insured", detail: "The website links to the business's insurance certificate." },
     ],
-    summary: "Handyman In Southampton, also called Southampton Maintenance, says it has worked in the city for more than 18 years. Its website lists odd jobs, plumbing and bathroom tasks, doors, windows, blinds and curtains, shelving and custom furniture, painting and decorating, guttering, garden jobs, appliance installation and furniture assembly. It also lists a mobile, 07822 012286.",
+    summary: "Appliances installed, shelves and custom furniture built, blinds and curtains hung. The business, also called Southampton Maintenance, has worked in the city for over 18 years and does plumbing, guttering, decorating and garden jobs too. Mobile 07822 012286.",
     sources: [
       { label: "Company website", href: "https://handyman-southampton.com/odd-jobs-southampton/" },
     ],
@@ -3754,7 +3754,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Guild of Master Craftsmen", detail: "Membership shown on the company's website." },
     ],
-    summary: "Bishops Joinery Ltd (company 05409660) was founded by Jason Bishop and is based at The Sidings Industrial Estate in Netley Abbey. Its website lists bespoke joinery, carpentry, doors, windows, kitchens and shopfitting for domestic, retail and commercial clients in Southampton and the surrounding area.",
+    summary: "Jason Bishop's joinery business is at The Sidings Industrial Estate, Netley Abbey. Bishops Joinery Ltd (05409660) makes doors, windows and kitchens to order and fits out shops, for retail, commercial and private customers around Southampton.",
     sources: [
       { label: "Company website", href: "https://www.bishopsjoinery.co.uk/" },
     ],
@@ -3772,7 +3772,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Trades as Bassett Carpentry & Construction Ltd, according to its website." },
     ],
-    summary: "Bassett Carpentry & Construction Ltd is based in Bassett, Southampton. Its website lists fitted wardrobes, bespoke bunk beds, staircases, handrails, stud partitions, suspended ceilings, kitchens, flooring, decking, summer houses and garden buildings, as well as roofing, skylights, loft ladders, loft conversions and extensions.",
+    summary: "Bespoke bunk beds, fitted wardrobes and summer houses show the joinery side of this Bassett firm, which also fits staircases, handrails, stud partitions, suspended ceilings, kitchens and decking. Bigger work includes loft conversions, extensions, skylights and roofing.",
     sources: [
       { label: "Company website", href: "https://bassettcarpentry.co.uk/" },
     ],
@@ -3792,7 +3792,7 @@ export const traders: Trader[] = [
       { label: "FENSA", detail: "The company's website shows FENSA approval." },
       { label: "Police approved", detail: "Stated on the company's website." },
     ],
-    summary: "J.G. Glazing Services is a Southampton glazier that says it has served the city for more than 30 years. Its website lists 24-hour emergency glazing repairs, misted and steamy unit replacement, double glazing installation and repair, uPVC and composite doors, conservatories, and fascias and soffits, across Southampton, Eastleigh, Chandler's Ford, Romsey and Winchester. It also lists a mobile, 07789 888747.",
+    summary: "Steamed-up double glazing and broken panes, with repairs available 24 hours a day. J.G. Glazing has worked in Southampton for more than 30 years, it says, and also fits uPVC and composite doors, conservatories, fascias and soffits. Mobile 07789 888747.",
     sources: [
       { label: "Company website", href: "https://jgglazingservices.co.uk/" },
     ],
@@ -3810,7 +3810,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Trades as Samuel Charles Glass and Glazing Ltd, according to its website." },
     ],
-    summary: "Samuel Charles Glass and Glazing Ltd is based in Bitterne, Southampton. Its website lists replacement of misted double glazed units, glass supply, uPVC and aluminium windows, sash windows, composite doors, cat flaps fitted in glass, window and door spares and repairs, and emergency boarding up, across Southampton, Eastleigh, Hedge End, Chandler's Ford, Winchester, Fareham and the Waterside.",
+    summary: "Cat flaps set into glass, sash windows and emergency boarding up are all done by Samuel Charles in Bitterne. Misted units, window and door spares, and new uPVC or aluminium windows are covered too, from Winchester to the Waterside.",
     sources: [
       { label: "Company website", href: "https://www.samuelcharlesglazing.co.uk/double-glazing-repairs-eastleigh" },
     ],
@@ -3828,7 +3828,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Local business", detail: "Gives a Woolston address and landline on its website." },
     ],
-    summary: "Itchen Glass & Glazing works from Smiths Quay on Hazel Road in Woolston and says it has more than 30 years of experience. Its website lists residential and commercial glazing, glass repair and replacement including failed sealed units, window and door repairs, integral blinds, smart, security, acoustic and solar control glass, and balustrades, across Southampton, Totton, Eastleigh, Hedge End, Netley and Marchwood.",
+    summary: "Smart, acoustic, security and solar control glass can be ordered from this workshop at Smiths Quay, Woolston. Itchen Glass also replaces failed sealed units, repairs windows and doors, and fits integral blinds and balustrades in homes and businesses. It gives its experience as over 30 years.",
     sources: [
       { label: "Company website", href: "https://itchenglassglazing.co.uk/glaziers-southampton/" },
     ],
@@ -3847,7 +3847,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Repairs most makes", detail: "The website lists Henderson, Hormann, Garador, Cardale, Novoferm and other makes." },
     ],
-    summary: "Ador Garage Doors says on its website that it is based in Southampton and has served the area for 25 years. It supplies and fits up and over, sectional, roller and side-hinged garage doors and electric operators, repairs most makes including Henderson, Hormann, Garador and Cardale, and sells spare parts online. It covers Hampshire and neighbouring counties.",
+    summary: "Spare parts for Henderson, Hormann, Garador and Cardale doors are sold online by Ador, which repairs most makes. Based in Southampton for 25 years, it fits up and over, sectional, roller and side-hinged doors with electric operators in Hampshire and the counties around it.",
     sources: [
       { label: "Company website", href: "https://adorgaragedoors.co.uk/about/" },
     ],
@@ -3865,7 +3865,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Established 1976", detail: "Year stated by the business on its website." },
     ],
-    summary: "Access Garage Doors Ltd, founded in 1976 and based in Crawley, has a Southampton branch at Rookery Farm, Fisher's Pond, near Eastleigh, which its website says it took over from Don's Doors. It lists garage door supply, fitting, repair and automation, double door conversions, front, bifold and sliding doors, and security shutters, covering Southampton, Eastleigh, Winchester, Romsey, Fareham and Portsmouth.",
+    summary: "Turning two single garage doors into one double is among the jobs done from the Rookery Farm branch at Fisher's Pond, formerly Don's Doors. The parent company, Access, dates from 1976 and is based in Crawley. Automation, bifold and sliding doors and security shutters are supplied as well.",
     sources: [
       { label: "Company website", href: "https://accessgaragedoors.com/" },
     ],
@@ -3884,7 +3884,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House", detail: "NAC (Domestic Appliances) Ltd, company 07531907, according to its website." },
     ],
-    summary: "Appliance Care Southampton is the trading name of NAC (Domestic Appliances) Ltd (company 07531907), which describes itself as family run with more than 40 years of experience. Its website lists repairs to washing machines, tumble dryers, dishwashers, cookers, ovens, hobs, fridge freezers and microwaves across Southampton, Eastleigh, Chandler's Ford, Hedge End, Romsey, Totton, Winchester and Lymington.",
+    summary: "Trading as Appliance Care Southampton, this family company (07531907) mends microwaves and hobs as well as washing machines, dryers, dishwashers, ovens and fridge freezers. It has more than 40 years behind it, by its own account, and goes as far as Lymington.",
     sources: [
       { label: "Company website", href: "https://appliancecare-southampton.co.uk/" },
     ],
@@ -3902,7 +3902,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Euronics partner", detail: "Stated on the company's website." },
     ],
-    summary: "On Point Appliances is a family-run appliance repair and sales business in Woolston, Southampton. Its website lists repairs to washing machines, washer dryers, tumble dryers, dishwashers, fridge freezers, cookers, ovens, hobs and cooker hoods, plus appliance sales, delivery and installation, across Southampton, Eastleigh, Hedge End, Totton, Hythe, Fareham and Portsmouth.",
+    summary: "If a repair is not worth it, On Point can sell, deliver and install a replacement. The Woolston family business fixes washer dryers, cooker hoods, hobs, fridge freezers and other kitchen machines from Hythe and Totton across to Portsmouth.",
     sources: [
       { label: "Company website", href: "https://onpointappliances.com/washing-machine-repairs-southampton/" },
     ],
@@ -3921,7 +3921,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Guild of Master Sweeps", detail: "The company's website says it is registered with the Guild of Master Sweeps." },
     ],
-    summary: "GoodFires Chimney Sweeping Ltd (company 08177975) sweeps chimneys for solid fuel, oil and gas appliances and open fires in Southampton and the surrounding area. Its website also lists bird guards and cowls, nest and bee removal, CCTV and drone inspections, tar removal and stove repairs. It also lists a mobile, 07930 899163.",
+    summary: "Bees or birds in the chimney, and stubborn tar, are dealt with by GoodFires (company 08177975). The Southampton sweep inspects by drone or CCTV, fits guards and cowls, repairs stoves, and works on oil and gas flues as well as open fires. Mobile 07930 899163.",
     sources: [
       { label: "Company website", href: "https://www.goodfires.co.uk/" },
     ],
@@ -3940,7 +3940,7 @@ export const traders: Trader[] = [
       { label: "HETAS", detail: "The website says the owner is HETAS certified." },
       { label: "NACS", detail: "The website says the owner is certified by the National Association of Chimney Sweeps." },
     ],
-    summary: "Hegg Sweep & Stoves sweeps chimneys and installs stoves across Fareham, Southampton, Portsmouth and the rest of Hampshire. Its website lists chimney sweeping, stove installations, bird nest removal, cowl fitting, chimney capping and CCTV inspections of chimneys and liners, with free home visits for estimates.",
+    summary: "Sweeping and stove installation from one firm covering Fareham, Portsmouth and Southampton. Hegg caps unused chimneys, fits cowls, clears nests and inspects liners by camera. Home visits for estimates are free.",
     sources: [
       { label: "Company website", href: "https://www.sweepandstoves.com/" },
     ],
@@ -3958,7 +3958,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "NACS", detail: "Membership of the National Association of Chimney Sweeps is stated on the website." },
     ],
-    summary: "Zoe Elizabeth Sweeps is a chimney sweep based in Eastleigh. Its website lists sweeping, maintenance and safety checks for log burners, multi-fuel stoves and open fires, bird nest removal, CCTV inspection and smoke testing, across Eastleigh, Southampton, Winchester, Romsey, Chandler's Ford, Hedge End, Fareham and Lyndhurst.",
+    summary: "Zoe Elizabeth Sweeps looks after log burners, multi-fuel stoves and open fires from Eastleigh. Safety checks can include smoke testing and a CCTV look up the flue. Lyndhurst, Romsey, Winchester and Fareham are among the places visited.",
     sources: [
       { label: "Company website", href: "https://zesweeps.co.uk/" },
     ],
@@ -3977,7 +3977,7 @@ export const traders: Trader[] = [
       { label: "Guild of Master Sweeps", detail: "Membership stated on the website." },
       { label: "HETAS", detail: "The website says the sweep is HETAS registered." },
     ],
-    summary: "Mr Sweep is a chimney sweep based in Lymington covering the New Forest. Its website says chimneys are swept by traditional brush or power sweeping, cleaned and tested, with a certificate issued after every sweep, and it has a page for landlords.",
+    summary: "Every sweep ends with a test and a certificate, says Mr Sweep of Lymington, using either traditional brushes or power sweeping. Landlords in the New Forest have a page of their own on the site.",
     sources: [
       { label: "Company website", href: "https://www.mrsweeplymington.com/" },
     ],
@@ -3997,7 +3997,7 @@ export const traders: Trader[] = [
       { label: "NASC", detail: "Full contracting member of the National Access & Scaffolding Confederation, according to its website." },
       { label: "CHAS and SafeContractor", detail: "Logos shown on the company's website." },
     ],
-    summary: "S&K Scaffolding Ltd (company 4038978) was founded in 1980 and works from Deer Park Farm Industrial Estate at Horton Heath, near Eastleigh. Its website describes scaffolding design, erection and hire for clients across Southampton and the south of England, and says it is a full contracting member of the NASC.",
+    summary: "Full contracting member of the NASC, the scaffolding trade body, by its own statement. S&K (company 4038978) was founded in 1980 and designs, erects and hires scaffolding from Deer Park Farm at Horton Heath for clients across southern England.",
     sources: [
       { label: "Company website", href: "https://www.sandkscaffolding.co.uk/" },
     ],
@@ -4016,7 +4016,7 @@ export const traders: Trader[] = [
       { label: "NASC", detail: "Member of the National Access and Scaffolding Confederation, according to its website." },
       { label: "CHAS, SafeContractor and CISRS", detail: "Stated on the company's website." },
     ],
-    summary: "Vision Scaffolding Solutions Limited (company 8105335) is based at Empress Park in Northam, Southampton, and says it has more than three decades of experience. Its website lists domestic, commercial, industrial, marine, temporary roof, solar panel and specialist scaffolding across Hampshire, Dorset, Wiltshire, Sussex, Surrey, Berkshire and London.",
+    summary: "Marine scaffolds, temporary roofs and access for solar panels, as well as ordinary house scaffolding. Vision (company 8105335) is at Empress Park, Northam, says it has over three decades of experience, and works as far away as London and Berkshire.",
     sources: [
       { label: "Company website", href: "https://www.vision-scaffolding.co.uk/" },
     ],
@@ -4035,7 +4035,7 @@ export const traders: Trader[] = [
       { label: "NASC", detail: "Member of the National Access and Scaffolding Confederation since 2006, according to its website." },
       { label: "CHAS and Constructionline", detail: "Stated on the company's website." },
     ],
-    summary: "Formula Scaffolding Ltd was founded in 1991 and has its office on the High Street in West End, Southampton. Its website lists commercial, industrial, marine, historic building and temporary roof scaffolding, and scaffold design with calculations and drawings, and says its workforce holds CISRS and CSCS cards. It also lists a mobile, 07860 829091.",
+    summary: "Historic building and marine scaffolding are both offered by Formula, founded in 1991 with an office on West End High Street. Designs come with calculations and drawings, and the workforce carries CISRS and CSCS cards. Mobile 07860 829091.",
     sources: [
       { label: "Company website", href: "https://formulascaffolding.co.uk/" },
     ],
@@ -4054,7 +4054,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "EWI installer", detail: "The website says it is an authorised installer of external wall insulation systems." },
     ],
-    summary: "LW Plastering and Rendering Ltd is based in Totton and says it has served domestic and commercial customers for more than 22 years. Its website lists thin coat silicone render, K-Rend, coloured monocouche and spray render, external wall insulation and plastering across Southampton and Hampshire.",
+    summary: "External wall insulation can be fitted beneath a new render by this Totton company. LW works in thin coat silicone, K-Rend, coloured monocouche and spray finishes, plasters indoors too, and has over 22 years of domestic and commercial work behind it.",
     sources: [
       { label: "Company website", href: "https://lwplasteringandrendering.co.uk/" },
     ],
@@ -4073,7 +4073,7 @@ export const traders: Trader[] = [
       { label: "NPTC qualified", detail: "Its TrustATrader listing names an NPTC chainsaw qualification." },
       { label: "Insurance on file", detail: "Its TrustATrader listing showed insurance that was checked in June 2026." },
     ],
-    summary: "WGS Tree Services gives Lee Ground, between Titchfield and Fareham, as its base on its website. It lists tree removal, pruning, hedge trimming, stump removal, site clearance, tree planting, cabling and bracing, mobile milling and emergency call-outs, and publishes local numbers for Southampton, Hedge End, Portsmouth and Winchester. It also says it covers Salisbury and the New Forest. Ask whether a tree has a preservation order before any work is booked.",
+    summary: "Felled a big tree? WGS can mill it into timber on site. From Lee Ground, near Titchfield, it also braces weak limbs, removes stumps, plants and clears sites, and attends emergencies as far as Salisbury. Ask about preservation orders before booking.",
     sources: [
       { label: "Company website", href: "https://wgstreeservices.co.uk/" },
       { label: "TrustATrader profile", href: "https://trustatrader.com/traders/wgs-tree-services-tree-surgeons-east-leigh" },
@@ -4094,7 +4094,7 @@ export const traders: Trader[] = [
       { label: "Companies House: active", detail: "Southern Arboriculture Ltd (company 12284478) was incorporated on 28 October 2019, with its registered office in Southwick, according to Companies House." },
       { label: "NPTC certified", detail: "The company's website says it is NPTC certified and works to BS 3998:2010." },
     ],
-    summary: "Southern Arboriculture Ltd is registered at Companies House (company 12284478) with an office in Southwick, north of Portsdown Hill, and Fareham Borough Council names it on its list of tree contractors. Its website lists felling, pruning, hedge work, stump grinding, planting, site clearance, tree inspections, ash dieback and disease identification, written tree reports, and help with tree preservation order and conservation area applications. It says the director holds a level 4 diploma in arboriculture.",
+    summary: "Ash dieback, disease identification and written tree reports are handled by a director with a level 4 diploma in arboriculture. Southern Arboriculture (company 12284478), of Southwick, will also help with tree preservation order and conservation area applications, and is on Fareham Borough Council's contractor list.",
     sources: [
       { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
       { label: "Company website", href: "https://www.southernarboriculture.co.uk/" },
@@ -4115,7 +4115,7 @@ export const traders: Trader[] = [
       { label: "Fareham council contractor list", detail: "Named by Fareham Borough Council on its list of tree contractors under the Tree Maintenance Framework." },
       { label: "Lantra and City & Guilds", detail: "Shown on the company's website, which also says it works to BS 3998 and holds public and employer's liability insurance." },
     ],
-    summary: "JN Treecare is based in Stubbington, according to its website, and Fareham Borough Council names it on its list of tree contractors. The website lists canopy work such as pruning and crown reduction, tree removal, woodland services, tree work for development sites and consultancy, and says the firm works to the British Standard for tree work, BS 3998. Ask for proof of insurance and whether the tree is protected before work starts.",
+    summary: "JN Treecare of Stubbington works to BS 3998, the British Standard for tree work, says its site. Crown reductions, removals, woodland care and development sites are its field, and Fareham Borough Council names it as a contractor. Ask to see insurance, and check whether your tree is protected.",
     sources: [
       { label: "Fareham Borough Council: choosing your arborist", href: "https://www.fareham.gov.uk/planning/trees/arborist.aspx" },
       { label: "Company website", href: "https://www.jntreecare.co.uk/" },
@@ -4136,7 +4136,7 @@ export const traders: Trader[] = [
       { label: "NAPIT", detail: "Shown on the company's website and Checkatrade profile." },
       { label: "RECC", detail: "The company's website shows Renewable Energy Consumer Code membership." },
     ],
-    summary: "C2 Renewable Solutions Ltd is listed on Checkatrade as based in Horton Heath, Eastleigh. Its website lists solar panel systems for homes and businesses, battery storage including Tesla Powerwall, EV chargers and finance through a credit broker, and covers Hampshire and the Isle of Wight. Ask for the MCS certificate number and the battery and inverter warranties in writing.",
+    summary: "Tesla Powerwall batteries and finance through a credit broker are both available from C2, listed by Checkatrade at Horton Heath. It covers the Isle of Wight as well as Hampshire. Get its MCS certificate number and the battery and inverter warranties in writing.",
     sources: [
       { label: "Company website", href: "https://www.c2renewablesolutions.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/c2renewablesolutionsltd" },
@@ -4157,7 +4157,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "Trading since 1997", detail: "Year stated on its Which? Trusted Traders listing." },
     ],
-    summary: "Advanced Exterior Plastics Ltd (company 06408505) gives 168 Fair Oak Road, Eastleigh, as its address and says it has traded since 1997. Its website and Which? Trusted Traders listing cover uPVC and aluminium windows, composite, bi-fold, French and patio doors, conservatories, replacement conservatory roofs, fascias, soffits and guttering, cladding and repairs, across Eastleigh, Southampton, Winchester and Romsey.",
+    summary: "Swapping an old conservatory roof for a new one is one of the jobs offered. Advanced Exterior Plastics (company 06408505) has been at it since 1997 from Fair Oak Road, Eastleigh, and also fits windows, doors, cladding, fascias and guttering. It is a Which? Trusted Traders member.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/advanced-exterior-plastics-ltd/" },
       { label: "Company website", href: "https://www.advancedexteriorplastics.co.uk/" },
@@ -4177,7 +4177,7 @@ export const traders: Trader[] = [
       { label: "Companies House: active", detail: "Clearview Window Systems Limited (company 03398769) was incorporated on 30 June 1997, according to Companies House." },
       { label: "FENSA", detail: "Listed on its Checkatrade profile as self-certified by the business." },
     ],
-    summary: "Clearview Window Systems Ltd (company 03398769) is based on the Acorn Industrial Estate off Warren Avenue in Shirley, Southampton, and says on its website that it was established in 1997. It covers windows, doors, conservatories and porches, and its Checkatrade profile adds secondary glazing, bay windows, stable doors, glass replacement and repairs. Ask for the FENSA certificate when the job is finished.",
+    summary: "Secondary glazing, bay windows and stable doors are listed for Clearview on Checkatrade. The company (03398769), established in 1997, is off Warren Avenue in Shirley and also builds porches and conservatories. Ask for the FENSA certificate when the work is done.",
     sources: [
       { label: "Company website", href: "https://www.clearviewsystemsltd.com/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/03398769" },
@@ -4198,7 +4198,7 @@ export const traders: Trader[] = [
       { label: "FENSA", detail: "FENSA logo shown on the company's website." },
       { label: "Guarantees", detail: "The website states a 10-year guarantee on windows and 5 years on sealed glass units." },
     ],
-    summary: "Crofton Windows & Conservatories is a Fareham business, according to its website and its Checkatrade profile, which shows membership since 2012. It lists uPVC, aluminium and hardwood windows, double glazed doors, lean-to, Victorian, Edwardian and gable-end conservatories, uPVC fascias and soffits, carports, canopies and replacement sealed units. No street address is published, so ask where the firm is based when you get a quote.",
+    summary: "Hardwood as well as uPVC and aluminium windows, and conservatories in Victorian, Edwardian, lean-to or gable-end style. Crofton has been on Checkatrade since 2012 and also puts up carports and canopies. It is a Fareham business but gives no street address.",
     sources: [
       { label: "Company website", href: "https://www.croftonwindows.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/croftonwindows" },
@@ -4218,7 +4218,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "Approved Solidor installer", detail: "Listed on Solidor's installer finder." },
     ],
-    summary: "Forest Edge Home Improvements Ltd is based on South Street in Pennington, Lymington. Its Which? Trusted Traders listing covers aluminium, uPVC, timber and sash windows, double and triple glazing, composite, bi-fold, French and patio doors, conservatories, tiled conservatory roofs, orangeries, glass extensions and rooflines, and names Hampshire, Dorset, Lymington, Christchurch, Bournemouth and Southampton among the areas covered. It is also in the builder catalogue for extensions.",
+    summary: "Triple glazing, timber sashes and glass extensions feature on this Pennington company's Which? Trusted Traders page. Forest Edge also builds orangeries and tiles conservatory roofs for customers in Lymington, Christchurch, Bournemouth and Southampton. A separate builder profile covers its extensions.",
     sources: [
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/forest-edge-home-improvements-ltd/" },
       { label: "Solidor installer finder", href: "https://www.solidor.co.uk/installer-results/?search_installer=Eastleigh#installers" },
@@ -4239,7 +4239,7 @@ export const traders: Trader[] = [
       { label: "Companies House", detail: "The company's website gives company number 09395179." },
       { label: "CHAS", detail: "Listed on its Checkatrade profile as self-certified by the business." },
     ],
-    summary: "Clear Vision Window Cleaning Ltd (company 09395179) gives its head office as Fernacre Business Park on Budds Lane, Romsey. Its website lists residential and commercial window cleaning, gutter clearance, cleaning of fascias, soffits and conservatory roofs, jet and soft washing and office cleaning, and names areas across Southampton, Eastleigh, Chandler's Ford, Totton, Hythe, Hedge End, Hamble, Warsash, Fareham and Gosport. It also publishes a freephone number, 0800 567 7169.",
+    summary: "Office cleaning is available as well as window cleaning. Clear Vision (company 09395179), at Fernacre Business Park in Romsey, also clears gutters, soft washes and jet washes, on rounds reaching Hythe, Hamble, Warsash and Gosport. Freephone 0800 567 7169.",
     sources: [
       { label: "Company website", href: "https://www.clearvisionservices.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/clearvisionwindowcleaningltd" },
@@ -4259,7 +4259,7 @@ export const traders: Trader[] = [
       { label: "Companies House: active", detail: "ML Carpets & Flooring Limited (company 05160873) was incorporated on 23 June 2004 at 223 Salisbury Road, Totton, according to Companies House." },
       { label: "Family run since 1987", detail: "Year stated by the business on its website." },
     ],
-    summary: "ML Carpets & Flooring Ltd has a showroom at 223 Salisbury Road, Totton, and is registered there at Companies House (company 05160873). Its website says the business has been family run since 1987 and sells carpets, vinyl and luxury vinyl tiles, with underlay, subfloor preparation and carpet whipping, measured and fitted by its own team. Free samples can be collected from the showroom, and it delivers around Southampton.",
+    summary: "Carpet whipping, which finishes a cut edge so it can be used as a rug or runner, is done by ML (company 05160873) at 223 Salisbury Road, Totton. Family run since 1987, it sells carpet, vinyl and luxury tiles, prepares subfloors, and uses its own fitters. Samples are free to take away.",
     sources: [
       { label: "Company website", href: "https://mlcarpets.direct/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/05160873" },
@@ -4279,7 +4279,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "Companies House: active", detail: "Locks Heath Removals Limited (company 08332100) was incorporated on 14 December 2012, according to Companies House." },
     ],
-    summary: "Locks Heath Removals Ltd (company 08332100) runs its yard office at Grove Farm on Upper Northam Drive, Hedge End, according to its website, which says it has moved Hampshire households for more than 30 years. It lists household and office removals, storage and packing materials, and its Which? Trusted Traders listing names Southampton, Winchester, Fareham, Stubbington, Hedge End and Warsash among the areas covered, along with longer moves across England.",
+    summary: "Despite the name, the yard is at Grove Farm, Hedge End. Locks Heath Removals (company 08332100) has moved Hampshire households for over 30 years, it says, and stores furniture and sells packing materials. Which? Trusted Traders shows longer moves across England too.",
     sources: [
       { label: "Company website", href: "https://www.locksheathremovals.co.uk/" },
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/locks-heath-removals/" },
@@ -4299,7 +4299,7 @@ export const traders: Trader[] = [
       { label: "Companies House", detail: "Fosters Tree Surgeons Ltd (company 05182322) was incorporated on 19 July 2004, according to Companies House." },
       { label: "NPTC tree surgery (CS39)", detail: "Shown as verified on its Checkatrade profile." },
     ],
-    summary: "Fosters Tree Surgeons Ltd is a tree surgery firm based in West End, Southampton, and is registered at Companies House as company 05182322. Its website lists tree surgery, crown thinning, lifting and reductions, felling and removal, stump grinding, hedge trimming and deadwood removal for homes and businesses, and names Southampton, Eastleigh, Fareham, the New Forest and Romsey among the areas it covers. Its Checkatrade profile says the business was established in 1996.",
+    summary: "Crown lifting, thinning and deadwood removal by a West End company set up in 1996, according to Checkatrade. Fosters (company 05182322) also fells, grinds stumps and trims hedges for homes and businesses from Fareham to Romsey.",
     sources: [
       { label: "Company website", href: "https://www.fosterstreesurgeonsltd.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/FostersTreeSurgeons" },
@@ -4320,7 +4320,7 @@ export const traders: Trader[] = [
       { label: "Sole trader", detail: "Its website says it trades as Matthew Roberts t/a Advanced Appliance Care; Checkatrade lists it as a sole trader." },
       { label: "Over 25 years' experience", detail: "Stated by the business on its website." },
     ],
-    summary: "Advanced Appliance Care is a Southampton domestic appliance repair business run by Matthew Roberts. Its website lists repairs to washing machines, washer dryers, tumble dryers, dishwashers, fridge freezers, ovens, cookers and extractor hoods from brands including Bosch, Hotpoint, Miele, Neff, Beko, Zanussi, AEG and Siemens, and covers SO and mainland PO postcodes. It also lists local numbers for Portsmouth (023 9298 4553), Winchester (01962 658750) and Romsey (01794 840005).",
+    summary: "Matthew Roberts repairs Bosch, Miele, Neff, Hotpoint, AEG, Siemens and other makes. Washer dryers, extractor hoods and ovens are included. Local lines: Portsmouth 023 9298 4553, Winchester 01962 658750 and Romsey 01794 840005.",
     sources: [
       { label: "Company website", href: "https://www.advancedappliancecare.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/AdvancedApplianceCare" },
@@ -4340,7 +4340,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House", detail: "Pipe Scenes Ltd (company 06549890) was incorporated on 31 March 2008 and is registered at Unit 3, Manor Way, Eastleigh, according to Companies House." },
     ],
-    summary: "Wellness Bathrooms is the bathroom showroom of Pipe Scenes Ltd (company 06549890) at the M3 Trade Park on Manor Way, Eastleigh. Its website offers supply only, design and supply, or full bathroom installations project managed by the business, with baths, basins, tiles, shower enclosures, towel rails and steam rooms. It also runs a trade counter for plumbing fittings and spare parts, and says its staff have over 75 years' combined experience in plumbing and heating.",
+    summary: "Steam rooms are on display at this Eastleigh showroom on Manor Way, run by Pipe Scenes Ltd (06549890). You can buy the suite only, have it designed, or have the entire job managed. A trade counter sells fittings and spares, and staff count over 75 years of combined experience.",
     sources: [
       { label: "Company website", href: "https://www.wellnessbathrooms.co.uk/" },
       { label: "Capietra stockist listing", href: "https://capietra.com/store-locator/capietra-stockist-pipescenes/" },
@@ -4361,7 +4361,7 @@ export const traders: Trader[] = [
       { label: "Companies House: active", detail: "Ideal Window Solutions Limited (company 03623785) was incorporated on 28 August 1998 and is registered at Fort Fareham, according to Companies House." },
       { label: "DGCOS and Assure Certified", detail: "Logos shown on the company's website." },
     ],
-    summary: "Ideal Window Solutions Ltd (company 03623785) has its head office at the Unity Building on the Fort Fareham Industrial Estate and a second showroom in Chichester. Its website lists double glazed windows in uPVC, timber and aluminium, front, French, sliding patio, bifold and composite doors, conservatories, orangeries, roof lanterns, porches and repairs, and says it has over 30 years' experience. It covers Hampshire and West Sussex, naming Southampton, Winchester, Portsmouth and Basingstoke.",
+    summary: "Two showrooms, one at Fort Fareham and one in Chichester. Ideal (company 03623785) fits uPVC, timber and aluminium windows, orangeries, roof lanterns and porches, repairs older installations, and has traded for over 30 years, by its account, from Basingstoke to West Sussex.",
     sources: [
       { label: "Company website", href: "https://www.idealwindowsolutions.co.uk/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/03623785" },
@@ -4381,7 +4381,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "FENSA registered (43815)", detail: "Registration number given on the company's website; its TrustATrader profile also lists FENSA." },
     ],
-    summary: "HDS Windows & Doors is a Fareham window and door installer run by Joe Shaw, according to its TrustATrader profile. Its website lists uPVC windows, composite front doors, patio and bifold doors, conservatories and roof lanterns, aluminium windows and doors, canopies, fascias, guttering and repairs, and covers Fareham, Portsmouth, Havant, Gosport, Southampton and Winchester. No street address was published in the sources we found.",
+    summary: "Joe Shaw runs HDS in Fareham, according to TrustATrader. Composite front doors, bifolds, canopies and roof lanterns are fitted, and worn windows repaired, in Havant, Gosport, Portsmouth, Southampton and Winchester.",
     sources: [
       { label: "Company website", href: "https://hdswindowsanddoors.co.uk/" },
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/hds-windows-and-doors-upvc-windows-fareham" },
@@ -4401,7 +4401,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders when this profile was researched." },
       { label: "Over 30 years' experience", detail: "Stated on its Which? Trusted Traders profile." },
     ],
-    summary: "Oakwood Carpentry & Maintenance is a Chandler's Ford carpentry business listed on Which? Trusted Traders. Its profile lists carpentry and joinery, timber doors, staircases, handrails and spindles, skirting, built-in furniture, kitchen cabinets, laminate and wood flooring, furniture repair and loft conversions, and covers Chandler's Ford, Eastleigh, Romsey and Winchester. It also gives a landline, 023 8000 8008.",
+    summary: "Furniture can be repaired as well as built in by this Chandler's Ford carpenter, a Which? Trusted Traders member. Oakwood replaces spindles and handrails, hangs timber doors, lays wood floors and does loft conversions around Eastleigh and Romsey. Landline 023 8000 8008.",
     sources: [
       { label: "Which? Trusted Traders profile", href: "https://trustedtraders.which.co.uk/businesses/oakwood-carpentry-maintenance/" },
     ],
@@ -4420,7 +4420,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders when this profile was researched." },
       { label: "Registered waste carrier", detail: "Stated on its Which? Trusted Traders profile." },
     ],
-    summary: "Shakespeare Carpentry is an Eastleigh carpenter listed on Which? Trusted Traders, run by Alister, who has over 20 years' experience according to the profile. It lists internal, fire, French, bi-fold and timber front doors, loft ladders and boarding, stair spindle and handrail replacement, fencing and gates and general joinery, with labour-only or full service, and covers Eastleigh, Fareham and surrounding SO postcodes.",
+    summary: "Buy the materials yourself and pay for labour only, or have Alister supply everything. The Eastleigh carpenter, with over 20 years' experience, fits fire doors, bi-folds, loft ladders and boarding, replaces stair parts and builds gates, says Which? Trusted Traders.",
     sources: [
       { label: "Which? Trusted Traders profile", href: "https://trustedtraders.which.co.uk/businesses/shakespeare-carpentry/" },
       { label: "Company website", href: "https://www.shakespearecarpentry.com/" },
@@ -4440,7 +4440,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders when this profile was researched." },
       { label: "Sole trader for about 15 years", detail: "Stated on its Which? Trusted Traders profile, with over 30 years' experience as a carpenter." },
     ],
-    summary: "Carpentry Services is a carpentry and joinery business with a workshop at Hunt's Farm on Rudd Lane, Timsbury, near Romsey, listed on Which? Trusted Traders. It lists timber, French and front doors, timber windows and glazing, cabinet making, garage door repair and installation, furniture repairs and period joinery, and covers Southampton, Eastleigh, Romsey, Winchester, the New Forest, Totton, Hedge End and Salisbury.",
+    summary: "Period joinery and cabinet making come from a workshop at Hunt's Farm, Timsbury. The Which? Trusted Traders member makes timber windows, repairs furniture, and also mends and installs garage doors, travelling to Salisbury, the New Forest and Winchester.",
     sources: [
       { label: "Which? Trusted Traders profile", href: "https://trustedtraders.which.co.uk/businesses/carpentry-services/" },
       { label: "Company website", href: "https://www.southamptoncarpentry.com/" },
@@ -4460,7 +4460,7 @@ export const traders: Trader[] = [
       { label: "TrustATrader member (TT33700)", detail: "TrustATrader says it checked identity, address and customer references; insurance shown as verified in October 2026." },
       { label: "20 years' experience", detail: "Stated on its TrustATrader profile." },
     ],
-    summary: "CP Carpentry & Flooring is a sole trader flooring fitter in the SO30 area around Hedge End, listed on TrustATrader. Its profile lists carpet supply and fitting, luxury vinyl tiles, laminate, wood and hardwood flooring, tile flooring and floor levelling, and says the fitter has 20 years' experience. No website or street address was published in the sources we found.",
+    summary: "Uneven floors can be levelled before the new surface goes down. CP is a sole trader around Hedge End with 20 years' experience, according to TrustATrader, supplying and fitting carpet, laminate, hardwood, luxury vinyl and tiles.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/cp-carpentry-flooring-carpet-fitters-hedge-end-and-hamble" },
       { label: "TrustATrader carpet fitters in Southampton", href: "https://www.trustatrader.com/carpet-fitters-in-southampton" },
@@ -4482,7 +4482,7 @@ export const traders: Trader[] = [
       { label: "MCS certified heat pump installer", detail: "Stated on the company's website." },
       { label: "Worcester Bosch accredited installer", detail: "Stated on the company's website." },
     ],
-    summary: "ROOST is the trading name of Roost Services Ltd (company 10594775), based at Four Dells Farm on Poles Lane near Winchester. Its website lists new gas and LPG boilers, boiler servicing and repair, heat pumps and heat pump servicing, underfloor heating, air conditioning and smart controls, and covers Winchester, Kings Worthy, Alresford, Chandler's Ford, Romsey and Stockbridge. It also says it is TrustMark registered.",
+    summary: "Heat pumps are serviced as well as installed by ROOST (Roost Services Ltd, 10594775), at Four Dells Farm on Poles Lane. Air conditioning, underfloor heating and smart controls are its other modern systems, next to gas and LPG boilers. It says it is TrustMark registered and works around Kings Worthy, Alresford and Stockbridge.",
     sources: [
       { label: "Company website", href: "https://roostheating.co.uk/" },
     ],
@@ -4501,7 +4501,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered engineers", detail: "Stated on the company's website. Ask for the engineer's Gas Safe number before any gas work." },
       { label: "Limited company", detail: "JPS Plumbing (Winchester) Limited, company 09011555, is active on Companies House with a Winchester registered office." },
     ],
-    summary: "JPS Plumbing, Gas & Electrical is the trading name of JPS Plumbing (Winchester) Limited (company 09011555), registered in Winchester. Its website lists combi, system and regular boiler installation and replacement, servicing, breakdown repairs, gas safety certificates and unvented cylinders, and covers Winchester, Eastleigh, Southampton, Romsey, Chandler's Ford, Fareham and Whiteley. It also gives a Southampton number, 023 8173 3139.",
+    summary: "Combi, system or regular boiler: JPS replaces and repairs all three. The Winchester company (09011555) checks gas safety, fits unvented cylinders, and covers Chandler's Ford, Whiteley, Fareham and Romsey. Its Southampton number is 023 8173 3139.",
     sources: [
       { label: "Company website", href: "https://jpsplumbingandelectrical.co.uk/services/boiler-installations/eastleigh/" },
       { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/09011555" },
@@ -4520,7 +4520,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Emit Heat Limited, company 15134860, incorporated in September 2023 with a Southampton SO15 address on Companies House." },
     ],
-    summary: "Emit Heat Ltd (company 15134860) is a heating company registered in Southampton. Its website lists boiler, radiator and underfloor heating installation, gas cooker fitting, boiler servicing and repairs, power flushing, heating controls, hot water systems, gas leak repairs and gas safety inspections, and covers Southampton, Chandler's Ford, Eastleigh, Romsey, Totton, Winchester and West End. Ask for the engineer's Gas Safe number before any gas work.",
+    summary: "Gas leaks repaired and gas cookers fitted, besides boilers, radiators and underfloor heating. Emit Heat Ltd (15134860) is registered in Southampton and works in West End, Totton, Eastleigh, Romsey and Winchester.",
     sources: [
       { label: "Company website", href: "https://emitheat.com/services" },
       { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=emit+heat" },
@@ -4540,7 +4540,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered engineers", detail: "Stated on the company's website. Ask for the engineer's Gas Safe number, or OFTEC registration for oil work." },
       { label: "Vaillant Advance Plus installer", detail: "Stated on the company's website." },
     ],
-    summary: "Hydro Heat South Ltd (company 14247211) is a heating firm based in Lyndhurst. Its website lists oil and gas boiler installation and servicing, servicing of other gas appliances, Aga and Rayburn service and repair, landlord gas safety certificates and boiler cover, with installations across the New Forest and servicing across the New Forest and Hampshire.",
+    summary: "Aga and Rayburn owners in the New Forest have a specialist in Lyndhurst. Hydro Heat South (company 14247211) services and repairs them, installs oil and gas boilers, checks landlords' gas appliances and sells boiler cover.",
     sources: [
       { label: "Company website", href: "https://hydroheat.uk/about/" },
       { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=hydro+heat+south" },
@@ -4560,7 +4560,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered", detail: "Stated on the company's website. Ask for the engineer's Gas Safe number and check it on the register." },
       { label: "Worcester Bosch accredited installer", detail: "Stated on the company's website." },
     ],
-    summary: "Advanced Hampshire Heating is a Fareham heating firm that says it covers Fareham and a 10-mile radius. Its website lists boiler installation, servicing and repair, gas safety checks, system flushing and smart thermostat installation, with engineers trained on Worcester Bosch, Vaillant, Ideal and Viessmann boilers. No street address or company number was published in the source we found.",
+    summary: "Engineers here are trained on Worcester Bosch, Vaillant, Ideal and Viessmann boilers. The firm keeps to Fareham and ten miles around it, for installation, repairs, flushing and smart thermostats. We found no company number for Advanced Hampshire Heating.",
     sources: [
       { label: "Company website", href: "https://advancedhampshireheating.co.uk/about-us/" },
     ],
@@ -4579,7 +4579,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered", detail: "Stated on its TrustATrader profile. Ask for the engineer's Gas Safe number." },
       { label: "TrustATrader member (TT31459)", detail: "TrustATrader says it checked identity, address and references; verified September 2025." },
     ],
-    summary: "SMH Plumbing and Heating Ltd (company 12632239, registered at Netley Abbey) is a Southampton heating and plumbing firm listed on TrustATrader. Its profile lists boiler servicing, repair, installation and breakdowns, power flushing, central heating maintenance and upgrades, radiators, unvented systems, hot water cylinders and landlord certificates, covering Hampshire and Dorset.",
+    summary: "SMH (company 12632239, registered at Netley Abbey) upgrades existing central heating as well as replacing boilers. Breakdowns, cylinders, power flushing and landlord certificates are on its TrustATrader page, for customers in Hampshire and Dorset.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/smh-plumbing-and-heating-limited-heating-engineers-gas-fitters-southampton-east" },
       { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=smh+plumbing+and+heating" },
@@ -4598,7 +4598,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Registered company", detail: "The website gives company number 16403397." },
     ],
-    summary: "GSB Drainage is a Sholing drainage business whose website gives company number 16403397. It lists emergency drain unblocking, CCTV surveys, drain repairs and relining, high-pressure jetting, blocked toilets and sinks, descaling, tree root removal, soakaways and French drains, and names Bitterne, Woolston, Hedge End, Eastleigh and Netley among the areas it covers.",
+    summary: "Tree roots in the pipe, French drains and soakaways are part of the job for GSB in Sholing (company number 16403397). Emergency unblocking, relining, descaling and camera surveys are offered in Bitterne, Woolston, Netley and Hedge End.",
     sources: [
       { label: "Company website", href: "https://www.gsb-drainage.co.uk/" },
     ],
@@ -4616,7 +4616,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "TrustATrader member (TT32530)", detail: "TrustATrader says it checked identity, address and references; verified September 2026." },
     ],
-    summary: "S&S Drainage Solutions is a Southampton drainage partnership listed on TrustATrader with an SO15 postcode. Its profile lists blocked drains and toilets, bad smells, descaling, soakaways, renewing drain systems, new gullies, drain lining and CCTV surveys, with a 24-hour emergency service.",
+    summary: "This SO15 drainage business is a partnership, listed on TrustATrader. Persistent bad smells are investigated, gullies and complete systems renewed, and pipes lined or descaled, with emergency help at any hour.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/s-s-drainage-solutions-drainage-specialists-southampton-central" },
       { label: "TrustATrader drainage specialists in Winchester", href: "https://www.trustatrader.com/drainage-specialists-in-Winchester" },
@@ -4636,7 +4636,7 @@ export const traders: Trader[] = [
       { label: "TrustATrader member (TT33617)", detail: "TrustATrader says it checked identity, address and references; verified October 2026." },
       { label: "Drain lining training", detail: "Its profile lists an RSM Lining Supplies certificate for lining, patching and CCTV work." },
     ],
-    summary: "Flow Force Ltd is a Winchester drainage and plumbing company, incorporated in 2026, listed on TrustATrader with an SO21 postcode. Its profile lists blocked drains, drain lining, CCTV surveys, burst pipes, Saniflo repairs, radiators and general plumbing, with a 24-hour emergency service.",
+    summary: "A 2026 start-up in Winchester's SO21 area that joins drainage to plumbing. Flow Force repairs Saniflo units, burst pipes and radiators as well as clearing and lining drains, and its TrustATrader page offers a round-the-clock emergency service.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/flow-force-ltd-drainage-specialists-whitchurch-and-winchester-rural" },
     ],
@@ -4654,7 +4654,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Workshop address published", detail: "The website gives a unit at Kings Farm Rural Workshops, Hordle." },
     ],
-    summary: "Mouland Drainage (also trading as Mouland Plumbing & Drainage New Forest) works from Kings Farm Rural Workshops in Hordle, near Lymington. Its website lists drain unblocking and cleaning, repairs, CCTV surveys, jetting, pitch fibre refurbishment, relining and sewage treatment plant servicing, covering Lymington, Brockenhurst, Sway, Milford on Sea, New Milton, Hythe and the wider New Forest, Monday to Friday.",
+    summary: "Old pitch fibre pipes, common in post-war houses, can be refurbished rather than dug up. Mouland works weekdays from Kings Farm, Hordle, and also services sewage treatment plants, jets and relines drains in Brockenhurst, Sway, Milford on Sea and Hythe.",
     sources: [
       { label: "Company website", href: "https://www.moulanddrainage.co.uk/who-are-we/" },
     ],
@@ -4672,7 +4672,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Stated on the company's website." },
     ],
-    summary: "KJC Drainage describes itself as a local, family-run drainage company based in Gosport and Fareham. Its website lists blocked drain clearance, repairs, CCTV surveys, testing, relining, jetting, sewer cleaning, groundworks and gutter cleaning, and covers Fareham, Southampton, Eastleigh, Portsmouth and much of south Hampshire. It also gives a mobile number, 07496 771999.",
+    summary: "Family-run in Gosport and Fareham. KJC cleans sewers and gutters, tests drains, and can take on the groundworks when a pipe has to be dug up and replaced. Eastleigh and Portsmouth are within reach. Mobile 07496 771999.",
     sources: [
       { label: "Company website", href: "https://kjcdrainage.co.uk/services/blocked-drains/southampton/" },
     ],
@@ -4690,7 +4690,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Over 30 years' experience", detail: "Stated on the company's website, which says it has worked for councils, housing societies, landlords and on listed buildings." },
     ],
-    summary: "Don Hobbs Preservation Ltd is a damp and timber treatment firm based in Bitterne, Southampton. Its website lists chemical damp proofing, cellar and basement tanking, woodworm, dry rot and wet rot treatments, floor repairs, wall tie replacement and property repairs, and covers Southampton, Eastleigh, Romsey, Winchester, Fareham, the New Forest and most of Hampshire. It also gives a mobile, 07831 135940.",
+    summary: "Rotten floors and failing wall ties are repaired after the damp has been treated. Don Hobbs Preservation, of Bitterne, also tanks cellars and basements and treats woodworm and rot across most of Hampshire. Mobile 07831 135940.",
     sources: [
       { label: "Company website", href: "https://www.dh-propertytreatments.co.uk/property-repairs/hampshire/southampton" },
     ],
@@ -4708,7 +4708,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Guarantee", detail: "The website says covered work has a 30-year guarantee and that it does not use subcontractors." },
     ],
-    summary: "Insite Group, trading locally as Insite Southern, has a Southampton office at 53-57 Park Road, Shirley, and a Portsmouth office (023 9388 0002). Its website lists damp proofing, tanking, woodworm, dry and wet rot, condensation control, wall tie replacement and structural stabilisation, says it has traded since 1970, and offers surveyor and mortgage reports.",
+    summary: "Trading since 1970, by its own record, and able to write surveyor and mortgage reports. Insite has offices at Park Road, Shirley, and in Portsmouth (023 9388 0002), and stabilises structures as well as treating damp, rot and condensation.",
     sources: [
       { label: "Company website", href: "https://insitegroup.co.uk/damp-proofing-eastleigh/" },
     ],
@@ -4727,7 +4727,7 @@ export const traders: Trader[] = [
       { label: "Qualified surveyors", detail: "Its Southampton page says surveyors hold CSTDB and CSRT (timber and damp) and CSSW (basements) qualifications." },
       { label: "Which? Trusted Trader", detail: "Stated on its Southampton page, alongside CHAS, Constructionline and SafeContractor." },
     ],
-    summary: "Peter Cox Ltd, part of Rentokil, serves Southampton from 6 Crompton Way, Fareham, according to its Southampton branch page. It lists damp proofing and surveys, condensation and mould control, woodworm, wet and dry rot, timber resin repairs, basement and structural waterproofing, wall tie and crack repairs and CCTV drain surveys.",
+    summary: "Part of Rentokil, with the local branch at 6 Crompton Way, Fareham. Peter Cox repairs decayed beams with resin, waterproofs basements, mends wall cracks and surveys drains by camera.",
     sources: [
       { label: "Southampton branch page", href: "https://www.petercox.com/southampton/" },
     ],
@@ -4745,7 +4745,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Biokil Crown approved contractor", detail: "Shown on the company's website." },
     ],
-    summary: "Eco Shield is a damp proofing and insulation business with an office in Ringwood (BH24). Its website lists damp proofing, ventilation, mould treatment and diagnostics, roof repairs, flooring, insulation and exterior coatings, covering the New Forest, Southampton, Ringwood, Bournemouth and Salisbury, Monday to Saturday. No company number was published in the source we found.",
+    summary: "Insulation, ventilation and exterior coatings are combined with damp proofing at Eco Shield in Ringwood. Roof repairs and flooring can be included. It is open Monday to Saturday for Bournemouth, Salisbury and the New Forest; we found no company number.",
     sources: [
       { label: "Company website", href: "https://ecoshield.uk/" },
     ],
@@ -4764,7 +4764,7 @@ export const traders: Trader[] = [
       { label: "Safeguard damp proofing certificate", detail: "Listed on its TrustATrader profile." },
       { label: "TrustATrader member", detail: "TrustATrader says it checked identity and business details; verified February 2026." },
     ],
-    summary: "Canning Property Services is a Southampton sole trader listed on TrustATrader with an SO15 postcode. Its profile lists damp surveys and diagnostics, damp proofing, basement waterproofing and tanking, dry rot, wet rot and woodworm treatment, crack repairs, renovations and decorating. No website or street address was published in the sources we found.",
+    summary: "One sole trader can treat the damp and then redecorate. Canning, in SO15, is on TrustATrader for damp diagnostics, tanking, woodworm, rot, crack repairs and renovation work.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/canning-property-services-damp-proofing-southampton-central-1" },
       { label: "TrustATrader damp proofing in Southampton", href: "https://www.trustatrader.com/damp-proofing-in-southampton" },
@@ -4784,7 +4784,7 @@ export const traders: Trader[] = [
       { label: "Property Care Association (PCA)", detail: "Listed on its TrustATrader profile, with PCA surveyor training." },
       { label: "TrustATrader member", detail: "TrustATrader says it checked identity and references; verified May 2026." },
     ],
-    summary: "Seamless Preservation is a family-run Winchester damp and timber business listed on TrustATrader with an SO23 postcode. Its profile lists damp proofing, timber treatment, structural waterproofing, helical crack repairs, condensation control, period property restoration and surveys, and PCA and BiokilCrown training.",
+    summary: "Helical bars to stitch cracked walls, and care for period buildings, are listed on TrustATrader for this Winchester family business. Seamless Preservation mentions PCA and BiokilCrown training, and surveys damp before treating timber or waterproofing.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/seamless-preservation-damp-proofing-winchester-central" },
       { label: "TrustATrader damp proofing in Southampton", href: "https://www.trustatrader.com/damp-proofing-in-southampton" },
@@ -4803,7 +4803,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "The website gives the name Solent Garage Doors Limited." },
     ],
-    summary: "Solent Garage Doors Limited is based at Curbridge, near Botley and Hedge End. Its website lists garage door installation, servicing and repairs and electric automation, for roller, sectional, up and over and side-hinged doors, and covers Southampton, Eastleigh, Fareham, Winchester and Portsmouth.",
+    summary: "Curbridge firm that services garage doors as well as fitting them. Solent will add electric opening to a roller, sectional, side-hinged or up and over door, from Portsmouth to Winchester.",
     sources: [
       { label: "Company website", href: "https://solentgaragedoors.co.uk/" },
     ],
@@ -4821,7 +4821,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders when this profile was researched." },
     ],
-    summary: "The Garage Door Company Southampton works from Unit 3, Second Avenue, Millbrook, and is listed on Which? Trusted Traders for garage door repairs and installation. The profile also gives a freephone number, 0800 046 7576.",
+    summary: "Repairs and new doors from Unit 3, Second Avenue, Millbrook, by a Which? Trusted Traders member. Freephone 0800 046 7576 reaches The Garage Door Company Southampton.",
     sources: [
       { label: "Which? Trusted Traders profile", href: "https://trustedtraders.which.co.uk/businesses/the-garage-door-company-southampton/" },
     ],
@@ -4839,7 +4839,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Authorised distributor", detail: "The website says it is an authorised distributor for Novoferm and Cardale." },
     ],
-    summary: "Meon Valley Garage Doors Ltd works from Frith Farm on Frith Lane, Wickham. Its website lists roller, sectional and up and over garage doors, automation, spares, repairs and servicing, composite front doors and new build projects, and covers Southampton, Fareham, Winchester and much of Hampshire, Monday to Friday.",
+    summary: "Front doors to match the garage are supplied by this Wickham company, at Frith Farm. Meon Valley fits roller, sectional and up and over types, sells spares, and supplies new-build projects, Monday to Friday.",
     sources: [
       { label: "Company website", href: "https://www.meonvalleygaragedoors.co.uk/" },
     ],
@@ -4857,7 +4857,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "TrustATrader member (TT33232)", detail: "TrustATrader says it checked identity, address and references; verified July 2026." },
     ],
-    summary: "West End Plastering is a sole trader plasterer listed on TrustATrader with an SO30 postcode in West End. Its profile lists plastering and screeding, re-skimming, plastering over Artex, ceiling removal and replacement, plasterboarding, coving, K Rend rendering, dry lining and tape and jointing.",
+    summary: "Old Artex can be plastered over, or the ceiling taken down and replaced. This West End sole trader is on TrustATrader for re-skimming, plasterboarding, coving, tape and jointing and K Rend.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/west-end-plastering-plastering-screeding-hedge-end-and-hamble" },
       { label: "TrustATrader plasterers in Southampton", href: "https://www.trustatrader.com/plasterers-in-southampton" },
@@ -4876,7 +4876,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "TrustATrader member (TT32309)", detail: "TrustATrader says it checked identity, address and references; verified February 2026." },
     ],
-    summary: "RH Plastering is a sole trader plasterer listed on TrustATrader with an SO40 postcode on the Totton and Waterside side of Southampton. Its profile lists plastering and screeding, ceiling replacement, plastering over Artex, dot and dab, tape and jointing, dry lining, and internal and external rendering.",
+    summary: "Dot and dab, taping and rendering inside or out, by a sole trader on the Totton side of Southampton. RH Plastering also replaces ceilings and skims Artex, according to TrustATrader.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/rh-plastering-plastering-screeding-new-forest-north" },
       { label: "TrustATrader plasterers in Southampton", href: "https://www.trustatrader.com/plasterers-in-southampton" },
@@ -4895,7 +4895,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "TrustATrader member (TT30797)", detail: "TrustATrader says it checked identity, address and references; verified June 2025." },
     ],
-    summary: "C Aston Plastering is a Ringwood sole trader plasterer listed on TrustATrader. Its profile lists plastering and screeding, ceiling replacement, plastering over Artex, dry lining, internal and external rendering, chimney breast removal and general renovation. No website or street address was published in the sources we found.",
+    summary: "Removing a chimney breast and making good the walls is one of the bigger jobs C Aston lists on TrustATrader. The Ringwood sole trader also renders, dry lines, replaces ceilings and renovates.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/c-aston-plastering-plastering-screeding-new-forest-north" },
       { label: "TrustATrader plasterers in Southampton", href: "https://www.trustatrader.com/plasterers-in-southampton" },
@@ -4915,7 +4915,7 @@ export const traders: Trader[] = [
       { label: "TrustATrader member (TT33915)", detail: "TrustATrader says it checked identity, address and references; verified December 2026." },
       { label: "Limited company", detail: "Its TrustATrader profile says it was incorporated in February 2024." },
     ],
-    summary: "Misty Handymen Ltd is a Lymington handyman company listed on TrustATrader with an SO41 postcode. Its profile lists plumbing, painting, wallpapering, kitchen and bathroom work, tiling, flat-pack assembly, hanging pictures and mirrors, plastering, refurbishments, clearances and garden work.",
+    summary: "Pictures hung, gardens tidied, rooms wallpapered and rubbish cleared by a Lymington company in SO41. Misty Handymen also lists tiling, plastering and kitchen or bathroom work on TrustATrader.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/misty-handymen-ltd-handyman-new-forest-south" },
     ],
@@ -4933,7 +4933,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Public liability insurance", detail: "The website says it holds public liability insurance up to £2 million." },
     ],
-    summary: "The Handyman Hero is a handyman business run by Colin Lovelock that covers Southampton, Eastleigh, Romsey, Chandler's Ford and Winchester, according to its website. It lists property maintenance such as fitting wardrobes and blinds and laying decking, as well as kitchen and bathroom fitting. No street address was published in the source we found.",
+    summary: "Colin Lovelock is the Hero, and fits wardrobes and blinds, lays decking and installs kitchens and bathrooms in Eastleigh, Chandler's Ford, Romsey, Winchester and Southampton.",
     sources: [
       { label: "Company website", href: "https://www.thehandymanhero.co.uk/" },
     ],
@@ -4951,7 +4951,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Companies House: active", detail: "Company 16453646, incorporated 15 May 2025, recorded as active on Companies House in December 2026." },
     ],
-    summary: "ACB Property Maintenance Services Limited is a Bishopstoke, Eastleigh property maintenance company. Its website lists handyman work, painting and decorating, garden maintenance, building work, paving and driveways and refurbishment for homes, landlords and businesses, and names Southampton, Winchester, Portsmouth, Bournemouth and Petersfield among the areas it covers. The website says the team has 16 years of experience; the limited company was registered in 2025.",
+    summary: "Landlords and businesses use this Bishopstoke company as well as homeowners. ACB decorates, paves, builds and keeps gardens tidy as far as Bournemouth and Petersfield. Its team claims 16 years of experience, although the limited company dates only from 2025.",
     sources: [
       { label: "Company website", href: "https://www.acbpropertymaintenance.co.uk/" },
       { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/16453646" },
@@ -4968,7 +4968,7 @@ export const traders: Trader[] = [
     website: "https://www.atmhomesolutions.co.uk/",
     services: ["Flat-pack assembly", "Shelves, pictures and mirrors", "Curtain poles and blinds", "TV wall mounting", "Gutter clearing", "Fence repairs and painting", "Driveway and patio cleaning", "Bath and shower resealing"],
     credentials: [],
-    summary: "ATM Home Solutions is a handyman business listed under Eastleigh on Yell. Its website lists small household jobs such as flat-pack assembly, hanging shelves, pictures and mirrors, fitting curtain poles and blinds, TV wall mounting and resealing baths, plus outdoor work such as gutter clearing, fence repairs, shed installation and driveway, patio and decking cleaning. It names Chandler's Ford, Eastleigh, Fair Oak, Colden Common, Southampton, Totton, Romsey, North Baddesley and Winchester as areas covered. No street address was published in the sources we found.",
+    summary: "TVs mounted, baths resealed, curtain poles put up. ATM also works outside, clearing gutters, building sheds and washing patios or decking, in Fair Oak, Colden Common, North Baddesley and Eastleigh.",
     sources: [
       { label: "Company website", href: "https://www.atmhomesolutions.co.uk/" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-winchester.html" },
@@ -4985,7 +4985,7 @@ export const traders: Trader[] = [
     website: "https://www.silver24fox.co.uk/",
     services: ["Household repairs", "Flat-pack assembly", "Hanging pictures", "Painting and decorating", "Kitchen and bathroom refits", "Like-for-like electrical and plumbing replacements"],
     credentials: [],
-    summary: "Silver24fox Handyman & Maintenance is a Winchester handyman business listed on Yell. Its website lists household repairs, flat-pack assembly, hanging pictures, painting and decorating, property maintenance and full kitchen and bathroom refits, with electrical and plumbing work limited to like-for-like replacements. It says it covers Winchester and surrounding Hampshire areas, and its published opening hours are weekends only, so ask about weekday availability. No street address was published in the sources we found.",
+    summary: "Published hours are weekends only, which suits people who work in the week. The Winchester handyman decorates, assembles furniture and refits kitchens and bathrooms, but keeps electrical and plumbing jobs to like-for-like swaps.",
     sources: [
       { label: "Company website", href: "https://www.silver24fox.co.uk/" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-winchester.html" },
@@ -5002,7 +5002,7 @@ export const traders: Trader[] = [
     website: "https://www.hdservices.ltd/",
     services: ["General handyman work", "Household repairs", "Odd jobs"],
     credentials: [],
-    summary: "H.D Services is a Southampton handyman business listed on Yell. Its website, which says the business was previously called Handyman Dan UK, describes a local handyman service for Southampton and the surrounding areas. The website does not list individual jobs, so send a list of what you need when you ask for a price. No street address was published in the sources we found.",
+    summary: "Previously known as Handyman Dan UK. H.D Services covers Southampton and nearby but does not say which jobs it takes, so send a full list when asking for a price.",
     sources: [
       { label: "Company website", href: "https://www.hdservices.ltd/" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-southampton.html" },
@@ -5019,7 +5019,7 @@ export const traders: Trader[] = [
     website: "https://mondayant.wixsite.com/a1flatpackfurniturea",
     services: ["Flat-pack furniture assembly", "Furniture disassembly", "Furniture installation", "Handyman services", "Fitting home accessories"],
     credentials: [],
-    summary: "A1 Flat Pack Furniture Assemblers is listed under Southampton on Yell. Its website lists furniture assembly and disassembly, furniture installation, handyman services and fitting home accessories across South Central England, with hours of Monday to Saturday, 8am to 8pm. No street address was published in the sources we found.",
+    summary: "Flat-pack is the speciality, and furniture can be taken apart for a move as well as put together. A1 works across South Central England from 8am to 8pm, Monday to Saturday.",
     sources: [
       { label: "Company website", href: "https://mondayant.wixsite.com/a1flatpackfurniturea" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-southampton.html" },
@@ -5036,7 +5036,7 @@ export const traders: Trader[] = [
     website: "https://sites.google.com/view/keartekhandyman",
     services: ["Small plumbing jobs and taps", "Toilet cistern replacement", "Carpentry", "Flat-pack assembly", "Plasterboard and wall repairs", "Laminate floor laying", "Decking repairs"],
     credentials: [],
-    summary: "KearTek Handyman is a Southampton handyman listed on Yell. Its website lists small plumbing jobs such as leaking or replacement taps and toilet cisterns, carpentry, flat-pack assembly, plasterboard and crack repairs, wall skimming, laminate floor laying and decking repairs. Ask before booking electrical work, as anything beyond like-for-like replacement needs a registered electrician. No street address was published in the sources we found.",
+    summary: "Dripping taps, toilet cisterns, cracked plasterboard and tired decking are typical KearTek jobs in Southampton. Walls can be skimmed and laminate laid. Electrical work beyond a like-for-like swap needs a registered electrician.",
     sources: [
       { label: "Company website", href: "https://sites.google.com/view/keartekhandyman" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-southampton.html" },
@@ -5053,7 +5053,7 @@ export const traders: Trader[] = [
     website: "",
     services: ["Painting and decorating", "Plastering and rendering", "Tiling", "Kitchen and bathroom installation", "Fencing", "Fascias, soffits and gutters", "Garden maintenance"],
     credentials: [],
-    summary: "South Coast Maintenance (SCM) is a Southampton property maintenance business listed on Yell, with an SO16 address on its website. The website lists painting and decorating, plastering and rendering, refurbishments, kitchen and bathroom installation, tiling, joinery, gardening and fencing, fascias, soffits and gutters, and window cleaning for homes and businesses across Hampshire. It also publishes a mobile number, 07469 897790.",
+    summary: "More of a full maintenance contractor than an odd-job service. SCM, in SO16, plasters, renders, tiles, fits kitchens, replaces gutters and even cleans windows for homes and businesses. Mobile 07469 897790.",
     sources: [
       { label: "Company website", href: "http://www.southcoast-maintenance.co.uk/" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-southampton.html" },
@@ -5070,7 +5070,7 @@ export const traders: Trader[] = [
     website: "https://tradehq.com/CTHMS",
     services: ["General handyman work and repairs", "Property maintenance", "Flat-pack assembly", "Key safe fitting", "Christmas light installation"],
     credentials: [],
-    summary: "CT Handyman Services is a Southampton handyman listed on Yell. Its web page lists property maintenance, general handyman work and repairs, small property improvements, flat-pack assembly, key safe fitting and Christmas light installation, covering Southampton and the surrounding areas. No street address was published in the sources we found.",
+    summary: "Christmas lights put up and key safes fitted, along with flat-pack, small improvements and general repairs. CT works in and around Southampton.",
     sources: [
       { label: "Business web page", href: "https://tradehq.com/CTHMS" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-southampton.html" },
@@ -5087,7 +5087,7 @@ export const traders: Trader[] = [
     website: "https://wefix24.co.uk/",
     services: ["Handyman repairs and maintenance", "TV wall mounting", "Furniture assembly", "Carpentry", "Flooring and fencing", "Waste disposal"],
     credentials: [],
-    summary: "WeFix24 is the new name of Handyman Southampton, according to the handymansouthampton.co.uk website, which says the owners are unchanged. It lists handyman repairs, TV wall mounting, furniture assembly, carpentry, flooring, fencing and waste removal, plus plumbing, electrical and locksmith work, across Southampton, Totton, Eastleigh, Chandler's Ford, Romsey, Hythe and Marchwood. Its Trustpilot page gives an SO16 postcode. Check who will carry out any electrical or gas work before booking.",
+    summary: "Formerly Handyman Southampton, with the same owners. WeFix24 lists locksmith, plumbing and electrical work beside carpentry, fencing and waste removal in Hythe, Marchwood, Totton and Romsey. Ask who does any gas or electrical job.",
     sources: [
       { label: "Company website", href: "https://handymansouthampton.co.uk/" },
       { label: "Trustpilot business page", href: "https://ca.trustpilot.com/review/handymansouthampton.co.uk" },
@@ -5104,7 +5104,7 @@ export const traders: Trader[] = [
     website: "",
     services: ["Kitchen and bathroom installation", "Carpentry", "Plumbing", "Painting and decorating", "Landscaping", "Building work"],
     credentials: [],
-    summary: "Allin Property Services is listed under Southampton on Yell. Its website says it has served Hampshire since 2010 and lists kitchen and bathroom design and installation, building work, landscaping, carpentry, plumbing and interior and exterior painting and decorating. No street address was published in the sources we found.",
+    summary: "Kitchens and bathrooms are designed as well as fitted. Allin has worked in Hampshire since 2010, it says, and adds landscaping, plumbing, carpentry, building and decorating.",
     sources: [
       { label: "Company website", href: "http://www.allinpropertyservices01.com/" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-hedge+end.html" },
@@ -5121,7 +5121,7 @@ export const traders: Trader[] = [
     website: "https://www.premisepm.co.uk/",
     services: ["Property maintenance and repairs", "Landlord and HMO maintenance", "Painting and decorating", "Property refurbishment", "Gas central heating and boiler servicing"],
     credentials: [],
-    summary: "Premise Property Maintenance is a Shirley, Southampton property maintenance company listed on Yell. Its website lists maintenance and repairs, painting and decorating, full refurbishments, gas central heating and boiler servicing, and landlord and HMO work including gas safety certificates, for homeowners, landlords, letting agents and businesses in Southampton, Eastleigh, Fareham, Romsey and Winchester.",
+    summary: "Letting agents and HMO landlords are catered for: Premise, in Shirley, issues gas safety certificates, services boilers and does full refurbishments. Homeowners in Eastleigh, Fareham, Romsey and Winchester can book repairs and decorating.",
     sources: [
       { label: "Company website", href: "https://www.premisepm.co.uk/" },
       { label: "Yell listing (property maintenance)", href: "https://www.yell.com/s/property+maintenance-southampton.html" },
@@ -5140,7 +5140,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2026, which says it vets identity, address and trading history." },
     ],
-    summary: "Daymer Property is a handyman business based in Southampton, according to its Checkatrade profile, which names Charlie Cole as a sole trader and gives a Checkatrade membership start of June 2026. The profile lists general handyman work, flat-pack assembly, shelving and emergency call-outs in Southampton. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Charlie Cole joined Checkatrade in June 2026 as a Southampton sole trader. Shelves, flat-pack, general jobs and emergency call-outs are listed.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/daymerproperty" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Southampton" },
@@ -5159,7 +5159,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2024, which says it vets identity, address and trading history." },
     ],
-    summary: "Multitrade Services Southern is a handyman business based in Southampton, according to its Checkatrade profile, which names Bryan Gray as a sole trader and gives a Checkatrade membership start of October 2024. The profile lists kitchen and bathroom refits, wall tiling, decorating, flooring, woodwork, stud walls and plasterboard, and says it works between Chichester and Winchester. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Stud walls, plasterboard and wall tiling put Bryan Gray nearer a small builder than an odd-job man. The Southampton sole trader, on Checkatrade since October 2024, refits kitchens and bathrooms between Chichester and Winchester.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/multitradeservicessouthern" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Southampton" },
@@ -5178,7 +5178,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2020, which says it vets identity, address and trading history." },
     ],
-    summary: "Handy Honeysett is a handyman business based in Southampton, according to its Checkatrade profile, which names Austin Honeysett as a sole trader and gives a Checkatrade membership start of February 2020. The profile lists painting and decorating, carpentry, plumbing, tiling, flat-pack assembly, bespoke furniture, kitchen and bathroom fitting, fence repairs and like-for-like light fittings, switches and sockets. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Austin Honeysett makes furniture to order. On Checkatrade since February 2020, the Southampton sole trader also tiles, repairs fences, fits kitchens and bathrooms, and swaps lights, switches and sockets like for like.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/handyhoneysett" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Southampton" },
@@ -5197,7 +5197,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2026, which says it vets identity, address and trading history." },
     ],
-    summary: "New Forest Handyman is a handyman business based in Southampton, according to its Checkatrade profile, which names Robert Streicher as a sole trader and gives a Checkatrade membership start of July 2026. Despite the name, Checkatrade gives its base as Southampton. The profile lists kitchen and wardrobe fitting, decorating, fencing, welding and steel repairs, flat-pack assembly and general maintenance. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Welding and steel repairs are both offered by Robert Streicher, who joined Checkatrade in July 2026. Checkatrade gives the base as Southampton despite the business name. Wardrobes, kitchens, fences and decorating are other options.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/newforesthandyman" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Southampton" },
@@ -5216,7 +5216,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2014, which says it vets identity, address and trading history." },
     ],
-    summary: "Ashurst Property Services is a handyman business based in Southampton, according to its Checkatrade profile, which names Daryl Barber as a sole trader and gives a Checkatrade membership start of February 2014. The profile lists plumbing and heating, bathroom makeovers, kitchen installation, tiling, wooden flooring, fencing, decking and general garden maintenance. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Plumbing and heating come first for Daryl Barber, a Southampton sole trader on Checkatrade since February 2014. Bathroom makeovers, kitchens, tiling, wooden floors and decking follow.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/ashurstpropertyservices" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Botley" },
@@ -5235,7 +5235,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2011, which says it vets identity, address and trading history." },
     ],
-    summary: "G S Projects is a handyman business based in Southampton, according to its Checkatrade profile, which names Gordon Rickeard as a sole trader and gives a Checkatrade membership start of February 2011. The profile describes property maintenance for domestic and commercial customers, with free estimates and 24-hour call-outs. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Call-outs day or night for homes and commercial property. Gordon Rickeard has been on Checkatrade since February 2011 and gives free estimates for maintenance in Southampton.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/gsprojects" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Southampton" },
@@ -5254,7 +5254,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since September 2010, which says it vets identity, address and trading history." },
     ],
-    summary: "Paul P's Property Services is a handyman business based in Southampton, according to its Checkatrade profile, which names Paul Prosser as a sole trader and gives a Checkatrade membership start of September 2010. The profile lists property maintenance and repairs, kitchens and bathrooms, complete refurbishments and extensions in the Southampton area. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Extensions and complete refurbishments are within Paul Prosser's range, as well as simple repairs. The Southampton sole trader joined Checkatrade in September 2010.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/paulpspropertyservices" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Southampton" },
@@ -5273,7 +5273,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2024, which says it vets identity, address and trading history." },
     ],
-    summary: "Polish Power Handyman is a handyman business based in Southampton, according to its Checkatrade profile, which names Przemyslaw Gornowicz as a sole trader and gives a Checkatrade membership start of February 2024. The profile lists minor repairs, insulation, vinyl flooring, IKEA furniture assembly, interior and exterior painting, wall repairs, carpentry and silicone sealing. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "IKEA assembly, insulation, silicone sealing and vinyl floors are listed by Przemyslaw Gornowicz, a Southampton sole trader on Checkatrade since February 2024, who also paints inside and out and mends walls.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/polishpowerhandyman" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Southampton" },
@@ -5292,7 +5292,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2026, which says it vets identity, address and trading history." },
     ],
-    summary: "Rapid Fix South Ltd is a handyman business based in Eastleigh, according to its Checkatrade profile, which names Jason Hobbs as the owner of the limited company and gives a Checkatrade membership start of August 2026. The profile lists property repairs, carpentry, decorating, minor plumbing, fittings and installations, doors and locks, flooring repairs and kitchen and bathroom maintenance across Eastleigh, Southampton and Winchester. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Sticking doors, faulty locks and worn floors are fixed by Jason Hobbs's Eastleigh company. Rapid Fix joined Checkatrade in August 2026 and maintains kitchens and bathrooms as far as Winchester.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/rapidfixsouthltd" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Eastleigh" },
@@ -5311,7 +5311,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since December 2025, which says it vets identity, address and trading history." },
     ],
-    summary: "Mr Fix it is a handyman business based in Eastleigh, according to its Checkatrade profile, which names Steven Manns as a sole trader and gives a Checkatrade membership start of December 2025. The profile lists painting and decorating, gardening, flat-pack building, flooring, tiling and shelving. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Steven Manns gardens as well as decorating, tiling, laying floors and putting up shelves. The Eastleigh business has been on Checkatrade since December 2025.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/mrfixit5935834" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Eastleigh" },
@@ -5330,7 +5330,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2025, which says it vets identity, address and trading history." },
     ],
-    summary: "Worthy Property Maintenance is a handyman business based in Winchester, according to its Checkatrade profile, which names Marc Limburn as a sole trader and gives a Checkatrade membership start of February 2025. The profile lists painting and decorating, fitting blinds and curtain rails, fence repairs, flat-pack assembly, shelving and general property maintenance. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Blinds, curtain rails, shelves and fences are all handled by Marc Limburn in Winchester. A sole trader on Checkatrade since February 2025, also decorating and building flat-pack.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/worthypropertymaintenance1134306" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Winchester" },
@@ -5349,7 +5349,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2026, which says it vets identity, address and trading history." },
     ],
-    summary: "Ajile Services Ltd is a handyman business based in Warsash, according to its Checkatrade profile, which names Jason Akins as the owner of the limited company and gives a Checkatrade membership start of July 2026. Warsash is in the Borough of Fareham. The profile lists general handyman work, flat-pack assembly, shelving and emergency call-outs across SO31 and the surrounding area. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Jason Akins runs Ajile from Warsash and concentrates on SO31. General jobs, shelving, flat-pack and urgent call-outs are listed on Checkatrade, joined July 2026.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/ajileservicesltd" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Botley" },
@@ -5368,7 +5368,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since November 2024, which says it vets identity, address and trading history." },
     ],
-    summary: "Southern Handyman is a handyman business based in Fareham, according to its Checkatrade profile, which names Austen English as a sole trader and gives a Checkatrade membership start of November 2024. The profile lists tiling, general repairs, TV mounting, painting and decorating, fault finding, flat-pack assembly and shelving, with free estimates. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Not sure what is wrong? Fault finding is on Austen English's list, with tiling, TV mounting and decorating. The Fareham sole trader has been on Checkatrade since November 2024 and estimates for free.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/southernhandyman1124673" },
       { label: "Checkatrade handyman search", href: "https://www.checkatrade.com/Search/Handyman/in/Botley" },
@@ -5387,7 +5387,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2024, which says it vets identity, address and trading history." },
     ],
-    summary: "C.Evans Property Maintenance is a handyman business based in Romsey, according to its Checkatrade profile, which names Chase Evans as a sole trader and gives a Checkatrade membership start of August 2024. It is also listed under Romsey on Yell. The profile lists decorating, wallpapering, small repairs, furniture building, minor plumbing, appliance installation, shelving and hanging pictures and mirrors. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Appliances plumbed in, mirrors hung and rooms wallpapered in Romsey by Chase Evans, who works alone and joined Checkatrade in August 2024.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/cevanspropertymaintenance1114912" },
       { label: "Yell listing (handyman services, Romsey)", href: "https://www.yell.com/s/handyman+services-romsey.html" },
@@ -5404,7 +5404,7 @@ export const traders: Trader[] = [
     website: "https://www.fixford.uk/",
     services: ["Painting and decorating", "Furniture assembly and repairs", "Curtain rails and blinds", "Plumbing repairs such as taps and toilets", "Tiling", "Fence, gate and shed repairs", "Gardening"],
     credentials: [],
-    summary: "Fixford is a one-person handyman and property maintenance business in Chandler's Ford, listed under Eastleigh on Yell. Its website lists painting and decorating, furniture assembly and repairs, fitting curtain rails and blinds, hanging pictures, small plumbing repairs such as taps, toilets and basins, tiling, fence, gate and shed repairs, patios and paths, and gardening. No street address was published in the sources we found.",
+    summary: "One person in Chandler's Ford who will mend a gate, lay a path, fix a toilet or put up blinds. Fixford also tiles, gardens and repairs furniture.",
     sources: [
       { label: "Company website", href: "https://www.fixford.uk/" },
       { label: "Yell listing (property maintenance)", href: "https://www.yell.com/s/property+maintenance-eastleigh.html" },
@@ -5421,7 +5421,7 @@ export const traders: Trader[] = [
     website: "https://www.winchesterhandyman.co.uk/",
     services: ["Painting, decorating and wallpapering", "Flooring and skirting", "Door repairs", "Shelves, pictures and curtain poles", "Wall and ceiling repairs", "Flat-pack assembly", "Fences, gates and patio cleaning"],
     credentials: [],
-    summary: "Winchester Handyman Services is a one-person handyman business with an SO22 Winchester address on its website. It lists painting, decorating and wallpapering, flooring and skirting, door repairs, shelves and picture hanging, wall and ceiling repairs, tiling, small bathroom fixture updates, unblocking sinks and toilets, flat-pack assembly, garden tidy-ups, patio jet washing, fences and gates, and small welding repairs across Winchester and central Hampshire.",
+    summary: "Small welding repairs and patio jet washing sit next to indoor jobs such as unblocking sinks, patching ceilings and laying skirting. This is a one-person business in SO22 covering central Hampshire.",
     sources: [
       { label: "Company website", href: "https://www.winchesterhandyman.co.uk/" },
     ],
@@ -5437,7 +5437,7 @@ export const traders: Trader[] = [
     website: "https://timhainespropertyservices.co.uk/",
     services: ["Kitchens and bathrooms", "Interior maintenance", "External maintenance", "Guttering and fascias", "Gardens and patios"],
     credentials: [],
-    summary: "Tim Haines Property Services is a Winchester-based property maintenance business, according to its website, which covers central Hampshire. It lists kitchens, bathrooms and bedrooms, interior and external maintenance, guttering and fascias, and gardens and patios, with weekday hours of 9am to 5pm. No street address was published in the source we found.",
+    summary: "Bedrooms, kitchens and bathrooms refitted, then guttering, gardens and patios outside. Tim Haines works weekdays from 9am to 5pm around Winchester and central Hampshire.",
     sources: [
       { label: "Company website", href: "https://timhainespropertyservices.co.uk/" },
     ],
@@ -5453,7 +5453,7 @@ export const traders: Trader[] = [
     website: "https://solenthomeservices.co.uk/",
     services: ["Odd jobs and repairs", "Flat-pack assembly and TV mounting", "Curtain poles and shelves", "Gutter cleaning and repairs", "Fence, gate and decking repairs", "Touch-up painting and resealing", "Pressure washing"],
     credentials: [],
-    summary: "Solent Home Services is a Fareham handyman business run by Mark and listed on Yell. Its website lists odd jobs and repairs to doors, cupboards, curtain poles and shelves, flat-pack assembly, TV mounting, gutter cleaning and repairs, fence, gate and decking repairs, touch-up painting, silicone resealing and pressure washing across Fareham, Portchester, Locks Heath, Warsash, Park Gate, Wickham, Titchfield, Whiteley and Swanwick.",
+    summary: "Mark looks after houses in Fareham, Portchester, Titchfield, Swanwick and Whiteley. Cupboard doors, gutters, gates, decking, silicone seals and touch-up paint are all on the list, as is pressure washing.",
     sources: [
       { label: "Company website", href: "https://solenthomeservices.co.uk/" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-fareham.html" },
@@ -5470,7 +5470,7 @@ export const traders: Trader[] = [
     website: "https://www.hurrenltd.co.uk/",
     services: ["Property maintenance", "Painting and decorating", "Fencing", "Joinery and carpentry", "Plastering", "Kitchen and bathroom refurbishment", "Fire door installation"],
     credentials: [],
-    summary: "Hurren Ltd is a property maintenance company with a Portchester, Fareham registered address, listed on Yell. Its website lists painting and decorating, fencing, plumbing, joinery, carpentry, plastering, kitchen and bathroom refurbishments and fire door installation for homes and businesses across Portsmouth, Fareham, Southampton and the south coast, and gives its company number as 15197792.",
+    summary: "Fire doors for homes and businesses are a useful extra from Hurren (company number 15197792), registered in Portchester. Plastering, joinery, plumbing, fencing and refurbished kitchens or bathrooms are done along the south coast.",
     sources: [
       { label: "Company website", href: "https://www.hurrenltd.co.uk/" },
       { label: "Yell listing (property maintenance)", href: "https://www.yell.com/s/property+maintenance-southampton.html" },
@@ -5487,7 +5487,7 @@ export const traders: Trader[] = [
     website: "https://farehamslittlehelper.co.uk/",
     services: ["Carpentry and woodwork", "Basic plumbing", "Flat-pack assembly and wall mounting", "Painting and decorating", "Garden and exterior work", "Gutter clearing", "Odd jobs and errands"],
     credentials: [],
-    summary: "Fareham's Little Helper is a one-person handyman business run by Chris, according to its website. It lists carpentry and woodwork, basic plumbing, flat-pack assembly and wall mounting, painting and decorating, garden and exterior work, gutter clearing, cleaning and errands across Fareham, Portchester, Stubbington and Titchfield. No street address was published in the source we found.",
+    summary: "Chris runs errands and cleans, as well as doing woodwork, basic plumbing and gutter clearing. Portchester, Stubbington and Titchfield are on the patch.",
     sources: [
       { label: "Company website", href: "https://farehamslittlehelper.co.uk/" },
     ],
@@ -5503,7 +5503,7 @@ export const traders: Trader[] = [
     website: "",
     services: ["Handyman services", "Woodworking", "Shed and cabin installation and repairs", "Shed roof re-felting", "Cleaning services"],
     credentials: [],
-    summary: "Rod's Repairs is a handyman business listed under New Milton on Yell. Its website lists handyman services, woodworking jobs, cleaning services, and shed and cabin installation and repairs, including boards, roofs, re-felting, doors, treatment and insulation. No street address was published in the sources we found.",
+    summary: "Sheds and cabins are Rod's strong point: new boards, doors, re-felted roofs, timber treatment, insulation or a full installation. The business is listed in New Milton and also does woodwork and cleaning.",
     sources: [
       { label: "Company website", href: "http://www.rodrepairsnewmilton.co.uk/" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-lymington.html" },
@@ -5520,7 +5520,7 @@ export const traders: Trader[] = [
     website: "https://www.repairandfix.co.uk/",
     services: ["Furniture assembly", "Minor plumbing", "Painting", "Shelving", "Smart home installs", "Kitchen makeovers", "Garden and exterior jobs"],
     credentials: [],
-    summary: "Repair & Fix Handyman is a Ringwood handyman and property maintenance business listed on Yell. Its website lists furniture assembly, minor plumbing, painting, shelving, smart home installs, kitchen makeovers, minor electrical work and general repairs inside and out, across Ringwood, Fordingbridge, Verwood, West Moors, Bransgore and east Dorset.",
+    summary: "Smart home gadgets installed and kitchens given a makeover. This Ringwood business also handles minor plumbing and electrical repairs in Fordingbridge, Verwood, West Moors and Bransgore.",
     sources: [
       { label: "Company website", href: "https://www.repairandfix.co.uk/" },
       { label: "Yell listing (handyman services)", href: "https://www.yell.com/s/handyman+services-ringwood.html" },
@@ -5537,7 +5537,7 @@ export const traders: Trader[] = [
     website: "https://handyman-newforest.co.uk/",
     services: ["General handyman work", "Property maintenance", "Hourly, half-day and day-rate jobs", "Out-of-hours call-outs", "Free estimates"],
     credentials: [],
-    summary: "New Forest Handyman & Property Maintenance is a Lymington handyman business whose website asks customers to call Grant. Its pricing page offers hourly, half-day and full-day handyman labour with materials charged separately, free estimates and weekend and out-of-hours call-outs, and it lists coverage from Redlynch to Calshot, including Lymington, Lyndhurst, Ringwood, New Milton, Totton and Hythe. No street address was published in the source we found.",
+    summary: "Pay by the hour, half day or full day, with materials charged separately. Grant works from Lymington, covers the Forest from Redlynch to Calshot, and takes weekend and out-of-hours calls.",
     sources: [
       { label: "Company website (pricing)", href: "https://handyman-newforest.co.uk/pricing" },
     ],
@@ -5553,7 +5553,7 @@ export const traders: Trader[] = [
     website: "https://handymanhomehelp.co.uk/",
     services: ["Flat-pack assembly", "TV wall mounting", "Hanging and mounting", "Basic plumbing", "Carpentry", "Flooring", "Painting and decorating", "Fence and shed repairs"],
     credentials: [],
-    summary: "Handyman Home Help is a New Forest handyman business, according to its website. It lists flat-pack assembly, TV wall mounting, hanging and mounting, basic plumbing, carpentry, flooring, painting and decorating, tiling, fence and shed repairs, deck cleaning and computer help across Lymington, Brockenhurst, Lyndhurst, Milford on Sea, Barton on Sea, Ringwood and Totton. No street address was published in the source we found.",
+    summary: "Computer trouble can be sorted out along with a loose shelf. This New Forest handyman also mounts TVs, tiles, cleans decking and repairs sheds in Brockenhurst, Barton on Sea and Totton.",
     sources: [
       { label: "Company website (areas)", href: "https://handymanhomehelp.co.uk/areas/" },
     ],
@@ -5572,7 +5572,7 @@ export const traders: Trader[] = [
       { label: "NASC full contracting member", detail: "Stated on the company's website." },
       { label: "CISRS qualified scaffolders", detail: "Stated on the company's website, with CITB registration and £10 million public liability insurance." },
     ],
-    summary: "Elite Scaffolding (Southern) Ltd says it is based in Southampton, with a Winchester number (01962 713335) as well. Its website lists domestic scaffolding for roofing, extensions, loft conversions and chimneys, temporary roofs, commercial and industrial scaffolding and heritage and marine access, covering Southampton, Winchester, Portsmouth and the south coast.",
+    summary: "Heritage buildings and marine access are covered alongside scaffolds for lofts, chimneys and extensions. Elite is in Southampton, with a Winchester line on 01962 713335.",
     sources: [
       { label: "Company website", href: "https://elite-scaffolding.co.uk/" },
     ],
@@ -5590,7 +5590,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Scaffolding Association and CHAS", detail: "Logos shown on the company's website, with CITB, SMAS and Constructionline." },
     ],
-    summary: "R.O.M. Scaffolding Services Ltd (company 04486942) works from Muira Industrial Estate on William Street, Southampton. Its website lists scaffolding for extensions, refurbishments, new builds, roofing and temporary roofs, chimney and high-level work and gutter and fascia replacement, covering Southampton, Winchester, the New Forest and the wider south of England.",
+    summary: "Gutter and fascia replacement, refurbishments and high chimneys are listed by R.O.M. (company 04486942), based at Muira Industrial Estate in William Street. New builds and temporary roofs are scaffolded across the south.",
     sources: [
       { label: "Company website", href: "https://romscaffold.co.uk/domestic-services" },
     ],
@@ -5608,7 +5608,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "CHAS, SafeContractor and Constructionline Gold", detail: "Stated on the company's website, with CISRS qualified scaffolders." },
     ],
-    summary: "Invictus Scaffolding Ltd gives a correspondence address in Chandler's Ford, care of its accountants. Its website lists roof and chimney scaffolds, access for extensions, rendering and solar panels, temporary roofs, edge protection, loading bays and birdcages, covering Southampton, Eastleigh, Winchester, Romsey, Totton, the New Forest and Fareham. A second contact number is 07956 230938.",
+    summary: "Loading bays, birdcages and edge protection for builders; roof, render and solar access for householders. Invictus uses its accountants' address in Chandler's Ford and covers Totton and the New Forest too. Second number 07956 230938.",
     sources: [
       { label: "Company website", href: "https://invictusscaffolding.com/SouthamptonScaffoldingCompany/hampshire-scaffolding-company/" },
     ],
@@ -5626,7 +5626,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "CHAS Advanced and SSIP", detail: "Stated on the company's website, with CISRS trained scaffolders and £10 million public liability insurance." },
     ],
-    summary: "DC Scaffolding Services Ltd says it is based in Romsey. Its website lists domestic, commercial and property maintenance scaffolding, temporary roofing, roofing access and solar scaffolds, covering Romsey, Southampton, Winchester, Eastleigh, Totton, Hedge End, Chandler's Ford, Fareham and the New Forest, Monday to Saturday.",
+    summary: "Romsey scaffolders working Monday to Saturday. DC puts up access for roofers, solar installers and property maintenance teams from Fareham to the New Forest.",
     sources: [
       { label: "Company website", href: "https://www.dcscaffolding.com/" },
     ],
@@ -5644,7 +5644,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "CISRS, CITB and SMAS", detail: "Stated on the company's website." },
     ],
-    summary: "C&K Scaffolding Limited (company 07260475) is a family scaffolding firm in Chandler's Ford, founded in 1980 by Kevin Burnett according to its website. It lists domestic, commercial and new build scaffolding, chimney and roof scaffolds, access towers, staircases, crash decks and facade retention, covering Hampshire and into Wiltshire, with 24-hour emergency call-outs.",
+    summary: "Kevin Burnett founded this Chandler's Ford family firm in 1980. C&K (company 07260475) handles facade retention, crash decks and staircases as well as house scaffolds, and answers emergencies 24 hours a day.",
     sources: [
       { label: "Company website", href: "https://www.candkscaffoldingltd.co.uk/" },
     ],
@@ -5662,7 +5662,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "The website gives Appliance Trader Ltd, company 04360158, trading as Eastleigh Services." },
     ],
-    summary: "Eastleigh Services is the trading name of Appliance Trader Ltd, at 53 Twyford Road, Eastleigh. Its website lists repairs to washing machines, dishwashers, gas and electric cookers and ovens, tumble dryers and fridge freezers, sells reconditioned washing machines, says it was established over 50 years ago, and covers Southampton, Winchester and Romsey, Monday to Friday.",
+    summary: "Reconditioned washing machines are sold at 53 Twyford Road, a shop with over 50 years of history by its own account. Appliance Trader Ltd, which runs it, also repairs gas and electric cookers, dryers and dishwashers, Monday to Friday.",
     sources: [
       { label: "Company website", href: "https://www.eastleighservices.co.uk/domestic-appliance-repairs-in-southampton/" },
     ],
@@ -5680,7 +5680,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Pennington, Jones (H.I.) Limited, company 06847343, is active on Companies House under glazing." },
     ],
-    summary: "Pennington Jones (H.I.) Ltd (company 06847343) is a glazing company registered at Ampfield, near Romsey. Its double glazing repairs page lists broken double glazed units, seized hinges, damaged locks, worn handles and cracked uPVC panels, and covers Southampton, Romsey and surrounding areas.",
+    summary: "Seized hinges, broken locks, loose handles and cracked uPVC panels can be mended without replacing the window. Pennington Jones (06847343) is registered at Ampfield and serves Romsey and Southampton.",
     sources: [
       { label: "Company website", href: "https://penningtonjones.co.uk/double-glazing-repairs/" },
       { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/06847343" },
@@ -5699,7 +5699,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Yard address published", detail: "The website gives Upper Hanger Farm, Western Bypass, Totton." },
     ],
-    summary: "Solent Skip Hire Ltd works from Upper Hanger Farm on the Western Bypass, Totton. Its website lists seven skip sizes from 2 to 16 yards for domestic and commercial use, tonne bags for soil, rubble, green and builders' waste and a wait and load service, covering Hampshire, Dorset and Wiltshire within about 20 miles.",
+    summary: "Seven sizes from 2 to 16 yards, plus tonne bags for soil, rubble or green waste. A wait and load service can avoid leaving a skip in the road. Solent works about 20 miles out from Upper Hanger Farm, Totton.",
     sources: [
       { label: "Company website", href: "https://solentskiphire.co.uk/" },
     ],
@@ -5717,7 +5717,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Registered waste carrier", detail: "The website says it is a fully licensed and registered waste carrier." },
     ],
-    summary: "G. Farwell Ltd (company 01014487) is based on Crabbswood Lane, Sway. Its website lists 2 to 10 yard skips and 16 and 35 yard roll-on roll-off containers, grab lorries, plant hire, aggregates, haulage, groundworks and septic tank work, covering Totton, Southampton, Lymington, Lyndhurst, Ringwood and the New Forest, Monday to Friday.",
+    summary: "Grab lorries, plant hire, aggregates and septic tank work as well as skips. G. Farwell (company 01014487) of Crabbswood Lane, Sway, hires 2 to 10 yard skips and roll-on roll-offs up to 35 yards, on weekdays.",
     sources: [
       { label: "Company website", href: "https://farwells.co.uk/services/skip-hire/totton/" },
     ],
@@ -5735,7 +5735,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Registered waste carrier (CB/RP3214QL)", detail: "Licence number given on the company's website. You can check it on the Environment Agency public register." },
     ],
-    summary: "Southampton Skip Hire gives an address on Whitemoor Lane (SO40) and waste carrier licence CB/RP3214QL. Its website lists 3 to 14 yard open and lockable skips, wait and load and bulk bag collection, says it runs two lorries, and covers Southampton, Totton, Lyndhurst, Romsey, Hedge End, Botley and North Baddesley. A mobile, 07831 505163, is also given.",
+    summary: "Lockable skips are an option from this two-lorry business in Whitemoor Lane (waste carrier licence CB/RP3214QL). Sizes run from 3 to 14 yards, with bulk bags and wait and load too, in Lyndhurst, Botley and North Baddesley. Mobile 07831 505163.",
     sources: [
       { label: "Company website", href: "https://southamptonskiphire.co.uk/" },
     ],
@@ -5754,7 +5754,7 @@ export const traders: Trader[] = [
       { label: "MCS certified", detail: "Stated on the company's website. Ask for the MCS certificate number, which grants and export tariffs need." },
       { label: "HIES member", detail: "Stated on the company's website." },
     ],
-    summary: "Solent Solar Ltd (company 14511326) says it is based in Whiteley, Fareham. Its website lists solar panels, battery storage, solar and battery packages, EV chargers and maintenance, covering Southampton, Fareham, Eastleigh, Hedge End, Winchester and Portsmouth.",
+    summary: "Panels and batteries can be bought as a package, and existing systems maintained. Solent Solar (company 14511326) is in Whiteley and covers Portsmouth, Fareham, Hedge End and Winchester.",
     sources: [
       { label: "Company website", href: "https://solent-solar.com/" },
     ],
@@ -5773,7 +5773,7 @@ export const traders: Trader[] = [
       { label: "MCS certified (solar PV)", detail: "Stated on the company's website." },
       { label: "NICEIC registered and OZEV approved", detail: "Stated on the company's website." },
     ],
-    summary: "Solo Energy Solutions is the trading name of Solo Electrical (South) Ltd (company 15355408), working from Lower Grove Farm on Upper Northam Drive, Hedge End. Its website lists solar PV, battery storage, EV charging, LED lighting and EPC assessments for homes and businesses, covering Southampton, Eastleigh, Winchester, Fareham and Romsey.",
+    summary: "EPC assessments and LED lighting complete the energy service at Solo, the renewables name of Solo Electrical (South) Ltd (15355408). It works from Lower Grove Farm, Hedge End, for homes and businesses.",
     sources: [
       { label: "Company website", href: "https://soloenergysolutions.co.uk/about/" },
     ],
@@ -5791,7 +5791,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "HETAS approved sweep certificate", detail: "The website says each sweep and service comes with a HETAS insurance approved certificate." },
     ],
-    summary: "New Forest Burners covers the New Forest and surrounding areas, according to its website. It lists chimney sweeping, log burner servicing and repairs such as door ropes and seals, glass and cowl replacement, and also installs log burners. No street address or company number was published in the source we found.",
+    summary: "Door ropes, seals, glass and cowls replaced during a log burner service. New Forest Burners sweeps chimneys and installs new stoves too. We found no street address or company number for it.",
     sources: [
       { label: "Company website", href: "https://newforestburners.co.uk/sweep-and-service" },
     ],
@@ -5809,7 +5809,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "No contract", detail: "The website says it works without contracts and gives free quotes." },
     ],
-    summary: "South Hampshire Gardeners is a Shirley-based garden maintenance business. Its website lists regular maintenance, lawn mowing and care, tidy-ups, fence and shed installation and repair and pressure washing of patios, paths and driveways, covering Southampton, Totton, Romsey, Eastleigh, Chandler's Ford, Winchester and the New Forest, Monday to Saturday.",
+    summary: "Shirley gardeners who will put up a shed or repair a fence between lawn cuts. Tidy-ups and pressure washing are available Monday to Saturday, out to the New Forest and Winchester.",
     sources: [
       { label: "Company website", href: "https://hampshiregardeners.com/" },
     ],
@@ -5828,7 +5828,7 @@ export const traders: Trader[] = [
       { label: "Licensed waste carrier", detail: "Stated on the company's website, which also says it is fully insured." },
       { label: "Established 2005", detail: "Stated on the company's website." },
     ],
-    summary: "Coastal Maintenance Services Ltd is a garden maintenance firm based in North Baddesley, near Romsey, established in 2005 according to its website. It lists lawn mowing, hedge trimming, grounds maintenance, garden clearance, seasonal maintenance and planting, covering Romsey, Southampton, Eastleigh, Chandler's Ford and Winchester, Monday to Friday.",
+    summary: "Grounds maintenance for larger sites and seasonal planting for gardens, from North Baddesley. Coastal was established in 2005 and works weekdays in Romsey, Eastleigh, Chandler's Ford and Winchester.",
     sources: [
       { label: "Company website", href: "https://cms-gardens.co.uk/about/" },
     ],
@@ -5846,7 +5846,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "The website gives company number 11360611 and says it holds public liability insurance." },
     ],
-    summary: "Your Window Cleaner Ltd (company 11360611) is an Eastleigh window cleaning company. Its website lists residential rounds every 6 or 12 weeks, commercial window cleaning, gutter, fascia and soffit cleaning and conservatory roofs, with solar panels, patios and decking on request, across Southampton, Winchester, Eastleigh, Fareham and Portsmouth.",
+    summary: "Choose a visit every 6 or 12 weeks. The Eastleigh company (11360611) will also wash gutters, soffits and conservatory roofs, and do solar panels, patios or decking if asked.",
     sources: [
       { label: "Company website", href: "https://yourwindowcleaner.co.uk/" },
     ],
@@ -5864,7 +5864,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Second trading site", detail: "The same phone number is used on southamptongutters.co.uk (Southampton Gutter & Window Cleaning)." },
     ],
-    summary: "OnPoint Exterior Cleaning gives a Southampton SO16 postcode on its website. It lists traditional and water-fed pole window cleaning, gutter, fascia and soffit cleaning, conservatory, roof and render cleaning and pressure washing, covering Southampton, Totton, Romsey, Winchester, Eastleigh, Hedge End and Fareham. It also trades online as Southampton Gutter & Window Cleaning.",
+    summary: "Traditional or water-fed pole cleaning, depending on the building. OnPoint, in SO16, also cleans roofs and render, and uses a second name online: Southampton Gutter & Window Cleaning.",
     sources: [
       { label: "Company website", href: "https://www.opecleaning.co.uk/areas-we-cover/" },
       { label: "Southampton Gutter & Window Cleaning", href: "https://southamptongutters.co.uk/window-cleaning/" },
@@ -5883,7 +5883,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "SafeContractor approved", detail: "Shown on the company's website." },
     ],
-    summary: "Top Spec Cleaning is a Hampshire exterior cleaning company with a Southampton office number. Its website lists window cleaning, pressure washing, roof cleaning, gutter clearing, fascia and soffit washing, conservatory roofs and commercial cleaning, covering Southampton, Eastleigh, Winchester, Fareham and Portsmouth. It also gives a freephone number, 0800 193 0307. No street address was published in the source we found.",
+    summary: "Whole exteriors rather than glass alone: roofs, gutters, soffits, conservatories and paving. Top Spec takes commercial contracts across Hampshire from a Southampton office. Freephone 0800 193 0307.",
     sources: [
       { label: "Company website", href: "https://topspeccleaning.co.uk/" },
     ],
@@ -5901,7 +5901,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Own storage facility", detail: "The website says its secure storage is off Campbell Road, Eastleigh." },
     ],
-    summary: "JMC Removals & Storage is an Eastleigh removals firm with a storage facility off Campbell Road, according to its website. It lists domestic and commercial removals across the UK, office moves, packing, storage and house and loft clearances, and names Chandler's Ford, Fair Oak, Romsey, North Baddesley, Hedge End, Hamble and Locks Heath among the areas it covers.",
+    summary: "Storage is close by, off Campbell Road in Eastleigh. JMC clears lofts and whole houses, moves offices and homes across the UK, and is local to Fair Oak, North Baddesley, Hamble and Locks Heath.",
     sources: [
       { label: "Company website", href: "https://jmcremovals.com/" },
     ],
@@ -5919,7 +5919,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insured", detail: "The website says it is fully insured." },
     ],
-    summary: "Solent Removals Ltd describes itself as Southampton-based. Its website lists house removals, packing, single-item moves and storage, covering Southampton, Eastleigh, Park Gate, Warsash, Whiteley, Titchfield, Fareham, Wickham and Portsmouth. No street address was published in the source we found.",
+    summary: "Just one item to shift? Solent takes single-item moves as well as whole houses, from Southampton to Park Gate, Titchfield, Wickham and Portsmouth, with packing and storage.",
     sources: [
       { label: "Company website", href: "https://solentremovals.com/" },
     ],
@@ -5937,7 +5937,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insured", detail: "The website says it is fully insured." },
     ],
-    summary: "K2 Swift Removals gives a Southampton SO14 address on its website. It lists house and office removals, man and van, packing, furniture dismantling, student moves, storage and long-distance moves, covering Southampton, Eastleigh, Fareham, Hedge End, Chandler's Ford, Winchester, Romsey, Totton and the New Forest. A WhatsApp number, 07356 097791, is also given.",
+    summary: "Student moves and long-distance trips are both catered for from K2's SO14 address. Beds and wardrobes can be dismantled, goods stored, and small loads sent by man and van. WhatsApp 07356 097791.",
     sources: [
       { label: "Company website", href: "https://k2swiftremovals.com/" },
     ],
@@ -5955,7 +5955,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Trading since 2016", detail: "Stated on the company's website, which also says it is fully insured." },
     ],
-    summary: "CJP Flooring is an Eastleigh flooring fitter that says it travels about an hour from Bishopstoke. Its website lists carpet supply and fitting, vinyl and LVT, stairs and landings, repairs, uplift and disposal and flooring for let properties, covering Southampton, Winchester, Eastleigh, Romsey, Chandler's Ford, Hedge End and Totton.",
+    summary: "Landlords can have rental flooring replaced and the old lot taken away. CJP travels about an hour from Bishopstoke to fit carpet, vinyl and LVT, repair damage and cover stairs.",
     sources: [
       { label: "Company website", href: "https://www.cjpflooring.co.uk/" },
     ],
@@ -5975,7 +5975,7 @@ export const traders: Trader[] = [
       { label: "NPTA (self-certified)", detail: "Its Checkatrade profile lists National Pest Technicians Association membership as self-certified." },
       { label: "CHAS, SafeContractor, Buy With Confidence (self-certified)", detail: "Listed on its Checkatrade profile as self-certified accreditations." },
     ],
-    summary: "Pestkill Ltd has its head office in Southampton, according to its Checkatrade profile. The profile lists rodent, insect and bed bug control, wasp nest removal, bird restriction, fumigation, wildlife management and emergency pest control, and gives the website pestkill.co.uk. The accreditations it shows are self-certified, so ask to see the technician's qualifications.",
+    summary: "Fumigation and wildlife management are listed on Checkatrade for this company with a Southampton head office. Its accreditations there are self-certified, so ask Pestkill for the technician's qualifications.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/PestkillLtd" },
     ],
@@ -5994,7 +5994,7 @@ export const traders: Trader[] = [
       { label: "RSPH Level 2 in Pest Management", detail: "The owner's qualification, stated on the Checkatrade profile." },
       { label: "Think Wildlife registered", detail: "Logo shown on the company's website." },
     ],
-    summary: "Traditional Pest Control is run by Daren George from a farm unit in Old Alresford, near Winchester. Its website lists wasps and hornets, rats and mice, squirrel, rabbit, mole and fox control, insects, honey bee relocation and drain surveys, covering Alresford, Winchester, Eastleigh, Chandler's Ford, Bishops Waltham and the surrounding area.",
+    summary: "Moles, rabbits, foxes and squirrels are dealt with by Daren George from a farm unit in Old Alresford. Honey bees are moved rather than killed. Drain surveys help trace rats around Winchester and Bishops Waltham.",
     sources: [
       { label: "Company website", href: "https://www.traditionalpestcontrol.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/traditionalpestcontrol" },
@@ -6014,7 +6014,7 @@ export const traders: Trader[] = [
       { label: "NPTA", detail: "National Pest Technicians Association listed on its Checkatrade profile." },
       { label: "City & Guilds and Lantra", detail: "Listed as accreditations on its Checkatrade profile." },
     ],
-    summary: "All Clear Pest Control (Southern) Ltd is based in Fordingbridge, on the western edge of the New Forest. Its Checkatrade profile describes over 20 years of domestic, commercial and agricultural pest control across East Dorset, West Hampshire and South Wiltshire, including proofing entry points. The phone number comes from its TrustATrader listing.",
+    summary: "Farms, homes and businesses are all treated by this Fordingbridge company, which has over 20 years in agricultural, commercial and household pest control, says Checkatrade. All Clear seals entry points too, in East Dorset, West Hampshire and South Wiltshire.",
     sources: [
       { label: "TrustATrader listing", href: "https://www.trustatrader.com/pest-control-in-fordingbridge" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/allclearpestcontrolsouthernltd" },
@@ -6035,7 +6035,7 @@ export const traders: Trader[] = [
       { label: "NRSWA accredited", detail: "Stated on the company's website, relevant for dropped kerb work." },
       { label: "5-year guarantee", detail: "Stated on the company's website." },
     ],
-    summary: "Re Surfacing Contractors Ltd is a family-run surfacing firm with a showroom at the Hillier garden centre in Botley, near Hedge End. Its website lists tarmac, resin, block paving and gravel driveways, dropped kerbs, patios and commercial surfacing, and says it gives a 5-year guarantee. Its TrustATrader profile names the owner as Richard Barney.",
+    summary: "See samples at the showroom in the Hillier garden centre, Botley. Richard Barney's family firm gives a 5-year guarantee on tarmac, resin, block and gravel drives, and also drops kerbs and surfaces commercial yards.",
     sources: [
       { label: "Company website", href: "https://www.resurfacingcontractors.co.uk/" },
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/re-surfacing-contractors-ltd-resin-bound-driveways-eastleigh" },
@@ -6054,7 +6054,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "TrustATrader vetted", detail: "Membership TT31758; TrustATrader says it checked identity, address and references." },
     ],
-    summary: "Millscapes Ltd is a landscaping and driveway firm listed in the SO52 (North Baddesley) area. Its website lists driveways, patios, retaining walls, steps, fencing, decking, artificial grass and garden design, and says it is local to Romsey, Eastleigh, Winchester and the New Forest. The limited company was incorporated in 2022, according to its TrustATrader profile.",
+    summary: "Retaining walls, steps and artificial lawns can be built with the drive, so a sloping plot is dealt with in one go. Millscapes was incorporated in 2022, says TrustATrader, and works from the North Baddesley area.",
     sources: [
       { label: "Company website", href: "https://hampshiremillscapeslandscaping.co.uk/" },
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/millscapes-ltd-resin-bound-driveways-winchester-outskirts" },
@@ -6074,7 +6074,7 @@ export const traders: Trader[] = [
       { label: "Trading over 40 years", detail: "Stated on the company's website." },
       { label: "Checkatrade member since 2013", detail: "Stated on its Checkatrade profile." },
     ],
-    summary: "Hedge End Domestics repairs and sells domestic appliances from a unit on St John's Road in Hedge End. Its website lists washing machine, dishwasher, tumble dryer, cooker and fridge repairs, spare parts, and appliance sales with delivery and fitting, covering Southampton, Eastleigh, Botley, Bursledon, Whiteley, Totton, Romsey and nearby areas.",
+    summary: "Spare parts are sold from a unit at St John's Road, Hedge End. The firm also repairs cookers, fridges and washing machines, and delivers and fits appliances in Botley, Bursledon and Whiteley.",
     sources: [
       { label: "Company website", href: "https://www.hedgeenddomestics.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/hedgeenddomestics" },
@@ -6094,7 +6094,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member since 2011", detail: "Stated on its Checkatrade profile." },
       { label: "Over 30 years' experience", detail: "Stated on the company's website." },
     ],
-    summary: "JRC Services is a Fareham kitchen appliance repair business run by Rob Carter. Its website lists repairs to washing machines, dishwashers, fridge freezers including American-style models, and electric cookers, covering an area from Southampton and Winchester to Portsmouth and Bognor Regis.",
+    summary: "American-style fridge freezers are welcome. Rob Carter runs JRC from Fareham and repairs washing machines, dishwashers and electric cookers as far as Bognor Regis.",
     sources: [
       { label: "Company website", href: "https://www.jrcservices.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/jrcservices" },
@@ -6114,7 +6114,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed on Which? Trusted Traders." },
       { label: "Established 1989", detail: "Stated on the company's website, which shows Garador, Hormann and Novoferm logos." },
     ],
-    summary: "Advance Shutters Ltd is a family-run garage door firm based in Hordle, near Lymington, established in 1989. Its website lists garage doors, roller shutters, automation of existing doors, repairs and awnings, covering the New Forest, Lymington, Ringwood, Hythe, Southampton, Christchurch and Bournemouth.",
+    summary: "Awnings and roller shutters are made part of the range at this Hordle family firm, established in 1989. Advance Shutters can motorise your existing garage door, and covers Hythe, Ringwood, Christchurch and Bournemouth.",
     sources: [
       { label: "Company website", href: "https://www.advanceshutters.co.uk/" },
       { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/advance-shutters-ltd" },
@@ -6133,7 +6133,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "TrustATrader vetted", detail: "Membership TT26696; TrustATrader says it checked identity, address and references." },
     ],
-    summary: "Double Glazing Repair UK is run by Iain Frampton, a sole trader in Southampton who says he has over 30 years' experience. His TrustATrader profile lists replacing misted or broken double glazed units, locks, hinges, handles, patio door rollers and realigning dropped doors, covering Southampton, Eastleigh, Totton, Romsey, the Waterside, the New Forest and Winchester.",
+    summary: "Dropped doors realigned and patio door rollers replaced by Iain Frampton, a Southampton sole trader with over 30 years' experience. Misted units, locks and handles are changed too, on the Waterside and in the New Forest.",
     sources: [
       { label: "TrustATrader profile", href: "https://www.trustatrader.com/traders/double-glazing-repair-uk-glass-suppliers-southampton-north" },
     ],
@@ -6153,7 +6153,7 @@ export const traders: Trader[] = [
       { label: "NACS", detail: "The website says its technician is qualified with the National Association of Chimney Sweeps." },
       { label: "HETAS", detail: "The website says stove installations and bird cowls are HETAS certified." },
     ],
-    summary: "Waltham Black is a chimney sweep and stove installer working within 15 miles of the SO32 postcode around Bishop's Waltham. Its website lists rod and power sweeping, smoke draw and pressure tests, bird nest removal, cowl fitting, de-tarring and CCTV inspections, with a sweeping certificate after each visit, and wood burning stove installation. It also lists a mobile, 07809 727747.",
+    summary: "Fifteen miles around Bishop's Waltham is the patch. Waltham Black pressure tests flues, removes tar, fits cowls and installs wood burners, and hands over a certificate after each visit. Mobile 07809 727747.",
     sources: [
       { label: "Company website", href: "https://ncornmell7.wix.com/waltham-black" },
     ],
@@ -6173,7 +6173,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe", detail: "Its Houzz profile gives Gas Safe registration number 510329. Check it on the Gas Safe Register before gas work." },
       { label: "APICS sweep", detail: "The website says chimney sweeping is done by an in-house sweep qualified with APICS." },
     ],
-    summary: "PureHeat is an independent, family-run stove and fireplace business in Romsey. Its website lists supply and installation of wood burning, multi-fuel, gas and electric stoves and fireplaces, stove servicing, site surveys and chimney sweeping by an in-house sweep, as well as plumbing, heating and gas work. Its Houzz profile also lists a mobile, 07894 066445.",
+    summary: "Gas and electric fires are sold as well as wood burners by PureHeat, an independent family business in Romsey. It surveys the site, fits the stove and has its own sweep to look after it. Mobile 07894 066445.",
     sources: [
       { label: "Company website", href: "https://www.pureheatwoodburners.co.uk/" },
       { label: "Houzz profile", href: "https://www.houzz.co.uk/pro/webuser-862927936/pureheat-stoves-fireplaces" },
@@ -6193,7 +6193,7 @@ export const traders: Trader[] = [
       { label: "Hampshire approved skip company", detail: "Named on Hampshire County Council's list of approved skip hire companies when this profile was researched." },
       { label: "Company 00581821", detail: "The website gives company number 00581821." },
     ],
-    summary: "New Milton Sand and Ballast (NMSB) is based on Caird Avenue in New Milton. Its website lists fill-a-bag collections, mini, midi and 10 yard builders skips and roll-on roll-off skips, alongside aggregates, sand and ready mix concrete, covering the New Forest, Lymington, Brockenhurst, Lyndhurst, Ringwood and across Hampshire and Dorset. It says it can arrange the council permit for a skip on a public road.",
+    summary: "Sand, aggregates and ready mix concrete can be ordered as well as a skip. NMSB, on Caird Avenue, hires from mini to 10 yard and roll-on roll-off sizes, collects filled bags, and can arrange the council permit for a skip on the road.",
     sources: [
       { label: "Company website (skips)", href: "https://nmsb.co.uk/skips.html" },
       { label: "Company website (contact)", href: "https://nmsb.co.uk/contact" },
@@ -6214,7 +6214,7 @@ export const traders: Trader[] = [
       { label: "Hampshire approved skip company", detail: "Named on Hampshire County Council's list of approved skip hire companies when this profile was researched." },
       { label: "Incorporated 2010", detail: "Ringwood & Fordingbridge Skip Hire Ltd (company 07171019) was incorporated on 26 February 2010 and is active, according to Companies House." },
     ],
-    summary: "Ringwood & Fordingbridge Skip Hire Ltd is based at Courtwood Farm in Sandleheath, west of Fordingbridge, according to Companies House and Thomson Local, which gives its phone number. Companies House lists its business as collection of non-hazardous waste, and Hampshire County Council names it among its approved skip hire companies. No website was published in the sources we found, so ask about skip sizes and permits when you call.",
+    summary: "On Hampshire County Council's list of approved skip firms, and based at Courtwood Farm, Sandleheath. There is no website, so ring to ask about sizes and permits. Companies House classes the business as collecting non-hazardous waste.",
     sources: [
       { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/07171019" },
       { label: "Thomson Local listing", href: "https://www.thomsonlocal.com/search/skip-hire/minstead-hampshire" },
@@ -6235,7 +6235,7 @@ export const traders: Trader[] = [
       { label: "Hampshire approved skip company", detail: "Named on Hampshire County Council's list of approved skip hire companies when this profile was researched." },
       { label: "Incorporated 2001", detail: "Ace Liftaway Limited (company 04297480) was incorporated on 2 October 2001 and is active, according to Companies House." },
     ],
-    summary: "Ace Liftaway Ltd runs a waste centre at Yokesford Hill, north of Romsey near Timsbury. Its Dsposal listing covers skip hire, waste collection and waste management for trade and household customers across Romsey, Southampton, Chandler's Ford, Winchester, Andover, Salisbury and the Solent area, and Hampshire County Council names it among its approved skip hire companies. The phone number is from Thomson Local; no website was published in the sources we found.",
+    summary: "Trade and household waste both go to its own centre at Yokesford Hill, north of Romsey. Ace Liftaway is a Hampshire County Council approved skip company and collects from Andover and Salisbury down to the Solent. We found no website.",
     sources: [
       { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/04297480" },
       { label: "Dsposal listing", href: "https://dsposal.uk/companies/ace-liftaway" },
@@ -6256,7 +6256,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Hampshire approved skip company", detail: "TJ Waste is named on Hampshire County Council's list of approved skip hire companies when this profile was researched." },
     ],
-    summary: "TJ Waste & Recycling Ltd, part of the TJ Group, has its head office at Charity Farm on Wickham Road, north of Fareham. Its website lists 2, 4, 6, 8 and 12 yard skips, 17 and 35 yard roll-on roll-off skips, grab hire and muckaway, commercial and hazardous waste management and man and van clearances, with recycling facilities in Southampton and Portsmouth. Thomson Local also lists a Fareham number, 01329 226446.",
+    summary: "Hazardous waste, muckaway and grab hire are handled by TJ, whose head office is Charity Farm, north of Fareham. Skips from 2 to 12 yards and roll-ons up to 35 yards feed its Southampton and Portsmouth recycling sites. Fareham number 01329 226446.",
     sources: [
       { label: "Company website", href: "https://www.tj-waste.co.uk/" },
       { label: "Construction.co.uk listing", href: "https://www.construction.co.uk/c/669602/tj-waste" },
@@ -6276,7 +6276,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since March 2019 as a sole trader run by Josh Goode." },
     ],
-    summary: "Clean Goode is a Winchester window cleaner run by Josh Goode as a sole trader. Its website lists window cleaning with a pure water reach and wash system, fascia, soffit, uPVC, cladding and gutter cleaning, and solar panel cleaning, covering Winchester, Eastleigh, Chandler's Ford, Romsey and Southampton.",
+    summary: "Josh Goode uses purified water and a long pole, so upstairs windows need no ladder. The Winchester sole trader also cleans cladding, gutters, soffits and solar panels in Eastleigh, Romsey and Southampton.",
     sources: [
       { label: "Company website", href: "https://www.cleangoode.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/cleangoode" },
@@ -6296,7 +6296,7 @@ export const traders: Trader[] = [
       { label: "Incorporated 2016", detail: "Friendly Bears Ltd (company 10072922) was incorporated on 18 March 2016 with a Hedge End registered office, according to Companies House." },
       { label: "Checkatrade member", detail: "Listed on Checkatrade since March 2019." },
     ],
-    summary: "Friendly Bears Ltd is a cleaning company based in Hedge End. Its website lists regular home cleaning, end of tenancy, deep and office cleaning, and its Checkatrade profile adds holiday let cleaning and ironing. It covers Southampton and Winchester, including Hedge End, Botley, Eastleigh, Chandler's Ford, Fair Oak, Colden Common, Twyford, Romsey and North Baddesley.",
+    summary: "Holiday lets and ironing are extras at this Hedge End company. Friendly Bears cleans homes and offices regularly, or deeply as a one-off, in Botley, Fair Oak, Colden Common, Twyford and North Baddesley.",
     sources: [
       { label: "Company website", href: "https://friendlybearscleaning.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/friendlybears" },
@@ -6316,7 +6316,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Incorporated 2019", detail: "Hiltingbury Garden Services Limited (company 12101392) was incorporated on 12 July 2019 and is active, according to Companies House." },
     ],
-    summary: "Hiltingbury Garden Services Limited is a Chandler's Ford garden business. Its website lists regular gardener visits alongside garden design and construction, porcelain and natural stone patios, driveways, composite decking, retaining walls, pergolas, fencing and gates, turfing and garden rooms. It names Chandler's Ford, Eastleigh, Winchester and Romsey as its main areas, and also lists Otterbourne, Chilworth and the New Forest. Its website also shows a second number, 023 8168 4209. Office hours are Monday to Friday, 8:30am to 5pm.",
+    summary: "A regular gardener, or a complete redesign with porcelain patio, composite decking and garden room. Hiltingbury, in Chandler's Ford, works in Otterbourne, Chilworth and Winchester; the office is open 8:30am to 5pm on weekdays. Second number 023 8168 4209.",
     sources: [
       { label: "Company website", href: "https://www.hiltingburygardenservices.com/" },
       { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/12101392" },
@@ -6336,7 +6336,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since September 2009 as a sole trader run by Martin Turner." },
     ],
-    summary: "General Garden Services is a Southampton gardener run by Martin Turner as a sole trader, according to its Checkatrade profile, which shows membership since September 2009. The profile lists garden maintenance and clearance, hedge trimming, lawn care, weed control, pruning, mulching, pond maintenance and commercial grass cutting, as well as landscaping work such as turfing, decking and sheds. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Ponds are looked after as well as lawns, hedges and borders. Martin Turner is a Southampton sole trader, on Checkatrade since September 2009, who also mulches, lays turf, puts up sheds and cuts commercial grass.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/generalgardenservices" },
       { label: "Checkatrade gardener search", href: "https://www.checkatrade.com/Search/Gardener/in/Southampton" },
@@ -6355,7 +6355,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since December 2024 as a sole trader run by Muhammad Afzal." },
     ],
-    summary: "Prestige Garden Service is a Southampton gardener run by Muhammad Afzal as a sole trader, according to its Checkatrade profile, which shows membership since December 2024. The profile lists garden maintenance and clearance, hedge trimming, lawn care and treatment, scarification, pruning, mulching and weed control, and its description adds turf laying, planting, raised beds and fence painting and repair. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Lawns are scarified and treated, not just mown. Muhammad Afzal, on Checkatrade since December 2024, also plants, builds raised beds and paints or mends fences in Southampton.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/prestigegardenservice" },
       { label: "Checkatrade gardener search", href: "https://www.checkatrade.com/Search/Gardener/in/Southampton" },
@@ -6374,7 +6374,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Incorporated 1995", detail: "A R B Glass Services Limited (company 03020977) was incorporated on 13 February 1995, according to Companies House." },
     ],
-    summary: "A.R.B. Glass Services Ltd works from Quob Lane in West End, Southampton. Its website lists glass repairs and replacements for homes and businesses, shower screens, balustrades, splashbacks, bespoke mirrors, leaded lights and stained glass, and fireproof glass, across Southampton and beyond. Ask which scheme will certify any replacement windows before work starts.",
+    summary: "Stained glass and leaded lights are repaired at Quob Lane, West End. A.R.B. also makes shower screens, splashbacks, balustrades and mirrors, and supplies fireproof glass. Ask which scheme will certify any replacement windows.",
     sources: [
       { label: "Company website", href: "https://www.arbglass-southampton.co.uk/" },
       { label: "Companies House search", href: "https://find-and-update.company-information.service.gov.uk/search/companies?q=a.r.b.+glass+services" },
@@ -6392,7 +6392,7 @@ export const traders: Trader[] = [
     website: "https://www.southernglassservices.co.uk/",
     services: ["Emergency glazing", "Aluminium windows and doors", "Aluminium shopfronts", "Architectural and structural glazing", "Fire-rated glass", "Roof lanterns", "Entrance doors"],
     credentials: [],
-    summary: "Southern Glass Services is a Southampton glazing firm (SO18) that describes itself as a commercial manufacturer and an office and domestic installer. Its website lists emergency glazing, aluminium windows, doors and shopfronts, architectural and structural glazing, fire-resistant glass, roof lanterns, antique mirrors and entrance doors, and says it works across the UK. It suits commercial and larger glazing jobs; ask which certification scheme covers any replacement windows.",
+    summary: "Shopfronts, structural glazing and fire-resistant glass are made here in SO18, so it fits larger jobs best. Homes can order roof lanterns, antique mirrors and entrance doors. Southern Glass works across the UK; ask about certification for replacement windows.",
     sources: [
       { label: "Company website", href: "https://www.southernglassservices.co.uk/" },
       { label: "Yell glaziers search", href: "https://www.yell.com/s/glaziers-southampton.html" },
@@ -6412,7 +6412,7 @@ export const traders: Trader[] = [
       { label: "FENSA", detail: "The website says the business is a FENSA member. Check the FENSA installer search before window replacement." },
       { label: "Certass", detail: "The website shows the Certass logo." },
     ],
-    summary: "Fair Oak Glass and Windows manufactures, supplies and installs PVCU windows, doors and conservatories from a factory in Warnford, in the Meon Valley. Its website also lists emergency glazing, fitting and repairs, glass and mirror supply, toughened, laminated, tinted and patterned glass, and onsite glass cutting, and says it is a FENSA member. No street address was published on the website.",
+    summary: "The factory is at Warnford in the Meon Valley, not Fair Oak. It makes PVCU windows, doors and conservatories, cuts glass on site, supplies patterned, tinted, toughened and laminated sheets, and takes emergency calls. It says it is a FENSA member.",
     sources: [
       { label: "Company website", href: "https://www.fairoakglass.co.uk/" },
       { label: "Yell glaziers search (Fareham)", href: "https://www.yell.com/s/glaziers-fareham.html" },
@@ -6431,7 +6431,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2026 as a sole trader run by Christopher Gover." },
     ],
-    summary: "Gover Cleaning Services is a Southampton cleaner run by Christopher Gover as a sole trader, according to its Checkatrade profile, which shows membership since July 2026. The profile lists domestic, deep, end of tenancy, office, commercial, holiday let and conservatory cleaning, says he brings his own products and equipment, and names Southampton and the New Forest, especially SO40 and SO45, as the areas covered. The phone number is the one shown on Checkatrade.",
+    summary: "Christopher Gover brings all products and equipment. A sole trader on Checkatrade since July 2026, covering SO40, SO45 and the New Forest for homes, offices, holiday lets and conservatories.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/govercleaningservices" },
       { label: "Checkatrade cleaner search", href: "https://www.checkatrade.com/Search/Cleaner/in/Southampton" },
@@ -6450,7 +6450,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since November 2022 as a sole trader run by Irina Atanasova." },
     ],
-    summary: "Let's Shine is a Southampton cleaning business run by Irina Atanasova as a sole trader, according to its Checkatrade profile, which shows membership since November 2022. The profile lists domestic, deep, end of tenancy, office and commercial cleaning, ironing, steam, rug, uPVC and conservatory cleaning, covering Southampton and Hampshire. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Steam cleaning, rugs and ironing are offered by Irina Atanasova, a Southampton sole trader on Checkatrade since November 2022. Homes, offices, uPVC and end of tenancy cleans are covered.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/letsshine" },
       { label: "Checkatrade cleaner search", href: "https://www.checkatrade.com/Search/Cleaner/in/Southampton" },
@@ -6469,7 +6469,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2026 as a sole trader run by Donna Ross." },
     ],
-    summary: "D&B Cleaning Services is a mother-and-daughter cleaning team listed under Southampton on Checkatrade, which names Donna Ross as the sole trader and shows membership since August 2026. The profile lists weekly and monthly home cleans, deep, end of tenancy, office, commercial and holiday let cleaning, conservatory and BBQ cleaning and decluttering, and says the team brings its own products and equipment. The phone number is the one shown on Checkatrade.",
+    summary: "A mother and daughter clean together, weekly or monthly. Donna Ross is the named trader on Checkatrade, joined August 2026. They will tackle clutter, a dirty barbecue or a holiday let, and bring everything they need.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dbcleaningservices5946028" },
       { label: "Checkatrade cleaner search", href: "https://www.checkatrade.com/Search/Cleaner/in/Southampton" },
@@ -6488,7 +6488,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2025 as a limited company run by Nosheen Qaddus." },
     ],
-    summary: "TidyTouch Cleaning and Organising is a limited company listed under Southampton (and London) on Checkatrade, which names Nosheen Qaddus and shows membership since October 2025. The profile lists domestic, deep, end of tenancy, office and commercial cleaning, carpet and rug cleaning, decluttering and emergency fire or flood cleaning. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "After a fire or flood, TidyTouch offers emergency cleaning. The company, listed in Southampton and London and represented on Checkatrade by Nosheen Qaddus since October 2025, also organises cluttered homes and cleans carpets.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/tidytouchcleaningandorganisingcompanylimited" },
       { label: "Checkatrade cleaner search", href: "https://www.checkatrade.com/Search/Cleaner/in/Southampton" },
@@ -6507,7 +6507,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2026 as a sole trader run by Karl Parry." },
     ],
-    summary: "KP Services is a Winchester cleaning and gardening business run by Karl Parry as a sole trader, according to its Checkatrade profile, which shows membership since January 2026. The profile lists domestic and commercial cleaning, end of tenancy cleans, pressure washing and gutter cleaning, plus garden maintenance and clearance, hedge trimming, lawn care, pruning and weed control. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    summary: "House and garden handled by one person: Karl Parry of Winchester cleans indoors, pressure washes, clears gutters, then prunes, weeds and cuts hedges. On Checkatrade since January 2026.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/kpservices" },
       { label: "Checkatrade gardener search", href: "https://www.checkatrade.com/Search/Gardener/in/Southampton" },
@@ -6526,7 +6526,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2018 as a limited company run by Joseph Cusack, based in Fareham." },
     ],
-    summary: "Resin Works (South) Limited describes itself on its website as a specialist installer of resin bound driveways, patios, paths and dropped kerbs. Its Checkatrade profile names Joseph Cusack, gives Fareham as the base and shows membership since August 2018, and also lists block paving, permeable paving, tarmac, gravel driveways, driveway repair and soakaways. No street address was published in the sources we found.",
+    summary: "Resin bound drives, patios and paths are the specialism, with permeable options and soakaways for drainage. Joseph Cusack's Fareham company has been on Checkatrade since August 2018 and also repairs driveways.",
     sources: [
       { label: "Company website", href: "https://www.resin-works.com/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/resinworkssouthltd" },
@@ -6545,7 +6545,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since November 2022 as a sole trader run by James Russell, based in Winchester." },
     ],
-    summary: "Winchester Paving is a Winchester driveway and patio business run by James Russell as a sole trader, according to its Checkatrade profile, which shows membership since November 2022. Its website lists block paving, resin bound and resin bonded surfaces, tarmac, natural stone and shingle, patios, fencing and brickwork across Winchester and nearby areas, and states £5 million public liability insurance. The website gives a Winchester SO22 postcode; no street address is shown here.",
+    summary: "James Russell lays shingle, natural stone, block, tarmac, and both resin bound and resin bonded surfaces around Winchester. The website states £5 million of public liability insurance. On Checkatrade since November 2022.",
     sources: [
       { label: "Company website", href: "https://winchesterpaving.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/winchesterpaving" },
@@ -6564,7 +6564,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since December 2021 as a sole trader run by Ashley Davis, based in Eastleigh." },
     ],
-    summary: "ASH Driveways, Patios and Landscapes is an Eastleigh business run by Ashley Davis as a sole trader, according to its Checkatrade profile, which shows membership since December 2021. The profile lists block paving, concrete, gravel and permeable driveways, patios, driveway design, repair, cleaning and sealing, and soakaways. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    summary: "An old drive can be cleaned and sealed instead of relaid. Ashley Davis, an Eastleigh sole trader on Checkatrade since December 2021, also designs new ones in block, concrete, gravel or permeable paving.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/ashlandscapegardening1051675" },
       { label: "Checkatrade driveway search", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Southampton?page=2" },
@@ -6583,7 +6583,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insurance", detail: "The company's website says it is fully insured." },
     ],
-    summary: "Humbee Pest Control's website says it covers Southampton and Hampshire, treating wasps, flies, fleas, rats, mice, cockroaches, bed bugs, woodworm and spiders, with preventative treatments for homes and for garages, sheds, offices, warehouses, hotels and schools. It is listed in Yell's Southampton pest control results. No trade association membership was stated in the sources we found, and no street address is shown here.",
+    summary: "Hotels, schools and warehouses are treated as well as homes, garages and sheds. Humbee deals with woodworm, spiders, flies, fleas and rodents, and offers preventative visits. No trade body is mentioned, so ask.",
     sources: [
       { label: "Company website", href: "https://www.humbeepestcontrol.co.uk/" },
       { label: "Yell listing (pest control, Southampton)", href: "https://www.yell.com/s/pest+control-southampton.html" },
@@ -6602,7 +6602,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since 2020 as a limited company run by Dan Dobson." },
     ],
-    summary: "Military Precision Pest Control Ltd is run by Dan Dobson, a former Royal Marine Commando, according to its website, which sells do-it-yourself pest control kits and offers advice by phone. Its Checkatrade profile, a member since 2020, lists domestic and commercial pest control, a 24-hour call-out, wasp nest removal, bird restriction, rodent proofing, live trapping, fumigation sprays and thermal imaging. Yell gives a unit on the Brickfield Industrial Estate in Chandler's Ford, while Checkatrade gives Totton.",
+    summary: "Dan Dobson, a former Royal Marine Commando, sells do-it-yourself kits and gives advice by phone. For a visit instead, thermal imaging, live trapping and 24-hour call-outs are listed on Checkatrade (member since 2020). Sources differ on the base: Chandler's Ford or Totton.",
     sources: [
       { label: "Company website", href: "https://milprecisionpestcontrol.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/militaryprecisionpestcontrol" },
@@ -6623,7 +6623,7 @@ export const traders: Trader[] = [
       { label: "BPCA member", detail: "The company's website says it is a full member of the British Pest Control Association." },
       { label: "Buy With Confidence", detail: "The company's website shows the Trading Standards Buy With Confidence scheme and SafeContractor." },
     ],
-    summary: "Wessex Pest Control Limited (company 05840929) has its address at Morgans Yard in Bartley, near Cadnam, and says on its website that it was founded in 2006 and is a full member of the British Pest Control Association. It offers domestic and commercial pest control, rodent and insect control and prevention advice, using unmarked vehicles, across Southampton, the New Forest, Romsey, Winchester, Fareham, Portsmouth, Bournemouth, Poole and Salisbury.",
+    summary: "Unmarked vans, for customers who prefer discretion. Wessex (company 05840929) was founded in 2006 at Morgans Yard, Bartley, says it is a full British Pest Control Association member, and covers Bournemouth, Poole and Salisbury as well as Southampton.",
     sources: [
       { label: "Company website", href: "https://www.wessexpestcontrol.co.uk/" },
       { label: "Company website FAQs", href: "https://wpc.squarespace.com/pest-control-faqs" },
@@ -6644,7 +6644,7 @@ export const traders: Trader[] = [
       { label: "Which? Trusted Trader", detail: "Listed as endorsed by Which? Trusted Traders when this profile was researched." },
       { label: "RECC and NAPIT", detail: "The company's website shows Renewable Energy Consumer Code membership and NAPIT approval." },
     ],
-    summary: "Orange Solar Systems Ltd is based in Bitterne, Southampton, and designs and installs solar panels and battery storage for homes and for village halls, places of worship, offices and warehouses, according to its website. The site shows RECC membership, NAPIT approval and Tesla Powerwall certification, and says it works across Hampshire, Surrey, West Sussex, Dorset and Wiltshire. It is also endorsed by Which? Trusted Traders.",
+    summary: "Village halls, places of worship and warehouses have solar from this Bitterne company, as do homes. Orange shows RECC membership, NAPIT approval and Tesla Powerwall certification, is endorsed by Which? Trusted Traders, and works in five southern counties.",
     sources: [
       { label: "Company website", href: "https://orangesolarsystems.co.uk/" },
       { label: "Which? Trusted Traders listing", href: "https://trustedtraders.which.co.uk/businesses/orange-solar-systems-ltd/" },
@@ -6665,7 +6665,7 @@ export const traders: Trader[] = [
       { label: "TrustMark", detail: "The company's website gives TrustMark licence number 2007846." },
       { label: "RECC and NAPIT", detail: "The company's website also shows RECC, NAPIT, Gas Safe, OFTEC and F-Gas registration." },
     ],
-    summary: "Cinergi Energy Ltd (company 12778282) is based on the Romsey Industrial Estate and installs solar PV, battery storage, air and ground source heat pumps, EV chargers, underfloor heating and ventilation, according to its website. The site shows MCS certification, TrustMark licence 2007846, RECC, NAPIT and Gas Safe registration, and says it works across Hampshire, West Sussex, Wiltshire, Dorset and Somerset.",
+    summary: "Solar, heat pumps, ventilation and underfloor heating designed together on Romsey Industrial Estate. Cinergi (company 12778282) displays MCS certification, TrustMark licence 2007846, RECC, NAPIT and Gas Safe registration, and travels to Somerset.",
     sources: [
       { label: "Company website", href: "https://cinergi.co.uk/" },
       { label: "ENF Solar directory listing", href: "https://www.enfsolar.com/cinergi" },
@@ -6684,7 +6684,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2015 as a limited company run by Graham Goodridge." },
     ],
-    summary: "Skandoor supplies and fits sectional, roller, side hinged and oak garage doors, plus matching composite front doors, from Winters Hill Farm near Bishop's Waltham, according to its website. Its Checkatrade profile names Graham Goodridge, shows membership since June 2015 and lists the business under Winchester, with domestic and commercial work across Hampshire and the south. It is listed under Winchester here because that is the nearest area we cover.",
+    summary: "Oak garage doors, and composite front doors to match, from Winters Hill Farm near Bishop's Waltham. Graham Goodridge's firm has been on Checkatrade since June 2015 and works across the south.",
     sources: [
       { label: "Company website", href: "https://www.skandoor.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/skandoor" },
@@ -6704,7 +6704,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since April 2012 as a limited company run by Rob Brownlee, based in Alresford." },
       { label: "FSB member", detail: "The Checkatrade profile lists Federation of Small Businesses membership." },
     ],
-    summary: "A & P Garage Doors Limited is based in Alresford, near Winchester, and its Checkatrade profile names Rob Brownlee and shows membership since April 2012. The profile lists garage door supply and installation, electric garage doors, servicing and repair, industrial doors and emergency call-outs anywhere in Hampshire. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    summary: "Industrial doors and emergency call-outs anywhere in Hampshire. Rob Brownlee's Alresford company, on Checkatrade since April 2012, also supplies, services and automates household garage doors.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/aandpgaragedoorslimited" },
       { label: "Checkatrade garage door search", href: "https://www.checkatrade.com/Search/Garage-Doors/in/Southampton" },
@@ -6724,7 +6724,7 @@ export const traders: Trader[] = [
       { label: "MLA approved (licence 001524)", detail: "Listed in the Master Locksmiths Association directory as an MLA approved locksmith (licence 001524) when this profile was researched." },
       { label: "Buy With Confidence", detail: "The company's website says it is Trading Standards approved through the Buy With Confidence scheme." },
     ],
-    summary: "Solent Locksmiths Limited (company 03166895) has shops at the St Johns Centre in Hedge End and on Middle Road in Park Gate, according to its website, which lists emergency lockouts, lock fitting and upgrades, key cutting, uPVC door and window repairs, safes and engraving. It is listed in the Master Locksmiths Association directory as MLA approved (licence 001524). The Park Gate shop, 01489 886656, is also its 24-hour emergency line.",
+    summary: "Two shops: St Johns Centre, Hedge End, and Middle Road, Park Gate, whose number (01489 886656) doubles as the 24-hour emergency line. Solent (company 03166895) cuts keys, engraves, sells safes and mends uPVC locks. Master Locksmiths Association licence 001524.",
     sources: [
       { label: "Company website", href: "https://www.solentlocksmiths.co.uk/" },
       { label: "MLA directory listing", href: "https://www.locksmiths.co.uk/find-a-locksmith/solent-locksmiths-southampton/" },
@@ -6745,7 +6745,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2026 as a sole trader run by Liam Gradidge, based in Netley Abbey." },
       { label: "TrustATrader member", detail: "Listed on TrustATrader when this profile was researched." },
     ],
-    summary: "A1 Domestic Appliance Repair is a sole trader run by Liam Gradidge, based in Netley Abbey according to its Checkatrade profile, which shows membership since February 2026. Its website lists repairs to washing machines, tumble dryers, dishwashers, fridges and freezers, ovens, cookers and microwaves across Southampton, Eastleigh, Hedge End, Romsey, Fareham, Hamble and Winchester. TrustATrader also lists a mobile number, 07462 159907.",
+    summary: "Liam Gradidge mends microwaves, freezers and ovens as well as laundry machines, from Netley Abbey. Joined Checkatrade in February 2026; covers Hamble, Hedge End, Romsey and Winchester. Mobile 07462 159907.",
     sources: [
       { label: "Company website", href: "https://a1domestics.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/a1domesticappliancerepair" },
@@ -6766,7 +6766,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Guild of Master Chimney Sweeps", detail: "The website says the business is an accredited member of the Guild of Master Chimney Sweeps. No membership number is published, so ask for it." },
     ],
-    summary: "Reeve Chimney Sweeping Services is run by Jack Reeve and based in Southampton, according to its website. It lists chimney sweeping with an appliance and flue inspection, smoke draw test and certificate, CCTV flue inspections, bird nest removal and fitting replacement stove parts such as rope seals, baffle plates, glass and firebricks. It names Southampton, Eastleigh, Hedge End, Totton, Romsey, Fareham and Salisbury among the areas it covers. No street address was published.",
+    summary: "Jack Reeve carries baffle plates, rope seals, glass and firebricks to put a stove right after sweeping. Each visit includes a flue inspection, smoke draw test and certificate. The Southampton sweep goes as far as Salisbury.",
     sources: [
       { label: "Company website", href: "https://www.reevechimneys.co.uk/" },
       { label: "Yell chimney sweep search", href: "https://www.yell.com/s/chimney+sweeps-woolston.html" },
@@ -6785,7 +6785,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Established 1978", detail: "The website says the family-run business started in 1978. It names no trade body membership, so ask whether the sweep is HETAS, NACS, Guild or APICS registered." },
     ],
-    summary: "A.A Chimney Service is a family-run chimney business in Bitterne, Southampton, which its website says has been trading since 1978. The website lists chimney sweeping, flue installation and repairs, bird guards, solid fuel installation and repairs and flue insulation for homes and businesses across southern Hampshire. It does not name a trade body, so ask about registration and for a sweeping certificate after the visit.",
+    summary: "Flues installed, insulated and repaired by a Bitterne family trading since 1978. A.A also sweeps, fits bird guards and works on solid fuel appliances. It names no trade body, so ask about registration and a certificate.",
     sources: [
       { label: "Company website", href: "https://www.aachimney.co.uk/" },
       { label: "Yell chimney sweep search", href: "https://www.yell.com/s/chimney+sweeps-woolston.html" },
@@ -6804,7 +6804,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Family business", detail: "The website says the business has been run by three generations of the same family. It names no trade body membership." },
     ],
-    summary: "D Tyler Flooring Services is a family-run flooring business based in Southampton, according to its website, which says it has passed through three generations. It lists carpets, luxury vinyl tiles from brands including Karndean, Amtico and Camaro, laminate, resin and safety flooring, and latex floor levelling, for Southampton and across the south of England. The website also gives a freephone number, 0800 488 0925. No street address was published.",
+    summary: "Three generations of floor layers in one Southampton family. D Tyler fits Karndean, Amtico and Camaro tiles, resin and safety floors, and pours latex to level them first. Freephone 0800 488 0925.",
     sources: [
       { label: "Company website", href: "https://dtylerflooring.com/" },
       { label: "Yell flooring search", href: "https://www.yell.com/s/flooring+services-southampton.html" },
@@ -6823,7 +6823,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Trading since 1997", detail: "The website says the business has worked on wooden floors since 1997. It names no trade body membership." },
     ],
-    summary: "Flooring Solutions is a Southampton wood floor sanding and restoration business, according to its website, which says it has been trading since 1997. It lists sanding, refinishing and restoring solid wood floors and wooden worktops for homes and businesses, and names Eastleigh, Fareham, Winchester, Romsey, Lyndhurst and Ringwood among the areas it covers. No street address was published.",
+    summary: "Restoration, not replacement: solid wood floors and worktops are sanded and refinished. Flooring Solutions has done this since 1997 and travels to Lyndhurst, Ringwood, Winchester and Fareham.",
     sources: [
       { label: "Company website", href: "https://www.flooringsolution.co.uk/" },
       { label: "Yell flooring search", href: "https://www.yell.com/s/flooring+services-southampton.html" },
@@ -6842,7 +6842,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2021 as a sole trader run by David Wall, based in Eastleigh." },
     ],
-    summary: "D&R Decorators is a sole trader run by David Wall and based in Eastleigh, according to its Checkatrade profile, which shows membership since October 2021 and says he has more than 17 years' experience. It lists interior and exterior painting, wallpapering, stripping and painting wooden windows and doors, timber resin repairs, paint spraying and timber restoration for homes and businesses. The phone number is the one shown on Checkatrade, and no website or street address was published in the sources we found.",
+    summary: "Rotten sills and frames are rebuilt with resin before painting. David Wall, an Eastleigh sole trader with over 17 years' experience, strips windows and doors, restores timber and sprays paint. On Checkatrade since October 2021.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dandrdecorators" },
       { label: "Checkatrade decorator search", href: "https://www.checkatrade.com/Search/Painting-Decorating/in/Eastleigh" },
@@ -6861,7 +6861,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since November 2012 as a sole trader run by Joe Mason, based in Fareham." },
     ],
-    summary: "Aspire Decorating Services is a Fareham sole trader run by Joe Mason, according to its Checkatrade profile, which shows membership since November 2012 and says the business was set up in 2007. It lists interior and exterior painting, wallpapering, paint spraying, specialist paint effects, door and window stripping and timber resin repairs for homes and businesses. The phone number is the one shown on Checkatrade search, and no street address was published in the sources we found.",
+    summary: "Special paint effects and spraying from Joe Mason, who set up in Fareham in 2007 and joined Checkatrade in November 2012. The service includes resin timber repairs and stripping doors and windows before repainting.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/aspiredecoratingservices" },
       { label: "Checkatrade decorator search", href: "https://www.checkatrade.com/Search/Painting-Decorating/in/Eastleigh" },
@@ -6880,7 +6880,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2025 as a sole trader run by Mark Barfoot, based in Locks Heath." },
     ],
-    summary: "G&M Decorators is a sole trader run by Mark Barfoot and based in Locks Heath, according to its Checkatrade profile, which shows membership since January 2025 and says he has more than 25 years' experience. It lists interior and exterior painting, wallpapering, door and window stripping and anti-vandal coatings for homes and businesses. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    summary: "Anti-vandal coatings for businesses, and papering and painting for homes. Mark Barfoot of Locks Heath has over 25 years' experience, says Checkatrade, joined January 2025.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/gmdecorators1129533" },
       { label: "Checkatrade decorator search", href: "https://www.checkatrade.com/Search/Painting-Decorating/in/Eastleigh" },
@@ -6899,7 +6899,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Experienced landscaper", detail: "The website says the owner has nearly 30 years of landscaping experience. It names no trade body membership." },
     ],
-    summary: "TD Landscapes is an Eastleigh landscaping business, according to its website, which lists garden design and makeovers, patios, paving, steps and sleeper walls, decking, pergolas, ponds and water features, natural and artificial lawns, fencing, irrigation and resin drives. It names Eastleigh, Southampton, Winchester, Hedge End, Chandler's Ford and Romsey among the areas it covers, and gives opening hours of 7am to 7pm every day. No street address was published.",
+    summary: "Irrigation and water features can be built into a garden makeover. TD of Eastleigh also makes sleeper walls, steps, pergolas and resin drives, and answers from 7am to 7pm every day.",
     sources: [
       { label: "Company website", href: "https://www.td-landscapes.co.uk/" },
       { label: "Yell landscaper search", href: "https://www.yell.com/s/landscapers-eastleigh.html" },
@@ -6919,7 +6919,7 @@ export const traders: Trader[] = [
       { label: "Buy With Confidence", detail: "The website and Checkatrade profile show the Trading Standards Buy With Confidence scheme. Checkatrade marks it as self-certified." },
       { label: "Registered waste carrier", detail: "The website shows a registered waste carrier logo." },
     ],
-    summary: "Gemini Landscapes Ltd (company 06515788, registered in Bishop's Waltham) is run by Sam Blackwell, and its Checkatrade profile shows membership since July 2011 and trading since 2002. Its website lists garden design, patios, paths, steps and brickwork, decking, pergolas, ponds and water features, turf, artificial grass, lighting and commercial landscaping across Winchester, Alresford, Bishop's Waltham, Fareham and Petersfield. Checkatrade also shows a mobile, 07446 475109.",
+    summary: "Garden lighting, brickwork and ponds are designed in from the start. Sam Blackwell's company (06515788, registered in Bishop's Waltham) has traded since 2002 and works in Alresford and Petersfield as well as Winchester. Mobile 07446 475109.",
     sources: [
       { label: "Company website", href: "https://www.geminilandscapes.com/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/geminilandscapes" },
@@ -6939,7 +6939,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since April 2026 as a sole trader run by Kevin Chimanga, based in Southampton." },
     ],
-    summary: "Chimmz Repair Trading is a Southampton sole trader run by Kevin Chimanga, according to its Checkatrade profile, which shows membership since April 2026 and trading since 2020. It lists washing machine, tumble dryer, dishwasher and electric oven and cooker repairs, emergency appliance repairs and appliance sales. The phone number is the one shown on Checkatrade search, and no website or street address was published in the sources we found.",
+    summary: "Urgent repairs to washing machines, dryers, dishwashers and electric cookers. Kevin Chimanga has traded in Southampton since 2020, joined Checkatrade in April 2026, and also sells appliances.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/chimmzrepairtrading" },
       { label: "Checkatrade washing machine repair search", href: "https://www.checkatrade.com/Search/Washing-Machine-Repair/in/Totton" },
@@ -6960,7 +6960,7 @@ export const traders: Trader[] = [
       { label: "SafeContractor", detail: "The website shows SafeContractor approval; Checkatrade marks it as self-certified." },
       { label: "NPTC CS39", detail: "Checkatrade shows a verified NPTC tree surgery qualification (CS39)." },
     ],
-    summary: "Nightingale Groundcare Ltd is based at Bramshaw, near Lyndhurst, in the New Forest, according to its website. It lists garden and grounds maintenance, lawn care, hedge cutting, weed control, landscaping, tree surgery and site clearance for homes and businesses. Its Checkatrade profile names William Webb and shows membership since June 2009. It covers a wide area across Hampshire and neighbouring counties, so say where the job is when you call.",
+    summary: "Tree surgery and site clearance are possible with this Bramshaw company as well as mowing and hedges. William Webb's Nightingale Groundcare has been on Checkatrade since June 2009 and covers several counties, so say where you are.",
     sources: [
       { label: "Company website", href: "https://www.nightingalegroundcare.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/nightingalegroundcare" },
@@ -6980,7 +6980,7 @@ export const traders: Trader[] = [
       { label: "Waste carrier licence", detail: "The website gives waste carrier licence CBDU94161 and Environment Agency permit YP3995HB." },
       { label: "Limited company", detail: "Trades as part of Taurus Waste Recycling Ltd (company 01506942, active, incorporated 1980), according to its website and Companies House." },
     ],
-    summary: "Zebra Waste Disposal Services runs a skip hire and waste yard at Broadcut in Wallington, Fareham, according to its website, which says it is the Fareham arm of Taurus Waste Recycling Ltd and part of the Collard Group. It lists 4, 6, 8 and 12 yard skips, roll on roll off containers, trade waste bins, trade tipping and recycled aggregates such as crushed brick and screened soil. The yard is open weekdays from 7am and on Saturday mornings.",
+    summary: "Trade bins, trade tipping, crushed brick and screened soil are available at the Broadcut yard in Wallington. Zebra is the Fareham arm of Taurus Waste Recycling, part of the Collard Group. It hires 4 to 12 yard skips and opens at 7am on weekdays, plus Saturday mornings.",
     sources: [
       { label: "Company website", href: "https://www.zebrawaste.com/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/01506942" },
@@ -7000,7 +7000,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insurance", detail: "The website says the business is insured and can accept liability up to \u00a350,000, with public liability cover." },
     ],
-    summary: "TransAble Piano Removals, also trading as TA Pianos, moves pianos to another property or to another room, according to its website, which also offers piano storage and a tail-lift van with a driver for customers who want help with a smaller move. Its Yell listing places it on Ringwood Road in Totton, and the website gives an office number and a mobile for Derek. It says it has over 30 years of experience.",
+    summary: "Pianos only, whether across the country or into the next room. TransAble, also called TA Pianos, stores them too, and hires out a tail-lift van with a driver. Derek's firm is on Ringwood Road, Totton, and has over 30 years of experience.",
     sources: [
       { label: "Company website", href: "https://www.transableremovals.co.uk/" },
       { label: "Yell removals search, Totton", href: "https://www.yell.com/s/removals-totton.html" },
@@ -7019,7 +7019,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insurance", detail: "The website says the business is fully qualified with public liability insurance." },
     ],
-    summary: "Chandlers Ford Carpentry is a carpentry and joinery business covering Chandler's Ford and the surrounding area, according to its website, which names Chris Dodds as the contact. It lists internal and external doors, kitchens, bathrooms, staircases, fitted wardrobes, decking, flooring, windows and bespoke furniture for homes and businesses. The website also gives a mobile, 07734 408702. No street address was published in the sources we found.",
+    summary: "Chris Dodds builds furniture, wardrobes and staircases to measure and fits kitchens, bathrooms, windows and doors. Homes and businesses are both served in Chandler's Ford. Mobile 07734 408702.",
     sources: [
       { label: "Company website", href: "https://www.chandlersfordcarpentry.com/" },
       { label: "Yell carpenters search, Eastleigh", href: "https://www.yell.com/s/carpenters+and+joiners-eastleigh.html" },
@@ -7038,7 +7038,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Experience", detail: "The website says the business has been trading for more than 40 years." },
     ],
-    summary: "Newberry Carpentry is based in Chandler's Ford, according to its website, which names Chris as the contact and covers Winchester, Southampton and Eastleigh. It lists supplying and fitting doors, skirting and architrave, staircase renovation, made-to-measure units and bespoke carpentry. The website says the business has traded for more than 40 years and can also be found on Checkatrade. No street address was published in the sources we found.",
+    summary: "Staircases given a new look and units made to fit the space. Chris at Newberry, in Chandler's Ford, draws on more than 40 years of trading, and also supplies doors, skirting and architrave in Winchester and Eastleigh.",
     sources: [
       { label: "Company website", href: "https://www.newberrycarpentry.co.uk/" },
       { label: "Yell carpenters search, Eastleigh", href: "https://www.yell.com/s/carpenters+and+joiners-eastleigh.html" },
@@ -7058,7 +7058,7 @@ export const traders: Trader[] = [
       { label: "Limited company", detail: "C J Garden Services Limited, company 08224685, active, incorporated September 2012 (Companies House)." },
       { label: "SafeContractor and Buy With Confidence", detail: "The website shows SafeContractor and Buy With Confidence logos and says the company is a registered waste carrier." },
     ],
-    summary: "CJ Garden Services Ltd is an Eastleigh garden maintenance company established in 2001, according to its website. It lists lawn mowing, hedge trimming, weed removal, leaf clearance, overgrown garden clearance, rotovating, turfing, planting, fencing, shingle drives and paths, and bin store cleaning, with weekly, fortnightly or monthly visits. Companies House shows the limited company was incorporated in 2012 with a registered office in Chandler's Ford.",
+    summary: "Bin stores cleaned, leaves cleared, overgrown plots rotovated. CJ of Eastleigh was established in 2001 (limited company since 2012) and visits weekly, fortnightly or monthly. Turf, fences and shingle paths are laid too.",
     sources: [
       { label: "Company website", href: "https://www.cjgardenservices.com/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/08224685" },
@@ -7079,7 +7079,7 @@ export const traders: Trader[] = [
       { label: "Limited company", detail: "Beeline Fencing Limited, company 09591832, active, incorporated May 2015 (Companies House)." },
       { label: "CHAS and CSCS", detail: "The website shows CHAS and CSCS accreditation." },
     ],
-    summary: "Beeline Fencing Ltd is based at Horton Heath, near Fair Oak in Eastleigh borough, according to its website and Companies House. It lists domestic, commercial and security fencing and gates, and says it has over 30 years of experience. It names Eastleigh, Southampton, Romsey, Winchester, Fareham, Petersfield and Stockbridge among the areas it covers, and is open Monday to Saturday.",
+    summary: "Horton Heath contractor for homes, commercial sites and security fencing. Beeline has over 30 years of experience and is open Monday to Saturday, reaching Petersfield and Stockbridge.",
     sources: [
       { label: "Company website", href: "https://www.beelinefencing.co.uk/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/09591832" },
@@ -7099,7 +7099,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Waste carrier and insurance", detail: "The website says the business is a licensed waste carrier with public and employers' liability insurance." },
     ],
-    summary: "Level Fencing is a Chandler's Ford fencing and landscaping firm run by Rick Matthews, according to its website, which says it was established in 1980 and that he has been in the fencing trade for over 30 years. It lists garden and picket fencing, gates, fence repairs, garden buildings, carports, pergolas, patios, block paving and railway sleepers, and covers Chandler's Ford, Eastleigh, Winchester and Romsey. The website also gives a mobile, 07771 577576.",
+    summary: "Carports, pergolas and garden buildings as well as picket fences. Rick Matthews has over 30 years in fencing, and this Chandler's Ford firm dates from 1980. It also lays patios and uses railway sleepers. Mobile 07771 577576.",
     sources: [
       { label: "Company website", href: "http://level-fencing-eastleigh.co.uk" },
       { label: "Yell fencing search, Eastleigh", href: "https://www.yell.com/s/fencing+services-eastleigh.html" },
@@ -7118,7 +7118,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Family run", detail: "The website describes the business as a family-run carpet and flooring specialist." },
     ],
-    summary: "Shaw's Floors is a family-run carpet and flooring specialist at Stanstead Road in Boyatt Wood, Eastleigh, according to its website. It sells and fits carpets, vinyl, wood flooring and laminate, and offers free measuring and quotes. No accreditations or trading history were published in the sources we found.",
+    summary: "Free measuring from a family shop at Stanstead Road, Boyatt Wood. Shaw's supplies and fits carpet, vinyl, wood and laminate in Eastleigh.",
     sources: [
       { label: "Company website", href: "https://www.shaws-floors.co.uk/" },
       { label: "Yell flooring search, Eastleigh", href: "https://www.yell.com/s/flooring+services-eastleigh.html" },
@@ -7137,7 +7137,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since September 2016, run by Glyn Powell and based in Romsey." },
     ],
-    summary: "Powell Paving Ltd is a Romsey driveway and paving firm run by Glyn Powell, according to its Checkatrade profile, which says it has over 25 years of experience and has been a member since 2016. It lists block paving, patios, tarmac, concrete and gravel driveways, bonded aggregate and resin bond surfacing and driveway cleaning, plus groundwork, landscaping and fencing. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Glyn Powell of Romsey has over 25 years in paving and has been on Checkatrade since 2016. The choice runs to bonded aggregate, resin, tarmac, concrete, gravel and block; existing drives can be cleaned and front gardens fenced.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/powellpaving" },
       { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
@@ -7156,7 +7156,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2011 as a sole trader run by Martin Wale, based in Titchfield." },
     ],
-    summary: "Custom Groundworks is a Titchfield driveway and groundworks business run by Martin Wale, according to its Checkatrade profile, which says it has traded since 2010 and been a member since 2011. It lists block paving, concrete and gravel driveways, driveway repairs, porcelain, sandstone and limestone patios, fencing, turf and artificial lawns, and sleeper retaining walls. The phone number is the one shown on Checkatrade search.",
+    summary: "Porcelain, sandstone or limestone patios, and sleeper walls to hold back a slope. Martin Wale has traded from Titchfield since 2010, joined Checkatrade in 2011, and also turfs and fences.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/customgroundworks" },
       { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
@@ -7175,7 +7175,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2024 as a sole trader run by Michael Newbury, based in Southampton." },
     ],
-    summary: "Country Style Driveways is a Southampton sole trader run by Michael Newbury, according to its Checkatrade profile, which says the business has traded since 1984. It lists block paving, tarmac, concrete and gravel driveways, resin bound surfacing, patterned imprinted concrete, permeable paving, patios, paths, soakaways, road markings and hard landscaping. The phone number is the one shown on Checkatrade search, and no website or street address was published.",
+    summary: "Michael Newbury's Southampton business has traded since 1984, says Checkatrade. Patterned imprinted concrete, road markings and soakaways are among the options, with resin, tarmac, gravel and block.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/countrystyledriveways" },
       { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
@@ -7194,7 +7194,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2026, run by Patrick Connors and based in Botley." },
     ],
-    summary: "Stay Sure Drives & Patios Ltd is a Botley driveway firm run by Patrick Connors, according to its Checkatrade profile, which shows membership since August 2026. It lists block paving, resin bound and resin bond surfacing, tarmac and gravel driveways, patterned imprinted concrete, permeable paving, patios, driveway repairs and sealing, plus fencing, turfing and landscaping. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Patrick Connors's Botley firm repairs and seals driveways as well as laying them in resin, tarmac, gravel, block or imprinted concrete. Turf and fencing can follow. It joined Checkatrade in August 2026.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/staysuredrivespatiosltd" },
       { label: "Checkatrade driveways search, Fareham", href: "https://www.checkatrade.com/Search/Driveways-Patios-Paths/in/Fareham" },
@@ -7214,7 +7214,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Insurance", detail: "The website says the business carries \u00a310,000 goods in transit cover and \u00a32 million public liability insurance." },
     ],
-    summary: "Home Run Removals is a removals business based in Woolston, Southampton, according to its website, which names Matt Jullien as the person trading as Home Run Removals and says it has been moving people since 2013. It lists house and business moves, long-distance moves across England, Wales and Scotland, storage, furniture dismantling and reassembly, and self-service video surveys for quotes. Yell also lists the business in Southampton.",
+    summary: "Quotes can be based on a video survey you do yourself. Matt Jullien has run Home Run in Woolston since 2013, moving homes and businesses throughout England, Wales and Scotland, with storage and furniture dismantling.",
     sources: [
       { label: "Company website", href: "https://homerunremovals.com/" },
       { label: "Yell removals search, Southampton", href: "https://www.yell.com/s/removals-southampton.html" },
@@ -7234,7 +7234,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered", detail: "The website says the business is Gas Safe registered. Check the engineer's card or the Gas Safe Register before work starts." },
       { label: "Limited company", detail: "WMW Plumbing & Heating Ltd, company 11993613, active, incorporated May 2019, registered at Itchen Abbas, Winchester (Companies House)." },
     ],
-    summary: "WMW Plumbing and Heating Ltd is a heating and plumbing company at Itchen Abbas, just north-east of Winchester, according to its website and Companies House. It lists gas boilers and hot water cylinders, plumbing and heating systems, underfloor heating, breakdowns and emergencies, landlord gas safety certificates and bespoke installations. The website gives a mobile number and says the business is Gas Safe registered.",
+    summary: "Itchen Abbas company for bespoke heating and hot water installations. WMW attends breakdowns and emergencies, lays underfloor heating, certifies rented homes and says it is Gas Safe registered.",
     sources: [
       { label: "Company website", href: "https://www.wmwheating.co.uk/" },
       { label: "Companies House record", href: "https://find-and-update.company-information.service.gov.uk/company/11993613" },
@@ -7255,7 +7255,7 @@ export const traders: Trader[] = [
       { label: "Gas Safe registered", detail: "The website shows the Gas Safe Register logo. Check the engineer's card or the Gas Safe Register before work starts." },
       { label: "Trade memberships", detail: "The website shows CHAS, NCASS, HHIC and Federation of Small Businesses logos." },
     ],
-    summary: "Winchester Gas, which Yell also lists as Brecon Boilers, is a heating business on Sarum Road in Winchester, according to its website. It lists boiler servicing, repairs and replacements, domestic and commercial heating, gas, oil, LPG and pellet systems, water heaters, warm air heating and gas fires, as well as gas work for catering businesses and events. The website says it has more than 25 years of experience.",
+    summary: "Caterers and outdoor events can get their gas connected here. Winchester Gas, on Sarum Road and also listed as Brecon Boilers, looks after oil, LPG and pellet systems, warm air units and gas fires, with more than 25 years of experience.",
     sources: [
       { label: "Company website", href: "https://winchestergas.co.uk/" },
       { label: "Yell heating engineers search, Winchester", href: "https://www.yell.com/s/heating+engineers-winchester.html" },
@@ -7275,7 +7275,7 @@ export const traders: Trader[] = [
       { label: "RSPH Level 2", detail: "Checkatrade says Peter and Elizabeth are qualified pest controllers at Royal Society for Public Health Level 2." },
       { label: "BPCA (self-certified)", detail: "Checkatrade lists British Pest Control Association membership as self-certified, not verified by Checkatrade." },
     ],
-    summary: "Pests, Birds & Bugs Ltd is a pest control company based in Ringwood that serves the New Forest and nearby areas, according to its website, which also gives local numbers for Lymington, Christchurch and Southampton. It deals with rats, mice, wasps, bees, moles, rabbits, squirrels, insects and birds, including pigeon proofing under solar panels. Its Checkatrade profile names Peter Cherry and shows membership since April 2018.",
+    summary: "Pigeons can be kept out from under solar panels. Peter Cherry's Ringwood company, on Checkatrade since April 2018, also deals with moles, rabbits, squirrels, bees and rats, with local numbers for Lymington, Christchurch and Southampton.",
     sources: [
       { label: "Company website", href: "https://www.pestsbirdsandbugs.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/pestsbirdsandbugs" },
@@ -7294,7 +7294,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "HETAS approved installer", detail: "Checkatrade shows a verified HETAS approved installer registration, plus self-certified HETAS chimney sweep and chimney installer entries." },
     ],
-    summary: "New Forest Woodburning Stoves & Repairs is a stove and chimney business based in Pennington, near Lymington, according to its Checkatrade profile, which names Owen Chislett-Bruce and shows membership since February 2023. It lists chimney sweeping, wood burning stove installation, chimney relining, fireplaces and surrounds, and Rayburn and range cooker servicing. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Rayburns and range cookers are serviced in Pennington, near Lymington. Owen Chislett-Bruce, on Checkatrade since February 2023, also relines chimneys, sweeps them, and fits stoves, fireplaces and surrounds.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/newforestwoodburningstovesandrepairs" },
       { label: "Checkatrade chimney sweeps search, New Forest", href: "https://www.checkatrade.com/Search/Chimney-Sweep/in/New-Forest" },
@@ -7314,7 +7314,7 @@ export const traders: Trader[] = [
       { label: "Limited company", detail: "South Coast Property Services Ltd, company 05581387, incorporated October 2005, registered in Totton (Companies House)." },
       { label: "Checkatrade member", detail: "Checkatrade shows membership since September 2009, run by Neil Coward and based in Southampton." },
     ],
-    summary: "South Coast Property Services Ltd fits, services and repairs garage doors from offices in Southampton and Bournemouth, according to its website, and covers Hampshire, Dorset and Wiltshire. It lists up and over, sectional, roller and side-hinged doors, electric operators, commercial roller shutters, security shutters and garage conversions. Its Checkatrade profile names Neil Coward and shows membership since September 2009.",
+    summary: "Turn the garage into a room, or fit it with a new door. Neil Coward's company, with Southampton and Bournemouth offices, does conversions, commercial and security shutters and electric operators. On Checkatrade since September 2009.",
     sources: [
       { label: "Company website", href: "https://www.southcoastpropertyservicesltd.com/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/southcoastproperty" },
@@ -7334,7 +7334,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Buy With Confidence", detail: "The website says the business is approved under the Buy With Confidence scheme run with Hampshire Trading Standards; Checkatrade also lists it, with CSCS and Certass." },
     ],
-    summary: "Forest Garage Doors & Windows is based in Ringwood, according to its website, which says it has more than 30 years of experience fitting garage doors. It supplies, fits, services and repairs manual and electric garage doors, and also fits windows, doors and conservatories. Its Checkatrade profile names Stuart Witcomb and shows membership since June 2011. The website also gives a mobile, 07919 903307.",
+    summary: "Conservatories and windows are fitted alongside manual and electric garage doors. Stuart Witcomb's Ringwood firm has more than 30 years of experience and joined Checkatrade in June 2011. Mobile 07919 903307.",
     sources: [
       { label: "Company website", href: "https://www.forestwindowsanddoors.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/forestgaragedoorsandwindows" },
@@ -7353,7 +7353,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "City and Guilds", detail: "Checkatrade lists a City and Guilds qualification." },
     ],
-    summary: "D Hughes is a Southampton plasterer run by David Hughes, according to his Checkatrade profile, which shows membership since September 2009. He lists plastering, skimming, rendering including K Rend, lath plastering, waterproof plastering, dry lining, artex, coving and plaster mouldings. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Lath plastering for old houses, waterproof plaster for damp walls, and decorative mouldings. David Hughes of Southampton, on Checkatrade since September 2009, also renders, skims and fits coving.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dhughes" },
       { label: "Checkatrade plasterers search, Totton", href: "https://www.checkatrade.com/Search/Plasterer/in/Totton" },
@@ -7372,7 +7372,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Checkatrade shows a sole trader run by Nicholas Holloway, based in Fordingbridge, with membership since 2026." },
     ],
-    summary: "Hassle Free Drainage is a drainage business based in Fordingbridge, on the western edge of the New Forest, according to its Checkatrade profile, which names Nicholas Holloway and shows that he joined in 2026. It lists blocked drain clearance, CCTV surveys, drain repair, relining and installation, soakaway clearance, septic tank and treatment plant work and sewage pumps. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Rural systems are a strength: septic tanks, treatment plants, soakaways and sewage pumps. Nicholas Holloway of Fordingbridge joined Checkatrade in 2026 and also relines, repairs and surveys ordinary drains.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/hasslefreedrainage" },
       { label: "Checkatrade drain installation search, Lymington", href: "https://www.checkatrade.com/Search/Drain-Installation/in/Lymington?page=2" },
@@ -7391,7 +7391,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Established 2002", detail: "The company website says the business was established in 2002 and is fully insured." },
     ],
-    summary: "L A Decorators is a painting and decorating business based in Titchfield, Fareham, according to its website, which says it was established in 2002. It lists interior and exterior painting, wall preparation and lining, wallpapering and feature walls, varnishing, and exterior work on soffits, fascia boards, doors, garage doors, windows and sills. It covers Fareham, Gosport, Portsmouth, Winchester, Chandler's Ford, Eastleigh and Southampton.",
+    summary: "Garage doors, sills, soffits and fascia boards are repainted along with the rooms inside. L A Decorators of Titchfield was established in 2002, and prepares, lines and varnishes from Gosport to Winchester.",
     sources: [
       { label: "Company website", href: "https://ladecorators.org.uk/" },
       { label: "Yell painters and decorators, Fareham", href: "https://www.yell.com/s/painters+and+decorators-fareham.html" },
@@ -7411,7 +7411,7 @@ export const traders: Trader[] = [
       { label: "Buy With Confidence", detail: "The website says the business has been a member of Hampshire County Council Trading Standards' Buy With Confidence scheme since February 2012." },
       { label: "DBS checked", detail: "The website says both partners hold DBS checks." },
     ],
-    summary: "John K Furness and Son is a carpentry and building partnership of John and James Furness based in Harestock, Winchester, according to its website, which mentions a reputation built over 40 years. It lists fitted wardrobes, bookcases and cupboards, architraves and skirting, wooden windows and porches, shelving, radiator covers, garden sheds and burglary repairs, as well as general building, tiling, bathroom fitting, painting, patios and fencing.",
+    summary: "John and James Furness repair doors and windows after burglaries, and build bookcases, porches, radiator covers and sheds. The partnership in Harestock mentions 40 years of reputation, and tiles, paints and lays patios too.",
     sources: [
       { label: "Company website", href: "https://www.johnkfurnessandson.co.uk/" },
       { label: "Yell carpenters and joiners, Winchester", href: "https://www.yell.com/s/carpenters+and+joiners-winchester.html" },
@@ -7430,7 +7430,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2025, which says it vets identity, address and trading history." },
     ],
-    summary: "Nordic Damp Proofing is a damp proofing business based in Lymington and run by Cormac McNicholas, according to its Checkatrade profile, which shows membership since February 2025. It lists damp investigations and surveys, rising and penetrating damp treatment, condensation and mould control, structural waterproofing, dry rot, woodworm and timber treatment, and an emergency service. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Cormac McNicholas offers an emergency service for damp from Lymington. Rising and penetrating damp are investigated, structures waterproofed, and rot and woodworm treated. On Checkatrade since February 2025.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/nordicdampproofing" },
       { label: "Checkatrade damp proofers search, Lymington", href: "https://www.checkatrade.com/Search/Damp-Proofer/in/Lymington" },
@@ -7449,7 +7449,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2024, which says it vets identity, address and trading history." },
     ],
-    summary: "Drivault Ltd is a damp proofing company based in Ringwood and run by Emma Gorrell, according to its Checkatrade profile, which shows membership since August 2024. It lists damp investigations and surveys, rising and penetrating damp treatment, condensation and mould control, dry rot treatment and an emergency damp proofing service. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Emma Gorrell runs Drivault in Ringwood, on Checkatrade since August 2024. Damp is investigated first, then treated, whether rising, penetrating or caused by condensation. Dry rot and urgent problems are dealt with too.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/drivault" },
       { label: "Checkatrade damp proofers search, Lymington", href: "https://www.checkatrade.com/Search/Damp-Proofer/in/Lymington" },
@@ -7469,7 +7469,7 @@ export const traders: Trader[] = [
       { label: "Limited company", detail: "The website gives BWT-Southern Limited, company 04125183, registered at Delta Business Park, Fareham." },
       { label: "Over 25 years", detail: "The website says the company has been treating damp for over 25 years." },
     ],
-    summary: "BWT Southern Ltd is a damp and timber treatment company with its head office at Delta Business Park in Fareham, according to its website, which says it has worked for over 25 years. It lists rising damp treatment, woodworm, dry and wet rot, basement waterproofing and tanking, and cavity wall tie replacement, and gives local numbers for Winchester, Southampton and Bishop's Waltham as well as Surrey, Sussex and Wiltshire.",
+    summary: "Over 25 years in damp and timber from Delta Business Park, Fareham. BWT tanks basements, replaces cavity wall ties and treats rot, with local numbers for Winchester and Bishop's Waltham and work into Surrey, Sussex and Wiltshire.",
     sources: [
       { label: "Company website", href: "https://www.bwtsouthern.co.uk/" },
       { label: "Yell plasterers, Totton (lists BWT Southern, Fareham)", href: "https://www.yell.com/s/plasterers-totton.html" },
@@ -7489,7 +7489,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2025, which says it vets identity, address and trading history." },
       { label: "Sika approved (self-certified)", detail: "Checkatrade lists Sika approval as self-certified, not verified by Checkatrade." },
     ],
-    summary: "Dynasty Roofing is a roofer based in Compton, near Winchester, and run by Reece Meeghan, according to its Checkatrade profile, which shows membership since January 2025. It lists pitched, flat, felt, rubber and single-ply roofs, slate and tiled roofs, chimneys, dormers, roof windows and conservatory roofs, emergency repairs and roof replacement. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Dormers, conservatory roofs and roof windows as well as slate, tile, felt and rubber. Reece Meeghan is based in Compton, near Winchester, takes emergency repairs, and joined Checkatrade in January 2025.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/dynastyroofing" },
       { label: "Checkatrade roofers search, Totton", href: "https://www.checkatrade.com/Search/Roofer/in/Totton" },
@@ -7509,7 +7509,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Checkatrade shows Perfect Finish Roofing run by Tracey Buckland and based in Southampton." },
       { label: "Established 1993", detail: "The Perfect Finish Exteriors website says the family business was established in 1993 and is fully insured." },
     ],
-    summary: "Perfect Finish Roofing is the roofing side of Perfect Finish Exteriors, a family business based in Bursledon, Southampton, according to its website and Checkatrade profile, which name Tracey Buckland. It lists roof repairs and replacement, flat, rubber and pitched roofs, leadwork, chimneys, dry ridge and verge, uPVC fascias, soffits and guttering, plus exterior painting and cladding. It covers the Southampton, Eastleigh and Fareham areas.",
+    summary: "The outside of the house can be painted and clad while the roof is done. Tracey Buckland's family business in Bursledon handles dry ridge and verge, leadwork, chimneys and guttering in Eastleigh, Fareham and Southampton.",
     sources: [
       { label: "Company website", href: "https://www.perfectfinishexteriors.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/perfectfinishroofing" },
@@ -7529,7 +7529,7 @@ export const traders: Trader[] = [
       { label: "30+ years' experience", detail: "The company website says it has over 30 years' experience." },
       { label: "Checkatrade member", detail: "Checkatrade lists Steele and Co among removal firms covering Hedge End." },
     ],
-    summary: "Steele & Co Moving Services Ltd is a removals and storage company in Winchester, with its address on Moorside Road according to Sirelo's removal company listing. Its website lists house removals, office and business moves, man and van hire, packing, containerised and self storage, and house clearance, and names Winchester, Alresford, Eastleigh, Chandler's Ford, Hedge End, Romsey, Southampton and Fareham among the areas it covers.",
+    summary: "Containerised storage and self storage are both available. Steele & Co, on Moorside Road in Winchester, also moves offices, clears houses and hires a man and van in Alresford, Romsey and Hedge End.",
     sources: [
       { label: "Company website", href: "https://www.steeleandco.co.uk/" },
       { label: "Sirelo listing", href: "https://sirelo.co.uk/removal-company/eastleigh/steele-co-moving-services" },
@@ -7550,7 +7550,7 @@ export const traders: Trader[] = [
       { label: "Move Assured (self-stated)", detail: "The company website says it is Move Assured certified." },
       { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2017, which says it vets identity, address and trading history." },
     ],
-    summary: "Breeze Removals is a Southampton removal company trading since 2012, according to its website, which lists home removals, office moves, full relocations and bookable home surveys. Its Checkatrade profile shows membership since July 2017 and adds man and van, packing, storage and commercial deliveries. No street address was published in the sources we found.",
+    summary: "Book a home survey first and the quote follows. Breeze has moved Southampton homes and offices since 2012, joined Checkatrade in July 2017, and also stores goods and makes commercial deliveries.",
     sources: [
       { label: "Company website", href: "https://www.breezeremovals.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/breezeremovals" },
@@ -7570,7 +7570,7 @@ export const traders: Trader[] = [
       { label: "Limited company", detail: "Companies House lists Curtis Bros. (Bathrooms) Limited, company 03537289, incorporated in March 1998 at the same Bournemouth Road address." },
       { label: "Family business", detail: "The Houzz profile says it was founded by Terry and Graham Curtis, with Lisa and Emma Curtis joining in 2008." },
     ],
-    summary: "Curtis Bros (Bathrooms) Ltd is a family bathroom company on Bournemouth Road in Chandler's Ford, according to its website and Houzz profile. It designs, supplies and installs bathrooms, from supply only to a fully managed project, and lists accessible bathrooms, showers and shower doors. The website says kitchens were added in September 2021.",
+    summary: "Take the suite away, or have every stage managed. Curtis Bros is a family company on Bournemouth Road, Chandler's Ford, with accessible bathrooms and shower doors in its range, and it added kitchens in September 2021.",
     sources: [
       { label: "Company website", href: "https://www.curtisbros.co.uk/" },
       { label: "Houzz profile", href: "https://www.houzz.co.uk/professionals/bathroom-designers/curtis-bros-bathrooms-pfvwgb-pf~1202150852" },
@@ -7593,7 +7593,7 @@ export const traders: Trader[] = [
       { label: "Buy With Confidence", detail: "The website and Checkatrade profile both list the Trading Standards Buy With Confidence scheme." },
       { label: "Limited company", detail: "Companies House lists PQ Plumbers Ltd, company 09105311, as active." },
     ],
-    summary: "PQ Plumbers Ltd is a bathroom, plumbing and heating company based in Fair Oak, Eastleigh, and run by Paul Queripel, according to its website and Checkatrade profile, which shows membership since March 2012. It lists bathroom design, supply and fitting, wet rooms, accessible bathrooms and showers, plumbing, boilers and electrical work, covering Eastleigh, Southampton, Winchester and Fareham.",
+    summary: "Paul Queripel's Fair Oak company covers bathroom, boiler and electrical work in one. Wet rooms and accessible showers are designed and supplied, in Winchester and Fareham too. PQ has been on Checkatrade since March 2012.",
     sources: [
       { label: "Company website", href: "https://www.pqplumbers.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/PQPlumbersLtd" },
@@ -7614,7 +7614,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Companies House lists Kitchen Living Group Ltd, company 15309382, at the same Mayflower Park address." },
     ],
-    summary: "Kitchen Living is a kitchen design and installation company with its address at Mayflower Park on Botley Road, Hedge End, according to its website. It lists bespoke kitchen design, supply and installation with plumbing, electrics, flooring, plastering and lighting. Building work such as wall removal is offered through its sister company, Hampshire Living. It covers Hampshire, including Winchester, Fareham, Romsey and Chandler's Ford.",
+    summary: "Need a wall out first? Sister company Hampshire Living does the building work, while Kitchen Living designs the room and arranges plumbing, electrics, plaster, floor and lighting. Both are at Mayflower Park, Hedge End.",
     sources: [
       { label: "Company website", href: "https://www.kitchenliving.co.uk/" },
       { label: "Houzz profile", href: "https://www.houzz.co.uk/professionals/kitchen-designers/kitchen-living-pfvwgb-pf~505361364" },
@@ -7634,7 +7634,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Over 20 years' experience", detail: "The website says it is an independent company with over 20 years of experience." },
     ],
-    summary: "Kitchens InStyle Ltd is an independent kitchen company with a showroom on Southampton Road in Cadnam, according to its website, which says it has over 20 years of experience. It lists bespoke kitchen design and installation, refurbishments, replacement doors and worktops, fitted wardrobes, appliances, flooring and project management, covering Southampton, Winchester, Salisbury, Christchurch and Bournemouth.",
+    summary: "New doors and worktops on your existing units, or a complete bespoke kitchen. Kitchens InStyle has a showroom on Southampton Road, Cadnam, counts over 20 years of experience, and also fits wardrobes and floors as far as Bournemouth.",
     sources: [
       { label: "Company website", href: "https://www.kitchensinstyle.co.uk/" },
       { label: "Houzz profile", href: "https://www.houzz.co.uk/pro/paul2052/kitchens-instyle-ltd" },
@@ -7653,7 +7653,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2013, which says it vets identity, address and trading history." },
     ],
-    summary: "The Kitchen Fitter is a kitchen fitting business based in Winchester and run by Brian Kelly, according to its Checkatrade profile, which shows membership since June 2013. Its website lists full kitchen installations, replacement worktops, doors and drawers, gas and plumbing, electrics, plastering, tiling and laminate flooring. Ask who carries out the gas and electrical work and check their registration. No street address was published.",
+    summary: "Brian Kelly swaps drawers, doors and worktops or installs the lot, plastering and tiling included. The Winchester fitter has been on Checkatrade since June 2013. Check who does the gas and electrical connections, and their registration.",
     sources: [
       { label: "Company website", href: "https://www.winchesterkitchenfitter.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/thekitchenfitter" },
@@ -7673,7 +7673,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2019, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "The website gives company number 17092664, which Companies House lists as Master Driveways Ltd, active and incorporated in March 2026." },
     ],
-    summary: "Master Driveways Ltd is a driveway and patio company based in Southampton and run by Michael King, according to its Checkatrade profile, which shows membership since June 2019. It lists block paving, resin bound and bonded surfacing, tarmac, concrete and gravel, permeable paving, soakaways and repairs. Its website adds landscaping and fencing, and says it covers Southampton and surrounding areas for homes and businesses.",
+    summary: "Permeable paving and soakaways help a drive cope with rain. Michael King's Southampton company, on Checkatrade since June 2019, lays every common surface, repairs old ones, and landscapes and fences for homes and businesses.",
     sources: [
       { label: "Company website", href: "https://www.masterdrivewayssouthampton.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/masterdriveways" },
@@ -7694,7 +7694,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since December 2016, which says it vets identity, address and trading history." },
       { label: "City & Guilds (self-stated)", detail: "The website says the business is City & Guilds qualified." },
     ],
-    summary: "Mark Hamm Plastering Services is a plastering and rendering business based in Southampton and run by Mark Hamm, according to its Checkatrade profile, which shows membership since December 2016. Its website says it has over 30 years of experience and lists internal plastering, decorating and external rendering in sand and cement, acrylic and silicone-based finishes, covering Southampton and surrounding areas.",
+    summary: "Outside walls in sand and cement, acrylic or silicone render; inside walls plastered and then decorated. Mark Hamm of Southampton claims over 30 years of experience and joined Checkatrade in December 2016.",
     sources: [
       { label: "Company website", href: "https://www.markhammplastering.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/markhammplasteringservices" },
@@ -7714,7 +7714,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2017, which says it vets identity, address and trading history." },
       { label: "CSCS and City & Guilds Level 2", detail: "Listed on the Checkatrade profile." },
     ],
-    summary: "MAC Plastering Ltd is a plastering company based in Southampton and run by Maciej Weglarz, according to its Checkatrade profile, which shows membership since July 2017. It lists plastering, skimming, rendering, K Rend, lime and lath plastering, dry lining, coving, screeding, and Venetian and polished plaster finishes, working within about 30 miles. The phone number is the one shown on Checkatrade search.",
+    summary: "Venetian and polished plaster are Maciej Weglarz's showpiece finishes. The Southampton company also does lime and lath work, screeding, coving and K Rend within about 30 miles. On Checkatrade since July 2017.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/macplasteringltd" },
       { label: "Checkatrade skimming search, Totton", href: "https://www.checkatrade.com/Search/Skimming/in/Totton" },
@@ -7733,7 +7733,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2014, which says it vets identity, address and trading history." },
     ],
-    summary: "Whiteley Removals is a removals business based in Fareham and run by Alexander Mounter, according to its Checkatrade profile, which shows membership since June 2014. It lists full house removals, packing, dismantling and reassembly, office moves, moves into storage units, piano removals, and man and van hire by the hour. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Van and driver by the hour for small jobs, or a full pack and move. Alexander Mounter works from Fareham, shifts pianos, takes goods into storage units, and has been on Checkatrade since June 2014.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/whiteleyremovals" },
       { label: "Checkatrade house removal search, Southampton", href: "https://www.checkatrade.com/Search/House-Removal/in/Southampton" },
@@ -7752,7 +7752,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2025, which says it vets identity, address and trading history." },
     ],
-    summary: "EZZA Logistics Ltd is a removals and clearance company based in Fareham and run by Morris Afaha, according to its Checkatrade profile, which shows membership since June 2025. It lists house removals, man and van, packing, storage, piano and international removals, commercial deliveries, and house, office and waste clearance. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "International moves and waste clearance from Morris Afaha's Fareham company. EZZA also handles pianos, packing, storage and commercial deliveries, and joined Checkatrade in June 2025.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/ezzalogisticsltd" },
       { label: "Checkatrade removals search, Hedge End", href: "https://www.checkatrade.com/Search/Removals-Storage/in/Hedge-End?page=2" },
@@ -7771,7 +7771,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since November 2015, which says it vets identity, address and trading history." },
     ],
-    summary: "ADK Removals & Storage is a family-run removals business that says on its website it is based in Southampton, while its Checkatrade profile gives Fareham and shows membership since November 2015. It lists domestic and commercial removals, packing, storage, man and van, and piano removals, covering Southampton, Winchester, Eastleigh, Romsey, Totton, Hythe, Botley, Fareham and Portsmouth. No street address was published.",
+    summary: "Its website says Southampton and Checkatrade says Fareham, so ask where the vans start from. Family-run ADK moves homes, offices and pianos in Hythe, Botley, Totton and Winchester. On Checkatrade since November 2015.",
     sources: [
       { label: "Company website", href: "https://adkremovals.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/ADKRemovals" },
@@ -7790,7 +7790,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2026, which says it vets identity, address and trading history." },
     ],
-    summary: "The Luton Loaders Ltd is a removals company based in Winchester and run by Beau Butchers, according to its Checkatrade profile, which shows it joined in October 2026. It lists house and flat removals, man and van, packing, storage, furniture dismantling and reassembly, collections and deliveries, and house, garage and garden clearance. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Garages and gardens cleared as well as homes moved. Beau Butchers of Winchester joined Checkatrade in October 2026 and offers packing, storage, and collections and deliveries for flats and houses.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/thelutonloadersltd" },
       { label: "Checkatrade removals search, Hedge End", href: "https://www.checkatrade.com/Search/Removals-Storage/in/Hedge-End?page=2" },
@@ -7809,7 +7809,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "The website says Simply Kitchens is a trading name of Simply Cabinets Ltd, company 11872138, which Companies House lists as active at the same West Street address." },
     ],
-    summary: "Simply Kitchens is a family-run, independent kitchen company with a showroom on West Street in central Fareham, according to its website, which says it has over 35 years of experience. It designs, creates and installs bespoke kitchens, and also lists boot rooms, bedroom furniture, home studies and bars. Its Houzz profile adds pantries, utility rooms and bespoke worktops.",
+    summary: "Boot rooms, pantries, home bars and studies are designed next to kitchens at this West Street showroom in central Fareham. Simply Kitchens is an independent family company with more than 35 years behind it.",
     sources: [
       { label: "Company website", href: "https://www.simplykitchencompany.com/" },
       { label: "Houzz profile", href: "https://www.houzz.co.uk/professionals/kitchen-designers/simply-kitchens-pfvwgb-pf~63036170" },
@@ -7829,7 +7829,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Companies House lists Controlled Interiors Limited, company 02785197, as active and incorporated in January 1993 at the same Wickham Road address." },
     ],
-    summary: "Controlled Interiors Ltd is a bespoke kitchen company with a showroom at Albany Business Centre on Wickham Road, Fareham. Its website says it has made bespoke kitchens since 1993, in contemporary and traditional styles including slab, Shaker and in-frame. It also lists kitchen appliances, Amtico flooring, bedrooms, living spaces and home bars. The website says the showroom opens on Sundays by appointment only.",
+    summary: "In-frame, Shaker or slab: bespoke kitchens have been made here since 1993. The showroom is at Albany Business Centre, Wickham Road, Fareham, with Sundays by appointment only. Amtico floors, bedrooms and home bars are sold too.",
     sources: [
       { label: "Company website", href: "https://www.controlled-interiors.co.uk/" },
       { label: "Houzz profile", href: "https://www.houzz.co.uk/pro/webuser-989594269/controlled-interiors" },
@@ -7849,7 +7849,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Family business", detail: "The website describes a family firm with over 40 years of design experience." },
     ],
-    summary: "Andrew Osborne Kitchens is a family kitchen company with a showroom on Bitterne Road East in Southampton, according to its website. It designs and supplies made-to-measure German and British kitchens and offers installation and full project management, including local trades and building work. The website says kitchens start from around £20,000 and names Southampton, Romsey, Hedge End, Fareham, Warsash and Winchester among the areas covered.",
+    summary: "Kitchens start at around £20,000, says the firm, which sells made-to-measure German and British ranges. Visit this family showroom on Bitterne Road East. Installation, building work and project management can be added in Romsey, Warsash and Winchester.",
     sources: [
       { label: "Company website", href: "https://www.aokitchens.co.uk/" },
       { label: "Houzz profile", href: "https://www.houzz.co.uk/professionals/kitchen-designers/andrew-osborne-kitchens-pfvwgb-pf~1707811761" },
@@ -7868,7 +7868,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Companies House lists Tailor Made Kitchens Limited, company 04006706, as active and incorporated in June 2000, with a registered office in Chandler's Ford." },
     ],
-    summary: "Tailor Made Kitchens Ltd, also known as TMK Kitchens, is a kitchen company at Belbins Business Park in Romsey, according to its website, which says it was founded in 2000. It designs, supplies and installs kitchens and says all of them are made in the UK. It covers Hampshire, Dorset, Wiltshire, Berkshire, Surrey and Sussex. Visits to its design centre are by appointment only.",
+    summary: "Everything is made in the UK, according to TMK, founded in 2000. Its design centre at Belbins Business Park, Romsey, opens by appointment only, and it installs across six southern counties.",
     sources: [
       { label: "Company website", href: "https://www.tmk-kitchens.co.uk/" },
       { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/04006706" },
@@ -7890,7 +7890,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2016, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "Companies House lists Premlex Electrical Limited, company 09806559, as active, with a registered office in Fareham." },
     ],
-    summary: "Premlex Ltd is an electrical and solar company in Hamble, near Southampton, run by Trebor Evans, according to its website and Checkatrade profile, which shows membership since January 2016. It installs solar panels, battery storage and EV chargers for homes, and also lists rewiring, fuse boards, electrical safety reports and commercial electrical work. It covers Southampton and south Hampshire.",
+    summary: "A full electrician as well as a solar installer, so an old fuse board can be upgraded at the same time. Trebor Evans runs Premlex in Hamble, adding batteries and EV chargers. On Checkatrade since January 2016.",
     sources: [
       { label: "Company website", href: "https://premlexelectrical.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/premlexelectrical/" },
@@ -7912,7 +7912,7 @@ export const traders: Trader[] = [
       { label: "VELUX installer (self-stated)", detail: "The company website says it is a certified VELUX installer." },
       { label: "Limited company", detail: "Companies House lists Forest Park Developments Ltd, company 08368438, as active at the same address. The website says it trades as Forest Park Roofing." },
     ],
-    summary: "Forest Park Roofing is a roofing company at Barnes Farm Business Park in Milford on Sea, near Lymington, according to its website, which says it has over 30 years of experience. It repairs and replaces pitched and flat roofs and lists leadwork, chimneys, fascias, soffits, guttering and roof windows. It covers the New Forest, including Lymington, Brockenhurst, Lyndhurst, New Milton, Marchwood and Hythe.",
+    summary: "Barnes Farm Business Park, Milford on Sea, is the base for over 30 years of roofing. Forest Park repairs leadwork, chimneys and roof windows, and renews pitched or flat roofs, in Brockenhurst, Marchwood and Hythe.",
     sources: [
       { label: "Company website", href: "http://www.forestparkroofing.co.uk/index.html" },
       { label: "Which? Trusted Traders", href: "https://trustedtraders.which.co.uk/businesses/forest-park-roofing/" },
@@ -7933,7 +7933,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2018, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "Companies House lists J. Skene Roofing Limited, company 10824427, incorporated in June 2017 in Chandler's Ford." },
     ],
-    summary: "J. Skene Roofing Ltd is a roofing company based in Chandler's Ford and run by James Skene, according to its website and Checkatrade profile, which shows membership since January 2018. It lists roof repairs, tiling, slate and lead work, flat and EPDM rubber roofs, roof windows, moss removal and storm damage repairs, and says it covers the Hampshire area.",
+    summary: "Moss cleared and storm damage put right by James Skene's company in Chandler's Ford. It also tiles, slates and lays EPDM rubber, and has been on Checkatrade since January 2018.",
     sources: [
       { label: "Company website", href: "http://www.jskeneroofing.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/jskeneroofing" },
@@ -7953,7 +7953,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since August 2015, which says it vets identity, address and trading history." },
     ],
-    summary: "Titan Roofing Solutions is a roofing business based in Southampton and run by Daniel Ross, according to its Checkatrade profile, which shows membership since August 2015. It lists pitched, flat, rubber, felt, slate, tiled and metal roofing, leadwork, chimneys, moss removal and emergency repairs. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Metal roofs are part of Daniel Ross's work. The Southampton roofer also does felt, rubber, slate and tile, removes moss and takes emergencies. On Checkatrade since August 2015.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/titanroofingsolutions" },
       { label: "Checkatrade new roof search, Lymington", href: "https://www.checkatrade.com/Search/New-Roof/in/Lymington" },
@@ -7972,7 +7972,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2014, which says it vets identity, address and trading history." },
     ],
-    summary: "F & R Roofing & Property Maintenance is a roofing business based in Southampton and run by Freddie Randell, according to its Checkatrade profile, which shows membership since February 2014. It lists roof repairs and replacement, slate roofs, ridge and hip work, chimneys, lead work, moss removal, repointing and uPVC guttering, fascias and soffits. The phone number is the one shown on Checkatrade search.",
+    summary: "Ridges, hips and slates are repaired by Freddie Randell in Southampton. F & R repoints chimneys and replaces uPVC gutters too, and joined Checkatrade in February 2014.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/fandrroofingandpropertymaintenance" },
       { label: "Checkatrade roofer search, Southampton", href: "https://www.checkatrade.com/Search/Roofer/in/Southampton?page=2" },
@@ -7991,7 +7991,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since July 2026, which says it vets identity, address and trading history." },
     ],
-    summary: "Fortress Roofing Services Ltd is a roofing company based in Southampton and run by Liberty Taylor, according to its Checkatrade profile, which shows it joined in July 2026. It lists new roofs, re-roofs, leak and storm damage repairs, slate and tiled roofs, flat roofs, leadwork, chimneys, dry ridge systems and roof inspections. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Get the roof inspected before deciding between repair and replacement. Liberty Taylor's Southampton company joined Checkatrade in July 2026 and fits dry ridge systems, slate, tile and flat roofs, and traces leaks.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/fortressroofingservicesltd" },
       { label: "Checkatrade new roof search, Lymington", href: "https://www.checkatrade.com/Search/New-Roof/in/Lymington" },
@@ -8010,7 +8010,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since March 2022, which says it vets identity, address and trading history." },
     ],
-    summary: "Alex McClarren Plumbing, Heating & Bathrooms, also called AMC Plumbing and Heating, is a sole trader business based in Southampton, according to its Checkatrade profile, which shows membership since March 2022. It lists bathroom design and fitting, wet rooms, accessible bathrooms and showers, and bathroom cladding. If your job includes gas work, check the engineer on the Gas Safe Register first. No website was published.",
+    summary: "Wall cladding is an alternative to tiles from this Southampton sole trader, also known as AMC Plumbing and Heating. Wet rooms and accessible showers are designed and fitted. On Checkatrade since March 2022. Check the Gas Safe Register before any gas work.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/alexmcclarrenplumbingheatingbathrooms" },
     ],
@@ -8029,7 +8029,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since September 2013, which says it vets identity, address and trading history." },
       { label: "City & Guilds", detail: "Listed on the Checkatrade profile." },
     ],
-    summary: "Rooms 4 Improvement is a bathroom business based in Southampton and run by David Cleal, according to its Checkatrade profile, which shows membership since September 2013. It lists bathroom design, supply and fitting, wet rooms, and accessible bathrooms and showers, and also mentions kitchens, utility rooms, plumbing, power flushing and radiator changes. The phone number is the one shown on Checkatrade search.",
+    summary: "Utility rooms and kitchens are improved too, but bathrooms are David Cleal's main business. On Checkatrade since September 2013, the Southampton firm can also change radiators or flush the heating.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/rooms4improvement" },
       { label: "Checkatrade bathrooms search, Romsey", href: "https://www.checkatrade.com/Search/Bathrooms/in/Romsey" },
@@ -8048,7 +8048,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since December 2020, which says it vets identity, address and trading history." },
     ],
-    summary: "Pack and Go Removals is a removals business based in Southampton and run by Dean Mackay, according to its Checkatrade profile, which shows membership since December 2020. It lists house removals, man and van, packing, storage, piano and international removals, commercial deliveries and emergency moves. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Emergency moves at short notice are listed by Dean Mackay of Southampton, on Checkatrade since December 2020. Pianos, international moves and commercial deliveries are also taken on, with packing and storage.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/packandgoremovals" },
       { label: "Checkatrade removals search, Bishops Waltham", href: "https://www.checkatrade.com/Search/Removals-Storage/in/Bishops-Waltham?page=2" },
@@ -8067,7 +8067,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2017, which says it vets identity, address and trading history." },
     ],
-    summary: "Zaleta Ltd is a removals and storage company based in Southampton and run by Rastislav Zaleta, according to its Checkatrade profile, which shows membership since February 2017. It lists house removals, man and van, packing, storage, piano and international removals, haulage and commercial deliveries. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Haulage and overseas moves as well as local ones. Rastislav Zaleta's Southampton company joined Checkatrade in February 2017, stores furniture and moves pianos.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/zaletaltd" },
       { label: "Checkatrade removals search, Bishops Waltham", href: "https://www.checkatrade.com/Search/Removals-Storage/in/Bishops-Waltham?page=2" },
@@ -8086,7 +8086,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2026, which says it vets identity, address and trading history." },
     ],
-    summary: "Totton & Hythe Removals Southampton is a removals business based in Hythe, on the Waterside, and run by Stuart Carey, according to its Checkatrade profile, which shows it joined in February 2026. It lists house removals, man and van, packing, storage, haulage, emergency moves and commercial work. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Stuart Carey is based in Hythe, handy for the Waterside, and joined Checkatrade in February 2026. The list includes haulage, storage, emergency moves and man and van hire.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/tottonhytheremovalssouthampton" },
       { label: "Checkatrade removals search, Bishops Waltham", href: "https://www.checkatrade.com/Search/Removals-Storage/in/Bishops-Waltham?page=2" },
@@ -8105,7 +8105,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Companies House lists Kitchenmakers Limited, company 07734849, as active and incorporated in August 2011 at the same Sway address." },
     ],
-    summary: "Kitchenmakers Ltd makes bespoke kitchens and fitted furniture by hand at a workshop and showroom in Sway, near Lymington. Its website says it has done so in the New Forest for over 40 years and often has a waiting list. The Sway village website says it handles full installation, including taking out the old kitchen, plumbing, electrics, plastering and decorating. The showroom opens on weekdays, and on Saturdays by appointment.",
+    summary: "Made by hand in a Sway workshop, and there is often a waiting list. Kitchenmakers has worked this way in the New Forest for over 40 years, taking out the old kitchen and finishing with plaster and paint. The showroom opens weekdays, or Saturdays by appointment.",
     sources: [
       { label: "Company website", href: "https://www.kitchenmakers.co.uk/" },
       { label: "Sway village website", href: "https://swayvillage.co.uk/Shops-and-Businesses/Shops/kitchenmakers" },
@@ -8127,7 +8127,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since April 2024, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "Companies House lists Pure Kitchens & Carpentry Ltd, company 13226065, as active and incorporated in February 2021 in New Milton." },
     ],
-    summary: "Pure Kitchens & Carpentry Ltd is a family-run kitchen and carpentry company in New Milton, and its director is Mike Wale, according to its website and Checkatrade profile. It fits full kitchens, replaces worktops, doors and drawers, and also lists fitted wardrobes, staircase renovation, interior carpentry and flooring. It covers the New Forest and surrounding parts of Hampshire and Dorset.",
+    summary: "Mike Wale's family company in New Milton will renew worktops, doors and drawers or fit the whole kitchen. Wardrobes, stairs and floors are carpentry jobs it takes on in the Forest and Dorset.",
     sources: [
       { label: "Company website", href: "https://www.purekitchensltd.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/purekitchenscarpentryltd" },
@@ -8148,7 +8148,7 @@ export const traders: Trader[] = [
       { label: "KBSA member", detail: "Listed as a member by the Kitchen Bathroom Bedroom Specialists Association (KBSA)." },
       { label: "Limited company", detail: "The website gives the legal name New Forest Interior Designs Ltd, company 11944265, which Companies House lists as active at the same High Street address." },
     ],
-    summary: "New Forest Designs is a kitchen, bathroom and bedroom company with a showroom on the High Street in Fordingbridge. Its website says it designs, supplies and installs, and can work from an architect's plans or survey your home. The KBSA says the business has over 25 years of experience. It names Ringwood, Burley, New Milton, Lyndhurst, Lymington and Salisbury among the areas covered.",
+    summary: "Bring an architect's plans, or have your home surveyed. New Forest Designs has a High Street showroom in Fordingbridge for kitchens, bathrooms and bedrooms, and the KBSA credits it with over 25 years of experience. Burley and Salisbury are covered.",
     sources: [
       { label: "Company website", href: "https://www.nfdesigns.co.uk/" },
       { label: "KBSA member page", href: "https://www.kbsa.org.uk/members/new-forest-designs" },
@@ -8168,7 +8168,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "The website gives the legal name Crestwood (Southern) Limited, company 04189679, which Companies House lists as active and incorporated in March 2001 at the same address." },
     ],
-    summary: "Crestwood of Lymington, also called Crestwood Interiors, is an independent interiors showroom at Ampress Park in Lymington with its own kitchen design studio. Its website says it has designed, supplied and fitted kitchens for over 25 years, and it also sells bathrooms, tiles, flooring, blinds and furniture. The Lymington town website says its kitchens are made to order in Devon. It serves Hampshire, the New Forest and Dorset.",
+    summary: "Blinds, tiles, furniture and flooring share the Ampress Park showroom with a kitchen design studio. Crestwood has fitted kitchens for over 25 years; the Lymington town website says they are made to order in Devon.",
     sources: [
       { label: "Company website", href: "https://www.crestwoodinteriors.co.uk/kitchens" },
       { label: "Lymington.com listing", href: "https://www.lymington.com/crestwood-kitchens" },
@@ -8188,7 +8188,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Limited company", detail: "Companies House lists Town and Country Kitchens and Bathrooms Ltd, company 12346705, as active and incorporated in December 2019 at the same Botley address." },
     ],
-    summary: "Town & Country Kitchens and Bathrooms Ltd is a kitchen and bathroom company on the High Street in Botley, next to Hedge End. Its website says it takes bespoke kitchens and bathrooms from design through to build and installation, uses products from many manufacturers and tailors designs and quotes to the customer's budget.",
+    summary: "Designs and quotes are shaped to your budget, using products from many manufacturers. Town & Country is on Botley High Street and takes kitchens and bathrooms from drawing to installation.",
     sources: [
       { label: "Company website", href: "https://www.town-and-country.co.uk/" },
       { label: "Companies House", href: "https://find-and-update.company-information.service.gov.uk/company/12346705" },
@@ -8209,7 +8209,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2011, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "The website gives company number 08999156, which Companies House lists as L M Electrical Contractors Limited, active and registered in Southampton." },
     ],
-    summary: "EVLM Renewables, also listed as LM Electrical, is a Southampton solar and EV charger installer owned by Lloyd Miller, according to its website and Checkatrade profile, which shows membership since June 2011. It installs solar panels, battery storage including Tesla Powerwall, and EV chargers for homes and businesses. The website says it serves Hampshire and also works nationwide.",
+    summary: "Lloyd Miller, also listed as LM Electrical, fits Tesla Powerwall batteries, solar panels and EV chargers. The Southampton business works nationwide, for homes and companies, and joined Checkatrade in June 2011.",
     sources: [
       { label: "Company website", href: "https://www.evlm.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/LMElectrical" },
@@ -8231,7 +8231,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since April 2023, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "Companies House lists EE Renewables Limited, company 09468657, as active and incorporated in March 2015, with a registered office in Fareham." },
     ],
-    summary: "EE Renewables Ltd is a renewable energy company on Salterns Lane in Fareham, according to its website. Its Checkatrade profile names Simon Edwards and shows membership since April 2023. It installs solar panels, battery storage, air source heat pumps and EV chargers for homes and businesses, and also services solar panels and heat pumps.",
+    summary: "Already have panels or a heat pump? EE services both. Simon Edwards's company on Salterns Lane, Fareham, also installs batteries, air source systems and EV chargers. On Checkatrade since April 2023.",
     sources: [
       { label: "Company website", href: "https://www.eerenewables.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/eerenewables1087014" },
@@ -8254,7 +8254,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since May 2013, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "Companies House lists Abel Environmental Services Limited, company 02421733, as active and incorporated in September 1989 at Premier Way, Romsey." },
     ],
-    summary: "Abel Environmental Services Ltd, trading as AES Limited, is a renewable energy company at Abbey Park Industrial Estate in Romsey. Its website lists solar panels, battery storage, air and ground source heat pumps, underfloor heating and air conditioning for homes, plus commercial cooling, ventilation and solar work. It also services solar, heat pump and air conditioning systems, and covers Hampshire and the south of England.",
+    summary: "Commercial cooling and ventilation engineers who also work on homes. AES, at Abbey Park in Romsey, installs and services solar, batteries, ground and air source heat pumps, underfloor heating and air conditioning.",
     sources: [
       { label: "Company website", href: "https://www.aeslimited.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/abelenvironmentalservices" },
@@ -8275,7 +8275,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since February 2016, which says it vets identity, address and trading history." },
       { label: "Insurance", detail: "The Checkatrade profile says it has goods in transit and public liability insurance." },
     ],
-    summary: "R&A Removals is a removals business run by Roy Cobb, a sole trader. Its Checkatrade profile describes it as based in Hedge End, lists it under Fareham and shows membership since February 2016. It lists house removals, man and van, packing, storage, furniture dismantling and assembly, house clearance and commercial deliveries. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Roy Cobb is a sole trader in Hedge End who takes furniture apart, moves it and puts it back together. House clearance, storage and commercial deliveries are listed on Checkatrade, joined February 2016.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/randaremovals" },
       { label: "Checkatrade removals search, Fareham", href: "https://www.checkatrade.com/Search/Removals-Storage/in/Fareham" },
@@ -8295,7 +8295,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since October 2024, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "Companies House lists South Downs Removals Ltd, company 15973451, as active and incorporated in September 2024, with a registered office in Whiteley." },
     ],
-    summary: "South Downs Removals Ltd is a removals company based in Bishop's Waltham, in the Winchester district, and run by Will Mainwaring, according to its Checkatrade profile, which shows membership since October 2024. It lists house removals, packing, storage, haulage, commercial deliveries and emergency moves. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Bishop's Waltham movers led by Will Mainwaring. The company joined Checkatrade in October 2024 and lists haulage, emergency moves, packing and storage.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/southdownsremovalsltd" },
       { label: "Checkatrade removals search, Fareham", href: "https://www.checkatrade.com/Search/Removals-Storage/in/Fareham" },
@@ -8316,7 +8316,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since January 2023, which says it vets identity, address and trading history." },
       { label: "Limited company", detail: "Companies House lists BM Removals and Storage Ltd, company 14445686, as active and incorporated in October 2022 in Eastleigh." },
     ],
-    summary: "BM Removals and Storage Ltd is a removals company based in Eastleigh and run by Byron Marshall, according to its Checkatrade profile, which shows membership since January 2023. It lists house removals, man and van, packing, storage, piano and international removals, haulage, refrigerated transport and commercial deliveries. The phone number is the one shown on Checkatrade search, and no website was published.",
+    summary: "Refrigerated transport is offered by Byron Marshall's Eastleigh company. Pianos, overseas moves, haulage and storage are handled too. BM has been on Checkatrade since January 2023.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/bmremovalsandstorage" },
       { label: "Checkatrade packaging service search, Fareham", href: "https://www.checkatrade.com/Search/Packaging-Service/in/Fareham" },
@@ -8337,7 +8337,7 @@ export const traders: Trader[] = [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since June 2013, which says it vets identity, address and trading history." },
       { label: "City & Guilds", detail: "The Checkatrade profile lists a City & Guilds Level 3 qualification." },
     ],
-    summary: "Crisp Property Services is a bathroom and kitchen business based in Eastleigh and run by Tony Crisp, a sole trader, according to its Checkatrade profile, which shows membership since June 2013 and says it has traded since 1999. It lists bathroom design, supply and fitting, wet rooms, en suites, tiling, plastering, carpentry and flooring, and says electrical work is subcontracted. The phone number is the one shown on Checkatrade search.",
+    summary: "Tony Crisp has fitted bathrooms from Eastleigh since 1999. Tiling, plaster, carpentry and floors are all covered; electrics go to a subcontractor. En suites, wet rooms and kitchens are done. On Checkatrade since June 2013.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/crisppropertyservices" },
       { label: "Checkatrade bathrooms search, Romsey", href: "https://www.checkatrade.com/Search/Bathrooms/in/Romsey" },
@@ -8356,7 +8356,7 @@ export const traders: Trader[] = [
     credentials: [
       { label: "Checkatrade member", detail: "Listed on Checkatrade since September 2021, which says it vets identity, address and trading history." },
     ],
-    summary: "Lockwork is a family-run handyman and decorating business based in Winchester and run by Lewis Morgan, a sole trader, according to its Checkatrade profile, which shows membership since September 2021. It lists flat pack assembly, shelving, painting and decorating, wooden window and timber repairs, guttering and general property maintenance. It covers Winchester, Southampton and nearby areas. The phone number is the one shown on Checkatrade search.",
+    summary: "Wooden windows and rotten timber repaired, then painted. Lewis Morgan's family business in Winchester also fixes gutters, puts up shelves and builds flat-pack. On Checkatrade since September 2021.",
     sources: [
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/lockwork" },
       { label: "Checkatrade handyman search, Totton", href: "https://www.checkatrade.com/Search/Handyman/in/Totton" },
@@ -8377,7 +8377,7 @@ export const traders: Trader[] = [
       { label: "Waste carrier (self-stated)", detail: "The website says it is a registered waste carrier. You can check this on the Environment Agency's public register." },
       { label: "Limited company", detail: "Companies House lists First Class Removals Limited, company 10156184, as active and incorporated in April 2016 in Southampton." },
     ],
-    summary: "First Class Removals is a removals company with an office and storage at Henty Works in Regents Park, Southampton, according to its website. Its Checkatrade profile names Adam Hutton as the owner and shows membership since January 2018. It moves homes and offices from the south coast to anywhere in the country, and lists packing, packaging supplies, furniture dismantling, short-term storage, house clearance and waste disposal.",
+    summary: "Office and store at Henty Works, Regents Park. Adam Hutton's firm moves homes and offices anywhere in the country, sells packing supplies, clears houses and disposes of waste. On Checkatrade since January 2018.",
     sources: [
       { label: "Company website", href: "https://www.firstclassremovalsltd.co.uk/" },
       { label: "Checkatrade profile", href: "https://www.checkatrade.com/trades/firstclassremovalsclearance" },

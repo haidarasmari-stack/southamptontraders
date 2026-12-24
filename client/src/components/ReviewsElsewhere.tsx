@@ -31,15 +31,13 @@ export function reviewLinks(name: string, place: string, sources: Array<{ href: 
 
 /**
  * Points homeowners to the customer reviews a business already has elsewhere.
- * Scores are not copied onto the page: they change daily and we cannot check them.
+ * Scores are not copied onto the page: they change daily and we cannot check them (explained on /reviews/).
  */
 export default function ReviewsElsewhere({ name, place, sources, shared = [] }: { name: string; place: string; sources?: Array<{ href: string }>; shared?: ReviewLink[] }) {
   // Pages the business sent us come first; drop our own source links that point to the same page.
   const links = [...shared, ...reviewLinks(name, place, sources).filter((link) => !shared.some((item) => item.href === link.href))];
   return <section className="content-panel credentials-panel"><MessageSquareText size={20} aria-hidden="true" /><div>
-    <h2>Read customer reviews</h2>
-    <p>We link to reviews where customers left them rather than copy star scores here, because scores change every day and we can't check each one. Read them at the source:</p>
+    <h2>Customer reviews elsewhere</h2>
     <ul className="reviews-elsewhere-list">{links.map((link) => <li key={link.href}><a href={link.href} target="_blank" rel="noopener noreferrer nofollow">{link.label} <ArrowUpRight size={13} aria-hidden="true" /></a></li>)}</ul>
-    <p>Check the name and address match this business. Read the newest and the lowest reviews, and how the business replied.</p>
   </div></section>;
 }
