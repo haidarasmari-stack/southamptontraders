@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, Home, ClipboardList, LockKeyhole, Mail, Searc
 import { FormEvent, useState } from "react";
 import { Link, useParams } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import { LAST_LISTING_SWEEP } from "@/components/ProfileFitCheck";
 import { builders, locations, services } from "@/data/catalog";
 import { directoryProfileTotal } from "@/data/trades";
 import { sendSiteMessage } from "@/lib/siteMessage";
@@ -141,6 +142,7 @@ export default function ContentPages() {
         <li><strong>The business is real and local.</strong> Its name, address or postcode district and the areas it covers come from its own website or a public directory, and each profile shows when it was researched.</li>
         <li><strong>Contact details are its own.</strong> Phone numbers and websites are taken from the business's own published sources, not from lead-generation sites that pass enquiries on for a fee.</li>
         <li><strong>Companies House.</strong> For limited companies we look up the company record and show "Companies House: active" and the incorporation year where the record supports it.</li>
+        <li><strong>Every month.</strong> We re-check each listing for dead websites, invalid phone numbers and dissolved companies (last run {LAST_LISTING_SWEEP}).</li>
       </ul>
       <h2>Trade registers we check</h2>
       <ul className="guidance-list">
@@ -151,7 +153,7 @@ export default function ContentPages() {
       </ul>
       <p>Registrations can lapse, so each profile links to the official register for you to confirm before work starts.</p>
       <h2>Customer reviews</h2><p>Every profile links to the business's customer reviews on Google Maps, and to its Which? Trusted Traders, Checkatrade or TrustATrader page where it has one. We don't copy star scores onto our pages: they change every day, and a score we can't check could mislead you. Read the newest and the lowest reviews, and how the business replied.</p>
-      <h2>What stays with you</h2><p>We don't inspect work, hold payments or set prices, so get at least three written quotes, agree a written contract and confirm insurance before work starts. Our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> walks through each step.</p>
+      <h2>What we don't check</h2><p>We don't inspect work, check insurance certificates, hold payments or set prices, and a membership may have lapsed since we looked. Ask whether the business covers your postcode, takes jobs of your size and charges for travel or call-outs, and search the scheme's own register. Then get at least three written quotes, agree a written contract and confirm insurance before work starts. Our <Link href="/guides/checking-a-builder/">guide to checking a builder</Link> walks through each step.</p>
       <h2>Corrections and removals</h2><p>Every profile has a "Report a profile detail" button. Reports come straight to us, and we check them against public records before changing or removing a profile. Businesses can also <Link href="/claim-your-listing/">claim their listing</Link>.</p>
       <h2>Sponsored listings</h2><p>Sponsored listings are clearly labelled promotional placements. They are not a recommendation and do not mean extra checks were made.</p>
       <Link className="button" href="/locations/southampton/">Browse the directory <ArrowRight size={16} /></Link>

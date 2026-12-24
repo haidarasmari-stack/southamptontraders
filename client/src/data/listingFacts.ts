@@ -13,7 +13,7 @@ type ListingFacts = {
   since?: { year: number; source: "Companies House" | "company" };
 };
 
-export type GlanceFact = { label: string; detail: string };
+export type GlanceFact = { label: string; detail: string; source: string };
 
 const factsBySlug = facts as Record<string, ListingFacts>;
 
@@ -21,11 +21,11 @@ export function glanceFacts(builder: Pick<BuilderProfile, "slug">): GlanceFact[]
   const entry = factsBySlug[builder.slug];
   if (!entry) return [];
   const items: GlanceFact[] = [];
-  if (entry.companiesHouseActive) items.push({ label: "Companies House: active", detail: "Recorded as an active company on Companies House when this profile was researched." });
+  if (entry.companiesHouseActive) items.push({ label: "Companies House: active", detail: "Recorded as an active company on Companies House when this profile was researched.", source: "Companies House" });
   if (entry.since) items.push(entry.since.source === "Companies House"
-    ? { label: `Incorporated ${entry.since.year}`, detail: "Incorporation year recorded on Companies House." }
-    : { label: `Trading since ${entry.since.year}`, detail: "Year stated by the business on its own website or trade profile." });
-  if (entry.fmbListed) items.push({ label: "FMB listed", detail: "Has a profile in the Federation of Master Builders directory. Check current membership on the FMB website." });
+    ? { label: `Incorporated ${entry.since.year}`, detail: "Incorporation year recorded on Companies House.", source: "Companies House" }
+    : { label: `Trading since ${entry.since.year}`, detail: "Year stated by the business on its own website or trade profile.", source: "the company's own website or trade profile" });
+  if (entry.fmbListed) items.push({ label: "FMB listed", detail: "Has a profile in the Federation of Master Builders directory. Check current membership on the FMB website.", source: "the Federation of Master Builders directory" });
   return items;
 }
 
