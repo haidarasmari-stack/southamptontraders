@@ -123,6 +123,12 @@ function BuildersAlsoOffering({ trade }: { trade: Trade }) {
   </section>;
 }
 
+/** Local advice for a town without its own page, shown in that town's section on the trade hub. */
+function hubTownNote(trade: Trade, areaSlug: string) {
+  const note = hasTradeAreaPage(trade.slug, areaSlug) ? undefined : tradeAreaNotes[trade.slug]?.[areaSlug];
+  return note && <div className="hub-town-note"><h3>{note.heading}</h3><p>{note.body}</p></div>;
+}
+
 export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
   const trade = getTrade(tradeSlug)!;
   const path = `/${trade.slug}/`;
@@ -155,6 +161,7 @@ export function TradeHub({ tradeSlug }: { tradeSlug: TradeSlug }) {
       traders: group.traders,
       catalog: group.catalog,
       heading: <div className="section-heading"><div><p className="eyebrow">{group.location.postcodeCoverage}</p><h2 id={`area-${group.location.slug}`}>{trade.plural} in {group.location.name}</h2></div>{hasTradeAreaPage(trade.slug, group.location.slug) && <Link className="text-link" href={`/${trade.slug}/${group.location.slug}/`}>{trade.plural} in {group.location.name} <ArrowRight size={16} aria-hidden="true" /></Link>}</div>,
+      note: hubTownNote(trade, group.location.slug),
     }))} />
 
     <BuildersAlsoOffering trade={trade} />

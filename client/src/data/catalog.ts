@@ -312,7 +312,7 @@ export const serviceSearchCopy: Record<string, ServiceSearchCopy> = {
 };
 
 /** Minimum listings before a service-in-area page is published, so no page is thin. */
-export const MIN_SERVICE_AREA_PROFILES = 3;
+export const MIN_SERVICE_AREA_PROFILES = 5;
 
 export function serviceTrade(slug: string) {
   return serviceSearchCopy[slug]?.trade ?? `${serviceName(slug)} builders`;

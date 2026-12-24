@@ -6,7 +6,7 @@ import { getLocation, serviceName, type BuilderProfile } from "@/data/catalog";
 import { cardSpeciality, glanceFacts } from "@/data/listingFacts";
 import { tradeFilterChips, type Trader } from "@/data/trades";
 
-export type ListingGroup = { id: string; label: string; heading?: ReactNode; traders: Trader[]; catalog: BuilderProfile[] };
+export type ListingGroup = { id: string; label: string; heading?: ReactNode; note?: ReactNode; traders: Trader[]; catalog: BuilderProfile[] };
 
 type Item = { key: string; name: string; credentials: string; services: string; node: ReactNode };
 
@@ -85,7 +85,7 @@ export default function TradeListingFilter({ groups, tradeLabel, showAreaFilter 
     </form>}
 
     {visible.map(({ group, items }) => group.heading
-      ? <section className="section-block" key={group.id} aria-labelledby={`area-${group.id}`}>{group.heading}<div className="builder-card-list">{items.map((item) => item.node)}</div></section>
+      ? <section className="section-block" key={group.id} aria-labelledby={`area-${group.id}`}>{group.heading}<div className="builder-card-list">{items.map((item) => item.node)}</div>{group.note}</section>
       : <div className="builder-card-list" key={group.id}>{items.map((item) => item.node)}</div>)}
     {filtering && shown === 0 && <div className="empty-state"><h2>No listings match those filters</h2><p>Try fewer filters, or another area.</p><button type="button" className="button button-outline" onClick={clear}>Clear filters</button></div>}
   </>;

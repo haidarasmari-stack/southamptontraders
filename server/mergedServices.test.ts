@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { builders, getServiceAreaPages, services } from "../client/src/data/catalog";
-import { getCatalogSecondaryProfiles, getCatalogTradeProfiles, mergedServiceRedirect } from "../client/src/data/trades";
+import { getCatalogSecondaryProfiles, getCatalogTradeProfiles, mergedServiceRedirect, thinTownRedirect } from "../client/src/data/trades";
 
 describe("builder categories merged into trade pages", () => {
   it("301s the old builder category URLs to the trade pages", () => {
@@ -9,11 +9,24 @@ describe("builder categories merged into trade pages", () => {
     expect(mergedServiceRedirect("/services/electrical-services/")).toBe("/electricians/");
     expect(mergedServiceRedirect("/services/carpentry-and-joinery/")).toBe("/carpenters/");
     expect(mergedServiceRedirect("/services/plumbing/southampton/")).toBe("/plumbers/southampton/");
-    expect(mergedServiceRedirect("/services/electrical-services/winchester/")).toBe("/electricians/winchester/");
+    expect(mergedServiceRedirect("/services/electrical-services/winchester/")).toBe("/electricians/");
     expect(mergedServiceRedirect("/services/plumbing/page/2/")).toBe("/plumbers/");
     expect(mergedServiceRedirect("/services/plumbing/southampton/page/2/")).toBe("/plumbers/southampton/");
     expect(mergedServiceRedirect("/services/plastering/")).toBe("/plasterers/");
     expect(mergedServiceRedirect("/services/plastering/page/3/")).toBe("/plasterers/");
+  });
+
+  it("301s town pages with too few firms to the main trade or service page", () => {
+    expect(thinTownRedirect("/plumbers/winchester/")).toBe("/plumbers/#area-winchester");
+    expect(thinTownRedirect("/electricians/southampton")).toBe("/electricians/#area-southampton");
+    expect(thinTownRedirect("/locksmiths/totton/")).toMatch(/^\/locksmiths\/(#area-totton)?$/);
+    expect(thinTownRedirect("/services/groundworks/totton/")).toBe("/services/groundworks/");
+  });
+
+  it("leaves pages that exist and unknown addresses alone", () => {
+    for (const path of ["/plumbers/southampton/", "/plumbers/", "/plumbers/nowhere/", "/services/roofing/southampton/", "/services/roofing/", "/services/roofing/page/2/", "/services/nothing/totton/", "/builder/loftplan/", "/locations/totton/", "/guides/loft-conversion/"]) {
+      expect(thinTownRedirect(path), path).toBeNull();
+    }
   });
 
   it("sends an area with no trade town page to the trade hub", () => {
