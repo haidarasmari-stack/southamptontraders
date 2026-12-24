@@ -131,8 +131,8 @@ export const costGuides: CostGuide[] = [
     ],
     next: [
       { label: "Compare electricians", href: "/electricians/" },
-      { label: "Electricians in Southampton", href: "/electricians/southampton/" },
-      { label: "Electricians in Winchester", href: "/electricians/winchester/" },
+      { label: "Electricians in Southampton", href: "/electricians/#area-southampton" },
+      { label: "Electricians in Winchester", href: "/electricians/#area-winchester" },
     ],
   },
   {
@@ -239,7 +239,7 @@ export const costGuides: CostGuide[] = [
     next: [
       { label: "Kitchen and bathroom fitters in Southampton", href: "/services/kitchens-and-bathrooms/southampton/" },
       { label: "Compare plumbers", href: "/plumbers/" },
-      { label: "Electricians in Southampton", href: "/electricians/southampton/" },
+      { label: "Electricians in Southampton", href: "/electricians/#area-southampton" },
     ],
   },
   {
@@ -293,7 +293,7 @@ export const costGuides: CostGuide[] = [
     ],
     next: [
       { label: "Compare damp proofing specialists", href: "/damp-proofing-specialists/" },
-      { label: "Damp proofing specialists in Southampton", href: "/damp-proofing-specialists/southampton/" },
+      { label: "Damp proofing specialists in Southampton", href: "/damp-proofing-specialists/#area-southampton" },
       { label: "Plasterers for making good", href: "/plasterers/" },
     ],
   },

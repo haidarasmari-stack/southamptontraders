@@ -1059,3 +1059,7 @@ body.menu-open { overflow: hidden; }
 .southampton-answer-section > h3 { margin: 22px 0 6px; font-size: 1.1rem; }
 @media (max-width: 700px) { .snapshot-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .southampton-answer-section .data-table a, .southampton-answer-section > p a { color: var(--green); font-weight: 700; text-underline-offset: 3px; }
+.hub-town-note { margin-top: 18px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); }
+.hub-town-note h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.hub-town-note p { margin: 0; color: var(--muted); }
+h2[id^="area-"] { scroll-margin-top: 90px; }

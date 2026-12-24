@@ -1,4 +1,4 @@
-import { builders, getLocation, locations, MERGED_SERVICE_TRADES, phoneHref, sortSponsoredBuilders, type BuilderProfile } from "./catalog";
+import { builders, getLocation, getService, hasServiceAreaPage, locations, MERGED_SERVICE_TRADES, phoneHref, sortSponsoredBuilders, type BuilderProfile } from "./catalog";
 
 /**
  * Plumbers, electricians and locksmiths. Kept apart from the builder catalog so builder counts,
@@ -239,8 +239,11 @@ export const tradeAreaNotes: Partial<Record<TradeSlug, Record<string, { heading:
   },
 };
 
-/** Minimum listings before a trade-in-town page is published, matching the builder pages. */
-export const MIN_TRADE_AREA_PROFILES = 3;
+/**
+ * Minimum listings before a trade-in-town page is published, matching the builder pages. Towns below
+ * this are covered by their section on the trade hub, and thinTownRedirect sends the old URL there.
+ */
+export const MIN_TRADE_AREA_PROFILES = 5;
 
 const GAS_SAFE: TradeRegister = { label: "Gas Safe Register", href: "https://www.gassaferegister.co.uk/" };
 const WATERSAFE: TradeRegister = { label: "WaterSafe (approved plumbers)", href: "https://www.watersafe.org.uk/" };
@@ -8448,6 +8451,25 @@ export function mergedServiceRedirect(pathname: string): string | null {
   if (!tradeSlug) return null;
   const area = match[2] && match[2] !== "page" ? match[2] : "";
   return area && hasTradeAreaPage(tradeSlug, area) ? `/${tradeSlug}/${area}/` : `/${tradeSlug}/`;
+}
+
+/**
+ * Town pages with too few listings are merged into the main page: /plumbers/winchester/ →
+ * /plumbers/#area-winchester, and /services/groundworks/totton/ → /services/groundworks/.
+ * Returns null for a page that exists, an unknown trade, service or town, and every other path.
+ */
+export function thinTownRedirect(pathname: string): string | null {
+  const serviceMatch = pathname.match(/^\/services\/([^/]+)\/([^/]+)\/?$/);
+  if (serviceMatch) {
+    const [, serviceSlug, areaSlug] = serviceMatch;
+    return getService(serviceSlug) && getLocation(areaSlug) && !hasServiceAreaPage(serviceSlug, areaSlug) ? `/services/${serviceSlug}/` : null;
+  }
+  const tradeMatch = pathname.match(/^\/([^/]+)\/([^/]+)\/?$/);
+  if (!tradeMatch) return null;
+  const trade = getTrade(tradeMatch[1]);
+  const areaSlug = tradeMatch[2];
+  if (!trade || !getLocation(areaSlug) || hasTradeAreaPage(trade.slug, areaSlug)) return null;
+  return tradeAreaCount(trade.slug, areaSlug) > 0 ? `/${trade.slug}/#area-${areaSlug}` : `/${trade.slug}/`;
 }
 
 /** All listings for a trade in an area: researched trade profiles plus matching catalog profiles. */
