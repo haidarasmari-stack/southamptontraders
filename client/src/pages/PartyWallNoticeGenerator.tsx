@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import CopyButton from "@/components/CopyButton";
 import { FaqSection } from "@/components/HomeownerGuidance";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import ToolJsonLd from "@/components/ToolJsonLd";
 import type { Faq } from "@/data/serviceGuidance";
 import {
   buildAcknowledgement,
@@ -50,6 +51,7 @@ export default function PartyWallNoticeGenerator() {
 
   return (
     <div className="page wrap tool-page">
+      <ToolJsonLd path={PATH} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Free tools", href: "/free-tools/" }, { label: "Party wall notice generator" }]} />
       <div className="page-heading">
         <p className="eyebrow">Free tool · England and Wales</p>

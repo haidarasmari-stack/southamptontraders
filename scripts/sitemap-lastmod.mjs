@@ -57,7 +57,7 @@ export function contentSourcesForPath(sitemapPath) {
   if (TOOL_PAGES[path]) return TOOL_PAGES[path];
   if (path === "/claim-your-listing") return ["client/src/pages/ClaimListing.tsx", "client/public/badge/listed-on-southampton-traders.svg"];
   if (path === "/how-it-works") return ["client/src/pages/ContentPages.tsx", ...CATALOG];
-  if (path === "/reviews" || path === "/about") return ["client/src/pages/ContentPages.tsx"];
+  if (["/reviews", "/about", "/contact", "/privacy", "/cookies", "/terms"].includes(path)) return ["client/src/pages/ContentPages.tsx"];
   if (path === "/builder/reds-builders-limited") return ["client/src/pages/BusinessListing.tsx"];
   if (path.startsWith("/builder/")) return ["client/src/pages/BuilderProfile.tsx", ...CATALOG];
   if (/^\/services\/[^/]+\/[^/]+(\/page\/\d+)?$/.test(path) && !/^\/services\/[^/]+\/page\/\d+$/.test(path)) return ["client/src/pages/ServiceAreaLanding.tsx", "client/src/data/serviceGuidance.ts", ...CATALOG];
@@ -67,6 +67,20 @@ export function contentSourcesForPath(sitemapPath) {
   if (COST_GUIDE_PATHS.includes(path)) return ["client/src/data/costGuides.ts", "client/src/pages/CostGuidePage.tsx", GUIDE_LAYOUT];
   if (TRADE_PATH.test(path)) return TRADE_SOURCES;
   return [];
+}
+
+/**
+ * Hosts such as Cloudflare clone only the latest commit, which makes every file look as if it changed
+ * today. Fetch the rest of the history (commits only, not old file contents) so the dates are real.
+ */
+export function ensureFullHistory(root) {
+  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60_000 }).trim();
+  try {
+    if (git("rev-parse", "--is-shallow-repository") !== "true") return;
+    git("fetch", "--unshallow", "--filter=blob:none", "--no-tags", "origin");
+  } catch (error) {
+    console.warn(`Sitemap dates may be too recent: could not fetch the full git history (${error instanceof Error ? error.message.split("\n")[0] : error}).`);
+  }
 }
 
 /**

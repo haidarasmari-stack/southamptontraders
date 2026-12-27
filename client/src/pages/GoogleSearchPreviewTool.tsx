@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import CopyButton from "@/components/CopyButton";
 import { FaqSection } from "@/components/HomeownerGuidance";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import ToolJsonLd from "@/components/ToolJsonLd";
 import type { Faq } from "@/data/serviceGuidance";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import { checkSnippet, DESCRIPTION_MAX, displayUrl, type SnippetInput, snippetScore, suggestDescription, suggestTitle, TITLE_MAX, truncateForPreview } from "@/lib/snippetCheck";
@@ -35,6 +36,7 @@ export default function GoogleSearchPreviewTool() {
 
   return (
     <div className="page wrap tool-page">
+      <ToolJsonLd path={PATH} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Free tools", href: "/free-tools/" }, { label: "Google search preview tool" }]} />
       <div className="page-heading">
         <p className="eyebrow">Free tool · For builders and trades</p>

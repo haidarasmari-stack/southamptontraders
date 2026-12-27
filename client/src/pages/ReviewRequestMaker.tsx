@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import CopyButton from "@/components/CopyButton";
 import { FaqSection } from "@/components/HomeownerGuidance";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import ToolJsonLd from "@/components/ToolJsonLd";
 import type { Faq } from "@/data/serviceGuidance";
 import { buildMessages, emptyReviewInput, mailtoLink, normaliseReviewLink, type ReviewInput, smsLink, type Tone, whatsappLink } from "@/lib/reviewRequest";
 import { metaForPath, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
@@ -27,6 +28,7 @@ export default function ReviewRequestMaker() {
 
   return (
     <div className="page wrap tool-page">
+      <ToolJsonLd path={PATH} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Free tools", href: "/free-tools/" }, { label: "Review request message maker" }]} />
       <div className="page-heading">
         <p className="eyebrow">Free tool · For builders and trades</p>

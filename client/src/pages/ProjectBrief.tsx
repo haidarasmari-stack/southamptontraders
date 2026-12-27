@@ -3,6 +3,7 @@ import { FindBuildersPanel } from "@/components/MoneyPageLinks";
 import { type FormEvent, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import ToolJsonLd from "@/components/ToolJsonLd";
 import { locations, services } from "@/data/catalog";
 import { buildProjectBrief } from "@/lib/projectBrief";
 import { usePageMeta } from "@/lib/seo";
@@ -65,6 +66,7 @@ export default function ProjectBrief() {
 
   return (
     <div className="page wrap project-brief-page">
+      <ToolJsonLd path={"/project-brief/"} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Prepare a project brief" }]} />
       <div className="page-heading">
         <p className="eyebrow">A clearer first conversation</p>

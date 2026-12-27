@@ -1,9 +1,10 @@
 import { ArrowRight, ArrowUpRight, Bath, BookOpen, BrickWall, Check, Compass, Construction, Hammer, Home as HomeIcon, House, MapPin, MessageSquareText, PaintRoller, Shovel, ShieldCheck, Sofa, Warehouse, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import { FaqSection } from "@/components/HomeownerGuidance";
 import SearchPanel from "@/components/SearchPanel";
 import { builders, getBuildersForLocation, getBuildersForService, locations, services } from "@/data/catalog";
-import { buildSiteJsonLd, serializeJsonLd } from "@/data/jsonld";
+import { buildHomePageJsonLd, buildSiteJsonLd, serializeJsonLd } from "@/data/jsonld";
 import { directoryProfileTotal, tradeTotal, trades } from "@/data/trades";
 import { homePageMeta, SITE_ORIGIN, usePageMeta } from "@/lib/seo";
 import { popularTrades } from "@/data/tradeNav";
@@ -39,6 +40,23 @@ const areaListingTotal = locations.reduce((total, location) => total + getBuilde
 const profileTotal = directoryProfileTotal();
 const tradeCount = trades.length + 1;
 
+const homeFaqs = [
+  { question: "Is Southampton Traders free to use?", answer: "Yes. You can search, compare and contact businesses for free, without an account. You deal with each business directly, and there is no middleman fee." },
+  { question: "How are businesses checked before they are listed?", answer: "Each profile is researched from public sources, such as the business's own website, Companies House and trade registers. That is not the same as vetting the business or its work, so confirm insurance, registrations and prices before you hire." },
+  { question: "Which areas does the directory cover?", answer: `${locations.slice(0, -1).map((location) => location.name).join(", ")} and ${locations[locations.length - 1].name}. Some businesses also work beyond the area they are listed under.` },
+  { question: "Does Southampton Traders recommend or rate businesses?", answer: "No. There are no star ratings of our own and no invented reviews. Any paid placement is labelled Sponsored, and it is not a recommendation." },
+  { question: "How does a business get listed or correct its details?", answer: "Listings are free. A business can request a listing from the For businesses page or claim an existing profile. Requests are checked before anything is published." },
+];
+
+const homeJsonLd = buildHomePageJsonLd(SITE_ORIGIN, { name: homePageMeta().title, description: homePageMeta().description }, {
+  areas: locations.map((location) => location.name),
+  categories: [
+    ...services.map((service) => ({ name: service.name, path: `/services/${service.slug}/` })),
+    ...trades.map((trade) => ({ name: trade.plural, path: `/${trade.slug}/` })),
+  ],
+  guides: featuredGuides,
+});
+
 export default function Home() {
   const [photoFailed, setPhotoFailed] = useState(false);
   const photoRef = useRef<HTMLImageElement>(null);
@@ -52,6 +70,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSiteJsonLd(SITE_ORIGIN)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }} />
       <section className="hero wrap">
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-rule" />Southampton & nearby Hampshire</p>
@@ -142,6 +161,8 @@ export default function Home() {
           {locations.map((location) => <Link href={`/locations/${location.slug}/`} key={location.slug}><MapPin size={16} aria-hidden="true" />{location.name}<span className="area-link-count">{getBuildersForLocation(location.slug).length} listed</span><ArrowUpRight size={15} aria-hidden="true" /></Link>)}
         </div>
       </section>
+
+      <div className="wrap"><FaqSection faqs={homeFaqs} title="Using the directory: common questions" pageUrl={`${SITE_ORIGIN}/`} /></div>
 
       <section className="closing-cta wrap"><div><p className="eyebrow">For local businesses</p><h2>Make your business easier to find.</h2><p>Send your business details to Southampton Traders for consideration in the directory. Each request is reviewed before any listing is added.</p></div><Link className="button" href="/builder-area/">Request a business listing <ArrowRight size={17} aria-hidden="true" /></Link></section>
 

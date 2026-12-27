@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, TRPCClientError } from "@trpc/client";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import superjson from "superjson";
+import { registerWebMcpTools } from "./agent/webmcp";
 import App from "./App";
 import { startLogin } from "./const";
 import "@fontsource-variable/inter";
@@ -93,3 +94,5 @@ if (rootElement.hasChildNodes()) {
 } else {
   createRoot(rootElement).render(app);
 }
+
+registerWebMcpTools();
