@@ -8,7 +8,7 @@ template features are not used by any live page.
 ## Cloudflare Workers (recommended host)
 
 `wrangler.jsonc` serves `dist/public` as static files and runs `worker/index.ts`
-only for `/api/builder-application` and `/api/health`.
+for the form endpoints, `/api/health` and the features for AI agents below.
 
 Cloudflare build settings (Workers & Pages > Create > Import a repository):
 
@@ -34,6 +34,24 @@ Worker's Settings > Variables and Secrets:
 
 Without `RESEND_API_KEY` the form falls back to the Manus notification service,
 so it keeps working on Manus and shows a "could not be delivered" error elsewhere.
+
+### AI agents
+
+| Address | What it is | Source |
+| --- | --- | --- |
+| `/llms.txt` | Site summary, written at build time | `client/src/agent/llmsTxt.ts` |
+| any page with `Accept: text/markdown`, or its `index.md` | Markdown version, written at build time | `scripts/html-to-markdown.mjs`, `worker/agentPages.ts` |
+| `/mcp` | Read-only MCP server | `worker/mcp.ts` |
+| `/.well-known/mcp/server-card.json` | Its server card | `worker/mcp.ts` |
+| WebMCP | The same tools, registered in the browser | `client/src/agent/webmcp.ts` |
+
+The tools themselves are in `client/src/agent/directoryTools.ts`. When the site gets its own
+social or directory profiles, add their addresses to `OFFICIAL_PROFILES` in
+`client/src/data/jsonld.ts` to publish them as `sameAs`.
+
+These run on Cloudflare only; the Express server has `/llms.txt` and the `.md` files but not the rest.
+
+The build fetches the full git history so that sitemap dates show when each page really changed.
 
 ### Local checks
 

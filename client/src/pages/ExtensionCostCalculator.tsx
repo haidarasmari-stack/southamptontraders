@@ -3,6 +3,7 @@ import { FindBuildersPanel } from "@/components/MoneyPageLinks";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import ToolJsonLd from "@/components/ToolJsonLd";
 import { locations } from "@/data/catalog";
 import {
   addOns,
@@ -69,6 +70,7 @@ export default function ExtensionCostCalculator({ variant = "extension" }: { var
 
   return (
     <div className="page wrap cost-calc-page">
+      <ToolJsonLd path={pagePath} />
       <Breadcrumbs items={isLoft ? [{ label: "Home", href: "/" }, { label: "Free tools", href: "/free-tools/" }, { label: "Loft conversion cost calculator" }] : [{ label: "Home", href: "/" }, { label: "Extension cost calculator" }]} />
       <div className="page-heading">
         <p className="eyebrow">Southampton & Hampshire · 2026 prices</p>

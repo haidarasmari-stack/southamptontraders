@@ -4,7 +4,14 @@ import { getProfileDetails } from "@/data/profileDetails";
 
 const text = (value: string | undefined) => (typeof value === "string" ? value.trim() : "");
 
-export function buildSiteJsonLd(siteOrigin: string) {
+/**
+ * Southampton Traders' own profiles on other sites (Facebook, LinkedIn, FreeIndex and so on), published
+ * as sameAs so search engines and AI agents can confirm they are the same organisation. Add only full
+ * addresses of live profiles that the owner controls; never a listed firm's page or a guessed address.
+ */
+export const OFFICIAL_PROFILES: string[] = [];
+
+export function buildSiteJsonLd(siteOrigin: string, officialProfiles: string[] = OFFICIAL_PROFILES) {
   const origin = siteOrigin.replace(/\/$/, "");
   const organizationId = `${origin}/#organization`;
   return {
@@ -16,6 +23,7 @@ export function buildSiteJsonLd(siteOrigin: string) {
         name: "Southampton Traders",
         url: `${origin}/`,
         description: "A Southampton and Hampshire directory of builder profiles with public-source business information and direct company contact links.",
+        ...(officialProfiles.length ? { sameAs: officialProfiles } : {}),
       },
       {
         "@type": "WebSite",
@@ -26,6 +34,83 @@ export function buildSiteJsonLd(siteOrigin: string) {
         publisher: { "@id": organizationId },
       },
     ],
+  };
+}
+
+/** The home page itself: the free directory service, and the trades, areas and guides shown on the page. */
+export function buildHomePageJsonLd(
+  siteOrigin: string,
+  page: { name: string; description: string },
+  content: {
+    areas: string[];
+    categories: Array<{ name: string; path: string }>;
+    guides: Array<{ title: string; summary: string; href: string }>;
+  },
+) {
+  const origin = siteOrigin.replace(/\/$/, "");
+  const url = `${origin}/`;
+  const organization = { "@id": `${origin}/#organization` };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${origin}/#webpage`,
+        url,
+        name: page.name,
+        description: page.description,
+        inLanguage: "en-GB",
+        isPartOf: { "@id": `${origin}/#website` },
+        about: { "@id": `${origin}/#service` },
+        mainEntity: { "@id": `${origin}/#trades` },
+        hasPart: content.guides.map((guide) => ({
+          "@type": "Article",
+          "@id": `${origin}${guide.href}#article`,
+          headline: guide.title,
+          description: guide.summary,
+          url: `${origin}${guide.href}`,
+          author: organization,
+        })),
+      },
+      {
+        "@type": "Service",
+        "@id": `${origin}/#service`,
+        name: "Southampton Traders directory",
+        serviceType: "Local trades directory",
+        description: page.description,
+        url,
+        provider: organization,
+        areaServed: content.areas.map((name) => ({ "@type": "Place", name: `${name}, Hampshire` })),
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${origin}/#trades`,
+        name: "Trades and building services in the directory",
+        numberOfItems: content.categories.length,
+        itemListElement: content.categories.map((category, index) => ({ "@type": "ListItem", position: index + 1, name: category.name, url: `${origin}${category.path}` })),
+      },
+    ],
+  };
+}
+
+/** A free calculator, checker or template that runs in the browser. */
+export function buildToolJsonLd(siteOrigin: string, tool: { name: string; summary: string; path: string }) {
+  const origin = siteOrigin.replace(/\/$/, "");
+  const url = `${origin}${tool.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${url}#app`,
+    name: tool.name,
+    description: tool.summary,
+    url,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    inLanguage: "en-GB",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+    publisher: { "@type": "Organization", "@id": `${origin}/#organization`, name: "Southampton Traders", url: `${origin}/` },
   };
 }
 
@@ -353,15 +438,27 @@ export function buildTradeCollectionJsonLd(
   };
 }
 
+/** Source links that are the business's own entry on another site, not a search or a general page. */
+const BUSINESS_PROFILE_URLS = [
+  /^https:\/\/find-and-update\.company-information\.service\.gov\.uk\/company\/[A-Z0-9]{8}\/?$/i,
+  /^https:\/\/trustedtraders\.which\.co\.uk\/businesses\/[^/?#]+\/?$/i,
+  /^https:\/\/www\.checkatrade\.com\/trades\/[^/?#]+\/?$/i,
+];
+
+export function businessProfileLinks(sources: Array<{ href: string }>) {
+  return [...new Set(sources.map((source) => source.href).filter((href) => BUSINESS_PROFILE_URLS.some((pattern) => pattern.test(href))))];
+}
+
 /** WebPage plus a Plumber, Electrician or Locksmith entity built only from the researched record. */
 export function buildTraderProfileJsonLd(
-  trader: { name: string; phone: string; website: string; address: string; summary: string; services: string[] },
+  trader: { name: string; phone: string; website: string; address: string; summary: string; services: string[]; sources?: Array<{ href: string }> },
   schemaType: string,
   areaName: string,
   profileUrl: string,
   page: { title: string; description: string },
 ) {
   const businessId = `${profileUrl}#business`;
+  const sameAs = businessProfileLinks(trader.sources ?? []);
   const postcode = trader.address.match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)?.[0];
   const business = {
     "@type": schemaType,
@@ -369,6 +466,7 @@ export function buildTraderProfileJsonLd(
     name: text(trader.name),
     ...(text(trader.website) ? { url: text(trader.website) } : {}),
     ...(text(trader.phone) ? { telephone: text(trader.phone) } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
     address: { "@type": "PostalAddress", streetAddress: text(trader.address), addressLocality: areaName, ...(postcode ? { postalCode: postcode } : {}), addressCountry: "GB" },
     areaServed: { "@type": "Place", name: areaName },
     ...(trader.services.length ? { knowsAbout: trader.services } : {}),

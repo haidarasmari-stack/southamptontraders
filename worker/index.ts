@@ -2,13 +2,16 @@
  * Cloudflare Worker for southamptontraders.co.uk.
  *
  * The site itself is prerendered static HTML in dist/public, served by
- * Cloudflare's static assets. This Worker only answers the few /api/ routes
- * that need code; every other request goes straight to the static files.
+ * Cloudflare's static assets. This Worker answers the few /api/ routes that
+ * need code and the read-only MCP server for AI agents (/mcp). Other requests
+ * go to the static files: HTML, or the Markdown version if the client asks for it.
  */
 import { TRPCError } from "@trpc/server";
 import { submitBuilderApplication } from "../server/builderApplications";
 import { submitSiteMessage } from "../server/siteMessages";
 import type { DeliveryEnv } from "../server/ownerDelivery";
+import { htmlResponse, markdownPath, markdownResponse, prefersMarkdown } from "./agentPages";
+import { handleMcp, MCP_PATH, SERVER_CARD_PATHS, serverCardResponse } from "./mcp";
 import { mergedServiceRedirect, thinTownRedirect } from "../client/src/data/trades";
 
 type Env = DeliveryEnv & {
@@ -69,6 +72,9 @@ export default {
 
     if (url.pathname === "/api/health") return json({ status: "ok" });
 
+    if (url.pathname === MCP_PATH) return handleMcp(request);
+    if (SERVER_CARD_PATHS.includes(url.pathname)) return serverCardResponse(request);
+
     const handler = FORM_ROUTES[url.pathname];
     if (handler) {
       if (request.method !== "POST") return json({ message: "Method not allowed." }, 405);
@@ -86,6 +92,13 @@ export default {
       }
     }
 
+    const markdownFile = markdownPath(url.pathname);
+    if (markdownFile && prefersMarkdown(request.headers.get("accept"))) {
+      const markdown = await env.ASSETS.fetch(new Request(new URL(markdownFile, url), request));
+      // Pages kept out of search have no Markdown version, so those fall through to HTML.
+      if (markdown.ok || markdown.status === 304) return markdownResponse(markdown, `https://${CANONICAL_HOST}${url.pathname}`, false);
+    }
+
     const response = await env.ASSETS.fetch(request);
     // A list page that no longer exists (fewer listings, or a short last page
     // folded into the one before) sends visitors and Google to page 1.
@@ -98,6 +111,10 @@ export default {
     if (response.status === 307) {
       const location = response.headers.get("location");
       if (location) return Response.redirect(new URL(location, url).toString(), 301);
+    }
+    if (response.ok || response.status === 304) {
+      if (url.pathname.endsWith("/index.md")) return markdownResponse(response, `https://${CANONICAL_HOST}${url.pathname.slice(0, -"index.md".length)}`, true);
+      if (markdownFile) return htmlResponse(response, url.pathname);
     }
     return response;
   },

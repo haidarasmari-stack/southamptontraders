@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { FaqSection } from "@/components/HomeownerGuidance";
 import { Breadcrumbs } from "@/components/SiteFrame";
+import ToolJsonLd from "@/components/ToolJsonLd";
 import type { Faq } from "@/data/serviceGuidance";
 import {
   checkPlanning,
@@ -58,6 +59,7 @@ export default function PlanningPermissionChecker() {
 
   return (
     <div className="page wrap tool-page">
+      <ToolJsonLd path={PATH} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Free tools", href: "/free-tools/" }, { label: "Planning permission checker" }]} />
       <div className="page-heading">
         <p className="eyebrow">Free tool · England · 2026 rules</p>

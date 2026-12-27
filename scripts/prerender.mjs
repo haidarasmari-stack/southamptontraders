@@ -8,7 +8,8 @@ import { httpBatchLink } from "@trpc/client";
 import superjson from "superjson";
 import { Router } from "wouter";
 import { createServer } from "vite";
-import { createLastModLookup } from "./sitemap-lastmod.mjs";
+import { createLastModLookup, ensureFullHistory } from "./sitemap-lastmod.mjs";
+import { pageMarkdown } from "./html-to-markdown.mjs";
 
 // Tells vite.config.ts to leave out editor-only plugins (jsx-loc) for the prerender.
 process.env.PRERENDER = "1";
@@ -45,6 +46,7 @@ try {
     vite.ssrLoadModule("/src/data/costGuides.ts"),
   ]);
   const { neighbourhoods, neighbourhoodPath } = await vite.ssrLoadModule("/src/data/neighbourhoods.ts");
+  const { buildLlmsTxt } = await vite.ssrLoadModule("/src/agent/llmsTxt.ts");
   const queryClient = new QueryClient();
   const trpcClient = trpc.createClient({
     links: [httpBatchLink({ url: "http://localhost/api/trpc", transformer: superjson })],
@@ -62,6 +64,8 @@ try {
     ...traders.map((trader) => traderPath(trader)),
     ...costGuides.map((guide) => guide.path),
   ];
+  ensureFullHistory(root);
+  const lastModFor = createLastModLookup(root);
   const template = await fs.readFile(path.join(output, "index.html"), "utf8");
   for (const rawRoute of routes) {
     const route = normalize(rawRoute);
@@ -87,20 +91,29 @@ try {
     html = html.replace(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${title}" />`);
     html = html.replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${description}" />`);
     html = html.replace(/<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${escapeHtml(SHARE_IMAGE)}" />`);
+    // Pages open to search also get a Markdown version, which the Worker serves to agents that ask for it.
+    const hasMarkdown = !meta.noindex;
+    if (hasMarkdown) html = html.replace("</head>", `  <link rel="alternate" type="text/markdown" href="${escapeHtml(`${canonical}index.md`)}" />\n  </head>`);
     const relative = route === "/" ? "index.html" : route === "/404" ? "404/index.html" : `${route.slice(1)}/index.html`;
     const destination = path.join(output, relative);
     await fs.mkdir(path.dirname(destination), { recursive: true });
     await fs.writeFile(destination, html, "utf8");
+    if (hasMarkdown) {
+      const markdown = pageMarkdown(html, { title: meta.title, description: meta.description, url: canonical, lastmod: lastModFor(meta.path) });
+      await fs.writeFile(path.join(path.dirname(destination), "index.md"), markdown, "utf8");
+    }
   }
   // Static hosts (Cloudflare, Netlify) look for a top-level 404.html for unknown URLs.
   await fs.copyFile(path.join(output, "404", "index.html"), path.join(output, "404.html"));
-  const lastModFor = createLastModLookup(root);
   const sitemapPaths = [...new Set(routes.map((rawRoute) => metaForPath(normalize(rawRoute))).filter((meta) => !meta.noindex).map((meta) => meta.path))];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map((sitemapPath) => {
     const lastmod = lastModFor(sitemapPath);
     return `  <url><loc>${escapeHtml(new URL(sitemapPath, SITE_ORIGIN).toString())}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
   }).join("\n")}\n</urlset>\n`;
   await fs.writeFile(path.join(output, "sitemap.xml"), sitemap, "utf8");
+  const guides = sitemapPaths.filter((sitemapPath) => sitemapPath.startsWith("/guides/"))
+    .map((sitemapPath) => ({ title: metaForPath(normalize(sitemapPath)).title.replace(/ \| Southampton Traders$/, ""), url: new URL(sitemapPath, SITE_ORIGIN).toString() }));
+  await fs.writeFile(path.join(output, "llms.txt"), buildLlmsTxt(SITE_ORIGIN, guides), "utf8");
   console.log(`Prerendered ${routes.length} route documents into dist/public.`);
   console.log(`Wrote sitemap.xml with ${sitemapPaths.length} indexable URLs.`);
 } finally {
