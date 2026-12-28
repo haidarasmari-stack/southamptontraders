@@ -16,7 +16,7 @@ export type Faq = { question: string; answer: string };
 /** Which council handles planning and building control for each launch area. */
 export const localCouncils: Record<string, { council: string; note?: string }> = {
   southampton: { council: "Southampton City Council" },
-  eastleigh: { council: "Eastleigh Borough Council", note: "Planning and building control requirements depend on the exact site address and work proposed. Check the council's address-specific guidance before finalising a design." },
+  eastleigh: { council: "Eastleigh Borough Council", note: "Valley Park and the Ampfield side of Chandler's Ford are in Test Valley borough instead. Planning and building control requirements depend on the exact site address and work proposed. Check the council's address-specific guidance before finalising a design." },
   "hedge-end": { council: "Eastleigh Borough Council", note: "For a project in Hedge End, check the exact property address and any site-specific restrictions with the council before finalising a design." },
   fareham: { council: "Fareham Borough Council" },
   winchester: { council: "Winchester City Council", note: "Parts of the district fall within the South Downs National Park, where the National Park Authority decides planning applications." },

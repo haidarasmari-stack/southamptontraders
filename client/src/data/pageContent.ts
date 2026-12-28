@@ -1,6 +1,6 @@
 /**
  * Longer, original guidance shown on the pages that get the most search impressions
- * but rank lowest: the Totton, Romsey, Hedge End, Southampton and Winchester area pages,
+ * but rank lowest: the town pages for every launch area,
  * and the extensions, loft conversion and new build service pages.
  *
  * Everything here is general guidance about how this kind of work is approved and built
@@ -82,6 +82,114 @@ export const areaDetails: Record<string, AreaDetail> = {
       { question: "Is my Totton home in the New Forest National Park?", answer: "Most of Totton, Eling, Calmore and Marchwood is outside the National Park and planning is decided by New Forest District Council. Ashurst and parts of Netley Marsh are inside it, where the New Forest National Park Authority decides applications and extensions are usually limited to 30% of the original floorspace. Check your address on the National Park Authority's online map before you design anything." },
       { question: "How much does a house extension cost in Totton?", answer: "Using our cost calculator's rates, a 15 m² single-storey rear extension with a standard finish works out at roughly £36,500 to £48,500 before VAT, including design and approval fees. Steel beams, bi-fold doors, drainage changes and a new kitchen add to that. Treat this as a budget guide and get at least three written quotes from the same brief." },
       { question: "How long does planning permission take in Totton?", answer: "New Forest District Council, like other councils, aims to decide most householder applications within 8 weeks of a valid application. Allow extra time for drawings beforehand and for any conditions afterwards. If your project fits permitted development, a Lawful Development Certificate gives written confirmation, usually in a similar timescale." },
+    ],
+  },
+  // Sources checked 28 December 2026: eastleigh.gov.uk (conservation areas; Eastleigh, and Chandler's Ford and Hiltingbury,
+  // character area appraisals; 2023 flood risk assessment) and testvalley.gov.uk (planning applications for Valley Park and Ampfield).
+  eastleigh: {
+    heading: "Extending or improving a home in Eastleigh and Chandler's Ford",
+    intro: [
+      "Eastleigh grew quickly from the late 1800s as a railway town, and its centre is still a grid of red-brick Victorian and Edwardian terraces and semis. Around it are inter-war estates such as the Aviary Estate, then 1960s and 1970s closes of terraces and semis. Chandler's Ford is different again: mostly detached and semi-detached houses, with large, well-wooded plots around Hiltingbury and Hocombe.",
+      "So the work varies street by street. In the town it is often a rear or side-return extension and a loft conversion on a narrow terrace, where the neighbours' walls and light matter most. In Chandler's Ford it is more often a double-storey or wraparound extension, where trees and the look of the street come into it.",
+    ],
+    points: [
+      { heading: "Valley Park and Ampfield are not under Eastleigh", body: "Not every SO53 address is in Eastleigh borough. Valley Park, and the Ampfield side of Chandler's Ford around Hocombe Wood Road and Beechwood Crescent, are in Test Valley, so planning applications there go to Test Valley Borough Council. Check which council you pay council tax to before you apply." },
+      { heading: "Conservation areas and street character", body: "Bishopstoke is the conservation area on this side of the borough, and some homes there have lost permitted development rights through an Article 4 direction. The council has also published character studies of Eastleigh and of Chandler's Ford and Hiltingbury, which it can refer to when it considers an application." },
+      { heading: "Terraces and shared walls", body: "On a terrace or semi, steel beams set into the shared wall, or new foundations close to the boundary, usually need Party Wall Act notices to the neighbours. Access matters too: ask builders how they will get materials and spoil in and out if there is no side gate." },
+      { heading: "Trees and clay soil", body: "Much of the north of the borough sits on heavy, poorly drained clay. Clay shrinks and swells, more so near large trees, so foundations may need to go deeper than usual. Check whether a tree is protected before anyone cuts its roots or branches, and ask for the foundation depth to be shown in the quote." },
+      { heading: "Monks Brook and the River Itchen", body: "Land beside Monks Brook in Chandler's Ford and Eastleigh, and beside the Itchen at Bishopstoke, is at risk of flooding, and both have their own flood warning areas. Check the long-term flood risk for your address before you settle floor levels and drainage." },
+    ],
+    links: [
+      { label: "Conservation areas in Eastleigh borough", href: "https://www.eastleigh.gov.uk/planning-and-building/planning-policy-and-implementation/built-heritage/conservation-areas" },
+      { label: "Character studies for Eastleigh and Chandler's Ford", href: "https://www.eastleigh.gov.uk/planning-and-building/planning-policy-and-implementation/planning-policy-guidance/character-area-appraisals" },
+      planningGuide,
+      partyWallGuide,
+      floodRiskLink,
+      calculatorLink,
+    ],
+    places: ["Eastleigh town centre", "Bishopstoke", "Fair Oak", "Horton Heath", "Boyatt Wood", "Allbrook", "Chandler's Ford", "Hiltingbury", "Valley Park"],
+    costIntro: "Typical Eastleigh and Chandler's Ford projects, priced with our cost calculator's South Hampshire rates. Figures are for a standard finish, include design and approval fees, and exclude VAT. Use them to set a budget, then compare written quotes.",
+    costExamples: [
+      { projectType: "single-storey", area: 15, label: "Single-storey rear extension, about 15 m²", note: "A kitchen-diner on an inter-war or post-war semi." },
+      { projectType: "side-return", area: 12, label: "Side-return extension, about 12 m²", note: "Fills the narrow yard beside the kitchen on a town-centre terrace." },
+      { projectType: "double-storey", area: 40, label: "Double-storey extension, about 40 m² over two floors", note: "More common on the larger plots in Chandler's Ford." },
+    ],
+    faqs: [
+      { question: "Is Valley Park under Eastleigh or Test Valley council?", answer: "Test Valley. Valley Park has a Chandler's Ford postal address and an SO53 postcode, but it is a parish in Test Valley borough, so Test Valley Borough Council decides planning applications there. The same goes for the Ampfield part of Chandler's Ford. The rest of Chandler's Ford, and Eastleigh, Bishopstoke and Fair Oak, come under Eastleigh Borough Council." },
+      { question: "How much does a house extension cost in Eastleigh?", answer: "Using our cost calculator's rates, a 15 m² single-storey rear extension with a standard finish works out at roughly £36,500 to £48,500 before VAT, including design and approval fees. Deeper foundations near trees, steel beams, bi-fold doors and a new kitchen add to that. Get at least three written quotes from the same brief." },
+      { question: "Can I convert the loft of a terraced house in Eastleigh?", answer: "Often, yes. The first checks are the head height under the ridge, where the new stairs will land and whether the roof can take a dormer. Under permitted development a terraced house can gain up to 40 cubic metres of roof space, including any earlier additions. Building regulations approval is always needed, and work on the shared wall usually needs a party wall notice." },
+    ],
+  },
+  // Sources checked 28 December 2026: fareham.gov.uk (conservation areas; Titchfield and Portchester Article 4 pages; Design
+  // Guidance SPD, December 2015) and Hampshire County Council's local flood risk strategy (Wallington).
+  fareham: {
+    heading: "Extending or improving a home in Fareham",
+    intro: [
+      "The Fareham area runs from the harbour at Portchester to Hill Head on the Solent. It has a Georgian high street, old village centres at Titchfield and Wallington, and a great many 20th-century semis, bungalows and detached houses in between. Rear extensions, garage conversions and loft conversions are the usual ways to add space to those later homes, while the older villages need more care over materials and consents.",
+      "Fareham Borough Council publishes its own design guidance for home extensions, with actual measurements in it. Few councils spell it out so clearly, so read it before you pay for drawings, and ask your designer to show how the plans meet it.",
+    ],
+    points: [
+      { heading: "The council's rear extension guide", body: "Fareham's design guidance says a rear extension up to 3 metres deep, measured from the back of the neighbouring houses, will normally be acceptable. A deeper one may still be fine if it is set in from the boundary, or stays behind a 45-degree line drawn from the centre of the neighbour's window." },
+      { heading: "Going up two storeys", body: "For two-storey extensions the guide looks for at least 12.5 metres between a neighbour's rear windows and the new wall, 11 metres from first-floor windows to the boundary they face, and 22 metres between facing windows. Those distances rule out some plans on smaller plots, so measure up first." },
+      { heading: "13 conservation areas", body: "They are Cams Hall, Catisfield, Fareham High Street, Hook, Osborn Road, Portchester Castle Street, Sarisbury Green, Swanwick Shore, Titchfield, Titchfield Abbey, Town Quay, Wallington and Warsash. Permitted development rights are tighter in all of them." },
+      { heading: "Extra controls in Titchfield and Portchester", body: "Parts of the Titchfield and Portchester Castle Street conservation areas have Article 4 directions. In Titchfield, some properties need planning permission even to change windows, doors, roof coverings, porches, chimneys or front walls that can be seen from the road. Look your address up before you order replacement windows." },
+      { heading: "Rivers, harbour and coast", body: "Central Wallington has flooded from the river, and low-lying parts of Portchester and Fareham Quay are at risk from the sea. Check the long-term flood risk for your address. A builder may need to raise floor levels or use materials that cope with getting wet." },
+    ],
+    links: [
+      { label: "Fareham's design guidance for extensions (PDF)", href: "https://www.fareham.gov.uk/PDF/planning/local_plan/FBCDesignGuidanceSPD.pdf" },
+      { label: "Conservation areas in Fareham borough", href: "https://www.fareham.gov.uk/planning/conservation/conservationareas.aspx" },
+      planningGuide,
+      partyWallGuide,
+      floodRiskLink,
+      calculatorLink,
+    ],
+    places: ["Fareham town centre", "Portchester", "Wallington", "Catisfield", "Titchfield", "Stubbington", "Hill Head", "Segensworth", "Whiteley", "Wickham", "Knowle"],
+    costIntro: "Typical Fareham projects, priced with our cost calculator's South Hampshire rates. Figures are for a standard finish, include design and approval fees, and exclude VAT. Use them to set a budget, then compare written quotes.",
+    costExamples: [
+      { projectType: "single-storey", area: 15, label: "Single-storey rear extension, about 15 m²", note: "Three metres deep across a 5-metre-wide house, which fits the council's usual depth." },
+      { projectType: "garage", area: 15, label: "Garage conversion, about 15 m²", note: "Suits later estate houses with an integral or attached garage." },
+      { projectType: "loft-dormer", area: 25, label: "Dormer loft conversion, about 25 m²", note: "A bedroom and shower room in the roof of a semi or bungalow." },
+    ],
+    faqs: [
+      { question: "How deep can a rear extension be in Fareham?", answer: "If you need planning permission, Fareham's design guidance says up to 3 metres beyond the back of the neighbouring houses will normally be acceptable, and sometimes more if it is set in from the boundary or passes a 45-degree test. Under national permitted development rules, a single-storey rear extension can usually be 3 metres deep on a terraced or semi-detached house and 4 metres on a detached one without a planning application. The rules are tighter in conservation areas for some types of extension." },
+      { question: "How much does a house extension cost in Fareham?", answer: "Using our cost calculator's rates, a 15 m² single-storey rear extension with a standard finish works out at roughly £36,500 to £48,500 before VAT, including design and approval fees. Steel beams, bi-fold doors, drainage changes and a new kitchen add to that. Treat this as a budget guide and get at least three written quotes from the same brief." },
+      { question: "Can I replace my windows in Titchfield without planning permission?", answer: "Not always. Since 18 September 2017 an Article 4 direction has meant that some properties in Titchfield's conservation area need planning permission to alter windows and doors that can be seen from a road or open space. It also covers things like roof materials, porches, chimneys and front walls. Fareham Borough Council's Conservation Planner can tell you whether your home is included, on 01329 236100. Listed buildings need listed building consent as well." },
+    ],
+  },
+  // Sources checked 28 December 2026: newforestnpa.gov.uk (extensions guidance, Local Plan policy DP36), newforest.gov.uk
+  // (conservation areas) and the Christchurch Bay coastal erosion strategy (New Forest District Council, 2024).
+  "new-forest": {
+    heading: "Extending or improving a home in the New Forest",
+    intro: [
+      "Two planning authorities cover this area, and which one you are in changes what you can build. The National Park Authority decides applications inside the National Park, including Lyndhurst, Brockenhurst, Burley, Beaulieu and Sway. New Forest District Council decides them outside it, in towns such as Lymington, New Milton, Ringwood, Fordingbridge and Hythe.",
+      "The homes are just as mixed: thatched and brick cottages in the villages, Georgian town houses in Lymington, and bungalows and later estates around New Milton, Barton-on-Sea and Hythe. Older cottages often have solid walls and shallow foundations, so choose a builder who has worked on that kind of house before.",
+    ],
+    points: [
+      { heading: "The 30% rule inside the National Park", body: "Outside the four main villages of Ashurst, Brockenhurst, Lyndhurst and Sway, the National Park Authority normally limits extensions to 30% more floorspace. It is measured from the house as it stood on 1 July 1982, or as first built if that was later. You get the 30% once, so earlier extensions use it up." },
+      { heading: "Smaller homes have their own limit", body: "Outside those four villages, a home that was 80 m² or less on that date can normally be extended to no more than 100 m² of habitable floorspace in total. Conservatories and outbuildings you add can count towards the limit if they are lived in, so ask for the floorspace sums before you pay for full drawings." },
+      { heading: "Conservation areas in the towns", body: "Outside the National Park, the district has 22 conservation areas, including the centres of Lymington and Ringwood, plus Fordingbridge, Hythe and Milford-on-Sea. Side extensions and roof enlargements need planning permission there. You must also give the council six weeks' notice before work to most trees." },
+      { heading: "The coast at Barton and Milford", body: "The cliffs at Barton-on-Sea and Milford-on-Sea are eroding. A 2024 council strategy found about 1,250 properties across the two could be at risk over the next 100 years. If you are near the cliff, get advice on ground conditions and drainage before you design an extension." },
+      { heading: "Access, thatch and drainage", body: "Narrow lanes and cattle grids can limit deliveries and skips, so ask how materials will arrive. Thatched roofs need a specialist and careful detailing around chimneys. Some homes are not on mains drainage, and a new bathroom or bedroom can mean checking the septic tank or treatment plant first." },
+    ],
+    links: [
+      { label: "Extensions in Totton and the New Forest: planning rules", href: "/guides/extensions-totton-new-forest/" },
+      { label: "National Park Authority guidance on extensions", href: "https://www.newforestnpa.gov.uk/document/domestic-extensions-and-replacement-dwellings-guidance-document/" },
+      { label: "Conservation areas outside the National Park", href: "https://newforest.gov.uk/article/1236/Conservation-Areas" },
+      planningGuide,
+      floodRiskLink,
+      calculatorLink,
+    ],
+    places: ["Lymington", "New Milton", "Barton-on-Sea", "Milford-on-Sea", "Ringwood", "Fordingbridge", "Hythe", "Dibden Purlieu", "Lyndhurst", "Brockenhurst", "Sway", "Burley", "Beaulieu"],
+    costIntro: "Typical New Forest projects, priced with our cost calculator's South Hampshire rates plus 5% for the extra design work and materials that National Park and conservation area rules tend to bring. Figures are for a standard finish, include design and approval fees, and exclude VAT.",
+    costExamples: [
+      { projectType: "single-storey", area: 20, label: "Single-storey rear extension, about 20 m²", note: "A family room on a detached house or bungalow." },
+      { projectType: "loft-rooflight", area: 20, label: "Loft conversion with roof windows, about 20 m²", note: "Keeps the roof shape, which is easier to get approved in the National Park. The new rooms can count towards the 30% limit." },
+      { projectType: "garage", area: 15, label: "Garage conversion, about 15 m²", note: "Adds a room without building on more of the garden. In the National Park, check that it fits the floorspace limit." },
+    ],
+    faqs: [
+      { question: "How much can I extend a house in the New Forest National Park?", answer: "Outside Ashurst, Brockenhurst, Lyndhurst and Sway, normally by up to 30% of the floorspace the house had on 1 July 1982, or when it was first built if later. Homes of 80 m² or less on that date are normally limited to 100 m² in total. In the four main villages there is no set percentage, but size, design and the effect on neighbours still count. The New Forest National Park Authority decides." },
+      { question: "How do I know if my home is inside the National Park?", answer: "Check your address on the New Forest National Park Authority's online map. As a guide, Lyndhurst, Brockenhurst, Burley, Beaulieu, Sway and Ashurst are inside. Most of Lymington, New Milton, Ringwood, Fordingbridge and Hythe is outside and comes under New Forest District Council, but the boundary runs close to some of those towns, so check the exact address." },
+      { question: "How much does a house extension cost in the New Forest?", answer: "Using our cost calculator's rates, a 20 m² single-storey rear extension with a standard finish works out at roughly £51,000 to £67,500 before VAT, including design and approval fees. Work on thatched, listed or conservation-area homes usually costs more. Get at least three written quotes from the same brief." },
     ],
   },
   romsey: {
