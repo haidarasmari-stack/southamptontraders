@@ -42,6 +42,7 @@ export const TOOL_PAGES = {
   "/loft-conversion-cost-calculator": ["client/src/pages/ExtensionCostCalculator.tsx", "client/src/lib/extensionCost.ts"],
   "/planning-permission-checker": ["client/src/pages/PlanningPermissionChecker.tsx", "client/src/lib/planningCheck.ts"],
   "/party-wall-notice-generator": ["client/src/pages/PartyWallNoticeGenerator.tsx", "client/src/lib/partyWall.ts"],
+  "/party-wall-notice-reply": ["client/src/pages/PartyWallNoticeReply.tsx", "client/src/lib/partyWallReply.ts"],
   "/quote-and-invoice-maker": ["client/src/pages/QuoteInvoiceMaker.tsx", "client/src/lib/quoteMaker.ts"],
   "/google-search-preview-tool": ["client/src/pages/GoogleSearchPreviewTool.tsx", "client/src/lib/snippetCheck.ts"],
   "/review-request-message-maker": ["client/src/pages/ReviewRequestMaker.tsx", "client/src/lib/reviewRequest.ts"],

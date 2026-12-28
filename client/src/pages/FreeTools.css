@@ -39,6 +39,7 @@
 
 .tool-document { margin: 0; padding: 18px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: .9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .tool-document + .tool-document { margin-top: 14px; }
+.tool-follow-up { margin-top: 14px; }
 .tool-output-title { margin: 26px 0 10px; font-size: 1.4rem; }
 
 .tool-info { max-width: 880px; margin-top: 46px; }

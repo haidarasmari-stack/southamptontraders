@@ -26,7 +26,7 @@ export default function PartyWallGuide() {
     headline="Party wall agreements: notices, costs and timescales"
     section="Planning and approvals"
     publishedDate="2026-11-27"
-    updatedDate="2026-12-08"
+    updatedDate="2026-12-28"
     after={<FaqSection faqs={partyWallFaqs} title="Party wall agreements: common questions" pageUrl={`${SITE_ORIGIN}${pagePath}/`} />}
   >
     <section aria-labelledby="short-answer">
@@ -34,7 +34,7 @@ export default function PartyWallGuide() {
       <ul>
         <li><strong>You need one</strong> if you will cut into or alter a shared wall (most loft conversions in terraces and semis), build a wall on the boundary, or dig foundations close to a neighbour's building (many extensions).</li>
         <li><strong>Notice periods</strong> are 2 months for work to a shared wall and 1 month for a new boundary wall or nearby excavation.</li>
-        <li><strong>If your neighbour agrees in writing</strong>, there is nothing more to sign and no surveyor fees. If they dissent, or do not reply within 14 days, surveyors make a <strong>party wall award</strong>, usually paid for by you.</li>
+        <li><strong>If your neighbour agrees in writing</strong>, there is nothing more to sign and no surveyor fees. For shared wall and excavation notices, if they dissent or do not reply within 14 days, surveyors make a <strong>party wall award</strong>, usually paid for by you. A new wall wholly on your own land needs notice but not consent.</li>
         <li><strong>Typical surveyor fees</strong> are roughly £900 to £1,500 per neighbour with one agreed surveyor, and about double if each side has their own.</li>
       </ul>
     </section>
@@ -67,7 +67,7 @@ export default function PartyWallGuide() {
       <ol>
         <li><strong>Talk to your neighbours</strong> and show them the drawings before anything formal arrives.</li>
         <li><strong>Serve notice</strong> once the design is settled: 1 or 2 months before work, depending on the type.</li>
-        <li><strong>Neighbour replies within 14 days.</strong> Written consent ends the process. Dissent, or no reply, means surveyors are appointed.</li>
+        <li><strong>Neighbour replies within 14 days.</strong> Written consent ends the process. For a shared wall or excavation notice, dissent or no reply means surveyors are appointed. For a new wall wholly on your own land, you can start after the one month notice unless your neighbour objects.</li>
         <li><strong>Surveyors are appointed.</strong> If a neighbour does not appoint one within 10 days of a written request, you can appoint one on their behalf.</li>
         <li><strong>Schedule of condition.</strong> The surveyor records the neighbour's side with notes and photos, so any later damage claim can be judged fairly.</li>
         <li><strong>Award is served.</strong> It sets out the work, working hours, protection, access and who pays. Either side can appeal to the county court within 14 days.</li>
@@ -88,6 +88,7 @@ export default function PartyWallGuide() {
 
     <section aria-labelledby="responses">
       <h2 id="responses">What your neighbour can do</h2>
+      <p>Received a notice yourself? Write your answer with our free <Link href="/party-wall-notice-reply/">party wall notice reply letter</Link>, which also works out your deadline.</p>
       <p>Your neighbour can consent in writing, or dissent. A dispute here does not mean an argument. It simply starts the formal process: the two of you either appoint one <strong>agreed surveyor</strong> to act for both, or each appoint your own, who then select a third surveyor in case they cannot agree.</p>
       <p>For work to a shared wall, the neighbour can also serve a counter-notice within a month asking for extra work that benefits them, such as deeper foundations or chimney supports, usually at their own cost. Once an award is made, they must give access for the work if you give 14 days' notice.</p>
       <p>Talking to your neighbours before the notice arrives, and showing them the drawings, often makes the process quicker and friendlier.</p>
