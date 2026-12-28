@@ -1,4 +1,4 @@
-import { ArrowRight, Calculator, ClipboardCheck, ClipboardList, FileText, Home, Receipt, Search, Star } from "lucide-react";
+import { ArrowRight, Calculator, ClipboardCheck, ClipboardList, FileText, Home, MailOpen, Receipt, Search, Star } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "wouter";
 import { Breadcrumbs } from "@/components/SiteFrame";
@@ -13,6 +13,7 @@ const icons: Record<string, LucideIcon> = {
   "/loft-conversion-cost-calculator/": Home,
   "/planning-permission-checker/": ClipboardCheck,
   "/party-wall-notice-generator/": FileText,
+  "/party-wall-notice-reply/": MailOpen,
   "/project-brief/": ClipboardList,
   "/quote-and-invoice-maker/": Receipt,
   "/google-search-preview-tool/": Search,

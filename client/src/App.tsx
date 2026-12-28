@@ -22,6 +22,7 @@ import FreeTools from "@/pages/FreeTools";
 import GoogleSearchPreviewTool from "@/pages/GoogleSearchPreviewTool";
 import LoftConversionCostCalculator from "@/pages/LoftConversionCostCalculator";
 import PartyWallNoticeGenerator from "@/pages/PartyWallNoticeGenerator";
+import PartyWallNoticeReply from "@/pages/PartyWallNoticeReply";
 import PlanningPermissionChecker from "@/pages/PlanningPermissionChecker";
 import QuoteInvoiceMaker from "@/pages/QuoteInvoiceMaker";
 import ReviewRequestMaker from "@/pages/ReviewRequestMaker";
@@ -80,6 +81,7 @@ function Router() {
     <Route path="/loft-conversion-cost-calculator/" component={LoftConversionCostCalculator} />
     <Route path="/planning-permission-checker/" component={PlanningPermissionChecker} />
     <Route path="/party-wall-notice-generator/" component={PartyWallNoticeGenerator} />
+    <Route path="/party-wall-notice-reply/" component={PartyWallNoticeReply} />
     <Route path="/quote-and-invoice-maker/" component={QuoteInvoiceMaker} />
     <Route path="/google-search-preview-tool/" component={GoogleSearchPreviewTool} />
     <Route path="/review-request-message-maker/" component={ReviewRequestMaker} />

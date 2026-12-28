@@ -17,7 +17,7 @@ process.env.PRERENDER = "1";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist", "public");
 const fixedRoutes = [
-  "/", "/builder/reds-builders-limited/", "/request-quote/", "/project-brief/", "/extension-cost-calculator/", "/free-tools/", "/loft-conversion-cost-calculator/", "/planning-permission-checker/", "/party-wall-notice-generator/", "/quote-and-invoice-maker/", "/google-search-preview-tool/", "/review-request-message-maker/", "/builder-area/", "/claim-your-listing/", "/admin/blog/",
+  "/", "/builder/reds-builders-limited/", "/request-quote/", "/project-brief/", "/extension-cost-calculator/", "/free-tools/", "/loft-conversion-cost-calculator/", "/planning-permission-checker/", "/party-wall-notice-generator/", "/party-wall-notice-reply/", "/quote-and-invoice-maker/", "/google-search-preview-tool/", "/review-request-message-maker/", "/builder-area/", "/claim-your-listing/", "/admin/blog/",
   "/how-it-works/", "/homeowner-guides/", "/blog/", "/guides/home-extension-planning/", "/guides/loft-conversion/", "/guides/checking-a-builder/", "/guides/planning-permission/", "/guides/party-wall-agreements/", "/guides/loft-conversions-southampton/", "/guides/house-extensions-winchester/", "/guides/planning-permission-southampton/", "/guides/building-regulations-southampton/", "/guides/building-project-timeline/", "/guides/hmo-rules-southampton/", "/guides/extension-costs-hampshire/", "/guides/extensions-totton-new-forest/", "/guides/southampton-trades-report-2026/", "/about/", "/reviews/", "/privacy/", "/cookies/", "/terms/", "/contact/", "/shortlist/", "/404",
 ];
 

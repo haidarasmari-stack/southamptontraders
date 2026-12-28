@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error plain ESM build script without type declarations
 import { contentSourcesForPath, TOOL_PAGES } from "../scripts/sitemap-lastmod.mjs";
 import { freeTools } from "../client/src/data/freeTools";
-import { addMonths, buildAcknowledgement, buildNotices, emptyNoticeInput, noticeMonths, noticeProblems, noticeTimeline, parseDateInput } from "../client/src/lib/partyWall";
+import { addMonths, buildAcknowledgement, buildFollowUp, buildNotices, emptyFollowUp, emptyNoticeInput, followUpProblems, noticeMonths, noticeProblems, noticeTimeline, parseDateInput } from "../client/src/lib/partyWall";
+import { buildReply, emptyReplyInput, replyDates, replyProblems, type ReplyInput } from "../client/src/lib/partyWallReply";
 import { checkPlanning, defaultPlanningInput, type PlanningInput } from "../client/src/lib/planningCheck";
 import { lineTotal, nextNumber, quoteAsText, quoteTotals } from "../client/src/lib/quoteMaker";
 import { buildMessages, normaliseReviewLink, whatsappLink } from "../client/src/lib/reviewRequest";
@@ -62,7 +63,7 @@ describe("party wall notice generator", () => {
 
   it("works out the reply, start and lapse dates", () => {
     const timeline = noticeTimeline(new Date(2026, 11, 10), ["party-structure"])!;
-    expect(timeline.replyBy.getDate()).toBe(24);
+    expect(timeline.replyBy.getDate()).toBe(23); // 14 days, counting the day of service as day one
     expect([timeline.earliestStart.getMonth(), timeline.earliestStart.getDate()]).toEqual([1, 10]);
     expect(timeline.lapses.getFullYear()).toBe(2027);
   });
@@ -88,6 +89,74 @@ describe("party wall notice generator", () => {
     expect(notices[1].text).toContain("1 metre");
     expect(noticeProblems({ ...input, types: [...input.types] })).toEqual([]);
     expect(buildAcknowledgement({ ...input, types: [...input.types] })).toContain("B Neighbour");
+  });
+});
+
+describe("party wall silence and follow-up", () => {
+  const base = { ...emptyNoticeInput, ownerNames: "A Owner", ownerAddress: "1 Road", neighbourNames: "B Neighbour", neighbourAddress: "3 Road", serveDate: "2026-12-10" };
+
+  it("does not treat silence as a dispute for a wall wholly on the owner's land", () => {
+    const [wall] = buildNotices({ ...base, types: ["line-of-junction"] });
+    expect(wall.text).toContain("do not need your consent");
+    expect(wall.text).not.toContain("a dispute is treated as having arisen");
+    expect(buildNotices({ ...base, types: ["party-structure"] })[0].text).toContain("a dispute is treated as having arisen");
+    const slip = buildAcknowledgement({ ...base, types: ["line-of-junction"] });
+    expect(slip).toContain("no objection");
+    expect(slip).not.toContain("I/we do not consent");
+  });
+
+  it("requires plans with an excavation notice", () => {
+    const wants = (types: typeof base.types, drawingsEnclosed: boolean) => noticeProblems({ ...base, types, drawingsEnclosed }).some((problem) => problem.includes("plans and sections"));
+    expect(wants(["adjacent-excavation"], false)).toBe(true);
+    expect(wants(["adjacent-excavation"], true)).toBe(false);
+    expect(wants(["party-structure"], false)).toBe(false);
+  });
+
+  it("asks for a surveyor within 10 days, only once the 14 days have passed", () => {
+    const input = { ...base, types: ["party-structure" as const, "line-of-junction" as const] };
+    const followUp = { ...emptyFollowUp, surveyor: "C Surveyor", date: "2026-12-24" };
+    expect(followUpProblems(input, followUp)).toEqual([]);
+    expect(followUpProblems(input, { ...followUp, date: "2026-12-23" })[0]).toContain("24 December 2026");
+    const text = buildFollowUp(input, followUp);
+    expect(text).toContain("2 January 2027");
+    expect(text).toContain("section 3");
+    expect(text).not.toContain("section 1)");
+    expect(buildFollowUp({ ...base, types: ["line-of-junction"] }, followUp)).toBe("");
+  });
+});
+
+describe("party wall notice reply", () => {
+  const reply = (patch: Partial<ReplyInput>): ReplyInput => ({ ...emptyReplyInput, yourNames: "B Neighbour", yourAddress: "3 Road", ownerNames: "A Owner", ownerAddress: "1 Road", noticeDate: "2026-12-09", receivedDate: "2026-12-10", ...patch });
+
+  it("works out the reply and counter-notice deadlines", () => {
+    const dates = replyDates(reply({ types: ["party-structure"] }))!;
+    expect([dates.replyBy.getMonth(), dates.replyBy.getDate()]).toEqual([11, 23]);
+    expect([dates.counterNoticeBy!.getMonth(), dates.counterNoticeBy!.getDate()]).toEqual([0, 9]);
+    expect(replyDates(reply({ types: ["adjacent-excavation"] }))!.counterNoticeBy).toBeUndefined();
+  });
+
+  it("writes consent, requests and refusals", () => {
+    const consent = buildReply(reply({ types: ["party-structure"], answer: "consent" }));
+    expect(consent).toContain("I/we consent to the work");
+    const requests = buildReply(reply({ types: ["party-structure"], answer: "consent-requests", requests: ["condition"], otherRequests: "No work on Sundays" }));
+    expect(requests).toContain("record of the condition");
+    expect(requests).toContain("No work on Sundays");
+    const refuse = buildReply(reply({ types: ["adjacent-excavation"], answer: "own-surveyor", surveyor: "D Surveyor" }));
+    expect(refuse).toContain("do not consent");
+    expect(refuse).toContain("D Surveyor");
+  });
+
+  it("never claims consent is needed for a wall wholly on the builder's land", () => {
+    expect(buildReply(reply({ types: ["wall-own-land"], answer: "consent" }))).toContain("no objection");
+    expect(buildReply(reply({ types: ["wall-own-land"], answer: "own-surveyor" }))).toContain("object to the wall");
+    expect(buildReply(reply({ types: ["wall-astride"], answer: "agreed-surveyor" }))).toContain("wholly on your own land");
+  });
+
+  it("asks for a surveyor only when refusing a notice that leads to one", () => {
+    const asks = (patch: Partial<ReplyInput>) => replyProblems(reply(patch)).some((problem) => problem.includes("surveyor"));
+    expect(asks({ types: ["party-structure"], answer: "own-surveyor" })).toBe(true);
+    expect(asks({ types: ["party-structure"], answer: "consent" })).toBe(false);
+    expect(asks({ types: ["wall-astride"], answer: "own-surveyor" })).toBe(false);
   });
 });
 

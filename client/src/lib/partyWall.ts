@@ -76,16 +76,28 @@ export function noticeMonths(types: NoticeTypeId[]) {
   return types.reduce((longest, id) => Math.max(longest, getNoticeType(id)?.months ?? 0), 0);
 }
 
+/**
+ * Notices where silence for 14 days counts as a dispute (sections 5 and 6(7) of the Act). A section 1 notice for a wall
+ * built wholly on the owner's own land needs no consent, so silence does not stop it or start a dispute.
+ */
+export function needsConsent(id: NoticeTypeId) {
+  return id !== "line-of-junction";
+}
+
 export type Timeline = { serve: Date; replyBy: Date; earliestStart: Date; lapses: Date };
 
+/** Last day of the 14-day reply period, which begins with the day the notice is served. */
+export function replyDeadline(served: Date) {
+  return addDays(served, 13);
+}
+
 /**
- * Key dates once notice is served: the 14-day reply window, the earliest start without written agreement
- * to a shorter period, and when the notice lapses if work has not started (one year).
+ * Key dates once notice is served: the 14-day reply window, the end of the notice period, and when the notice lapses if work has not started (one year).
  */
 export function noticeTimeline(serve: Date, types: NoticeTypeId[]): Timeline | undefined {
   const months = noticeMonths(types);
   if (!months) return undefined;
-  return { serve, replyBy: addDays(serve, 14), earliestStart: addMonths(serve, months), lapses: addMonths(serve, 12) };
+  return { serve, replyBy: replyDeadline(serve), earliestStart: addMonths(serve, months), lapses: addMonths(serve, 12) };
 }
 
 export function formatLongDate(date: Date) {
@@ -124,7 +136,7 @@ export const emptyNoticeInput: NoticeInput = {
   drawingsEnclosed: true,
 };
 
-const blank = (value: string, placeholder: string) => value.trim() || `[${placeholder}]`;
+export const blank = (value: string, placeholder: string) => value.trim() || `[${placeholder}]`;
 
 /** Problems a user should fix before serving the notice. An empty list means the notice is complete. */
 export function noticeProblems(input: NoticeInput) {
@@ -146,6 +158,7 @@ export function noticeProblems(input: NoticeInput) {
     }
   }
   if (input.types.includes("adjacent-excavation") && !input.excavationDepth.trim()) problems.push("Give the planned depth of the foundations for the excavation notice.");
+  if (input.types.includes("adjacent-excavation") && !input.drawingsEnclosed) problems.push("Enclose plans and sections. The Act requires them with an excavation notice.");
   return problems;
 }
 
@@ -156,11 +169,16 @@ export function buildNotices(input: NoticeInput): Array<{ id: NoticeTypeId; titl
   const serveText = serve ? formatLongDate(serve) : "[date served]";
   const startText = start ? formatLongDate(start) : "[start date]";
   const works = input.worksAddress.trim() || input.ownerAddress.trim();
-  const drawings = input.drawingsEnclosed ? "Drawings showing the proposed work are enclosed." : "";
   const contact = input.ownerContact.trim() ? `You can contact me on ${input.ownerContact.trim()}.` : "";
 
   return noticeTypes.filter((type) => input.types.includes(type.id)).map((type) => {
     let particulars = "";
+    const drawings = !input.drawingsEnclosed ? "" : type.id === "adjacent-excavation"
+      ? "Plans and sections showing the site and depth of the excavation, and the site of the proposed building, are enclosed."
+      : "Drawings showing the proposed work are enclosed.";
+    const reply = needsConsent(type.id)
+      ? "Please reply in writing within 14 days, counting the day this notice is served as day one. You can use the acknowledgement enclosed. If you do not reply in that time, a dispute is treated as having arisen, and surveyors will need to be appointed under section 10 of the Act. If that happens, I/we would propose to appoint [surveyor's name and address, or \"an agreed surveyor acceptable to us both\"]."
+      : "I/we do not need your consent to build a wall wholly on my/our own land, but I/we would like to settle any concerns before work begins. If you object to the wall, please tell me/us in writing, within 14 days if you can. You can use the acknowledgement enclosed. Any dispute about the wall is settled by surveyors under section 10 of the Act.";
     if (type.id === "party-structure") {
       particulars = [
         `I/we intend to carry out the following work to the party wall or party structure between our properties: ${blank(input.workDescription, "description of the work")}.`,
@@ -193,7 +211,7 @@ export function buildNotices(input: NoticeInput): Array<{ id: NoticeTypeId; titl
       "",
       `It is intended that work will begin on or after ${startText}, which is at least ${type.months === 2 ? "two months" : "one month"} after this notice is served, unless you agree in writing to an earlier start.`,
       "",
-      "Please reply within 14 days of receiving this notice, using the acknowledgement below. If you do not reply in writing within 14 days, a dispute is treated as having arisen, and surveyors will need to be appointed under section 10 of the Act. If that happens, I/we would propose to appoint [surveyor's name and address, or \"an agreed surveyor acceptable to us both\"].",
+      reply,
       contact,
       "",
       `Signed: ____________________________`,
@@ -205,24 +223,97 @@ export function buildNotices(input: NoticeInput): Array<{ id: NoticeTypeId; titl
   });
 }
 
-/** Reply slip the neighbour signs and returns. */
+/** Reply slip the neighbour signs and returns, with separate choices where a notice does not need consent. */
 export function buildAcknowledgement(input: NoticeInput) {
   const serve = parseDateInput(input.serveDate);
-  const headings = noticeTypes.filter((type) => input.types.includes(type.id)).map((type) => `${type.heading.toLowerCase()} (${type.section})`);
+  const chosen = noticeTypes.filter((type) => input.types.includes(type.id));
+  const name = (type: NoticeType) => `${type.heading.toLowerCase()} (${type.section})`;
+  const consentNotices = chosen.filter((type) => needsConsent(type.id)).map(name);
+  const wallNotices = chosen.filter((type) => !needsConsent(type.id)).map(name);
+  const consentChoices = [
+    wallNotices.length ? `For the ${consentNotices.join(" and the ")}, tick one:` : "Tick one:",
+    "[ ] I/we consent to the work described in the notice.",
+    "[ ] I/we do not consent, and I/we agree to the appointment of the agreed surveyor named in the notice.",
+    "[ ] I/we do not consent, and appoint our own surveyor: ______________________________",
+    "",
+  ];
+  const wallChoices = [
+    consentNotices.length ? `For the ${wallNotices.join(" and the ")}, tick one:` : "Tick one:",
+    "[ ] I/we have no objection to the wall described in the notice.",
+    "[ ] I/we object to the wall described in the notice, because: ______________________________",
+    "",
+  ];
   return [
     "ACKNOWLEDGEMENT OF NOTICE",
     "Party Wall etc. Act 1996",
     "",
     `To: ${blank(input.ownerNames, "your full name(s)")}, ${blank(input.ownerAddress, "your address")}`,
     "",
-    `I/we, ${blank(input.neighbourNames, "neighbour's full name(s)")}, of ${blank(input.neighbourAddress, "neighbour's address")}, acknowledge receipt of your ${headings.length ? headings.join(" and ") : "notice"} dated ${serve ? formatLongDate(serve) : "[date served]"}.`,
+    `I/we, ${blank(input.neighbourNames, "neighbour's full name(s)")}, of ${blank(input.neighbourAddress, "neighbour's address")}, acknowledge receipt of your ${chosen.length ? chosen.map(name).join(" and ") : "notice"} dated ${serve ? formatLongDate(serve) : "[date served]"}.`,
     "",
-    "Tick one:",
-    "[ ] I/we consent to the work described in the notice.",
-    "[ ] I/we do not consent, and I/we agree to the appointment of the agreed surveyor named in the notice.",
-    "[ ] I/we do not consent, and appoint our own surveyor: ______________________________",
-    "",
+    ...(consentNotices.length || !wallNotices.length ? consentChoices : []),
+    ...(wallNotices.length ? wallChoices : []),
     "Signed: ____________________________",
     "Date: ______________",
+  ].join("\n");
+}
+
+export type FollowUpInput = { date: string; surveyor: string; surveyorRole: "own" | "agreed" };
+
+export const emptyFollowUp: FollowUpInput = { date: "", surveyor: "", surveyorRole: "agreed" };
+
+/** Dates for the follow-up: the first day it can be sent, and the last of the 10 days, which begin with the day it is served. */
+export function followUpDates(input: NoticeInput, followUp: FollowUpInput) {
+  const served = parseDateInput(input.serveDate);
+  const sent = parseDateInput(followUp.date);
+  return {
+    earliest: served && addDays(replyDeadline(served), 1),
+    appointBy: sent && addDays(sent, 9),
+  };
+}
+
+export function followUpProblems(input: NoticeInput, followUp: FollowUpInput) {
+  const problems: string[] = [];
+  if (!input.ownerNames.trim() || !input.ownerAddress.trim()) problems.push("Add your name and address in step 3.");
+  if (!input.neighbourNames.trim() || !input.neighbourAddress.trim()) problems.push("Add your neighbour's name and address in step 4.");
+  if (!parseDateInput(input.serveDate)) problems.push("Add the date you served the notice in step 5.");
+  const sent = parseDateInput(followUp.date);
+  const { earliest } = followUpDates(input, followUp);
+  if (!sent) problems.push("Add the date you will send this letter.");
+  else if (earliest && sent < earliest) problems.push(`Wait until the 14 days have passed. The first day you can send this letter is ${formatLongDate(earliest)}.`);
+  if (!followUp.surveyor.trim()) problems.push("Add the surveyor's name and address. You cannot act as the surveyor yourself.");
+  return problems;
+}
+
+/** Request under section 10(4) asking a neighbour who has not replied to appoint a surveyor. Empty when no notice needs consent. */
+export function buildFollowUp(input: NoticeInput, followUp: FollowUpInput) {
+  const chosen = noticeTypes.filter((type) => input.types.includes(type.id) && needsConsent(type.id));
+  if (!chosen.length) return "";
+  const served = parseDateInput(input.serveDate);
+  const sent = parseDateInput(followUp.date);
+  const { appointBy } = followUpDates(input, followUp);
+  const works = input.worksAddress.trim() || input.ownerAddress.trim();
+  const surveyor = blank(followUp.surveyor, "surveyor's name and address");
+  return [
+    "REQUEST TO APPOINT A SURVEYOR",
+    "Party Wall etc. Act 1996, section 10(4)",
+    "",
+    `To: ${blank(input.neighbourNames, "neighbour's full name(s)")}`,
+    `Of: ${blank(input.neighbourAddress, "neighbour's address")}`,
+    "",
+    `On ${served ? formatLongDate(served) : "[date served]"} I/we served you with a ${chosen.map((type) => `${type.heading.toLowerCase()} (${type.section})`).join(" and a ")} about work at ${blank(works, "the property where the work is done")}.`,
+    "",
+    "I/we have not received your written consent within 14 days, so under the Act a dispute is treated as having arisen between us. This does not mean we have fallen out. It means that surveyors must settle how the work is done.",
+    "",
+    followUp.surveyorRole === "agreed"
+      ? `I/we propose that ${surveyor} acts as the agreed surveyor for both of us. If you agree, please confirm this in writing. If you prefer, you can appoint your own surveyor instead.`
+      : `I/we have appointed ${surveyor} as my/our surveyor. Please appoint a surveyor to act for you and send me/us their name and address in writing.`,
+    "",
+    `Please do this within 10 days, counting the day this letter is served as day one. That means by ${appointBy ? formatLongDate(appointBy) : "[date]"} if it is served on the date below. If you do not, I/we may appoint a surveyor on your behalf under section 10(4) of the Act.`,
+    ...(input.ownerContact.trim() ? ["", `You can contact me on ${input.ownerContact.trim()}.`] : []),
+    "",
+    "Signed: ____________________________",
+    `Name(s): ${blank(input.ownerNames, "your full name(s)")}`,
+    `Date served: ${sent ? formatLongDate(sent) : "[date]"}`,
   ].join("\n");
 }
