@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { builders, getLocation } from "../client/src/data/catalog";
 import { getTradeAreaPages, getTradersForTrade, tradeAreaNotes, traderPath, traders, trades } from "../client/src/data/trades";
-import { metaForPath } from "../client/src/lib/seo";
+import { metaForPath, isHiddenFromSearch } from "../client/src/lib/seo";
 import { contentSourcesForPath } from "../scripts/sitemap-lastmod.mjs";
 
 describe("plumbers, electricians and locksmiths", () => {
@@ -45,7 +45,7 @@ describe("plumbers, electricians and locksmiths", () => {
     const paths = [...trades.map((trade) => `/${trade.slug}/`), ...getTradeAreaPages().map((page) => page.path), ...traders.map(traderPath)];
     for (const path of paths) {
       const meta = metaForPath(path);
-      expect(meta.noindex ?? false, path).toBe(false);
+      expect(meta.noindex ?? false, path).toBe(isHiddenFromSearch(path));
       expect(meta.path, path).toBe(path);
       expect(meta.title.length, `${path}: ${meta.title}`).toBeLessThanOrEqual(60);
       expect(meta.description.length, `${path}: ${meta.description}`).toBeLessThanOrEqual(160);

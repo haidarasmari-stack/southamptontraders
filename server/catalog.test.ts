@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { allServices, builders, getBuilder, getBuildersForLocation, getBuildersForService, getBuildersForServiceInLocation, getServiceAreaPages, getSponsoredServiceForSearch, hasServiceAreaPage, isBuilderSponsoredForSearch, locations, MIN_SERVICE_AREA_PROFILES, phoneHref, services, sortSponsoredBuilders } from "../client/src/data/catalog";
 import { buildBreadcrumbJsonLd, builderProfileBreadcrumbItems, buildBuilderProfileJsonLd, buildCollectionPageJsonLd, buildSiteJsonLd, buildSouthamptonLandingJsonLd, serviceAreaBreadcrumbItems } from "../client/src/data/jsonld";
-import { metaForPath } from "../client/src/lib/seo";
+import { metaForPath, isHiddenFromSearch } from "../client/src/lib/seo";
 import { getProfileDetails } from "../client/src/data/profileDetails";
 import { trackContactClick } from "../client/src/lib/analytics";
 
@@ -219,7 +219,7 @@ describe("researched builder catalog", () => {
 
     for (const path of paths) {
       const meta = metaForPath(path);
-      expect(meta.noindex ?? false, path).toBe(false);
+      expect(meta.noindex ?? false, path).toBe(isHiddenFromSearch(path));
       expect(meta.title.length, path).toBeLessThanOrEqual(60);
       expect(meta.description.length, path).toBeLessThanOrEqual(160);
       expect(meta.description.length, path).toBeGreaterThanOrEqual(50);

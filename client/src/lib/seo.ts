@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import profilesHiddenFromSearch from "@/data/profiles-hidden-from-search.json";
 import { areaDetails } from "@/data/pageContent";
 import { southamptonBudget } from "@/data/serviceGuidance";
 import { costGuides } from "@/data/costGuides";
@@ -313,7 +314,22 @@ export function homePageMeta(): PageMeta {
   };
 }
 
+/**
+ * Pages that stay open to visitors but ask search engines to skip them: short profiles Google wasn't
+ * showing for the firm's name (28 December 2026), and page 2 onwards of every list. To bring a profile
+ * back, for example once the firm has claimed it, take its line out of profiles-hidden-from-search.json.
+ */
+const hiddenProfiles = new Set(profilesHiddenFromSearch);
+export function isHiddenFromSearch(path: string) {
+  return hiddenProfiles.has(path.replace(/^\/|\/$/g, "")) || /^\/(?:locations|services)\/.+\/page\/[^/]+\/?$/.test(path);
+}
+
 export function metaForPath(pathname: string): PageMeta {
+  const meta = pageMetaForPath(pathname);
+  return isHiddenFromSearch(meta.path) ? { ...meta, noindex: true } : meta;
+}
+
+function pageMetaForPath(pathname: string): PageMeta {
   const path = pathname.split("?")[0].replace(/\/$/, "") || "/";
   const canonicalPath = path === "/" || path === "/404" ? path : `${path}/`;
   if (path === "/") return homePageMeta();

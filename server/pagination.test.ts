@@ -48,16 +48,16 @@ describe("crawlable pagination", () => {
     expect(paths).toContain("/services/extensions/southampton/page/2/");
   });
 
-  it("gives each paged URL its own indexable title and canonical, and 404s the rest", () => {
+  it("gives each paged URL its own title and canonical but keeps it out of search, and 404s the rest", () => {
     const meta = metaForPath("/locations/southampton/page/2/");
     expect(meta.path).toBe("/locations/southampton/page/2/");
-    expect(meta.noindex).toBeFalsy();
+    expect(meta.noindex).toBe(true);
     expect(meta.title).toMatch(/Builders in Southampton – page 2/);
     expect(metaForPath("/locations/southampton/page/1/").noindex).toBe(true);
     expect(metaForPath("/locations/southampton/page/99/").noindex).toBe(true);
     expect(metaForPath("/locations/nowhere/page/2/").noindex).toBe(true);
     expect(metaForPath("/services/extensions/southampton/page/2/").title).toMatch(/Southampton – page 2/);
-    for (const path of getPagedListPaths()) expect(metaForPath(path).noindex, path).toBeFalsy();
+    for (const path of getPagedListPaths()) expect(metaForPath(path).noindex, path).toBe(true);
   });
 
   it("shows 20 cards a page", () => {
